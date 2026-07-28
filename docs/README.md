@@ -3,10 +3,10 @@
 This folder is the design documentation for the Learning Fleet project. The repo contains both the **content artifacts** (`library/`) and the **design artifacts** (`docs/`).
 
 If you are looking for the existing high-level design, those root-level docs remain canonical:
-- [`../README.md`](../README.md) — top-level project orientation
+- [`../README.md`](../README.md) — product orientation (Learn Path v1)
 - [`../LEARNING-STRATEGY.md`](../LEARNING-STRATEGY.md) — methodology for primer libraries
-- [`../prd-learning-agent-fleet.md`](../prd-learning-agent-fleet.md) — agent fleet PRD
-- [`../prd-learning-agent-fleet-lab.md`](../prd-learning-agent-fleet-lab.md) — fleet lab walkthrough
+- [`../prd-learning-agent-fleet.md`](../prd-learning-agent-fleet.md) — Library Builder PRD (v1.1+)
+- [`../prd-learning-agent-fleet-lab.md`](../prd-learning-agent-fleet-lab.md) — Library Builder lab walkthrough
 - [`../plan-learning-management-system.md`](../plan-learning-management-system.md) — learner OS plan
 - [`../learning-strategy-lab.md`](../learning-strategy-lab.md) — primer library lab walkthrough
 
@@ -34,7 +34,9 @@ docs/
 │       ├── 0001-one-repo-two-modules.md
 │       ├── 0002-hybrid-taxonomy-seed.md
 │       ├── 0003-pilot-scope-ai-engineering.md
-│       └── 0004-typescript-bun-workspaces.md
+│       ├── 0004-typescript-bun-workspaces.md
+│       ├── 0005-learn-path-is-v1.md
+│       └── 0006-library-builder-agent-stages.md
 ├── substrate/                            The knowledge graph + syllabi
 │   ├── node-concept.md                   What a node is and how to read one
 │   ├── node-schema.md                    Full YAML schema with examples

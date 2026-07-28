@@ -1,8 +1,10 @@
 # Substrate Maintenance Agent
 
-The substrate maintenance agent is the cutting-edge piece of the system. It reads new papers, identifies which substrate nodes they impact, and drafts refresh proposals for human review.
+The substrate maintenance agent refreshes library/substrate content: it reads new sources, identifies impacted nodes, and drafts refresh proposals for human review.
 
-This document specifies the agent's runtime architecture, tool surface, prompt structure, observability requirements, and evaluation harness. It is also a deliberate **learning vehicle for agentic engineering** — see [`../principles.md`](../principles.md). The build is fully tool-using, fully observable, and explicitly designed for iterative improvement.
+This is **Library Builder infrastructure (v1.2)** — not the product brand. Learn Path (v1) ships first without it. See [ADR 0005](decisions/0005-learn-path-is-v1.md) and [ADR 0006](decisions/0006-library-builder-agent-stages.md).
+
+This document specifies the agent's runtime architecture, tool surface, prompt structure, observability requirements, and evaluation harness.
 
 ---
 

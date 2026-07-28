@@ -1,0 +1,12 @@
+id: ai-engineering.evaluation-and-testing
+title: Evaluation and Testing
+one_liner: Eval taxonomy, judges, benchmarks, and regression gates.
+tier: 3
+prerequisites:
+  - ai-engineering.agentic-harness-engineering
+related:
+  - ai-engineering.safety-guardrails-and-governance
+  - ai-engineering.observability-and-llmops
+primer_path: library/agent-systems/evaluation-and-testing.md
+lab_path: library/agent-systems/labs/evaluation-and-testing-lab.md
+discipline: ai-engineering

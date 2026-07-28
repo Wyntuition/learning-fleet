@@ -1,0 +1,15 @@
+{
+  "name": "learning-fleet",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "learn": "bun run packages/cli/src/index.ts",
+    "bookshelf": "bun run packages/bookshelf/src/serve.ts",
+    "test": "bun test",
+    "typecheck": "bun run --filter '*' typecheck"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.2"
+  }
+}

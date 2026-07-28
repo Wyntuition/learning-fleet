@@ -1,0 +1,11 @@
+id: ai-engineering.observability-and-llmops
+title: Observability and LLMOps
+one_liner: Tracing, cost, drift detection, and the production feedback loop.
+tier: 3
+prerequisites:
+  - ai-engineering.evaluation-and-testing
+related:
+  - ai-engineering.safety-guardrails-and-governance
+primer_path: library/agent-systems/observability-and-llmops.md
+lab_path: library/agent-systems/labs/observability-lab.md
+discipline: ai-engineering

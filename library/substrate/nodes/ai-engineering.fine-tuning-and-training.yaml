@@ -1,0 +1,11 @@
+id: ai-engineering.fine-tuning-and-training
+title: Fine-Tuning and Training
+one_liner: When to fine-tune vs prompt, and how to ship adapted models.
+tier: 4
+prerequisites:
+  - ai-engineering.model-selection-and-routing
+related:
+  - ai-engineering.evaluation-and-testing
+primer_path: library/agent-systems/fine-tuning-and-training.md
+lab_path: library/agent-systems/labs/fine-tuning-lab.md
+discipline: ai-engineering

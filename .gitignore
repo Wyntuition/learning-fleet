@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+learners/*/state.yaml
+learners/*/map.html
+!learners/.gitkeep
+proposals/**
+!proposals/.gitkeep
+traces/
+*.log

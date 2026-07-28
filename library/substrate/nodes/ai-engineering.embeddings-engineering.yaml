@@ -1,0 +1,11 @@
+id: ai-engineering.embeddings-engineering
+title: Embeddings Engineering
+one_liner: Embedding models, indexing, and production vector concerns.
+tier: 2
+prerequisites:
+  - ai-engineering.model-selection-and-routing
+related:
+  - ai-engineering.rag-and-retrieval
+primer_path: library/agent-systems/embeddings-engineering.md
+lab_path: library/agent-systems/labs/embeddings-lab.md
+discipline: ai-engineering

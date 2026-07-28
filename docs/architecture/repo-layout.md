@@ -4,9 +4,28 @@ This document specifies the source layout for the pilot. The intent is to set up
 
 For the reasoning behind the choices, see [ADR 0004](decisions/0004-typescript-bun-workspaces.md).
 
----
+**Current Learn Path v1 layout (shipped):**
 
-## Top-Level Layout
+```
+learning-fleet/
+├── packages/
+│   ├── contract/          Zod schemas
+│   ├── substrate/         FS load + path builder
+│   ├── learner/           Local progress state
+│   ├── viz/               Thin HTML/SVG map
+│   ├── cli/               bun run learn -- …
+│   ├── agent-runtime/     Thin tool loop (Research/Maintain)
+│   ├── library-builder/   author + maintain pipelines
+│   └── bookshelf/         Interactive 2D shelf server
+├── library/
+│   ├── agent-systems/     Seed primers
+│   ├── substrate/nodes/   Hand-seeded nodes
+│   └── goals/             Preset goals
+├── learners/              Local learner state + map.html
+└── proposals/             Library Builder review queue
+```
+
+The fuller layout below remains the longer-term target.
 
 ```
 learning-fleet/

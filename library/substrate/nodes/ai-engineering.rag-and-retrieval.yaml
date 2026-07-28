@@ -1,0 +1,12 @@
+id: ai-engineering.rag-and-retrieval
+title: RAG and Retrieval
+one_liner: Chunking, hybrid search, reranking, and production indexing.
+tier: 2
+prerequisites:
+  - ai-engineering.embeddings-engineering
+  - ai-engineering.agentic-memory-systems
+related:
+  - ai-engineering.evaluation-and-testing
+primer_path: library/agent-systems/rag-and-retrieval.md
+lab_path: library/agent-systems/labs/rag-and-retrieval-lab.md
+discipline: ai-engineering

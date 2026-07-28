@@ -1,0 +1,16 @@
+{
+  "name": "@learning-fleet/library-builder",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@learning-fleet/agent-runtime": "workspace:*",
+    "@learning-fleet/contract": "workspace:*",
+    "@learning-fleet/substrate": "workspace:*",
+    "yaml": "^2.7.0"
+  }
+}

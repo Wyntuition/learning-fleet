@@ -1,0 +1,11 @@
+id: ai-engineering.agentic-harness-engineering
+title: Agentic Harness Engineering
+one_liner: The runtime that wraps a model and turns it into a product.
+tier: 1
+prerequisites: []
+related:
+  - ai-engineering.context-and-prompt-engineering
+  - ai-engineering.model-selection-and-routing
+primer_path: library/agent-systems/agentic-harness-engineering.md
+lab_path: library/agent-systems/labs/harness-engineering-lab.md
+discipline: ai-engineering

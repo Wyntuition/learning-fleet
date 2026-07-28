@@ -1,48 +1,86 @@
 # Engineering Learning Library
 
-This directory contains both the **curriculum** and the **meta-docs** that explain how the curriculum was created, maintained, and automated.
+Learning software over a **growing knowledge library**. Three pillars:
 
-Use it in two ways:
-- If you want to **learn AI engineering**, start with the curriculum index: [AI Engineering Primer Library](agent-systems/README.md)
-- If you want to **extend or automate the library**, read the meta-docs below
+1. **Library** — primers, labs, and a typed substrate (topic graph)
+2. **Learner OS** — goals, progress, and “what’s next”
+3. **Visualization** — path maps, heatmaps, and (later) an interactive bookshelf
+
+Agents power **Library Builder** (research + maintain) so the library can grow and stay current. They are not the product brand.
 
 ---
 
-## Start Here
+## Start here (Learn Path v1)
+
+Ship value today: pick a preset goal → ordered path through AI engineering primers → mark progress → see yourself on a map.
+
+```bash
+bun install
+bun run learn -- goal list
+bun run learn -- goal set ship-production-agent
+bun run learn -- next
+bun run learn -- mark read
+bun run learn -- viz
+bun run learn -- status
+```
+
+Seed curriculum: [AI Engineering Primer Library](library/agent-systems/README.md)
+
+---
+
+## Product roadmap
+
+| Release | What you get |
+|---------|----------------|
+| **v1 Learn Path** | Preset goals, CLI progress, thin HTML/SVG map |
+| **v1.1 Library Builder** | Research agent → draft → human review → library grows |
+| **v1.2 Maintain** | Scan sources → refresh proposals |
+| **v1.3 Bookshelf** | Interactive 2D shelf with heatmap + goal tint |
+
+---
+
+## Docs
 
 ### Curriculum
 
-- [AI Engineering Primer Library](agent-systems/README.md)
-  This is the main table of contents for the 12-topic AI engineering curriculum and its hands-on labs.
+- [AI Engineering Primer Library](library/agent-systems/README.md)
 
-### Meta Docs
+### Methodology & design
 
 - [Learning Strategy: Engineering Primer Libraries](LEARNING-STRATEGY.md)
-  The methodology for generating, reviewing, and maintaining a primer library.
-- [Learning Strategy Lab](learning-strategy-lab.md)
-  A local-machine walkthrough for reproducing a small primer library from scratch.
-- [PRD: Learning Agent Fleet](prd-learning-agent-fleet.md)
-  Product requirements for an agent fleet that can build and maintain libraries like this.
-- [Learning Agent Fleet Lab](prd-learning-agent-fleet-lab.md)
-  A local-machine walkthrough for a tiny harness and mini fleet.
+- [Principles](docs/principles.md)
+- [Architecture overview](docs/architecture/overview.md)
+- [Bookshelf spec](docs/visualization/bookshelf-spec.md) (thin viz in v1; full hall in v1.3)
+
+### Library Builder (v1.1+)
+
+- [PRD: Library Builder](prd-learning-agent-fleet.md) (formerly “Learning Agent Fleet”)
+- [Learning Management System Plan](plan-learning-management-system.md)
+
+### ADRs
+
+- [ADR 0005: Learn Path is v1](docs/architecture/decisions/0005-learn-path-is-v1.md)
+- [ADR 0006: Agent stages in Library Builder](docs/architecture/decisions/0006-library-builder-agent-stages.md)
 
 ---
 
-## Suggested Reading Order
+## Directory guide
 
-- For readers: `agent-systems/README.md` -> pick a topic track -> run the matching lab
-- For maintainers: `LEARNING-STRATEGY.md` -> `prd-learning-agent-fleet.md` -> `agent-systems/README.md`
-- For builders: `prd-learning-agent-fleet.md` -> `prd-learning-agent-fleet-lab.md` -> `LEARNING-STRATEGY.md`
+- `library/agent-systems/` — seed primers + labs
+- `library/substrate/` — hand-seeded topic nodes
+- `library/goals/` — preset learning goals
+- `learners/` — local learner state (gitignored profiles OK)
+- `packages/` — Bun workspace (contract, learner, viz, cli, library-builder, bookshelf)
+- `docs/` — design docs and ADRs
+
+Markdown primers remain human-readable source of truth. Substrate and learner state are derived structure on top.
 
 ---
 
-## Directory Guide
+## Sibling map
 
-- `agent-systems/`
-  The AI engineering curriculum itself: primers plus topic labs.
-- `LEARNING-STRATEGY.md`
-  The canonical artifact taxonomy and content-generation workflow.
-- `prd-learning-agent-fleet.md`
-  The system design for automating this learning workflow.
-
-Markdown files are the current source of truth. Anything more structured or indexed should be derived from these files, not replace them.
+| Repo | Role |
+| --- | --- |
+| **learning-fleet** (this repo) | Teach - primers, labs, Learn Path / Library Builder |
+| [`mini-agents`](../mini-agents) | Build - harness specs + runtime tooling ([visible-harness contract](../mini-agents/docs/visible-harness/README.md)) |
+| [`idp-reference-library`](../idp-reference-library) | Shape - platform architecture exemplar (Continuum) |

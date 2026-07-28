@@ -91,11 +91,13 @@ The contract is **semver-versioned**. A schema change requires bumping the versi
 
 ## Where the Existing Plans Fit
 
-- [`../../prd-learning-agent-fleet.md`](../../prd-learning-agent-fleet.md) — describes the **engine** that produces and refreshes substrate content. Still valid; the substrate is the new artifact type the fleet is targeted at.
-- [`../../plan-learning-management-system.md`](../../plan-learning-management-system.md) — describes the **learner OS module**. Still valid; the substrate is the structured backend it consumes from.
-- [`../../LEARNING-STRATEGY.md`](../../LEARNING-STRATEGY.md) — describes the **primer methodology**. Primers become a `kind: primer` reference inside substrate nodes. Methodology unchanged.
+- **Learn Path v1** ([ADR 0005](decisions/0005-learn-path-is-v1.md)) — first shippable product: goals, path, progress, thin viz over seed primers.
+- [`../../prd-learning-agent-fleet.md`](../../prd-learning-agent-fleet.md) — **Library Builder** (v1.1+): researches and refreshes library/substrate content. Agent stages per [ADR 0006](decisions/0006-library-builder-agent-stages.md).
+- [`../../plan-learning-management-system.md`](../../plan-learning-management-system.md) — fuller learner OS beyond Learn Path.
+- [`../../LEARNING-STRATEGY.md`](../../LEARNING-STRATEGY.md) — primer methodology; primers are refs on substrate nodes.
+- [`../visualization/bookshelf-spec.md`](../visualization/bookshelf-spec.md) — thin viz in v1; interactive bookshelf in v1.3.
 
-The new design **does not replace** any of these — it adds the substrate as the structured spine, and adds the visualization layer as the human-facing surface.
+Primary story: **substrate + learner OS + visualization**. Library Builder feeds the library; it is not the product brand.
 
 ---
 
@@ -104,4 +106,4 @@ The new design **does not replace** any of these — it adds the substrate as th
 1. **Substrate scope vs. shipping speed.** The substrate is theoretically unbounded. Mitigated by hand-curating depth 0–1 across all disciplines, deepening only what we use. See [ADR 0003](decisions/0003-pilot-scope-ai-engineering.md).
 2. **Generated content vs. curation.** Agent-generated nodes need human review or the substrate becomes plausible-sounding noise. Pedagogical judgments (prereqs, minimal-competence path) are human-curated; factual fields (contributors, references) can be agent-generated.
 3. **Personal use vs. public-good ambition.** Designed so that going public later is a directory move + governance addition, not a rewrite. See [`../substrate/public-good.md`](../substrate/public-good.md).
-4. **Visual ambition vs. tech build cost.** The bookshelf is a real UI build. Defer the tech bet until pilot validates substrate value. See [`../visualization/bookshelf-spec.md`](../visualization/bookshelf-spec.md).
+4. **Visual ambition vs. tech build cost.** Thin HTML/SVG ships with Learn Path; interactive bookshelf is v1.3. See [`../visualization/bookshelf-spec.md`](../visualization/bookshelf-spec.md).

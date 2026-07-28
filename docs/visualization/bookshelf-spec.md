@@ -141,19 +141,27 @@ Beyond walking the hall:
 
 ---
 
-## Tech Choice
+## Thin viz (Learn Path v1)
 
-The tech bet is **deferred**. Three plausible options:
+Before the interactive hall, ship orientation with contract-backed thin viz:
+
+1. **Path map** — ordered nodes for the current goal, left → right, with learner-state glyphs
+2. **Topic heatmap** — one discipline’s topics × status (unread / reading / read / practiced)
+3. **Static SVG shelf** (optional) — shelf-weight refs for the seed discipline as a metaphor proof
+
+Generated as a single HTML file from substrate + learner state (`bun run learn -- viz`). No second data model.
+
+## Tech Choice
 
 | Option | Pros | Cons |
 |---|---|---|
-| **2D web (React + Konva or PixiJS)** | Mature, performant, easy to ship; works in any browser | Less "physical" feeling; harder to suggest depth/3D |
+| **2D web (React + Konva or PixiJS, or plain Canvas/DOM)** | Mature, performant, easy to ship; works in any browser | Less "physical" feeling; harder to suggest depth/3D |
 | **3D web (Three.js / React-Three-Fiber)** | True hall metaphor; immersive | More compute, more dev time, accessibility harder |
 | **Native (Tauri/Electron + 2D)** | Better performance, file-system access for personal use | Distribution overhead; reduces public-good potential |
 
-Recommendation for the pilot: **don't build the bookshelf yet.** Validate that the substrate is good enough first (see [ADR 0003](../architecture/decisions/0003-pilot-scope-ai-engineering.md)). Build a *static SVG render* of the bookshelf for one discipline as a proof, defer the interactive build until v2.
+**v1:** thin HTML/SVG map (above). **v1.3:** interactive 2D bookshelf for one seed discipline with heatmap + goal tint. Full multi-discipline hall later.
 
-When we do build, **2D web** is the most likely starting point — fastest to ship, broadest reach, easiest to make accessible.
+When building interactive, **2D web** is the starting point — fastest to ship, broadest reach, easiest to make accessible.
 
 ---
 

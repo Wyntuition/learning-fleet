@@ -1,0 +1,10 @@
+id: ship-production-agent
+title: Ship a production agent
+description: Core runtime, quality, and ops path for shipping an agent with confidence.
+target_node_ids:
+  - ai-engineering.agentic-harness-engineering
+  - ai-engineering.context-and-prompt-engineering
+  - ai-engineering.model-selection-and-routing
+  - ai-engineering.evaluation-and-testing
+  - ai-engineering.safety-guardrails-and-governance
+  - ai-engineering.observability-and-llmops

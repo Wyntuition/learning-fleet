@@ -1,0 +1,12 @@
+id: ai-engineering.agent-swarms-and-fleets
+title: Agent Swarms and Fleets
+one_liner: Multi-agent architectures, protocols, and fleet operations.
+tier: 4
+prerequisites:
+  - ai-engineering.agentic-harness-engineering
+  - ai-engineering.context-and-prompt-engineering
+related:
+  - ai-engineering.observability-and-llmops
+primer_path: library/agent-systems/agent-swarms-and-fleets.md
+lab_path: library/agent-systems/labs/agent-swarms-lab.md
+discipline: ai-engineering

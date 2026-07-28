@@ -6,6 +6,44 @@ The goal: be deliberate about LLM use. LLMs are the strategic unlock for this sy
 
 ---
 
+## North star: library structure and format
+
+For **Library Builder**, the primary LLM job is not "run a fleet." It is **generate (and judge) knowledge artifacts that match the library contract**:
+
+- Templates and schemas from [`LEARNING-STRATEGY.md`](../../LEARNING-STRATEGY.md) and Zod contracts are **deterministic**
+- Filling them with good research synthesis, opinionated prose, cross-links, and depth is the **LLM seam**
+- Tool-using agents exist only where work is open-ended (search / fetch / multi-step maintain)
+
+**Spend order (wire models in this order):**
+
+1. **Writer** — research brief + style guide + sister primers → outline + primer/lab/brief in correct format
+2. **Reviewer (LLM-as-judge)** — draft vs style guide, voice, citation coverage, overlap (after deterministic section checks)
+3. **Research synthesize** — fetched sources → typed `ResearchBrief` YAML
+4. **Maintain refresh prose** — stale/impacted node → proposed diff
+5. **Substrate field fill** — from accepted content → `one_liner`, outcomes, prereqs, syllabus, shelf weights
+6. **Learner-facing LLMs** — fuzzy goals, tutor, explain-it-back — only after the library loop is good
+
+**Learn Path v1 uses no LLM** (preset goals, topo path, mark, thin viz). See [ADR 0005](decisions/0005-learn-path-is-v1.md). Stage shapes: [ADR 0006](decisions/0006-library-builder-agent-stages.md).
+
+---
+
+## Library content generation (primers, labs, briefs)
+
+These seams are the heart of growing the library. They sit *before* substrate enrichment when authoring new markdown.
+
+| # | Seam | LLM role | Verdict | Notes |
+|---|---|---|---|---|
+| L1 | Outline / section plan | 10–12 sections answering practitioner questions | **Necessary** | Structured output; style guide as system prompt |
+| L2 | Primer / lab / brief / summary draft | Full prose in fixed template | **Necessary** | Single structured write from research brief; Writer stage |
+| L3 | Cross-links and sister primers | Insert relative links to existing library | Valuable | Needs library index in context |
+| L4 | Format / voice / overlap review | Critique vs style guide + library | **Necessary** | LLM-as-judge; deterministic checks run first |
+| L5 | Research brief synthesis | Sources → typed `ResearchBrief` | **Necessary** | After tool fetch; not freeform chat |
+| L6 | Refresh / patch draft | Propose markdown or node field updates | **Necessary** | Maintain stage output |
+
+Deterministic around these seams: schema validation, "has Anti-Patterns / Key References sections?", path/index updates, proposal file I/O, human approve-before-merge.
+
+---
+
 ## Verdict Categories
 
 - **Necessary** — the seam is only possible because of modern LLMs. Pre-LLM equivalents either don't exist or were dramatically worse (manual curation, keyword search, Likert surveys).
@@ -29,7 +67,7 @@ The goal: be deliberate about LLM use. LLMs are the strategic unlock for this sy
 | 9 | Quality review (weak refs, thin syllabi, voice drift) | Critique against rubric | **Necessary** | LLM-as-judge |
 | 10 | Choose `weight: shelf` refs for bookshelf | Curate the ~5–15 core books per discipline | Valuable | Long-context |
 
-## Substrate Maintenance (the agent fleet's main job)
+## Substrate Maintenance (Library Builder)
 
 | # | Seam | LLM role | Verdict | 2026 unlock |
 |---|---|---|---|---|
@@ -40,15 +78,17 @@ The goal: be deliberate about LLM use. LLMs are the strategic unlock for this sy
 
 ## Learner OS
 
+Learner LLM seams are **deferred until after Library Builder content seams (L1–L6) are wired**. Learn Path v1 needs none of these.
+
 | # | Seam | LLM role | Verdict | 2026 unlock |
 |---|---|---|---|---|
-| 15 | **Goal interpretation** — fuzzy NL goal → substrate node IDs | Map English description to node set | **Necessary** | Long-context (whole substrate as context) |
-| 16 | **Conversational assessment** — estimate competence via dialog | Replace Likert questionnaire with conversation | **Necessary** | Long-context + multi-turn |
-| 17 | **"Explain it back" judging** — score user's explanation vs. canonical | Per-node mastery validation | **Necessary** | LLM-as-judge |
-| 18 | Repo / docs scan | Read code/docs, map to substrate nodes | **Necessary** | Tool use + structured output |
-| 19 | Job-description parsing — JD → substrate goal set | Extract required competencies | **Necessary** | Structured output |
-| 20 | **Personalized artifact generation** — custom primer / lab tuned to learner level | Bespoke content per gap | **Necessary** | Long-context + structured output |
-| 21 | **Tutor agent** — conversational Q&A grounded in substrate refs | RAG-over-substrate at runtime | **Necessary** | RAG over substrate |
+| 15 | **Goal interpretation** — fuzzy NL goal → substrate node IDs | Map English description to node set | **Necessary** (later) | Long-context (whole substrate as context) |
+| 16 | **Conversational assessment** — estimate competence via dialog | Replace Likert questionnaire with conversation | **Necessary** (later) | Long-context + multi-turn |
+| 17 | **"Explain it back" judging** — score user's explanation vs. canonical | Per-node mastery validation | **Necessary** (later) | LLM-as-judge |
+| 18 | Repo / docs scan | Read code/docs, map to substrate nodes | **Necessary** (later) | Tool use + structured output |
+| 19 | Job-description parsing — JD → substrate goal set | Extract required competencies | **Necessary** (later) | Structured output |
+| 20 | **Personalized artifact generation** — custom primer / lab tuned to learner level | Bespoke content per gap | **Necessary** (later) | Long-context + structured output |
+| 21 | **Tutor agent** — conversational Q&A grounded in substrate refs | RAG-over-substrate at runtime | **Necessary** (later) | RAG over substrate |
 | 22 | Feedback synthesis — read plan ratings + notes, propose substrate edits | Pattern-match across qualitative feedback | Valuable | Long-context |
 
 ## Plan Generator (the loop)

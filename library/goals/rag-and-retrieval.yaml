@@ -1,0 +1,10 @@
+id: rag-and-retrieval
+title: RAG and retrieval stack
+description: Memory, embeddings, and retrieval for knowledge-grounded agents.
+target_node_ids:
+  - ai-engineering.agentic-harness-engineering
+  - ai-engineering.context-and-prompt-engineering
+  - ai-engineering.model-selection-and-routing
+  - ai-engineering.agentic-memory-systems
+  - ai-engineering.embeddings-engineering
+  - ai-engineering.rag-and-retrieval

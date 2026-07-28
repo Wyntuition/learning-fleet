@@ -1,0 +1,11 @@
+id: ai-engineering.context-and-prompt-engineering
+title: Context and Prompt Engineering
+one_liner: Everything the model sees before it writes a token.
+tier: 1
+prerequisites:
+  - ai-engineering.agentic-harness-engineering
+related:
+  - ai-engineering.model-selection-and-routing
+primer_path: library/agent-systems/context-and-prompt-engineering.md
+lab_path: library/agent-systems/labs/context-and-prompt-lab.md
+discipline: ai-engineering

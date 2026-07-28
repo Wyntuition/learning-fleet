@@ -1,12 +1,14 @@
-# PRD: Learning Agent Fleet
+# PRD: Library Builder
+
+> **Rename note (2026-07):** Formerly “Learning Agent Fleet.” This document describes the **Library Builder** subsystem (roadmap **v1.1+**). The first user-facing product is **Learn Path v1** (goal → path → progress → thin viz) with no agents required. Agent *roles* below map to a fixed pipeline: **Research** and **Maintain** are tool-using agent loops; Writer, Reviewer, and Librarian are single-shot LLM or deterministic stages. See [ADR 0006](docs/architecture/decisions/0006-library-builder-agent-stages.md).
 
 ## Overview
 
-A personal agent fleet that researches, writes, curates, and maintains a knowledge library. The fleet turns a vague learning goal ("I need to understand AI engineering") into a structured, cross-referenced library of primers, paper summaries, and decision records — then keeps it current.
+Library Builder researches, writes, curates, and maintains a knowledge library. It turns a vague coverage goal ("cover AI engineering") into a structured, cross-referenced library of primers, paper summaries, and decision records — then keeps it current.
 
-The system starts simple: markdown files in a directory. The architecture is designed so storage and format can be swapped later without changing the agent coordination layer.
+The system starts simple: markdown files in a directory. The architecture is designed so storage and format can be swapped later without changing the coordination layer.
 
-This PRD focuses on the first product surface: **building durable learning libraries before the user is ready to study them deeply**. A later learning-management component can use those libraries to track learner state, recommend paths, and manage practice, but that is intentionally separated from the library-generation system.
+**Learn Path v1** lets users study existing libraries first. This PRD focuses on **growing and refreshing** those libraries (v1.1+). Learner state, recommendations, and practice remain in the learning-management / Learn Path surface.
 
 Hands-on supplement: [Learning Agent Fleet Lab](prd-learning-agent-fleet-lab.md)
 Future component plan: [Learning Management System Plan](plan-learning-management-system.md)

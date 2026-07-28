@@ -6,20 +6,17 @@ When in doubt, reach for these.
 
 ---
 
-## 1. Agentic Engineering Is A Project Value, Not Just A Means
+## 1. Library, Learner Loop, And Visual Orientation First
 
-The substrate maintenance agent, the substrate authoring agents, and (eventually) the tutor agent are not just plumbing. They are **the project's first-class learning vehicles for getting good at agentic engineering**.
+The product is learning software over a growing library. Agents are how **Library Builder** earns quality at research and maintain — not the reason the project exists.
 
 This has design consequences:
 
-- **Build the agent loops fully** — tool-using, multi-step, autonomous within bounds. No single-shot LLM workarounds when the real shape is an agent.
-- **Instrument heavily** — every LLM call, every tool call, every reasoning step is traced. See [`architecture/maintenance-agent.md`](architecture/maintenance-agent.md) trace format.
-- **Make agent runs replayable** — captured tool outputs let you re-run the agent against historical inputs without LLM cost.
-- **Eval-gate prompt and tool changes** — golden scenarios prevent regression; promoting a new prompt version requires passing evals.
-- **Treat tools as first-class** — stable signatures, structured I/O, versioned, tested independently of the agent.
-- **Cost-govern at every level** — per-invocation caps, per-day caps, soft warnings before hard stops.
-
-The substrate maintenance agent is the right starting vehicle: bounded scope, real value, instrumented end-to-end. Skill there transfers directly to authoring agents, tutor agents, and the eventual multi-agent fleet.
+- **Ship Learn Path first** — goal → path → mark progress → thin map, with no LLM required. See [ADR 0005](architecture/decisions/0005-learn-path-is-v1.md).
+- **Use agents where the work is open-ended and tool-dependent** — Research and Maintain are tool-using loops; Writer/Reviewer/Librarian are single-shot or deterministic. See [ADR 0006](architecture/decisions/0006-library-builder-agent-stages.md).
+- **Instrument agent seams heavily** when they exist — traces, cost caps, replay. See [`architecture/maintenance-agent.md`](architecture/maintenance-agent.md).
+- **Treat tools as first-class** — stable signatures, structured I/O, tested independently of the agent.
+- **Visualization is a learning pillar** — orientation, self-location, and goal compression need a map, not only a CLI list.
 
 ---
 
@@ -62,7 +59,7 @@ The pilot must close one end-to-end loop. Every layer is built to the **thinnest
 - Single-prompt plan generator (with deterministic routing middle)
 - CLI-only execution surface
 - Markdown-file review surface for proposals
-- No web UI, no team views, no bookshelf renderer, no tutor agent in pilot
+- Thin HTML/SVG viz with Learn Path; interactive bookshelf is v1.3; no tutor agent in v1
 
 When scope creeps, the answer is "defer to v2," not "stretch the pilot."
 
@@ -125,7 +122,7 @@ Don't rebuild from scratch what already exists. Migrate it, structure it, extend
 
 Together, these principles describe a system that is:
 
-- Built around real agent loops (Principle 1), with deliberate LLM use at each seam (2)
+- Centered on library + learner + viz (Principle 1), with deliberate LLM/agent use at each seam (2)
 - Designed for federation and openness from day one (3), even while shipping a personal pilot (4)
 - Schema-driven and validated (5), and operationally observable (6)
 - Human-gated until earned (7), bootstrapped from what you already have (8)

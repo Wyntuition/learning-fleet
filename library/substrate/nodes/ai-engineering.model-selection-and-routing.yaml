@@ -1,0 +1,11 @@
+id: ai-engineering.model-selection-and-routing
+title: Model Selection and Routing
+one_liner: Cost, capability, and routing tradeoffs for production models.
+tier: 1
+prerequisites:
+  - ai-engineering.agentic-harness-engineering
+related:
+  - ai-engineering.fine-tuning-and-training
+primer_path: library/agent-systems/model-selection-and-routing.md
+lab_path: library/agent-systems/labs/model-selection-lab.md
+discipline: ai-engineering

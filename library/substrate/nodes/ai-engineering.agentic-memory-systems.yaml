@@ -1,0 +1,12 @@
+id: ai-engineering.agentic-memory-systems
+title: Agentic Memory Systems
+one_liner: Working, episodic, semantic, and procedural memory for agents.
+tier: 2
+prerequisites:
+  - ai-engineering.context-and-prompt-engineering
+related:
+  - ai-engineering.embeddings-engineering
+  - ai-engineering.rag-and-retrieval
+primer_path: library/agent-systems/agentic-memory-systems.md
+lab_path: library/agent-systems/labs/memory-systems-lab.md
+discipline: ai-engineering

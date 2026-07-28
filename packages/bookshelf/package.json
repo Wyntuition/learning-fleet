@@ -1,0 +1,15 @@
+{
+  "name": "@learning-fleet/bookshelf",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/serve.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@learning-fleet/contract": "workspace:*",
+    "@learning-fleet/learner": "workspace:*",
+    "@learning-fleet/substrate": "workspace:*",
+    "@learning-fleet/viz": "workspace:*"
+  }
+}

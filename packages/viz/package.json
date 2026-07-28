@@ -1,0 +1,15 @@
+{
+  "name": "@learning-fleet/viz",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@learning-fleet/contract": "workspace:*",
+    "@learning-fleet/learner": "workspace:*",
+    "@learning-fleet/substrate": "workspace:*"
+  }
+}
