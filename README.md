@@ -50,6 +50,7 @@ Seed curriculum: [AI Engineering Primer Library](library/agent-systems/README.md
 - [Learning Strategy: Engineering Primer Libraries](LEARNING-STRATEGY.md)
 - [Principles](docs/principles.md)
 - [Architecture overview](docs/architecture/overview.md)
+- [LLM seams](docs/architecture/llm-seams.md) — library structure/format first; Learn Path uses no LLM
 - [Bookshelf spec](docs/visualization/bookshelf-spec.md) (thin viz in v1; full hall in v1.3)
 
 ### Library Builder (v1.1+)

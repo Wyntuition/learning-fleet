@@ -192,18 +192,11 @@ These are the underlying technical capabilities that make the seam map possible.
 
 ## Pilot Subset
 
-For the Thinnest Viable End-to-End pilot (see [ADR 0003](decisions/0003-pilot-scope-ai-engineering.md)), these seams are wired up:
+**Learn Path v1:** no LLM seams active (preset goals + deterministic routing).
 
-**Substrate authoring (bootstrap from existing primers, see [`../substrate/bootstrap.md`](../substrate/bootstrap.md)):**
-- #1 factual fields, #2 canonical refs, #3 surface text, #4 prereqs, #5 outcomes, #6 syllabus, #10 shelf curation
+**Next wire (Library Builder content):** L1 outline, L2 Writer draft, L4 judge, L5 research brief synthesize — then #11/#12 maintain, then substrate fields #1–#6/#10.
 
-**Substrate maintenance (the cutting-edge loop):**
-- #11 drift detection (scheduled weekly), #12 refresh proposal, #13 crosswalk drift (scheduled monthly)
-
-**Plan generator:**
-- #23 goal interpretation, #24 deterministic routing, #25 plan rendering
-
-**Total: 12 seams active in pilot**, 16 deferred.
+Learner seams #15–#21 stay deferred. Sequencing follows the [north star spend order](#north-star-library-structure-and-format).
 
 ### Default-Off Seams (Summary)
 
