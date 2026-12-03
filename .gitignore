@@ -8,3 +8,4 @@ proposals/**
 !proposals/.gitkeep
 traces/
 *.log
+.cache/

@@ -21,6 +21,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@learning-fleet/contract": "workspace:*",
+        "@learning-fleet/doc-check": "workspace:*",
         "@learning-fleet/learner": "workspace:*",
         "@learning-fleet/substrate": "workspace:*",
         "@learning-fleet/viz": "workspace:*",
@@ -31,6 +32,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@learning-fleet/contract": "workspace:*",
+        "@learning-fleet/doc-check": "workspace:*",
         "@learning-fleet/learner": "workspace:*",
         "@learning-fleet/library-builder": "workspace:*",
         "@learning-fleet/substrate": "workspace:*",
@@ -44,11 +46,21 @@
         "zod": "^3.24.2",
       },
     },
+    "packages/doc-check": {
+      "name": "@learning-fleet/doc-check",
+      "version": "0.1.0",
+      "dependencies": {
+        "@learning-fleet/contract": "workspace:*",
+        "@learning-fleet/substrate": "workspace:*",
+        "yaml": "^2.7.0",
+      },
+    },
     "packages/learner": {
       "name": "@learning-fleet/learner",
       "version": "0.1.0",
       "dependencies": {
         "@learning-fleet/contract": "workspace:*",
+        "@learning-fleet/doc-check": "workspace:*",
         "@learning-fleet/substrate": "workspace:*",
         "yaml": "^2.7.0",
       },
@@ -59,6 +71,7 @@
       "dependencies": {
         "@learning-fleet/agent-runtime": "workspace:*",
         "@learning-fleet/contract": "workspace:*",
+        "@learning-fleet/doc-check": "workspace:*",
         "@learning-fleet/substrate": "workspace:*",
         "yaml": "^2.7.0",
       },
@@ -80,6 +93,19 @@
         "@learning-fleet/substrate": "workspace:*",
       },
     },
+    "packages/web": {
+      "name": "@learning-fleet/web",
+      "version": "0.1.0",
+      "dependencies": {
+        "@learning-fleet/contract": "workspace:*",
+        "@learning-fleet/doc-check": "workspace:*",
+        "@learning-fleet/learner": "workspace:*",
+        "@learning-fleet/library-builder": "workspace:*",
+        "@learning-fleet/substrate": "workspace:*",
+        "@learning-fleet/viz": "workspace:*",
+        "marked": "^18.3.0",
+      },
+    },
   },
   "packages": {
     "@learning-fleet/agent-runtime": ["@learning-fleet/agent-runtime@workspace:packages/agent-runtime"],
@@ -90,6 +116,8 @@
 
     "@learning-fleet/contract": ["@learning-fleet/contract@workspace:packages/contract"],
 
+    "@learning-fleet/doc-check": ["@learning-fleet/doc-check@workspace:packages/doc-check"],
+
     "@learning-fleet/learner": ["@learning-fleet/learner@workspace:packages/learner"],
 
     "@learning-fleet/library-builder": ["@learning-fleet/library-builder@workspace:packages/library-builder"],
@@ -98,11 +126,15 @@
 
     "@learning-fleet/viz": ["@learning-fleet/viz@workspace:packages/viz"],
 
+    "@learning-fleet/web": ["@learning-fleet/web@workspace:packages/web"],
+
     "@types/bun": ["@types/bun@1.3.14", "", { "dependencies": { "bun-types": "1.3.14" } }, "sha512-h1hFqFVcvAvD9j9K7ZW7vd82aSA+rTdznZa+5bwvCwqSB1jmmfLcbIWhOLx1/+boy/xmjgCs/OMUL8hRJSmnPw=="],
 
     "@types/node": ["@types/node@26.1.2", "", { "dependencies": { "undici-types": "~8.3.0" } }, "sha512-Vu4a5UFA9rIIFJ7rB/Vaafh9lrCQszopTCx6KjFboXTGQbPNasehVR5TEiithSDGyd1DEiUByggTZsg8jukeIg=="],
 
     "bun-types": ["bun-types@1.3.14", "", { "dependencies": { "@types/node": "*" } }, "sha512-4N0ig0fEomHt5R0KCFWjovxow98rIoRwKolrYdCcknNwMekCXRnWEUvgu5soYV8QXtVsrUD8B95MBOZGPvr6KQ=="],
+
+    "marked": ["marked@18.3.0", "", { "bin": { "marked": "bin/marked.js" } }, "sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA=="],
 
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 

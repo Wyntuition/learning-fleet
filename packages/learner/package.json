@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@learning-fleet/contract": "workspace:*",
+    "@learning-fleet/doc-check": "workspace:*",
     "@learning-fleet/substrate": "workspace:*",
     "yaml": "^2.7.0"
   }

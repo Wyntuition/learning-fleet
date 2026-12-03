@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@learning-fleet/contract": "workspace:*",
+    "@learning-fleet/doc-check": "workspace:*",
     "@learning-fleet/learner": "workspace:*",
     "@learning-fleet/library-builder": "workspace:*",
     "@learning-fleet/substrate": "workspace:*",
