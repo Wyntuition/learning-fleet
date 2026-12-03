@@ -81,7 +81,7 @@ The canonical artifact taxonomy lives in [LEARNING-STRATEGY.md](LEARNING-STRATEG
 | **Cutting-Edge Brief** | Recent-developments watcher detects something significant | Researcher → Writer | 20-50 line `.md` |
 | **Decision Record** | User faces a technical choice and wants structured analysis | Researcher → Writer → Reviewer | 30-60 line `.md` |
 | **Playbook / Runbook** | User needs repeatable procedural guidance | Writer, optionally Reviewer | 30-150 line `.md` |
-| **Lab** | A topic needs local-machine reinforcement | Writer | 100-250 line `.md` |
+| **Lab** | A topic needs local-machine reinforcement | Writer | 150-450 line `.md` |
 
 ### Library-First Boundary
 

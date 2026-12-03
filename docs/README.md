@@ -40,12 +40,15 @@ docs/
 ├── substrate/                            The knowledge graph + syllabi
 │   ├── node-concept.md                   What a node is and how to read one
 │   ├── node-schema.md                    Full YAML schema with examples
+│   ├── doc-schema.md                     Front matter + per-type structure for library markdown
 │   ├── id-conventions.md                 ID format, aliases, renames, deprecation
 │   ├── taxonomy.md                       Depth strategy, ISCED + OpenAlex layering
 │   ├── external-standards.md             ISCED, OpenAlex, LCSH, MeSH, GND, VIAF
 │   ├── bootstrap.md                      Cold-start: existing primers → substrate nodes
 │   ├── federation-and-agents.md          Federation use cases for humans and agents
 │   └── public-good.md                    What it would take to open the substrate
+├── learner/                              The learning side
+│   └── learning-science.md               Evidence behind quiz, review scheduling, and mastery
 ├── visualization/                        The graphical layer
 │   └── bookshelf-spec.md                 Floor-to-ceiling library hall + heatmap
 ├── pilot/                                Executable plan

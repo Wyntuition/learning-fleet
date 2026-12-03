@@ -95,7 +95,7 @@ Primers decay. The field moves. Schedule a review cadence:
 
 ## III. The Style Guide
 
-Every primer in a library must follow the same template to maintain consistency.
+Every primer in a library must follow the same template to maintain consistency. The machine-checkable form of these rules (plus labs and decision records) is the [knowledge doc schema](docs/substrate/doc-schema.md); run `bun run learn -- check` to validate.
 
 ### Structure
 
@@ -187,7 +187,7 @@ Once the primer library exists, the fleet should also generate the surrounding a
 | **Decision Record** | 30-60 lines | Narrow | Permanent | Document a specific technical choice, options considered, and rationale |
 | **Playbook** | 50-150 lines | Procedural | 6-12 months | Step-by-step instructions for a recurring task |
 | **Runbook** | 30-100 lines | Procedural | 6-12 months | Handle a failure, incident, or maintenance workflow under pressure |
-| **Lab / Hands-On Supplement** | 100-250 lines | Applied | 6-12 months | Walk through trying a concept locally so the reader can build intuition |
+| **Lab / Hands-On Supplement** | 150-450 lines | Applied | 6-12 months | Walk through trying a concept locally so the reader can build intuition |
 | **Reading Path** | 20-60 lines | Curated | 3-6 months | Give a tailored order for learning a topic based on goals or experience |
 | **Comparison Matrix** | 30-80 lines | Analytical | 3-6 months | Compare tools, models, frameworks, or architectures side by side |
 | **Annotated Bibliography** | 30-100 lines | Curated | 3-6 months | Collect the best sources on a topic with brief notes on why each matters |
