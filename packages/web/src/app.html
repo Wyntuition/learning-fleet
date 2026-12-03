@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Fleet</title>
+<style>
+  :root { --bg:#f7f7f4; --card:#fff; --ink:#1d2330; --muted:#667085; --line:#e3e3dc; --accent:#2f5bea;
+          --good:#1a7f4b; --warn:#b26a00; --bad:#c0392b; --soft:#eef2ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161b; --card:#1d2027; --ink:#e8eaf0; --muted:#98a2b3; --line:#2c303a; --accent:#7b9bff;
+            --good:#4cc38a; --warn:#f0a847; --bad:#ff7b6b; --soft:#232a45; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,sans-serif; }
+  header { display:flex; gap:1rem; align-items:center; padding:.6rem 1.2rem; background:var(--card);
+           border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+  header h1 { font-size:1rem; margin:0 .5rem 0 0; }
+  nav { display:flex; gap:.25rem; flex-wrap:wrap; }
+  nav a { padding:.3rem .7rem; border-radius:6px; color:var(--muted); text-decoration:none; }
+  nav a.on, nav a:hover { background:var(--soft); color:var(--accent); }
+  .who { margin-left:auto; color:var(--muted); font-size:.85rem; }
+  main { max-width:62rem; margin:1.2rem auto; padding:0 1rem 4rem; }
+  h2 { margin:1.4rem 0 .6rem; font-size:1.15rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; margin:.7rem 0; }
+  .row { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; }
+  .grow { flex:1; min-width:12rem; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  button, .btn { font:inherit; padding:.4rem .85rem; border-radius:7px; border:1px solid var(--line); background:var(--card);
+                 color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; }
+  button:hover, .btn:hover { border-color:var(--accent); }
+  button.primary, .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  input, select, textarea { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line);
+                            border-radius:7px; padding:.4rem .6rem; }
+  textarea { width:100%; min-height:6rem; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; }
+  .pill { display:inline-block; padding:.05rem .55rem; border-radius:99px; font-size:.78rem; border:1px solid var(--line); color:var(--muted); }
+  .pill.good { color:var(--good); border-color:var(--good); } .pill.warn { color:var(--warn); border-color:var(--warn); }
+  .pill.bad { color:var(--bad); border-color:var(--bad); } .pill.blue { color:var(--accent); border-color:var(--accent); }
+  .bar { height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--good); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:.7rem; }
+  .stat b { font-size:1.6rem; display:block; }
+  .err { color:var(--bad); } .ok { color:var(--good); }
+  .choices { display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0; }
+  .choices button.sel { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .answer { background:var(--soft); border-radius:8px; padding:.7rem 1rem; margin:.8rem 0; white-space:pre-wrap; }
+  .doc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.6rem; }
+  .doc table { font-size:.9rem; } .doc pre { overflow:auto; background:var(--bg); padding:.7rem; border-radius:6px; }
+  .doc details { background:var(--soft); border-radius:8px; padding:.4rem .9rem; margin:.4rem 0; }
+  .doc summary { cursor:pointer; color:var(--accent); }
+  .doc code { background:var(--bg); padding:.05rem .3rem; border-radius:4px; }
+  .doc a { color:var(--accent); }
+  .finding { font-size:.88rem; padding:.15rem 0; } .finding code { color:var(--muted); }
+  pre.schema { white-space:pre-wrap; font-size:.85rem; }
+  details.f > summary { cursor:pointer; padding:.3rem 0; }
+  .toast { position:fixed; bottom:1rem; right:1rem; background:var(--ink); color:var(--bg); padding:.6rem 1rem; border-radius:8px; z-index:9; }
+  .doc h1, .doc h2, .doc h3, .doc h4 { scroll-margin-top:4.5rem; }
+  .doc h2 .sec { font-size:.75rem; font-weight:normal; margin-left:.6rem; vertical-align:middle; padding:.1rem .5rem; }
+  .doc h2 .sec.done { background:var(--good); border-color:var(--good); color:#fff; }
+  .doc h2.changed::after { content:"edited since you learned it"; font-size:.72rem; font-weight:normal; margin-left:.5rem;
+                           color:var(--warn); border:1px solid var(--warn); border-radius:99px; padding:.05rem .5rem; vertical-align:middle; }
+  #confuse { position:absolute; z-index:8; display:none; }
+  .notepanel { position:fixed; right:1rem; bottom:1rem; width:min(26rem, 90vw); z-index:9; box-shadow:0 6px 24px rgba(0,0,0,.25); }
+  .quote { border-left:3px solid var(--warn); padding-left:.6rem; color:var(--muted); font-style:italic; margin:.3rem 0; }
+  mark { background:var(--soft); color:inherit; padding:0 .1rem; border-radius:3px; }
+  .steps li { margin:.35rem 0; }
+  main.wide { max-width:98rem; }
+  .split { display:grid; grid-template-columns:minmax(0,1fr) 28rem; gap:1rem; align-items:start; }
+  @media (max-width: 72rem) { .split { grid-template-columns:1fr; } .panel { position:static !important; max-height:none !important; order:-1; } }
+  .panel { position:sticky; top:3.8rem; max-height:calc(100vh - 4.6rem); overflow:auto; padding-right:.2rem; }
+  .panel .card { margin:0 0 .7rem; padding:.8rem 1rem; }
+  .panel h3 { margin:0 0 .4rem; font-size:.95rem; display:flex; gap:.5rem; align-items:center; }
+  .panel h3 .count { margin-left:auto; font-weight:normal; }
+  .ck { display:flex; gap:.55rem; align-items:flex-start; padding:.35rem 0; font-size:.88rem; border-bottom:1px dashed var(--line); }
+  .ck:last-child { border-bottom:0; }
+  .ck input { margin-top:.2rem; flex:none; width:1rem; height:1rem; }
+  .ck.done > div { color:var(--muted); }
+  .ck .meta { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.2rem; font-size:.8rem; }
+  .ck a { color:var(--accent); }
+  .verdict { font-size:.85rem; padding:.2rem 0; } .verdict .fix { color:var(--warn); font-weight:600; } .verdict .okv { color:var(--good); }
+  .why { font-size:.82rem; color:var(--muted); margin:.3rem 0 0; }
+  .doc .flash { outline:3px solid var(--warn); outline-offset:4px; border-radius:4px; transition:outline-color 1.5s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Learning Fleet</h1>
+  <nav id="nav"></nav>
+  <span class="who" id="who"></span>
+</header>
+<main id="main">Loading…</main>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (x) => Math.round(x * 100) + "%";
+let O = null; // overview
+
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+async function act(fn) { try { return await fn(); } catch (e) { toast(e.message); } }
+async function refresh() { O = await api("/api/overview"); $("#who").textContent = `learner: ${O.learner}`; }
+
+const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable", "good"] };
+const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
+const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
+
+const NAV = [["today", "Today"], ["path", "Path"], ["topics", "All topics"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
+const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
+function renderNav(active) {
+  $("#nav").innerHTML = NAV.map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
+    `<a href="/map" target="_blank">Map ↗</a>`;
+}
+
+/* ---------- Today ---------- */
+function goalPicker() {
+  return `<div class="row"><select id="goalSel"><option value="">Choose a goal…</option>${O.goals.map((g) => `<option value="${esc(g.id)}" ${O.goal?.id === g.id ? "selected" : ""}>${esc(g.title)}</option>`).join("")}</select>
+  <button onclick="setGoal()">Set goal</button></div>`;
+}
+async function setGoal() {
+  const id = $("#goalSel").value; if (!id) return;
+  await act(async () => { O = await api("/api/goal", { id }); toast("Goal set"); route(); });
+}
+function topicActions(t) {
+  const out = [];
+  if (t.primer_path) out.push(`<a class="btn" href="#doc=${encodeURIComponent(t.primer_path)}">Read primer</a>`);
+  if (t.lab_path) out.push(`<a class="btn" href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>`);
+  if (t.primer_path && t.status === "unread" && !t.pretested && t.has_questions) out.push(`<a class="btn" href="#quiz=${t.id}&mode=pretest">Pretest (guess first)</a>`);
+  if (t.primer_path) out.push(`<a class="btn primary" href="#quiz=${t.id}&mode=quiz">Self-check</a>`);
+  return out.join(" ");
+}
+function viewToday() {
+  const s = O.summary, n = O.next;
+  let h = "";
+  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>`;
+  h += `<div class="card"><div class="row"><div class="grow"><div class="muted">Goal</div><b>${esc(O.goal.title)}</b></div>${goalPicker()}</div></div>`;
+  if (O.due.length) {
+    h += `<div class="card"><div class="row"><div class="grow"><b>${O.due.length} review${O.due.length > 1 ? "s" : ""} due</b>
+      <div class="muted">${O.due.map((d) => esc(d.title) + (d.overdue_days ? ` (${d.overdue_days}d late)` : "")).join(" · ")}</div></div>
+      <a class="btn primary" href="#review">Start review</a></div></div>`;
+  }
+  h += `<div class="card"><div class="row"><div class="grow"><b>Plan a session</b><div class="muted">Due reviews first, then the next sections to read, then a self-check.</div></div>
+    ${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m})">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
+  if (O.placement > 0) {
+    h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
+      <div class="muted">A placement test asks 2 questions on each of the ${O.placement} unchecked topic(s) on this path. Pass one (≥85%) and it is marked read and scheduled for review, so you can skip it.</div></div>
+      <a class="btn" href="#placement">Take placement test</a></div></div>`;
+  }
+  for (const c of O.changed) {
+    h += `<div class="card"><span class="pill warn">Edited since you learned it</span> <b>${esc(c.title)}</b>:
+      ${c.sections.map((s) => `<a href="${docHref(c.path, s.slug)}">${esc(s.title)}</a>`).join(", ")}. Skim these, then self-check.</div>`;
+  }
+  if (O.trouble.length) {
+    h += `<div class="card"><b>Questions that keep tripping you</b><div class="muted">Missed at least 3 times. Often the doc is unclear, not you; leave a note if so.</div><ul>
+      ${O.trouble.map((t) => `<li>${esc(t.prompt)} <span class="muted">(${esc(t.title)}, missed ${t.misses}/${t.attempts})</span>${rereadLink(t.section)}</li>`).join("")}</ul></div>`;
+  }
+  if (O.notes_open) h += `<div class="card"><a href="#library">${O.notes_open} open confusion note(s)</a> <span class="muted">are listed under Library health.</span></div>`;
+  if (n) {
+    const prog = n.sections_total ? ` · ${n.sections_read}/${n.sections_total} sections read` : "";
+    h += `<div class="card"><div class="muted">Next up${prog}</div><h2 style="margin:.1rem 0">${esc(n.title)}</h2>
+      <p class="muted">${esc(n.one_liner || "")}</p>
+      ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}
+      ${n.planned ? `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p>` : `<div class="row">${topicActions(n)}</div>`}</div>`;
+  } else h += `<div class="card"><b>Goal complete.</b></div>`;
+  h += `<h2>Progress</h2><div class="stats">
+    <div class="card stat"><b>${s.read}/${s.total}</b>read${bar(s.read, s.total)}</div>
+    <div class="card stat"><b>${s.understood}/${s.total}</b>understood (≥85% on self-check)${bar(s.understood, s.total)}</div>
+    <div class="card stat"><b>${s.gaps.length}</b>gaps</div><div class="card stat"><b>${s.shaky.length}</b>shaky</div></div>`;
+  const notes = [];
+  if (s.gaps.length) notes.push(`<span class="pill bad">Gaps</span> ${s.gaps.map(esc).join(", ")}: reread, then self-check`);
+  if (s.overconfident.length) notes.push(`<span class="pill warn">Overconfident</span> ${s.overconfident.map(esc).join(", ")}: you felt surer than you scored`);
+  if (s.unchecked.length) notes.push(`<span class="pill warn">Never self-checked</span> ${s.unchecked.map(esc).join(", ")}`);
+  if (notes.length) h += `<div class="card">${notes.map((x) => `<div>${x}</div>`).join("")}</div>`;
+  return h;
+}
+
+async function planSession(minutes) {
+  const p = await act(() => api(`/api/session?minutes=${minutes}`));
+  if (!p) return;
+  if (!p.steps.length) { $("#plan").innerHTML = `<p class="muted">Nothing to plan: no reviews due and no next primer.</p>`; return; }
+  const step = (s) => {
+    if (s.kind === "review") return `<b>${s.minutes} min</b> · Review ${esc(s.title)} (${s.questions} questions) <a class="btn" href="#review">Start</a>`;
+    if (s.kind === "quiz") return `<b>${s.minutes} min</b> · Self-check ${esc(s.title)} (${s.questions} questions) <a class="btn primary" href="#quiz=${s.nodeId}&mode=quiz">Start</a>`;
+    return `<b>${s.minutes} min</b> · ${s.resume ? "Resume" : "Read"} ${esc(s.title)}: ${s.sections.map((x) => esc(x.title)).join(", ")}
+      <a class="btn" href="${docHref(p.path, s.sections[0].slug)}">${s.resume ? "Resume" : "Open"}</a>`;
+  };
+  $("#plan").innerHTML = `<ol class="steps">${p.steps.map((s) => `<li>${step(s)}</li>`).join("")}</ol><div class="muted">About ${p.planned} of ${p.minutes} min planned. Tick sections off in the reader as you go.</div>`;
+}
+
+/* ---------- Path / topics ---------- */
+function topicRow(t) {
+  const when = t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
+  return `<tr><td>${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
+    <td><span class="pill ${t.status === "read" || t.status === "practiced" ? "good" : ""}">${t.status}</span></td>
+    <td>${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
+    <td>${t.last_score === null ? "" : pct(t.last_score)}</td><td>${when}</td>
+    <td class="row">${t.planned ? "" : topicActions(t)}
+      ${t.planned ? "" : `<select onchange="mark('${t.id}', this.value)"><option value="">Mark…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>`}</td></tr>`;
+}
+const tableHead = `<tr><th>Topic</th><th>Status</th><th>Mastery</th><th>Last score</th><th>Review</th><th></th></tr>`;
+async function mark(nodeId, status) { if (!status) return; await act(async () => { O = await api("/api/mark", { nodeId, status }); route(); }); }
+function viewPath() {
+  if (!O.goal) return `<div class="card">No goal yet. ${goalPicker()}</div>`;
+  return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card" style="overflow:auto"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
+}
+function viewTopics() {
+  let h = "";
+  for (const d of O.disciplines) {
+    const ts = O.all.filter((t) => t.discipline === d.id);
+    if (!ts.length) continue;
+    h += `<h2>${esc(d.title)}</h2>`;
+    for (const tier of [1, 2, 3, 4]) {
+      const row = ts.filter((t) => t.tier === tier);
+      if (row.length) h += `<div class="card" style="overflow:auto"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
+    }
+  }
+  return h;
+}
+
+/* ---------- Quiz / review runner ---------- */
+let Q = null;
+async function startQuiz(nodeId, mode) {
+  const d = await api(`/api/quiz?node=${encodeURIComponent(nodeId)}&mode=${mode}`);
+  Q = { ...d, mode, idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: d.items[0]?.nodeTitle };
+  renderQuiz();
+}
+async function startPlacement() {
+  const d = await api("/api/placement");
+  if (!d.items.length) { $("#main").innerHTML = `<div class="card">Nothing to place: every written topic on this path has been self-checked.</div>`; return; }
+  Q = { ...d, mode: "placement", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Placement: ${d.topics} topic(s), mixed` };
+  renderQuiz();
+}
+async function startReview() {
+  const d = await api("/api/review");
+  if (!d.items.length) { $("#main").innerHTML = `<div class="card">Nothing due.</div>`; return; }
+  Q = { ...d, mode: "quiz", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Review: ${d.topics} topic(s), mixed` };
+  renderQuiz();
+}
+function renderQuiz() {
+  const m = $("#main");
+  if (Q.phase === "done") return renderResults(m);
+  const it = Q.items[Q.idx];
+  const head = `<div class="muted">${esc(Q.title)} · ${Q.mode === "pretest" ? "pretest: guessing wrong still helps" : Q.mode === "placement" ? "placement: answer honestly, it decides what you skip" : "self-check"}${Q.fallback ? " · free recall (no questions in this primer yet)" : ""}</div>
+    <div class="bar" style="margin:.4rem 0">${`<i style="width:${100 * Q.idx / Q.items.length}%"></i>`}</div>`;
+  let h = `${head}<div class="card"><div class="row"><b>Question ${Q.idx + 1}/${Q.items.length}</b>
+    <span class="pill blue">${esc(it.nodeTitle)}</span>${it.kind ? `<span class="pill">${it.kind}</span>` : ""}</div>
+    <p style="font-size:1.05rem">${esc(it.prompt)}</p>`;
+  if (Q.phase === "ask") {
+    h += `<textarea id="resp" placeholder="Type your answer, or think it through">${esc(Q.cur.response)}</textarea>
+      <div class="muted">How sure are you?</div>
+      <div class="choices">${[[1, "Guessing"], [2, "Unsure"], [3, "Sure"]].map(([v, l]) => `<button class="${Q.cur.confidence === v ? "sel" : ""}" onclick="setConf(${v})">${l}</button>`).join("")}</div>
+      <button class="primary" ${Q.cur.confidence ? "" : "disabled"} onclick="reveal()">Show answer</button>`;
+  } else {
+    h += `<div class="muted">Your answer</div><div class="answer">${esc(Q.cur.response) || "<i>(not typed)</i>"}</div>
+      <div class="muted">Answer key${it.section ? ` · from <a href="${docHref(it.section.path, it.section.slug)}" target="_blank">${esc(it.section.title)}</a>` : ""}</div><div class="answer">${esc(it.answer)}</div>
+      <div class="muted">Grade yourself honestly</div>
+      <div class="choices">${[[0, "Missed"], [1, "Partly"], [2, "Got it"]].map(([v, l]) => `<button onclick="grade(${v})">${l}</button>`).join("")}</div>`;
+  }
+  m.innerHTML = h + `</div><a href="#today">Quit without saving</a>`;
+  if (Q.phase === "ask") $("#resp").oninput = (e) => (Q.cur.response = e.target.value);
+}
+function setConf(v) { Q.cur.confidence = v; renderQuiz(); }
+function reveal() { Q.phase = "reveal"; renderQuiz(); }
+function grade(v) {
+  const it = Q.items[Q.idx];
+  Q.answers.push({ nodeId: it.nodeId, qid: it.qid, prompt: it.prompt, grade: v, confidence: Q.cur.confidence, response: Q.cur.response.trim() || undefined });
+  Q.cur = { response: "", confidence: 0 };
+  if (++Q.idx >= Q.items.length) Q.phase = "done"; else Q.phase = "ask";
+  renderQuiz();
+}
+async function renderResults(m) {
+  m.innerHTML = `<div class="card">Saving…</div>`;
+  const r = await act(() => api("/api/submit", { mode: Q.mode, answers: Q.answers }));
+  if (!r) return;
+  await refresh();
+  const cal = { over: "you felt surer than you scored; trust this topic less than it feels", under: "you knew more than you expected", matched: "your confidence matched your score" };
+  m.innerHTML = r.results.map((x) => `<div class="card"><h2 style="margin-top:0">${esc(x.title)}</h2>
+    <div class="row"><span class="pill ${x.score >= .85 ? "good" : x.score >= .6 ? "warn" : "bad"}">Score ${pct(x.score)}</span>
+    <span class="muted">${esc(cal[x.calibration])} (${pct(x.confidence)} confident)</span></div>
+    ${x.missed.length ? `<p><b>${Q.mode === "pretest" ? "Look for these while reading" : "Missed"}</b>${x.missed.some((y) => y.sure) ? ` <span class="err">(★ = you were sure; fix these first, corrections stick best when you were confident)</span>` : ""}</p>
+      <ul>${x.missed.map((y) => `<li>${y.sure ? "★ " : ""}${esc(y.prompt)}${rereadLink(y.section)}</li>`).join("")}</ul>` : ""}
+    ${Q.mode === "pretest" ? `<p>Now read the primer; the questions you missed are what to look for. <a class="btn" href="${docHref(x.path)}">Open primer</a></p>`
+      : Q.mode === "placement" ? `<p>${x.placement === "pass" ? `<span class="pill good">Tested out</span> Marked read; first review ${esc(x.due)}.`
+        : x.placement === "skim" ? `<span class="pill warn">Partly known</span> Skim the primer, focusing on the sections above, then self-check.`
+        : `<span class="pill">Read it</span> Read this one in full.`}</p>`
+      : `<p>${mastPill(x.mastery)} Next review ${esc(x.due)} (in ${x.due_in_days} day${x.due_in_days === 1 ? "" : "s"}).
+        ${x.mastery === "gap" ? "Reread the sections behind the missed questions." : x.mastery === "shaky" ? "Partly there; skim what you missed." : "Recalled; the gap before the next review grows."}</p>`}
+    </div>`).join("") + `<a class="btn primary" href="#today">Done</a>`;
+  Q = null;
+}
+
+/* ---------- Reader ---------- */
+let D = null; // doc being read
+async function viewDoc(path, at) {
+  const d = await api(`/api/doc?path=${encodeURIComponent(path)}`);
+  D = d;
+  const fm = d.frontMatter, rv = d.review;
+  const node = O.all.find((t) => t.primer_path === d.path);
+  const errs = d.findings.filter((f) => f.severity === "error");
+  let h = `<div class="card"><div class="row"><div class="grow"><b>${esc(fm?.title ?? d.path)}</b>
+    <div class="muted">${esc(d.path)}</div></div>
+    ${fm ? `<span class="pill">${fm.type}</span><span class="pill ${fm.status === "stable" ? "good" : ""}">${fm.status}</span>` : ""}
+    ${rv ? `<span class="pill ${rv.state === "verified" ? "good" : rv.state === "overdue" ? "bad" : "warn"}">${rv.state === "verified" ? "fact-checked " + rv.lastVerified : rv.state === "overdue" ? "re-check overdue" : "never fact-checked"}</span>` : ""}
+    ${errs.length ? `<span class="pill bad">${errs.length} error(s)</span>` : ""}</div>
+    <div class="row" style="margin-top:.6rem">
+      ${node ? `<select onchange="mark('${node.id}', this.value)"><option value="">Mark ${esc(node.status)}…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>
+        <a class="btn primary" href="#quiz=${node.id}&mode=quiz">Self-check</a>` : ""}
+      <a class="btn" href="#signoff=${encodeURIComponent(d.path)}">Review &amp; sign off</a></div>
+    ${d.nodeId && d.sections.length ? `<div id="secProg" style="margin-top:.6rem"></div>` : ""}
+    <div class="muted" style="margin-top:.4rem">Select any passage you don't get to leave a note; notes show up as doc findings so the primer gets fixed.</div></div>
+    <div id="docNotes"></div>
+    <div class="doc">${d.html}</div>`;
+  if (d.findings.length) h += `<details class="card f"><summary>${d.findings.length} check finding(s)</summary>${findingsHtml(d.findings)}</details>`;
+  $("#main").innerHTML = h + `<button id="confuse" class="primary">I don't get this</button>`;
+  // In-page anchors would otherwise be read as app routes.
+  for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
+    const h2 = a.getAttribute("href");
+    if (!h2.startsWith("#doc=")) a.setAttribute("href", docHref(d.path, h2.slice(1)));
+  }
+  if (d.nodeId) {
+    for (const s of d.sections) {
+      const el = document.getElementById(s.slug);
+      if (!el) continue;
+      if (s.changed) el.classList.add("changed");
+      const b = document.createElement("button");
+      b.className = "sec" + (s.read ? " done" : "");
+      b.textContent = s.read ? "✓ read" : "mark read";
+      b.onclick = () => toggleSection(s);
+      el.append(b);
+    }
+    renderSecProg();
+  }
+  renderDocNotes();
+  wireConfusion();
+  const target = at && document.getElementById(at);
+  if (target) target.scrollIntoView(); else scrollTo(0, 0);
+}
+function renderSecProg() {
+  const el = $("#secProg"); if (!el) return;
+  const done = D.sections.filter((s) => s.read).length, next = D.sections.find((s) => !s.read);
+  const left = D.sections.filter((s) => !s.read).reduce((a, s) => a + s.minutes, 0);
+  el.innerHTML = `<div class="row"><div class="grow">${bar(done, D.sections.length)}<span class="muted">${done}/${D.sections.length} sections read${left ? ` · about ${left} min left` : ""}</span></div>
+    ${next ? `<a class="btn" href="${docHref(D.path, next.slug)}">${done ? "Resume" : "Start"} at ${esc(next.title)}</a>` : `<span class="pill good">All read; time to self-check</span>`}</div>`;
+}
+async function toggleSection(s) {
+  const r = await act(() => api("/api/section", { nodeId: D.nodeId, slug: s.slug, read: !s.read }));
+  if (!r) return;
+  s.read = !s.read;
+  const b = document.getElementById(s.slug)?.querySelector(".sec");
+  if (b) { b.className = "sec" + (s.read ? " done" : ""); b.textContent = s.read ? "✓ read" : "mark read"; }
+  renderSecProg();
+  if (s.read && D.sections.every((x) => x.read)) toast("All sections read. Self-check next: it is what makes it stick.");
+}
+function renderDocNotes() {
+  const el = $("#docNotes"); if (!el) return;
+  el.innerHTML = D.notes.length ? `<div class="card"><b>Your open notes on this doc</b>${D.notes.map((n) => `<div style="margin:.5rem 0">
+      ${n.section ? `<a href="${docHref(D.path, slugOf(n.section))}">${esc(n.section)}</a> · ` : ""}<span class="muted">${esc(n.date)}</span>
+      ${n.quote ? `<div class="quote">${esc(n.quote)}</div>` : ""}<div>${esc(n.note)}</div>
+      <button onclick="resolveNote('${n.id}')">Resolved</button></div>`).join("")}</div>` : "";
+}
+const slugOf = (t) => t.toLowerCase().replace(/[`*_]/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s/g, "-");
+async function resolveNote(id) {
+  if (!(await act(() => api("/api/notes/resolve", { id })))) return;
+  D && (D.notes = D.notes.filter((n) => n.id !== id));
+  renderDocNotes();
+  if (location.hash.startsWith("#library")) route();
+}
+function wireConfusion() {
+  const btn = $("#confuse"), doc = $(".doc");
+  let pending = null;
+  document.onmouseup = (e) => {
+    if (e.target === btn) return;
+    const sel = getSelection(), text = sel?.toString().trim();
+    if (!text || !sel.rangeCount || !doc.contains(sel.anchorNode)) { btn.style.display = "none"; return; }
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    const heads = [...doc.querySelectorAll("h2")].filter((h) => h.compareDocumentPosition(sel.anchorNode) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const sec = heads.at(-1);
+    const title = sec && (D.sections.find((s) => s.slug === sec.id)?.title ?? sec.textContent.replace(/(✓ read|mark read)$/, "").trim());
+    pending = { quote: text.slice(0, 500), section: title || null };
+    Object.assign(btn.style, { display: "block", left: `${r.left + scrollX}px`, top: `${r.bottom + scrollY + 6}px` });
+  };
+  btn.onclick = () => { btn.style.display = "none"; if (pending) noteForm(pending); };
+}
+function noteForm(p) {
+  document.querySelector(".notepanel")?.remove();
+  const el = document.createElement("div");
+  el.className = "card notepanel";
+  el.innerHTML = `<b>What's unclear?</b>${p.section ? ` <span class="muted">in ${esc(p.section)}</span>` : ""}<div class="quote">${esc(p.quote.slice(0, 240))}</div>
+    <textarea id="noteText" placeholder="e.g. Why does this follow? / This term is never defined / The example contradicts §II"></textarea>
+    <div class="row" style="margin-top:.5rem"><button class="primary" id="noteSave">Save note</button><button id="noteCancel">Cancel</button></div>`;
+  document.body.append(el);
+  $("#noteText").focus();
+  $("#noteCancel").onclick = () => el.remove();
+  $("#noteSave").onclick = async () => {
+    const note = $("#noteText").value.trim(); if (!note) return;
+    const n = await act(() => api("/api/notes", { path: D.path, note, section: p.section, quote: p.quote }));
+    if (!n) return;
+    el.remove(); D.notes.push(n); renderDocNotes(); toast("Noted. It shows under Library health until resolved.");
+  };
+}
+function findingsHtml(fs) {
+  return fs.map((f) => `<div class="finding"><span class="${f.severity === "error" ? "err" : "muted"}">${f.severity}</span> <code>${esc(f.rule)}</code> ${esc(f.message)}${f.line ? ` <span class="muted">[line ${f.line}]</span>` : ""}</div>`).join("");
+}
+
+/* ---------- Sign off ---------- */
+const NEED = { unverified: ["never checked", "warn"], "agent-only": ["agent-checked only", "blue"], overdue: ["re-check overdue", "bad"], "signed-off": ["signed off", "good"] };
+const needPill = (n) => `<span class="pill ${NEED[n][1]}">${NEED[n][0]}</span>`;
+const mdLite = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+  .replace(/(https?:\/\/[^\s<;)·]+)/g, '<a href="$1" target="_blank" rel="noopener">link ↗</a>');
+let SQ = null, SF = "waiting", S = null;
+
+async function viewSignoffQueue() {
+  $("#main").innerHTML = `<div class="card">Loading the sign-off queue…</div>`;
+  SQ = await api("/api/signoff");
+  renderSignoffQueue();
+}
+function renderSignoffQueue() {
+  const q = SQ.queue, waiting = q.filter((x) => x.need !== "signed-off");
+  const groups = [...new Set(q.map((x) => x.group))];
+  const shown = q.filter((x) => SF === "all" || (SF === "waiting" ? x.need !== "signed-off" : x.group === SF));
+  const n = (k) => q.filter((x) => x.need === k).length;
+  let h = `<h2 style="margin-top:0">Human sign-off</h2>
+    <p class="muted">Agents can check a doc, but only a person can sign it off. Each review shows what agents already checked and what they left for you, the references to spot-check, and a short checklist. Your sign-off is written into the doc's front matter with your name and what you checked.</p>
+    <div class="stats"><div class="card stat"><b class="${waiting.length ? "" : "ok"}">${waiting.length}</b>waiting for you</div>
+    <div class="card stat"><b>${n("unverified")}</b>never checked</div><div class="card stat"><b>${n("agent-only")}</b>agent-checked only</div>
+    <div class="card stat"><b>${n("overdue")}</b>re-check overdue</div><div class="card stat"><b class="ok">${n("signed-off")}</b>signed off</div>
+    <div class="card stat"><b>${q.filter((x) => x.status === "stable").length}</b>stable</div></div>
+    <div class="row" style="margin:.8rem 0">${[["waiting", `Waiting (${waiting.length})`], ["all", "All"], ...groups.map((g) => [g, g])].map(([id, label]) =>
+      `<button class="${SF === id ? "primary" : ""}" onclick="SF='${esc(id)}';renderSignoffQueue()">${esc(label)}</button>`).join("")}
+      ${waiting[0] ? `<a class="btn primary" style="margin-left:auto" href="#signoff=${encodeURIComponent(waiting[0].path)}">Start with the next doc →</a>` : ""}</div>`;
+  h += `<div class="card" style="overflow:auto"><table><tr><th>Doc</th><th>Needs</th><th>What agents checked</th><th>Left for you</th><th>Errors</th><th>Last human sign-off</th><th></th></tr>`;
+  for (const x of shown) {
+    h += `<tr><td><a href="#signoff=${encodeURIComponent(x.path)}"><b>${esc(x.title)}</b></a><div class="muted">${esc(x.path.replace(/^library\//, ""))} · ${esc(x.type ?? "")} · ${esc(x.status ?? "")}</div></td>
+      <td>${needPill(x.need)}</td>
+      <td class="muted">${x.agent?.summary ? esc(x.agent.summary) : x.agent ? "agent notes" : "no agent report"}</td>
+      <td>${x.agent && x.agent.flags + x.agent.fixes ? `${x.agent.flags ? `<span class="pill warn">${x.agent.flags} open</span> ` : ""}${x.agent.fixes ? `<span class="pill">${x.agent.fixes} fixes</span>` : ""}` : ""}</td>
+      <td class="${x.errors ? "err" : ""}">${x.errors || ""}</td>
+      <td class="muted">${x.lastHuman ? `${esc(x.lastHuman.date)} · ${esc(x.lastHuman.by)}` : "—"}</td>
+      <td><a class="btn" href="#signoff=${encodeURIComponent(x.path)}">Review</a></td></tr>`;
+  }
+  $("#main").innerHTML = h + `</table>${shown.length ? "" : `<p class="muted">Nothing here.</p>`}</div>`;
+}
+
+const sKey = (p) => "signoff:" + p;
+function sLoad() { try { return { checks: [], refs: [], flags: [], notes: "", ...JSON.parse(localStorage.getItem(sKey(S.path)) || "{}") }; } catch { return { checks: [], refs: [], flags: [], notes: "" }; } }
+function sSave() { localStorage.setItem(sKey(S.path), JSON.stringify(S.st)); }
+function findHeading(text) {
+  if (!text) return null;
+  const first = text.split(/→|;|\(|,/)[0].trim();
+  const byId = document.getElementById(slugOf(first));
+  if (byId) return byId;
+  const want = first.toLowerCase().slice(0, 24);
+  return [...document.querySelectorAll(".doc h2, .doc h3")].find((h) => h.textContent.toLowerCase().includes(want)) ?? null;
+}
+function jumpTo(text) {
+  const el = typeof text === "string" ? findHeading(text) : text;
+  if (!el) return toast("Couldn't find that section in the doc.");
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+}
+
+async function viewSignoff(path) {
+  const d = await api(`/api/signoff/doc?path=${encodeURIComponent(path)}`);
+  S = { ...d, st: null };
+  S.st = sLoad();
+  $("#main").className = "wide";
+  $("#main").innerHTML = `<div class="split"><div><div class="doc">${d.html}</div></div><div class="panel" id="sPanel"></div></div>`;
+  for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
+    const href = a.getAttribute("href");
+    if (href.startsWith("#doc=")) continue;
+    a.onclick = (e) => { e.preventDefault(); jumpTo(document.getElementById(href.slice(1))); };
+  }
+  renderSignoffPanel();
+  scrollTo(0, 0);
+}
+function sToggle(list, id) {
+  const s = new Set(S.st[list]);
+  s.has(id) ? s.delete(id) : s.add(id);
+  S.st[list] = [...s]; sSave(); renderSignoffPanel();
+}
+function stableBlockers() {
+  const out = [];
+  const errs = S.findings.filter((f) => f.severity === "error").length;
+  if (errs) out.push(`${errs} doc error(s) to fix first`);
+  const missing = S.checks.filter((c) => !S.st.checks.includes(c.id));
+  if (missing.length) out.push(`${missing.length} checklist item(s) unticked`);
+  const left = S.flags.length - S.flags.filter((_, i) => S.st.flags.includes(i)).length;
+  if (left) out.push(`${left} flagged item(s) unchecked`);
+  if (S.frontMatter?.status === "stable") out.push("already stable");
+  return out;
+}
+function renderSignoffPanel() {
+  const panel = $("#sPanel"), keep = panel.scrollTop;
+  const fm = S.frontMatter, rv = S.review, st = S.st;
+  const errs = S.findings.filter((f) => f.severity === "error");
+  const flagsDone = S.flags.filter((_, i) => st.flags.includes(i)).length;
+  const reviews = fm?.reviews ?? [];
+  const name = localStorage.getItem("signoff:name") ?? S.reviewer ?? "";
+  const blockers = stableBlockers();
+  const anyCheck = st.checks.length > 0;
+  let h = `<div class="card"><div class="row"><div class="grow"><b>${esc(fm?.title ?? S.path)}</b><div class="muted">${esc(S.path)}</div></div></div>
+    <div class="row" style="margin-top:.4rem;gap:.35rem"><span class="pill">${esc(fm?.type ?? "")}</span><span class="pill ${fm?.status === "stable" ? "good" : ""}">${esc(fm?.status ?? "")}</span>
+      ${rv ? `<span class="pill ${rv.state === "verified" ? "good" : rv.state === "overdue" ? "bad" : "warn"}">${rv.state === "verified" ? "fact-checked " + esc(rv.lastVerified) : rv.state === "overdue" ? "re-check overdue" : "never fact-checked"}</span>` : ""}
+      <span class="pill ${S.humanSignoffs ? "good" : ""}">${S.humanSignoffs} human sign-off${S.humanSignoffs === 1 ? "" : "s"}</span>
+      ${errs.length ? `<span class="pill bad">${errs.length} error(s)</span>` : ""}</div>
+    <div class="row" style="margin-top:.5rem"><a href="#signoff">← Queue</a><a href="#doc=${encodeURIComponent(S.path)}">Open in reader</a></div>
+    ${errs.length ? `<div style="margin-top:.5rem">${findingsHtml(errs)}</div>` : ""}</div>`;
+
+  if (S.reports.length) {
+    h += `<div class="card"><h3>What agents already checked</h3>`;
+    for (const r of S.reports) {
+      h += `<div class="muted" style="font-size:.85rem">${esc(r.checked ?? r.path)}</div>${r.summary ? `<div style="margin:.2rem 0 .4rem">${esc(r.summary)}</div>` : ""}`;
+      if (r.questions.length) h += `<details><summary class="muted">Answer-key verdicts (${r.questions.length})</summary>${r.questions.map((q) =>
+        `<div class="verdict"><span class="${q.fixed ? "fix" : "okv"}">${q.fixed ? "✎ fixed" : "✓"}</span> Q${q.n} <span class="muted">[${esc(q.kind)}]</span> ${esc(q.prompt)}
+        ${q.notes ? `<details><summary class="muted">notes</summary><div class="why">${mdLite(q.notes)}</div></details>` : ""}</div>`).join("")}</details>`;
+      if (r.changes.length) h += `<details><summary class="muted">Other edits agents made (${r.changes.length})</summary>${r.changes.map((c) => `<div class="why">• ${mdLite(c)}</div>`).join("")}</details>`;
+      h += `<div class="why"><code>${esc(r.path)}</code></div>`;
+    }
+    h += `</div>`;
+  } else {
+    h += `<div class="card"><h3>What agents already checked</h3><p class="muted" style="margin:0">No agent report for this doc. Check it from the sources alone.</p></div>`;
+  }
+
+  if (S.flags.length) {
+    h += `<div class="card"><h3>Left for you to check <span class="count muted">${flagsDone}/${S.flags.length}</span></h3>
+      <p class="why" style="margin-top:0">Items agents couldn't settle, then their fixes. Tick each once you've confirmed it against the source.</p>
+      ${S.flags.map((f, i) => `<label class="ck ${st.flags.includes(i) ? "done" : ""}"><input type="checkbox" ${st.flags.includes(i) ? "checked" : ""} onchange="sToggle('flags', ${i})">
+        <div>${mdLite(f.text)}<div class="meta"><span class="pill ${f.kind === "flag" ? "warn" : ""}">${f.kind === "flag" ? "open question" : "agent fix"}</span>
+        ${f.section ? `<a href="javascript:void 0" onclick="event.preventDefault();jumpTo(${esc(JSON.stringify(f.section))})">jump to section</a>` : ""}
+        ${f.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 32))} ↗</a>`).join("")}</div></div></label>`).join("")}</div>`;
+  }
+
+  if (S.references.length) {
+    h += `<div class="card"><h3>Spot-check references <span class="count muted">${st.refs.length} confirmed · aim for 3+</span></h3>
+      <p class="why" style="margin-top:0">Open a few, especially ones behind surprising claims. Tick when the source exists and says what the doc says.</p>
+      ${S.references.map((r, i) => `<label class="ck ${st.refs.includes(i) ? "done" : ""}"><input type="checkbox" ${st.refs.includes(i) ? "checked" : ""} onchange="sToggle('refs', ${i})">
+        <div>${mdLite(r.text.replace(/https?:\/\/\S+/g, "").replace(/\s*\|\s*/g, " · ").slice(0, 220))}<div class="meta">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">open source ↗</a>` : `<span class="muted">no link; search for it</span>`}</div></div></label>`).join("")}</div>`;
+  }
+
+  h += `<div class="card"><h3>Checklist <span class="count muted">${st.checks.length}/${S.checks.length}</span></h3>
+    ${S.checks.map((c) => `<label class="ck ${st.checks.includes(c.id) ? "done" : ""}"><input type="checkbox" ${st.checks.includes(c.id) ? "checked" : ""} onchange="sToggle('checks', '${c.id}')"><div>${esc(c.label)}
+      ${c.id === "refs" && st.refs.length < 3 && S.references.length ? `<div class="why">${st.refs.length} reference(s) ticked above so far.</div>` : ""}
+      ${c.id === "flags" && flagsDone < S.flags.length ? `<div class="why">${flagsDone}/${S.flags.length} flagged items ticked above.</div>` : ""}</div></label>`).join("")}</div>`;
+
+  h += `<div class="card"><h3>Sign off</h3>
+    <label class="muted" style="font-size:.85rem">Your name <input id="sBy" value="${esc(name)}" style="width:100%" oninput="localStorage.setItem('signoff:name', this.value)"></label>
+    <label class="muted" style="font-size:.85rem;display:block;margin-top:.4rem">Notes: what you checked, anything still doubtful
+      <textarea id="sNotes" style="min-height:4.5rem" oninput="S.st.notes=this.value;sSave()">${esc(st.notes)}</textarea></label>
+    <div class="row" style="margin-top:.5rem">
+      <button class="primary" ${anyCheck ? "" : "disabled"} onclick="signOff(false)">Sign off: fact-checked</button>
+      <button ${blockers.length ? "disabled" : ""} onclick="signOff(true)">Sign off &amp; mark stable</button>
+      <button onclick="needsChanges()">Needs changes</button></div>
+    <p class="why">${anyCheck ? "" : "Tick at least one checklist item first. "}${blockers.length ? `Stable is locked: ${esc(blockers.join("; "))}.` : "Everything is ticked: you can mark this stable."}</p></div>`;
+
+  if (reviews.length) {
+    h += `<div class="card"><h3>Review history</h3>${reviews.slice().reverse().map((r) => `<div class="verdict"><b>${esc(r.date)}</b> ${esc(r.by)}
+      <span class="pill ${/^agent:/i.test(r.by) ? "blue" : "good"}">${/^agent:/i.test(r.by) ? "agent" : "person"}</span> <span class="pill">${esc(r.scope)}</span>
+      ${r.notes ? `<div class="why">${esc(r.notes)}</div>` : ""}</div>`).join("")}</div>`;
+  }
+  panel.innerHTML = h;
+  panel.scrollTop = keep;
+}
+async function signOff(stable) {
+  const st = S.st, by = $("#sBy").value.trim();
+  const refsDone = st.refs.length >= 3 || !S.references.length;
+  const scope = stable || (st.checks.includes("refs") && refsDone && st.checks.length === S.checks.length) ? "full" : "facts";
+  const r = await act(() => api("/api/verify", {
+    path: S.path, scope, by, notes: $("#sNotes").value, status: stable ? "stable" : undefined,
+    signoff: { checks: st.checks, applicable: S.checks.map((c) => c.id), references: st.refs.map((i) => S.references[i]?.text ?? ""),
+               flagsChecked: S.flags.filter((_, i) => st.flags.includes(i)).length, flagsTotal: S.flags.length },
+  }));
+  if (!r) return;
+  localStorage.removeItem(sKey(S.path));
+  toast(`Signed off ${S.frontMatter?.title ?? S.path}${stable ? " and marked stable" : ""}.`);
+  const queue = SQ?.queue ?? (await api("/api/signoff")).queue;
+  const next = queue.find((x) => x.need !== "signed-off" && x.path !== S.path);
+  SQ = null;
+  location.hash = next ? "#signoff=" + encodeURIComponent(next.path) : "#signoff";
+}
+async function needsChanges() {
+  const note = $("#sNotes").value.trim();
+  if (!note) { $("#sNotes").focus(); return toast("Write what needs changing in Notes first."); }
+  const n = await act(() => api("/api/notes", { path: S.path, note: `Sign-off blocked: ${note}`, section: null, quote: "" }));
+  if (!n) return;
+  S.st.notes = ""; sSave();
+  toast("Saved as an open note. It shows in Library health and the reader until resolved.");
+  renderSignoffPanel();
+}
+
+/* ---------- Library health ---------- */
+async function viewLibrary() {
+  const online = location.hash.includes("online"), cites = location.hash.includes("citations");
+  $("#main").innerHTML = `<div class="card">Checking library${cites ? " and resolving citations against Crossref (first run takes a few minutes; results are cached for 30 days)" : ""}…</div>`;
+  const qs = [online && "online=1", cites && "citations=1"].filter(Boolean).join("&");
+  const r = await api(`/api/check${qs ? "?" + qs : ""}`);
+  const t = r.totals;
+  const notes = (await api("/api/notes")).notes;
+  let h = `<div class="stats"><div class="card stat"><b>${t.files}</b>files</div><div class="card stat"><b class="${t.errors ? "err" : "ok"}">${t.errors}</b>errors</div>
+    <div class="card stat"><b>${t.warnings}</b>warnings</div><div class="card stat"><b>${t.verified}</b>fact-checked</div>
+    <div class="card stat"><b>${t.overdue}</b>overdue</div><div class="card stat"><b>${t.unverified}</b>never checked</div></div>
+    <div class="row" style="margin:.8rem 0">
+      <a class="btn ${online ? "primary" : ""}" href="#library${online ? "" : "-online"}">${online ? "External links checked" : "Also check external links (slow)"}</a>
+      <a class="btn ${cites ? "primary" : ""}" href="#library${cites ? "" : "-citations"}">${cites ? "Citations resolved" : "Check citations exist (Crossref)"}</a></div>`;
+  if (r.learner.length || notes.length) {
+    h += `<div class="card"><b>Learner feedback</b> <span class="muted">signs a doc may be unclear: repeatedly missed questions and confusion notes</span>
+      ${r.learner.filter((f) => f.rule === "learner.trouble-question").map((f) => `<div class="finding"><span class="muted">warn</span> <code>${f.rule}</code>
+        <a href="${docHref(f.path)}">${esc(f.path.replace(/^library\//, ""))}</a>: ${esc(f.message)}</div>`).join("")}
+      ${notes.map((n) => `<div class="finding"><span class="muted">warn</span> <code>learner.confusion</code>
+        <a href="${docHref(n.path, n.section ? slugOf(n.section) : "")}">${esc(n.path.replace(/^library\//, ""))}${n.section ? " § " + esc(n.section) : ""}</a>:
+        ${n.quote ? `<span class="quote">${esc(n.quote.slice(0, 120))}</span> ` : ""}${esc(n.note)} <button onclick="resolveNote('${n.id}')">Resolved</button></div>`).join("")}</div>`;
+  }
+  h += `<div class="card" style="overflow:auto"><table><tr><th>Doc</th><th>Type</th><th>Status</th><th>Fact check</th><th>Errors</th><th>Warnings</th><th></th></tr>`;
+  for (const f of r.files) {
+    const e = f.findings.filter((x) => x.severity === "error"), w = f.findings.length - e.length;
+    const md = f.path.endsWith(".md");
+    h += `<tr><td>${md ? `<a href="#doc=${encodeURIComponent(f.path)}">${esc(f.path.replace(/^library\//, ""))}</a>` : esc(f.path)}</td><td>${f.type ?? ""}</td><td>${f.status ?? ""}</td>
+      <td>${f.review ? `<span class="pill ${f.review.state === "verified" ? "good" : f.review.state === "overdue" ? "bad" : "warn"}">${f.review.state}</span>` : ""}</td>
+      <td class="${e.length ? "err" : ""}">${e.length || ""}</td><td>${w || ""}</td><td>${md ? `<a href="#signoff=${encodeURIComponent(f.path)}">sign off</a>` : ""}</td></tr>`;
+    if (f.findings.length) h += `<tr><td colspan="7"><details class="f"><summary class="muted">${f.findings.length} finding(s)</summary>${findingsHtml(f.findings)}</details></td></tr>`;
+  }
+  $("#main").innerHTML = h + `</table></div>`;
+}
+
+/* ---------- Search + glossary ---------- */
+let GLOSSARY = null;
+async function viewSearch(q) {
+  GLOSSARY ??= (await api("/api/glossary")).entries;
+  const hits = q ? (await api(`/api/search?q=${encodeURIComponent(q)}`)).hits : [];
+  const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+  const hl = (s) => words.reduce((acc, w) => acc.replace(new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>"), esc(s));
+  const terms = q ? GLOSSARY.filter((e) => words.every((w) => e.term.toLowerCase().includes(w))) : [];
+  let h = `<form class="row" onsubmit="event.preventDefault(); location.hash = '#search=' + encodeURIComponent($('#q').value)">
+    <input id="q" class="grow" placeholder="Search every primer, lab and note" value="${esc(q)}" autofocus><button class="primary">Search</button></form>`;
+  if (terms.length) h += `<div class="card"><b>Glossary</b>${terms.map((e) => `<p><b>${esc(e.term)}</b>: ${esc(e.definition)} <a class="muted" href="${docHref(e.path)}">${esc(e.docTitle)}</a></p>`).join("")}</div>`;
+  if (q) {
+    h += `<div class="card"><b>${hits.length}${hits.length === 60 ? "+" : ""} match(es)</b>${hits.map((x) => `<div style="margin:.6rem 0">
+      <a href="${docHref(x.path, x.slug)}">${esc(x.title)}${x.section ? ` § ${esc(x.section)}` : ""}</a>
+      <div class="muted">${hl(x.snippet)}</div></div>`).join("") || `<p class="muted">No matches.</p>`}</div>`;
+  }
+  h += `<details class="card"${q ? "" : " open"}><summary><b>Combined glossary</b> <span class="muted">${GLOSSARY.length} terms from every doc</span></summary>
+    <input id="gq" placeholder="Filter terms" style="margin:.6rem 0;width:100%"><div id="gl"></div></details>`;
+  $("#main").innerHTML = h;
+  const renderGl = () => {
+    const f = $("#gq").value.toLowerCase();
+    const list = GLOSSARY.filter((e) => !f || e.term.toLowerCase().includes(f) || e.definition.toLowerCase().includes(f));
+    $("#gl").innerHTML = `<table>${list.map((e) => `<tr><td><b>${esc(e.term)}</b></td><td>${esc(e.definition)}</td><td><a class="muted" href="${docHref(e.path)}">${esc(e.docTitle)}</a></td></tr>`).join("")}</table>`;
+  };
+  $("#gq").oninput = renderGl;
+  renderGl();
+}
+
+/* ---------- Build ---------- */
+function viewBuild() {
+  return `<h2 style="margin-top:0">Author a primer</h2><div class="card">
+    <p class="muted">Runs the Research and Writer stages and produces a draft skeleton plus a review, using the doc schema. No LLM is wired in yet, so the draft is a structured starting point.</p>
+    <div class="row"><input id="aTopic" class="grow" placeholder="Topic, e.g. Vector databases">
+    <input id="aUrl" class="grow" placeholder="Optional source URLs, comma separated"></div>
+    <p><button class="primary" onclick="author()">Author draft</button></p><div id="aOut"></div></div>
+    <h2>Maintain</h2><div class="card"><p class="muted">Scan for docs whose fact check is missing or expired and write refresh proposals.</p>
+    <div class="row"><label>Stale days (optional) <input id="mDays" type="number" min="1" style="width:6rem"></label>
+    <button onclick="maintain()">Run scan</button></div><div id="mOut"></div></div>`;
+}
+async function author() {
+  const urls = $("#aUrl").value.split(",").map((s) => s.trim()).filter(Boolean);
+  $("#aOut").textContent = "Working…";
+  const r = await act(() => api("/api/author", { topic: $("#aTopic").value, urls }));
+  if (!r) { $("#aOut").textContent = ""; return; }
+  $("#aOut").innerHTML = `<p>Brief: <code>${esc(r.briefPath)}</code><br>Draft: <code>${esc(r.draftPath)}</code><br>Review: <code>${esc(r.reviewPath)}</code></p>
+    <p>Verdict: <span class="pill ${r.review.verdict === "approve" ? "good" : "warn"}">${esc(r.review.verdict)}</span></p>
+    <ul>${r.review.feedback.map((f) => `<li>[${esc(f.severity)}] ${esc(f.issue)}</li>`).join("")}</ul>`;
+}
+async function maintain() {
+  const d = $("#mDays").value;
+  $("#mOut").textContent = "Scanning…";
+  const r = await act(() => api("/api/maintain", { staleDays: d ? Number(d) : undefined }));
+  if (r) $("#mOut").innerHTML = r.proposals.length ? `<p>Wrote ${r.proposals.length} proposal(s):</p><ul>${r.proposals.map((p) => `<li><code>${esc(p)}</code></li>`).join("")}</ul>` : "<p>Nothing needs refreshing.</p>";
+}
+
+/* ---------- Schema ---------- */
+async function viewSchema(type) {
+  const r = await api(`/api/schema${type ? `?type=${type}` : ""}`);
+  return `<div class="row">${["", ...r.types].map((t) => `<a class="btn ${t === (type ?? "") ? "primary" : ""}" href="#schema${t ? "=" + t : ""}">${t || "overview"}</a>`).join("")}</div>
+    <div class="card"><pre class="schema">${esc(r.text)}</pre></div>`;
+}
+
+/* ---------- Router ---------- */
+async function route() {
+  const hash = location.hash.slice(1) || "today";
+  const [name, ...rest] = hash.split("=");
+  const arg = rest.join("=");
+  const main = $("#main");
+  try {
+    if (!O) await refresh();
+    renderNav(name === "doc" ? "library" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
+    document.onmouseup = null;
+    main.className = "";
+    if (name === "today") main.innerHTML = viewToday();
+    else if (name === "path") main.innerHTML = viewPath();
+    else if (name === "topics") main.innerHTML = viewTopics();
+    else if (name === "search") await viewSearch(decodeURIComponent(arg));
+    else if (name.startsWith("library")) await viewLibrary();
+    else if (name === "build") main.innerHTML = viewBuild();
+    else if (name === "schema") main.innerHTML = await viewSchema(arg || null);
+    else if (name === "doc") {
+      const [p, ...q] = arg.split("&");
+      const at = new URLSearchParams(q.join("&")).get("at");
+      await viewDoc(decodeURIComponent(p), at);
+    }
+    else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
+    else if (name === "review") { await refresh(); await startReview(); }
+    else if (name === "placement") { await refresh(); await startPlacement(); }
+    else if (name === "quiz") { const p = new URLSearchParams(arg.replace("&", "&")); const id = arg.split("&")[0]; await startQuiz(id, p.get("mode") || "quiz"); }
+    else main.innerHTML = viewToday();
+  } catch (e) {
+    main.innerHTML = `<div class="card err">${esc(e.message)}</div><a href="#today">Back</a>`;
+  }
+}
+addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; refresh().then(route); });
+refresh().then(route);
+</script>
+</body>
+</html>

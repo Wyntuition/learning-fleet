@@ -1,0 +1,536 @@
+#!/usr/bin/env bun
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve, sep } from "node:path";
+import { marked } from "marked";
+import {
+  DocStatusSchema,
+  DocTypeSchema,
+  ReviewScopeSchema,
+  TopicStatusSchema,
+  type CheckAnswer,
+  type Node,
+} from "@learning-fleet/contract";
+import {
+  agentReports,
+  checkDoc,
+  checkLibrary,
+  collectGlossary,
+  describeSchema,
+  docSections,
+  isHumanFactCheck,
+  parseSelfCheck,
+  recordReview,
+  referenceLinks,
+  searchLibrary,
+  signoffChecks,
+  signoffFlags,
+  signoffNotes,
+  signoffProblem,
+  signoffQueue,
+  slugify,
+  splitFrontMatter,
+  todayIso,
+  type SelfCheckQuestion,
+} from "@learning-fleet/doc-check";
+import {
+  addNote,
+  CALIBRATION_TOLERANCE,
+  calibration,
+  changedTopics,
+  confidentMisses,
+  daysBetween,
+  docInfo,
+  dueTopics,
+  isComplete,
+  isOverconfident,
+  lastQuiz,
+  learnerFindings,
+  loadOrCreateState,
+  localToday,
+  markSectionRead,
+  markTopic,
+  mastery,
+  nextNode,
+  PARTIAL,
+  PASS,
+  pathForGoal,
+  placementCandidates,
+  placementQuestions,
+  planSession,
+  primerInfo,
+  questionPrompt,
+  recordCheck,
+  resolveNote,
+  saveState,
+  selectQuestions,
+  setGoal,
+  topicStatus,
+  troubleQuestions,
+} from "@learning-fleet/learner";
+import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
+import { loadDisciplines, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
+import { renderMapHtml, writeMap } from "@learning-fleet/viz";
+
+const LEARNER = process.env.LEARNER_ID ?? "default";
+const PORT = Number(process.env.WEB_PORT ?? 8788);
+const root = repoRoot();
+const PAGE = join(import.meta.dir, "app.html");
+
+class HttpError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+function libraryPath(rel: string | null): string {
+  if (!rel) throw new HttpError(400, "path required");
+  const abs = resolve(root, rel);
+  const lib = join(root, "library") + sep;
+  if (!abs.startsWith(lib) || !abs.endsWith(".md")) throw new HttpError(400, "path must be a .md under library/");
+  if (!existsSync(abs)) throw new HttpError(404, "not found");
+  return abs;
+}
+
+function questionsFor(node: Node): { questions: SelfCheckQuestion[]; fallback: boolean } {
+  if (!node.primer_path) return { questions: [], fallback: false };
+  const questions = primerInfo(node, root)?.selfCheck ?? [];
+  if (questions.length > 0) return { questions, fallback: false };
+  return {
+    fallback: true,
+    questions: [
+      {
+        id: "free-recall",
+        n: 1,
+        kind: "recall",
+        line: 0,
+        prompt: `Without looking, write or say everything you remember about ${node.title}: the main ideas, why they hold, and how they connect.`,
+        answer:
+          "Now skim the primer's headings and opening summary. Grade 2 if you recalled the main ideas and why, 1 if some, 0 if little.",
+      },
+    ],
+  };
+}
+
+type State = ReturnType<typeof loadOrCreateState>;
+
+function nodeView(node: Node, state: State, nodes: Node[]) {
+  const ts = state.topics[node.id];
+  const q = lastQuiz(ts);
+  const info = primerInfo(node, root);
+  const changed = changedTopics(state, [node])[0]?.sections ?? [];
+  return {
+    id: node.id,
+    title: node.title,
+    one_liner: node.one_liner ?? null,
+    tier: node.tier,
+    discipline: node.discipline,
+    primer_path: node.primer_path ?? null,
+    lab_path: node.lab_path ?? null,
+    planned: !node.primer_path,
+    status: topicStatus(state, node.id),
+    mastery: mastery(ts),
+    due: ts?.due ?? null,
+    stability_days: ts?.stability_days ?? null,
+    last_score: q?.score ?? null,
+    last_confidence: q?.confidence ?? null,
+    overconfident: isOverconfident(q),
+    pretested: ts?.checks.some((c) => c.kind === "pretest") ?? false,
+    checks: ts?.checks.length ?? 0,
+    has_questions: (info?.questions ?? 0) > 0,
+    weak_prereqs: node.prerequisites
+      .filter((p) => mastery(state.topics[p]) === "gap")
+      .map((p) => nodes.find((n) => n.id === p)?.title ?? p),
+    sections_total: info?.sections.length ?? 0,
+    sections_read: ts?.sections_read.length ?? 0,
+    changed,
+  };
+}
+
+function sectionRef(node: Node, q: SelfCheckQuestion) {
+  return q.section && node.primer_path ? { ...q.section, path: node.primer_path } : null;
+}
+
+function overview() {
+  const state = loadOrCreateState(LEARNER, root);
+  const nodes = loadNodes(root);
+  const goals = loadGoals(root);
+  const disciplines = loadDisciplines(root);
+  const goal = goals.find((g) => g.id === state.current_goal_id) ?? null;
+  const path = goal ? pathForGoal(goal, nodes) : [];
+  const next = goal ? nextNode(state, nodes, goals) : null;
+  const today = localToday();
+  const views = path.map((n) => nodeView(n, state, nodes));
+  return {
+    learner: state.id,
+    today,
+    goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
+    goal: goal && { id: goal.id, title: goal.title },
+    path: views,
+    next: next ? nodeView(next, state, nodes) : null,
+    due: dueTopics(state, nodes, today).map((d) => ({
+      id: d.node.id,
+      title: d.node.title,
+      due: d.topic.due,
+      overdue_days: d.overdueDays,
+      mastery: mastery(d.topic),
+    })),
+    all: nodes.map((n) => nodeView(n, state, nodes)),
+    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, tiers: d.tiers })),
+    summary: {
+      total: path.length,
+      read: views.filter((v) => isComplete(v.status)).length,
+      understood: views.filter((v) => v.mastery === "solid" || v.mastery === "durable").length,
+      gaps: views.filter((v) => v.mastery === "gap").map((v) => v.title),
+      shaky: views.filter((v) => v.mastery === "shaky").map((v) => v.title),
+      overconfident: views.filter((v) => v.overconfident).map((v) => v.title),
+      unchecked: views.filter((v) => v.mastery === "unchecked").map((v) => v.title),
+    },
+    changed: views.filter((v) => v.changed.length > 0).map((v) => ({ id: v.id, title: v.title, path: v.primer_path, sections: v.changed })),
+    trouble: troubleQuestions(state).map((t) => {
+      const node = nodes.find((n) => n.id === t.nodeId);
+      const q = node && questionsFor(node).questions.find((x) => x.id === t.qid);
+      return { ...t, title: node?.title ?? t.nodeId, prompt: q?.prompt ?? t.qid, section: node && q ? sectionRef(node, q) : null };
+    }),
+    notes_open: state.notes.filter((n) => !n.resolved).length,
+    placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
+  };
+}
+
+function toItems(node: Node, questions: SelfCheckQuestion[]) {
+  return questions.map((q) => ({
+    nodeId: node.id,
+    nodeTitle: node.title,
+    qid: q.id,
+    kind: q.kind,
+    prompt: q.prompt,
+    answer: q.answer,
+    section: sectionRef(node, q),
+  }));
+}
+
+function placementItems(perTopic: number) {
+  const nodes = loadNodes(root);
+  const state = loadOrCreateState(LEARNER, root);
+  const goal = loadGoals(root).find((g) => g.id === state.current_goal_id);
+  if (!goal) throw new HttpError(400, "Set a goal first.");
+  const candidates = placementCandidates(state, pathForGoal(goal, nodes)).filter((n) => !questionsFor(n).fallback);
+  const groups = candidates.map((n) => toItems(n, placementQuestions(questionsFor(n).questions, perTopic)));
+  const items: ReturnType<typeof toItems> = [];
+  const longest = Math.max(0, ...groups.map((g) => g.length));
+  for (let i = 0; i < longest; i++) for (const g of groups) if (g[i]) items.push(g[i]);
+  return { mode: "placement", fallback: false, items, topics: candidates.length };
+}
+
+function sessionView(minutes: number) {
+  const state = loadOrCreateState(LEARNER, root);
+  const nodes = loadNodes(root);
+  const next = nextNode(state, nodes, loadGoals(root));
+  return { ...planSession(state, nodes, next, minutes, docInfo), path: next?.primer_path ?? null };
+}
+
+/** Heading ids matching `slugify`, so section links and "reread" jumps land. */
+function anchorHeadings(html: string): string {
+  const decode = (s: string) =>
+    s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  return html.replace(/<h([1-4])>([\s\S]*?)<\/h\1>/g, (_m, level: string, inner: string) => `<h${level} id="${slugify(decode(inner))}">${inner}</h${level}>`);
+}
+
+function quizItems(nodeId: string, mode: string, max?: number) {
+  const nodes = loadNodes(root);
+  const node = nodes.find((n) => n.id === nodeId);
+  if (!node) throw new HttpError(404, `Unknown node ${nodeId}`);
+  if (!node.primer_path) throw new HttpError(400, `${node.title} is planned; its primer is not written yet.`);
+  const state = loadOrCreateState(LEARNER, root);
+  const { questions, fallback } = questionsFor(node);
+  if (mode === "pretest" && fallback) throw new HttpError(400, `${node.title} has no self-check questions to pretest with.`);
+  const picked = mode === "pretest" ? questions : selectQuestions(questions, state.topics[nodeId], max ?? questions.length);
+  return { mode, fallback, items: toItems(node, picked) };
+}
+
+function reviewItems(perTopic: number, maxTopics: number) {
+  const nodes = loadNodes(root);
+  const state = loadOrCreateState(LEARNER, root);
+  const chosen = dueTopics(state, nodes).slice(0, maxTopics);
+  const groups = chosen.map((d) => toItems(d.node, selectQuestions(questionsFor(d.node).questions, d.topic, perTopic)));
+  const items: ReturnType<typeof toItems> = [];
+  const longest = Math.max(0, ...groups.map((g) => g.length));
+  for (let i = 0; i < longest; i++) for (const g of groups) if (g[i]) items.push(g[i]);
+  return { mode: "quiz", fallback: false, items, topics: chosen.length, remaining: dueTopics(state, nodes).length - chosen.length };
+}
+
+type Submission = { nodeId: string; qid: string; prompt?: string; grade: number; confidence: number; response?: string };
+
+function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[]) {
+  const nodes = loadNodes(root);
+  const state = loadOrCreateState(LEARNER, root);
+  const today = localToday();
+  const byNode = new Map<string, Submission[]>();
+  for (const s of submissions) byNode.set(s.nodeId, [...(byNode.get(s.nodeId) ?? []), s]);
+  const results = [];
+  for (const [nodeId, list] of byNode) {
+    const node = nodes.find((n) => n.id === nodeId);
+    if (!node) throw new HttpError(404, `Unknown node ${nodeId}`);
+    const answers: CheckAnswer[] = list.map((s) => ({
+      qid: s.qid,
+      grade: s.grade,
+      confidence: s.confidence,
+      ...(s.response ? { response: s.response } : {}),
+    }));
+    const info = primerInfo(node, root);
+    const { check, topic } = recordCheck(state, nodeId, mode, answers, today, { fingerprint: info?.fingerprint });
+    const gap = calibration(check);
+    const sure = new Set(confidentMisses(check).map((a) => a.qid));
+    results.push({
+      nodeId,
+      title: node.title,
+      path: node.primer_path ?? null,
+      score: check.score,
+      confidence: check.confidence,
+      calibration: gap > CALIBRATION_TOLERANCE ? "over" : gap < -CALIBRATION_TOLERANCE ? "under" : "matched",
+      sure_but_wrong: [...sure].map((qid) => list.find((s) => s.qid === qid)?.prompt ?? qid),
+      missed: list
+        .filter((s) => s.grade < 2)
+        .map((s) => {
+          const q = info?.selfCheck.find((x) => x.id === s.qid);
+          return { prompt: q?.prompt ?? s.prompt ?? s.qid, grade: s.grade, sure: sure.has(s.qid), section: q ? sectionRef(node, q) : null };
+        }),
+      placement: mode === "placement" ? (check.score >= PASS ? "pass" : check.score >= PARTIAL ? "skim" : "read") : null,
+      mastery: mastery(topic),
+      due: topic.due,
+      due_in_days: topic.due ? daysBetween(today, topic.due) : null,
+    });
+  }
+  saveState(state, root);
+  writeMap(state, root);
+  return { results };
+}
+
+async function route(req: Request): Promise<Response> {
+  const url = new URL(req.url);
+  const p = url.pathname;
+  const body = async <T>() => (await req.json()) as T;
+
+  if (p === "/" ) {
+    return new Response(readFileSync(PAGE, "utf8"), { headers: { "content-type": "text/html; charset=utf-8" } });
+  }
+  if (p === "/map") {
+    return new Response(
+      renderMapHtml(loadOrCreateState(LEARNER, root), loadNodes(root), loadGoals(root), loadDisciplines(root)),
+      { headers: { "content-type": "text/html; charset=utf-8" } },
+    );
+  }
+  if (p === "/api/overview") return Response.json(overview());
+
+  if (p === "/api/goal" && req.method === "POST") {
+    const { id } = await body<{ id: string }>();
+    const state = setGoal(loadOrCreateState(LEARNER, root), id, loadGoals(root));
+    saveState(state, root);
+    return Response.json(overview());
+  }
+  if (p === "/api/mark" && req.method === "POST") {
+    const { nodeId, status } = await body<{ nodeId: string; status: string }>();
+    const state = markTopic(loadOrCreateState(LEARNER, root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
+    saveState(state, root);
+    return Response.json(overview());
+  }
+  if (p === "/api/quiz") {
+    const node = url.searchParams.get("node");
+    if (!node) throw new HttpError(400, "node required");
+    const max = url.searchParams.get("max");
+    return Response.json(quizItems(node, url.searchParams.get("mode") ?? "quiz", max ? Number(max) : undefined));
+  }
+  if (p === "/api/review") {
+    return Response.json(
+      reviewItems(Number(url.searchParams.get("perTopic") ?? 4), Number(url.searchParams.get("maxTopics") ?? 5)),
+    );
+  }
+  if (p === "/api/placement") {
+    return Response.json(placementItems(Number(url.searchParams.get("perTopic") ?? 2)));
+  }
+  if (p === "/api/session") {
+    return Response.json(sessionView(Number(url.searchParams.get("minutes") ?? 30)));
+  }
+  if (p === "/api/submit" && req.method === "POST") {
+    const b = await body<{ mode: string; answers: Submission[] }>();
+    if (!Array.isArray(b.answers) || b.answers.length === 0) throw new HttpError(400, "answers required");
+    for (const a of b.answers) {
+      if (![0, 1, 2].includes(a.grade) || ![1, 2, 3].includes(a.confidence)) throw new HttpError(400, "bad grade or confidence");
+    }
+    const mode = b.mode === "pretest" || b.mode === "placement" ? b.mode : "quiz";
+    return Response.json(submit(mode, b.answers));
+  }
+  if (p === "/api/section" && req.method === "POST") {
+    const b = await body<{ nodeId: string; slug: string; read: boolean }>();
+    if (!loadNodes(root).some((n) => n.id === b.nodeId)) throw new HttpError(404, `Unknown node ${b.nodeId}`);
+    const state = loadOrCreateState(LEARNER, root);
+    markSectionRead(state, b.nodeId, String(b.slug), b.read !== false);
+    saveState(state, root);
+    return Response.json({ sections_read: state.topics[b.nodeId].sections_read });
+  }
+  if (p === "/api/notes" && req.method === "GET") {
+    const state = loadOrCreateState(LEARNER, root);
+    const path = url.searchParams.get("path");
+    const all = url.searchParams.get("all") === "1";
+    return Response.json({ notes: state.notes.filter((n) => (!path || n.path === path) && (all || !n.resolved)) });
+  }
+  if (p === "/api/notes" && req.method === "POST") {
+    const b = await body<{ path: string; note: string; section?: string; quote?: string }>();
+    libraryPath(b.path);
+    if (!b.note?.trim()) throw new HttpError(400, "note required");
+    const state = loadOrCreateState(LEARNER, root);
+    const n = addNote(state, {
+      path: b.path,
+      note: b.note.trim(),
+      section: b.section?.trim() || null,
+      quote: (b.quote ?? "").trim().slice(0, 500),
+    });
+    saveState(state, root);
+    return Response.json(n);
+  }
+  if (p === "/api/notes/resolve" && req.method === "POST") {
+    const { id } = await body<{ id: string }>();
+    const state = loadOrCreateState(LEARNER, root);
+    let n;
+    try {
+      n = resolveNote(state, id);
+    } catch (e) {
+      throw new HttpError(404, (e as Error).message);
+    }
+    saveState(state, root);
+    return Response.json(n);
+  }
+  if (p === "/api/search") {
+    return Response.json({ hits: searchLibrary(root, url.searchParams.get("q") ?? "", 60) });
+  }
+  if (p === "/api/glossary") {
+    return Response.json({ entries: collectGlossary(root) });
+  }
+
+  if (p === "/api/doc") return Response.json(await docView(libraryPath(url.searchParams.get("path"))));
+  if (p === "/api/signoff") {
+    const queue = signoffQueue(root, await checkLibrary(root));
+    return Response.json({ reviewer: process.env.USER ?? "", queue });
+  }
+  if (p === "/api/signoff/doc") {
+    const abs = libraryPath(url.searchParams.get("path"));
+    const doc = await docView(abs);
+    const text = readFileSync(abs, "utf8");
+    const reports = agentReports(root, doc.path);
+    const flags = signoffFlags(reports);
+    const references = referenceLinks(text);
+    const questions = parseSelfCheck(text).length;
+    return Response.json({
+      ...doc,
+      reviewer: process.env.USER ?? "",
+      reports,
+      flags,
+      references,
+      checks: signoffChecks({ flags: flags.length > 0, questions: questions > 0, references: references.length > 0 }),
+      humanSignoffs: (doc.frontMatter?.reviews ?? []).filter(isHumanFactCheck).length,
+    });
+  }
+  if (p === "/api/check") {
+    const report = await checkLibrary(root, {
+      online: url.searchParams.get("online") === "1",
+      citations: url.searchParams.get("citations") === "1",
+    });
+    const nodes = loadNodes(root);
+    const learner = learnerFindings(loadOrCreateState(LEARNER, root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
+    return Response.json({ ...report, learner });
+  }
+  if (p === "/api/schema") {
+    const t = url.searchParams.get("type");
+    return Response.json({ text: describeSchema(t ? DocTypeSchema.parse(t) : undefined), types: DocTypeSchema.options });
+  }
+  if (p === "/api/verify" && req.method === "POST") {
+    const b = await body<{
+      path: string;
+      scope: string;
+      by?: string;
+      notes?: string;
+      status?: string;
+      signoff?: { checks: string[]; applicable: string[]; references: string[]; flagsChecked: number; flagsTotal: number };
+    }>();
+    const abs = libraryPath(b.path);
+    const status = b.status ? DocStatusSchema.parse(b.status) : undefined;
+    let notes = b.notes?.trim();
+    let by = b.by?.trim() || process.env.USER || "unknown";
+    if (b.signoff) {
+      const input = { ...b.signoff, by: b.by ?? "", notes, status };
+      const problem = signoffProblem(input);
+      if (problem) throw new HttpError(400, problem);
+      by = input.by.trim();
+      notes = signoffNotes(input);
+    }
+    let result;
+    try {
+      result = recordReview(
+        abs,
+        { date: todayIso(), by, scope: ReviewScopeSchema.parse(b.scope), ...(notes ? { notes } : {}) },
+        { status },
+      );
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    return Response.json({ status: result.frontMatter?.status, review: result.review, findings: result.findings });
+  }
+  if (p === "/api/maintain" && req.method === "POST") {
+    const { staleDays } = await body<{ staleDays?: number }>();
+    return Response.json(await runMaintainScan({ staleDays }));
+  }
+  if (p === "/api/author" && req.method === "POST") {
+    const { topic, urls } = await body<{ topic: string; urls?: string[] }>();
+    if (!topic?.trim()) throw new HttpError(400, "topic required");
+    const r = await authorTopic({ topic: topic.trim(), urls: urls ?? [] });
+    return Response.json({ briefPath: r.briefPath, draftPath: r.draftPath, reviewPath: r.reviewPath, review: r.review });
+  }
+  throw new HttpError(404, "Not found");
+}
+
+async function docView(abs: string) {
+  const text = readFileSync(abs, "utf8");
+  const split = splitFrontMatter(text);
+  // Relative .md links open inside the app; images and others are left alone.
+  const dir = abs.slice(0, abs.lastIndexOf(sep));
+  const html = anchorHeadings(await marked.parse(split.body)).replace(
+    /href="([^"#:]+\.md)(#[^"]*)?"/g,
+    (_m, target: string, hash?: string) => {
+      const rel = resolve(dir, target).slice(root.length + 1);
+      return `href="#doc=${encodeURIComponent(rel)}${hash ? `&at=${hash.slice(1)}` : ""}" data-doc="${rel}"`;
+    },
+  );
+  const check = checkDoc(text);
+  const rel = abs.slice(root.length + 1);
+  const nodes = loadNodes(root);
+  const node = nodes.find((n) => n.primer_path === rel) ?? null;
+  const state = loadOrCreateState(LEARNER, root);
+  const read = new Set(node ? (state.topics[node.id]?.sections_read ?? []) : []);
+  const changed = new Set(node ? (changedTopics(state, [node])[0]?.sections.map((s) => s.slug) ?? []) : []);
+  return {
+    path: rel,
+    html,
+    frontMatter: check.frontMatter,
+    review: check.review,
+    findings: check.findings,
+    nodeId: node?.id ?? null,
+    sections: docSections(text)
+      .filter((s) => s.body)
+      .map((s) => ({ slug: s.slug, title: s.title, minutes: s.minutes, read: read.has(s.slug), changed: changed.has(s.slug) })),
+    notes: state.notes.filter((n) => n.path === rel && !n.resolved),
+  };
+}
+
+const server = Bun.serve({
+  port: PORT,
+  hostname: "127.0.0.1",
+  async fetch(req) {
+    try {
+      return await route(req);
+    } catch (e) {
+      const status = e instanceof HttpError ? e.status : 500;
+      return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status });
+    }
+  },
+});
+
+console.log(`Learning Fleet at http://localhost:${server.port}/  (learner: ${LEARNER})`);

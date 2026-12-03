@@ -1,0 +1,18 @@
+{
+  "name": "@learning-fleet/web",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/server.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@learning-fleet/contract": "workspace:*",
+    "@learning-fleet/doc-check": "workspace:*",
+    "@learning-fleet/learner": "workspace:*",
+    "@learning-fleet/library-builder": "workspace:*",
+    "@learning-fleet/substrate": "workspace:*",
+    "@learning-fleet/viz": "workspace:*",
+    "marked": "^18.3.0"
+  }
+}

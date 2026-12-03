@@ -5,6 +5,7 @@
   "scripts": {
     "learn": "bun run packages/cli/src/index.ts",
     "bookshelf": "bun run packages/bookshelf/src/serve.ts",
+    "web": "bun run packages/web/src/server.ts",
     "test": "bun test",
     "typecheck": "bun run --filter '*' typecheck"
   },
