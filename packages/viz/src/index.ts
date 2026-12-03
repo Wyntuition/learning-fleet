@@ -1,22 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Goal, LearnerState, Node, TopicStatus } from "@learning-fleet/contract";
-import { learnerDir, pathForGoal, topicStatus } from "@learning-fleet/learner";
-import { loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
+import type { Discipline, Goal, LearnerState, Node } from "@learning-fleet/contract";
+import { learnerDir, MASTERY_STYLE, masteryView, pathForGoal } from "@learning-fleet/learner";
+import { loadDisciplines, loadGoals, loadNodes, repoRoot, shelves } from "@learning-fleet/substrate";
 
-const STATUS_COLOR: Record<TopicStatus, string> = {
-  unread: "#9ca3af",
-  reading: "#2563eb",
-  read: "#16a34a",
-  practiced: "#15803d",
-};
-
-const STATUS_GLYPH: Record<TopicStatus, string> = {
-  unread: "○",
-  reading: "◐",
-  read: "●",
-  practiced: "◆",
-};
+const styleOf = (state: LearnerState, id: string) => MASTERY_STYLE[masteryView(state.topics[id])];
 
 function escapeHtml(s: string): string {
   return s
@@ -30,6 +18,7 @@ export function renderMapHtml(
   state: LearnerState,
   nodes: Node[] = loadNodes(),
   goals: Goal[] = loadGoals(),
+  disciplines: Discipline[] = loadDisciplines(),
 ): string {
   const goal = goals.find((g) => g.id === state.current_goal_id);
   const path = goal ? pathForGoal(goal, nodes) : [];
@@ -37,13 +26,13 @@ export function renderMapHtml(
 
   const pathBoxes = path
     .map((n, i) => {
-      const status = topicStatus(state, n.id);
+      const s = styleOf(state, n.id);
       const x = 24 + i * 140;
-      const fill = STATUS_COLOR[status];
       return `
       <g transform="translate(${x}, 40)">
-        <rect width="120" height="64" rx="8" fill="${fill}" opacity="0.9"/>
-        <text x="60" y="28" text-anchor="middle" fill="white" font-size="20">${STATUS_GLYPH[status]}</text>
+        <title>${escapeHtml(n.title)}: ${escapeHtml(s.label)}</title>
+        <rect width="120" height="64" rx="8" fill="${s.color}" opacity="${n.primer_path ? 0.9 : 0.35}"${n.primer_path ? "" : ' stroke="#64748b" stroke-dasharray="4 3"'}/>
+        <text x="60" y="28" text-anchor="middle" fill="white" font-size="20">${s.glyph}</text>
         <text x="60" y="50" text-anchor="middle" fill="white" font-size="10">${escapeHtml(n.title.slice(0, 18))}</text>
       </g>`;
     })
@@ -58,27 +47,35 @@ export function renderMapHtml(
     })
     .join("\n");
 
-  const byTier = [1, 2, 3, 4].map((tier) => {
-    const tierNodes = nodes
-      .filter((n) => n.tier === tier)
-      .sort((a, b) => a.title.localeCompare(b.title));
-    const cells = tierNodes
-      .map((n) => {
-        const status = topicStatus(state, n.id);
-        const inPlan = pathIds.has(n.id);
-        return `<tr>
-          <td>${escapeHtml(n.title)}</td>
-          <td><span style="color:${STATUS_COLOR[status]}">${STATUS_GLYPH[status]} ${status}</span></td>
+  const heatmaps = shelves(nodes, disciplines)
+    .map(({ discipline, tiers }) => {
+      const tables = tiers
+        .filter((t) => t.nodes.length > 0)
+        .map(({ tier, label, nodes: tierNodes }) => {
+          const cells = tierNodes
+            .map((n) => {
+              const s = styleOf(state, n.id);
+              const inPlan = pathIds.has(n.id);
+              return `<tr>
+          <td>${escapeHtml(n.title)}${n.primer_path ? "" : ' <em style="color:#94a3b8">(planned)</em>'}</td>
+          <td><span style="color:${s.color}">${s.glyph} ${escapeHtml(s.label)}</span></td>
           <td>${inPlan ? "yes" : ""}</td>
         </tr>`;
-      })
-      .join("\n");
-    return `<h3>Tier ${tier}</h3>
+            })
+            .join("\n");
+          return `<h3>Tier ${tier} · ${escapeHtml(label)}</h3>
       <table>
-        <thead><tr><th>Topic</th><th>Status</th><th>In path</th></tr></thead>
+        <thead><tr><th>Topic</th><th>Mastery</th><th>In path</th></tr></thead>
         <tbody>${cells}</tbody>
       </table>`;
-  }).join("\n");
+        })
+        .join("\n");
+      return `<div class="card">
+    <h2>Discipline heatmap — ${escapeHtml(discipline.title)}</h2>
+    ${tables}
+  </div>`;
+    })
+    .join("\n");
 
   const svgWidth = Math.max(400, 24 + path.length * 140);
 
@@ -108,11 +105,11 @@ export function renderMapHtml(
   <div class="card">
     <h2>Path</h2>
     <p class="legend">
-      <span style="color:${STATUS_COLOR.unread}">○ unread</span>
-      <span style="color:${STATUS_COLOR.reading}">◐ reading</span>
-      <span style="color:${STATUS_COLOR.read}">● read</span>
-      <span style="color:${STATUS_COLOR.practiced}">◆ practiced</span>
+      ${Object.values(MASTERY_STYLE)
+        .map((s) => `<span style="color:${s.color}">${s.glyph} ${escapeHtml(s.label)}</span>`)
+        .join("\n      ")}
     </p>
+    <p class="meta">Colour is what your last self-check showed, not just whether you read it.</p>
     ${
       path.length === 0
         ? "<p>No goal selected.</p>"
@@ -128,10 +125,7 @@ export function renderMapHtml(
     }
   </div>
 
-  <div class="card">
-    <h2>Discipline heatmap — AI engineering</h2>
-    ${byTier}
-  </div>
+  ${heatmaps}
 </body>
 </html>`;
 }
@@ -143,6 +137,6 @@ export function writeMap(
   const dir = learnerDir(state.id, root);
   mkdirSync(dir, { recursive: true });
   const out = join(dir, "map.html");
-  writeFileSync(out, renderMapHtml(state, loadNodes(root), loadGoals(root)));
+  writeFileSync(out, renderMapHtml(state, loadNodes(root), loadGoals(root), loadDisciplines(root)));
   return out;
 }
