@@ -1,12 +1,13 @@
 #!/usr/bin/env bun
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { splitFrontMatter } from "@learning-fleet/doc-check";
 import {
   loadOrCreateState,
   markTopic,
   saveState,
 } from "@learning-fleet/learner";
-import { loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
+import { loadDisciplines, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
 import { writeMap } from "@learning-fleet/viz";
 import type { TopicStatus } from "@learning-fleet/contract";
 import { renderBookshelfHtml } from "./render";
@@ -22,7 +23,7 @@ const server = Bun.serve({
 
     if (url.pathname === "/" || url.pathname === "/bookshelf") {
       const state = loadOrCreateState(LEARNER, root);
-      const html = renderBookshelfHtml(state, loadNodes(root), loadGoals(root));
+      const html = renderBookshelfHtml(state, loadNodes(root), loadGoals(root), loadDisciplines(root));
       return new Response(html, {
         headers: { "content-type": "text/html; charset=utf-8" },
       });
@@ -47,7 +48,7 @@ const server = Bun.serve({
       }
       const abs = join(root, path);
       if (!existsSync(abs)) return new Response("not found", { status: 404 });
-      const md = readFileSync(abs, "utf8");
+      const md = splitFrontMatter(readFileSync(abs, "utf8")).body;
       const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/><title>${path}</title>
         <style>body{max-width:44rem;margin:2rem auto;font-family:Georgia,serif;line-height:1.5;padding:0 1rem;white-space:pre-wrap}</style>
         </head><body>${md

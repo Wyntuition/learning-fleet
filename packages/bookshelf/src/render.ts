@@ -1,43 +1,43 @@
-import type { Goal, LearnerState, Node, TopicStatus } from "@learning-fleet/contract";
-import { pathForGoal, topicStatus } from "@learning-fleet/learner";
-
-const STATUS_COLOR: Record<TopicStatus, string> = {
-  unread: "#94a3b8",
-  reading: "#3b82f6",
-  read: "#22c55e",
-  practiced: "#15803d",
-};
+import type { Discipline, Goal, LearnerState, Node } from "@learning-fleet/contract";
+import { MASTERY_STYLE, masteryView, pathForGoal, topicStatus } from "@learning-fleet/learner";
+import { shelves } from "@learning-fleet/substrate";
 
 export function renderBookshelfHtml(
   state: LearnerState,
   nodes: Node[],
   goals: Goal[],
+  disciplines: Discipline[],
 ): string {
   const goal = goals.find((g) => g.id === state.current_goal_id) ?? null;
   const path = goal ? pathForGoal(goal, nodes) : [];
   const pathIds = new Set(path.map((n) => n.id));
 
-  const byTier = [1, 2, 3, 4].map((tier) => {
-    const shelfNodes = nodes
-      .filter((n) => n.tier === tier)
-      .sort((a, b) => a.title.localeCompare(b.title));
-    const books = shelfNodes
-      .map((n) => {
-        const status = topicStatus(state, n.id);
-        const inGoal = pathIds.has(n.id);
-        const tint = inGoal ? "goal-tint" : "";
-        return `<button type="button" class="book ${tint}" data-id="${n.id}" data-path="${n.primer_path}"
-          style="--spine:${STATUS_COLOR[status]}" title="${n.title} (${status})">
+  const halls = shelves(nodes, disciplines)
+    .map(({ discipline, tiers }) => {
+      const rows = tiers
+        .filter((t) => t.nodes.length > 0)
+        .map(({ tier, label, nodes: shelfNodes }) => {
+          const books = shelfNodes
+            .map((n) => {
+              const s = MASTERY_STYLE[masteryView(state.topics[n.id])];
+              const inGoal = pathIds.has(n.id);
+              const classes = ["book", inGoal ? "goal-tint" : "", n.primer_path ? "" : "planned"].join(" ");
+              return `<button type="button" class="${classes}" data-id="${n.id}" data-path="${n.primer_path ?? ""}"
+          style="--spine:${s.color}" title="${escape(n.title)} (${n.primer_path ? escape(s.label) : "planned"})">
           <span class="spine-label">${escape(shortTitle(n.title))}</span>
           ${inGoal ? '<span class="badge">goal</span>' : ""}
         </button>`;
-      })
-      .join("\n");
-    return `<section class="shelf" aria-label="Tier ${tier}">
-      <h2>Tier ${tier}</h2>
+            })
+            .join("\n");
+          return `<section class="shelf" aria-label="${escape(discipline.title)} tier ${tier}">
+      <h2>Tier ${tier} · ${escape(label)}</h2>
       <div class="row">${books}</div>
     </section>`;
-  }).join("\n");
+        })
+        .join("\n");
+      return `<h2 class="discipline">${escape(discipline.title)}</h2>\n${rows}`;
+    })
+    .join("\n");
 
   const payload = JSON.stringify({
     learnerId: state.id,
@@ -50,7 +50,7 @@ export function renderBookshelfHtml(
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Bookshelf — AI Engineering</title>
+  <title>Bookshelf</title>
   <style>
     :root {
       --bg: #1a1520;
@@ -128,6 +128,15 @@ export function renderBookshelfHtml(
     .book.goal-tint {
       box-shadow: 0 0 0 2px var(--accent), 2px 2px 0 rgba(0,0,0,0.35);
     }
+    .book.planned {
+      opacity: 0.45;
+      background: repeating-linear-gradient(135deg, #57534e 0 6px, #44403c 6px 12px);
+    }
+    h2.discipline {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+    }
     .spine-label {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
@@ -187,24 +196,28 @@ export function renderBookshelfHtml(
 <body>
   <header>
     <div>
-      <h1>AI Engineering bookshelf</h1>
+      <h1>Library bookshelf</h1>
       <p class="meta">Learner ${escape(state.id)} · Goal: ${goal ? escape(goal.title) : "none"} · Click a book to open / mark</p>
     </div>
-    <p class="meta">Heatmap = status · Accent outline = in current goal path</p>
+    <p class="meta">Spine colour = mastery from your last self-check · Accent outline = in current goal path</p>
+    <p class="meta">${Object.values(MASTERY_STYLE)
+      .map((s) => `<span style="color:${s.color}">${s.glyph} ${escape(s.label)}</span>`)
+      .join(" · ")}</p>
   </header>
   <main>
-    ${byTier}
+    ${halls}
     <section class="list-view" aria-label="List view">
       <h2>List view</h2>
       <table>
-        <thead><tr><th>Topic</th><th>Status</th><th>In goal</th></tr></thead>
+        <thead><tr><th>Topic</th><th>Status</th><th>Mastery</th><th>In goal</th></tr></thead>
         <tbody>
           ${nodes
             .slice()
             .sort((a, b) => a.tier - b.tier || a.title.localeCompare(b.title))
             .map((n) => {
               const st = topicStatus(state, n.id);
-              return `<tr><td>${escape(n.title)}</td><td>${st}</td><td>${pathIds.has(n.id) ? "yes" : ""}</td></tr>`;
+              const s = MASTERY_STYLE[masteryView(state.topics[n.id])];
+              return `<tr><td>${escape(n.title)}</td><td>${st}</td><td style="color:${s.color}">${s.glyph} ${escape(s.label)}</td><td>${pathIds.has(n.id) ? "yes" : ""}</td></tr>`;
             })
             .join("")}
         </tbody>
@@ -236,8 +249,9 @@ export function renderBookshelfHtml(
         document.getElementById("panel-status").textContent = "Selected: " + currentId;
         document.getElementById("panel-path").textContent = currentPath;
         const open = document.getElementById("panel-open");
-        open.href = "/primer?path=" + encodeURIComponent(currentPath);
-        open.textContent = "View primer";
+        open.href = currentPath ? "/primer?path=" + encodeURIComponent(currentPath) : "#";
+        open.textContent = currentPath ? "View primer" : "Primer not written yet";
+        if (!currentPath) document.getElementById("panel-path").textContent = "Planned topic";
         panel.classList.add("open");
       });
     });
