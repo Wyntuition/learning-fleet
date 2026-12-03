@@ -1,0 +1,7 @@
+id: how-models-work
+title: Understand how AI models work
+description: From neural networks and transformers to scaling, post-training, reasoning, and failure modes. The conceptual layer under the AI engineering primers.
+target_node_ids:
+  - ai-foundations.reasoning-models
+  - ai-foundations.hallucination-and-limits
+  - ai-foundations.interpretability

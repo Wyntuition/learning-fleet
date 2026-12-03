@@ -1,13 +1,33 @@
 import { describe, expect, test } from "bun:test";
-import { buildPath, loadGoals, loadNodes, repoRoot } from "./index";
+import { buildPath, loadDisciplines, loadGoals, loadNodes, repoRoot, shelves } from "./index";
 
 describe("substrate", () => {
-  test("loads seeded nodes and goals", () => {
+  test("loads seeded nodes, goals, and disciplines", () => {
     const root = repoRoot();
     const nodes = loadNodes(root);
-    const goals = loadGoals(root);
-    expect(nodes.length).toBe(12);
-    expect(goals.length).toBe(3);
+    const disciplines = loadDisciplines(root);
+    expect(nodes.filter((n) => n.discipline === "ai-engineering").length).toBe(12);
+    expect(nodes.filter((n) => n.discipline === "science").length).toBe(15);
+    expect(nodes.filter((n) => n.discipline === "ai-foundations").length).toBe(9);
+    expect(loadGoals(root).length).toBe(5);
+    const ids = new Set(disciplines.map((d) => d.id));
+    expect(nodes.every((n) => ids.has(n.discipline))).toBe(true);
+  });
+
+  test("shelves group nodes by discipline and tier", () => {
+    const root = repoRoot();
+    const grouped = shelves(loadNodes(root), loadDisciplines(root));
+    const science = grouped.find((s) => s.discipline.id === "science")!;
+    expect(science.tiers[0].label).toBe("Foundations");
+    expect(science.tiers[0].nodes.map((n) => n.id)).toContain("science.how-science-works");
+  });
+
+  test("science path starts with how science works and covers every science topic", () => {
+    const nodes = loadNodes(repoRoot());
+    const goal = loadGoals(repoRoot()).find((g) => g.id === "understand-the-world")!;
+    const ids = buildPath(nodes, goal.target_node_ids).map((n) => n.id);
+    expect(ids[0]).toBe("science.how-science-works");
+    expect(ids.length).toBe(15);
   });
 
   test("buildPath respects prerequisites", () => {

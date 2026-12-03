@@ -1,7 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
-import { GoalSchema, NodeSchema, type Goal, type Node } from "@learning-fleet/contract";
+import {
+  DisciplineSchema,
+  GoalSchema,
+  NodeSchema,
+  type Discipline,
+  type Goal,
+  type Node,
+} from "@learning-fleet/contract";
 
 export function repoRoot(from = import.meta.dir): string {
   // packages/substrate/src → repo root
@@ -24,6 +31,31 @@ export function loadGoals(root = repoRoot()): Goal[] {
     const raw = parseYaml(readFileSync(join(dir, f), "utf8"));
     return GoalSchema.parse(raw);
   });
+}
+
+export function loadDisciplines(root = repoRoot()): Discipline[] {
+  const dir = join(root, "library/substrate/disciplines");
+  const files = readdirSync(dir).filter((f) => f.endsWith(".yaml"));
+  return files.map((f) => DisciplineSchema.parse(parseYaml(readFileSync(join(dir, f), "utf8"))));
+}
+
+/** Nodes grouped by discipline, in discipline-file order, then tier. */
+export function shelves(
+  nodes: Node[],
+  disciplines: Discipline[],
+): Array<{ discipline: Discipline; tiers: Array<{ tier: 1 | 2 | 3 | 4; label: string; nodes: Node[] }> }> {
+  return disciplines
+    .map((discipline) => ({
+      discipline,
+      tiers: ([1, 2, 3, 4] as const).map((tier) => ({
+        tier,
+        label: discipline.tiers[tier],
+        nodes: nodes
+          .filter((n) => n.discipline === discipline.id && n.tier === tier)
+          .sort((a, b) => a.title.localeCompare(b.title)),
+      })),
+    }))
+    .filter((s) => s.tiers.some((t) => t.nodes.length > 0));
 }
 
 export function nodeById(nodes: Node[]): Map<string, Node> {

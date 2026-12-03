@@ -1,0 +1,13 @@
+id: ai-foundations
+title: How Models Work
+description: >-
+  The ideas underneath modern AI: how neural networks learn, how transformers
+  turn text into predictions, how training at scale and post-training shape a
+  model, and where its abilities and limits come from. Conceptual; assumes
+  high-school math and no machine-learning background.
+library_dir: library/ai-foundations
+tiers:
+  1: Learning from Data
+  2: The Transformer
+  3: Training at Scale
+  4: Capabilities and Limits

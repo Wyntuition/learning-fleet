@@ -1,0 +1,11 @@
+id: science
+title: Science
+description: >-
+  The main areas of natural science, for understanding how the world works.
+  Assumes high-school science; favors core ideas and evidence over calculation.
+library_dir: library/science
+tiers:
+  1: Foundations
+  2: The Physical World
+  3: The Living World
+  4: Earth and Cosmos

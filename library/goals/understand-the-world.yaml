@@ -1,0 +1,9 @@
+id: understand-the-world
+title: Understand the world through science
+description: All main areas of natural science, from how evidence works to cells, climate, and the cosmos. Conceptual, not computational.
+target_node_ids:
+  - science.ecology
+  - science.human-body
+  - science.brain-and-mind
+  - science.climate
+  - science.cosmology
