@@ -10,6 +10,11 @@ import {
   type TopicStatus,
 } from "@learning-fleet/contract";
 import { buildPath, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
+import { emptyTopic, localToday, scheduleFirstReview } from "./retention";
+
+export * from "./retention";
+export * from "./plan";
+export * from "./primers";
 
 export function learnerDir(learnerId: string, root = repoRoot()): string {
   return join(root, "learners", learnerId);
@@ -90,13 +95,10 @@ export function markTopic(
   if (!nodes.some((n) => n.id === nodeId)) {
     throw new Error(`Unknown node: ${nodeId}`);
   }
-  const now = new Date().toISOString().slice(0, 10);
-  const prev = state.topics[nodeId] ?? {
-    status: "unread" as const,
-    last_read: null,
-    last_practiced: null,
-  };
-  state.topics[nodeId] = {
+  const now = localToday();
+  const prev = state.topics[nodeId] ?? emptyTopic();
+  const next = {
+    ...prev,
     status,
     last_read:
       status === "read" || status === "practiced" || status === "reading"
@@ -104,6 +106,8 @@ export function markTopic(
         : prev.last_read,
     last_practiced: status === "practiced" ? now : prev.last_practiced,
   };
+  if (isComplete(status)) scheduleFirstReview(next, now);
+  state.topics[nodeId] = next;
   return state;
 }
 
