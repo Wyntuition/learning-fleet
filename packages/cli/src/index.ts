@@ -1,21 +1,54 @@
 #!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
-import { join } from "node:path";
-import type { TopicStatus } from "@learning-fleet/contract";
+import { join, resolve } from "node:path";
 import {
+  DocStatusSchema,
+  DocTypeSchema,
+  ReviewScopeSchema,
+  type TopicStatus,
+} from "@learning-fleet/contract";
+import {
+  checkLibrary,
+  collectGlossary,
+  describeSchema,
+  recordReview,
+  searchLibrary,
+  todayIso,
+  type LibraryReport,
+} from "@learning-fleet/doc-check";
+import {
+  addNote,
+  changedTopics,
+  docInfo,
+  dueTopics,
+  isComplete,
+  isOverconfident,
+  lastQuiz,
+  learnerFindings,
   loadOrCreateState,
+  localToday,
   markCurrent,
+  markSectionRead,
   markTopic,
+  mastery,
   nextNode,
   pathForGoal,
+  placementCandidates,
+  placementQuestions,
+  planSession,
+  primerInfo,
+  questionPrompt,
+  resolveNote,
   saveState,
+  selectQuestions,
   setGoal,
   topicStatus,
-  isComplete,
+  troubleQuestions,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
 import { writeMap } from "@learning-fleet/viz";
+import { interleave, questionsFor, recordSession, runSession } from "./quiz";
 
 const LEARNER = process.env.LEARNER_ID ?? "default";
 
@@ -27,9 +60,22 @@ Usage:
   bun run learn -- goal set <goal-id>
   bun run learn -- next
   bun run learn -- mark <unread|reading|read|practiced> [node-id]
+  bun run learn -- quiz [node-id] [--pretest] [--max N]
+  bun run learn -- review [--start] [--per-topic N] [--max-topics N]
+  bun run learn -- placement [--per-topic N]     test out of topics on your goal path
+  bun run learn -- session [--minutes N]         plan a session that fits your time
+  bun run learn -- read [node-id] ["<section>"] [--undo]   list or tick off sections
+  bun run learn -- notes [--all] | notes add <path> --note TEXT [--section S] [--quote Q] | notes resolve <id>
   bun run learn -- status
   bun run learn -- open [node-id]
   bun run learn -- viz
+
+Knowledge docs:
+  bun run learn -- search <words...> [--limit N]
+  bun run learn -- glossary [term] [--deep]
+  bun run learn -- schema [primer|lab|decision|design-note|index]
+  bun run learn -- check [path...] [--errors] [--strict] [--online] [--citations] [--json]
+  bun run learn -- verify <path> --scope <facts|sources|full> [--by NAME] [--notes TEXT] [--status STATUS]
 
 Library Builder (v1.1+):
   bun run learn -- author <topic> [--url <url>]...
@@ -38,6 +84,42 @@ Library Builder (v1.1+):
 Env: LEARNER_ID (default: default)
 `);
   process.exit(1);
+}
+
+function flag(args: string[], name: string): string | undefined {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+}
+
+const VALUE_FLAGS = new Set(["--limit", "--minutes", "--per-topic", "--max-topics", "--max", "--note", "--section", "--quote", "--by", "--notes", "--status", "--scope", "--url", "--stale-days"]);
+
+/** Arguments after the subcommand, minus flags and their values. */
+function positional(args: string[], from = 1): string[] {
+  const out: string[] = [];
+  for (let i = from; i < args.length; i++) {
+    if (VALUE_FLAGS.has(args[i])) i++;
+    else if (!args[i].startsWith("--")) out.push(args[i]);
+  }
+  return out;
+}
+
+function printReport(report: LibraryReport, errorsOnly: boolean) {
+  for (const file of report.files) {
+    const findings = file.findings.filter((f) => !errorsOnly || f.severity === "error");
+    if (findings.length === 0) continue;
+    const meta = [file.type, file.status, file.review?.state].filter(Boolean).join(" · ");
+    console.log(`\n${file.path}${meta ? `  (${meta})` : ""}`);
+    for (const f of findings) {
+      const loc = f.line ? `:${f.line}` : "";
+      console.log(`  ${f.severity === "error" ? "error" : "warn "}  ${f.rule.padEnd(28)} ${f.message}${loc ? `  [${loc.slice(1)}]` : ""}`);
+    }
+  }
+  const t = report.totals;
+  const clean = report.files.filter((f) => !f.findings.some((x) => x.severity === "error")).length;
+  console.log(
+    `\n${t.files} files · ${t.errors} errors · ${t.warnings} warnings · ${clean} without errors` +
+      `\nFact checks: ${t.verified} verified · ${t.overdue} overdue · ${t.unverified} never checked`,
+  );
 }
 
 function printNext() {
@@ -51,11 +133,27 @@ function printNext() {
     console.log(`Goal "${state.current_goal_id}" complete. Nice.`);
     return;
   }
+  const nodes = loadNodes();
+  const status = topicStatus(state, node.id);
   console.log(`Next: ${node.title}`);
   console.log(`  id:     ${node.id}`);
-  console.log(`  primer: ${node.primer_path}`);
+  console.log(`  primer: ${node.primer_path ?? "(planned — not written yet)"}`);
   if (node.lab_path) console.log(`  lab:    ${node.lab_path}`);
-  console.log(`  status: ${topicStatus(state, node.id)}`);
+  console.log(`  status: ${status}`);
+  const weak = node.prerequisites.filter((p) => mastery(state.topics[p]) === "gap");
+  for (const p of weak) {
+    const title = nodes.find((n) => n.id === p)?.title ?? p;
+    console.log(`  first:  prerequisite "${title}" scored low on its last self-check; review it before building on it (quiz ${p})`);
+  }
+  if (node.primer_path) {
+    const pretested = state.topics[node.id]?.checks.some((c) => c.kind === "pretest");
+    if (status === "unread" && !pretested && !questionsFor(node).fallback) {
+      console.log(`  before: bun run learn -- quiz ${node.id} --pretest   (guess first; it sharpens what you notice while reading)`);
+    }
+    console.log(`  after:  bun run learn -- quiz ${node.id}   (self-check; marks it read and schedules reviews)`);
+  }
+  const due = dueTopics(state, nodes);
+  if (due.length > 0) console.log(`\nReviews due: ${due.length}. Run: bun run learn -- review`);
 }
 
 async function main() {
@@ -94,14 +192,19 @@ async function main() {
     const status = args[1] as TopicStatus;
     const nodeId = args[2];
     let state = loadOrCreateState(LEARNER);
+    let marked: string;
     if (nodeId) {
       state = markTopic(state, nodeId, status);
       saveState(state);
-      console.log(`Marked ${nodeId} → ${status}`);
+      marked = nodeId;
     } else {
       const result = markCurrent(state, status);
       saveState(result.state);
-      console.log(`Marked ${result.node.id} → ${status}`);
+      marked = result.node.id;
+    }
+    console.log(`Marked ${marked} → ${status}`);
+    if (isComplete(status) && !lastQuiz(state.topics[marked])) {
+      console.log(`Read is not the same as understood. Self-check now: bun run learn -- quiz ${marked}\n`);
     }
     writeMap(loadOrCreateState(LEARNER));
     printNext();
@@ -117,14 +220,244 @@ async function main() {
     console.log(`Goal:    ${goal ? goal.title : "(none)"}`);
     if (!goal) return;
     const path = pathForGoal(goal, nodes);
+    const today = localToday();
     let done = 0;
+    let understood = 0;
+    const gaps: string[] = [];
+    const shaky: string[] = [];
+    const overconfident: string[] = [];
+    const unchecked: string[] = [];
     for (const n of path) {
       const st = topicStatus(state, n.id);
+      const ts = state.topics[n.id];
+      const m = mastery(ts);
       if (isComplete(st)) done++;
+      if (m === "solid" || m === "durable") understood++;
+      if (m === "gap") gaps.push(n.title);
+      if (m === "shaky") shaky.push(n.title);
+      if (m === "unchecked") unchecked.push(n.id);
+      if (isOverconfident(lastQuiz(ts))) overconfident.push(n.title);
+      const parts: string[] = [st];
+      if (m !== "unread") parts.push(m);
+      if (ts?.due) parts.push(ts.due <= today ? "review due" : `review ${ts.due}`);
+      if (!n.primer_path) parts.push("planned");
       const mark = isComplete(st) ? "x" : st === "reading" ? "~" : " ";
-      console.log(`  [${mark}] ${n.title} (${st})`);
+      console.log(`  [${mark}] ${n.title} (${parts.join(" · ")})`);
     }
-    console.log(`Progress: ${done}/${path.length}`);
+    console.log(`\nRead:       ${done}/${path.length}`);
+    console.log(`Understood: ${understood}/${path.length}  (scored ≥85% on the last self-check)`);
+    const due = dueTopics(state, nodes, today);
+    if (due.length > 0) console.log(`Due now:    ${due.map((d) => d.node.title).join(", ")}  → bun run learn -- review`);
+    if (gaps.length > 0) console.log(`Gaps:       ${gaps.join(", ")}  (below 60%: reread, then quiz)`);
+    if (shaky.length > 0) console.log(`Shaky:      ${shaky.join(", ")}`);
+    if (overconfident.length > 0) console.log(`Overconfident: ${overconfident.join(", ")}  (you felt surer than you scored)`);
+    if (unchecked.length > 0) console.log(`Never self-checked: ${unchecked.join(", ")}  → bun run learn -- quiz <id>`);
+    for (const c of changedTopics(state, path)) {
+      console.log(`Changed since learned: ${c.node.title}: ${c.sections.map((s) => `"${s.title}"`).join(", ")}  (skim these, then quiz)`);
+    }
+    const trouble = troubleQuestions(state).filter((t) => path.some((n) => n.id === t.nodeId));
+    for (const t of trouble) {
+      console.log(`Keeps tripping you: ${questionPrompt(nodes, t.nodeId, t.qid) ?? t.qid}  (missed ${t.misses}/${t.attempts})`);
+    }
+    const open = state.notes.filter((n) => !n.resolved).length;
+    if (open > 0) console.log(`Open confusion notes: ${open}  → bun run learn -- notes`);
+    return;
+  }
+
+  if (cmd === "placement") {
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const goal = loadGoals().find((g) => g.id === state.current_goal_id);
+    if (!goal) throw new Error("No goal set. Run: bun run learn -- goal set <goal-id>");
+    const perTopic = Number(flag(args, "--per-topic") ?? 2);
+    const candidates = placementCandidates(state, pathForGoal(goal, nodes)).filter((n) => !questionsFor(n).fallback);
+    if (candidates.length === 0) {
+      console.log("Nothing to place: every written topic on this path has been self-checked already.");
+      return;
+    }
+    const groups = candidates.map((node) =>
+      placementQuestions(questionsFor(node).questions, perTopic).map((question) => ({ node, question })),
+    );
+    const items = interleave(groups);
+    console.log(
+      `Placement: ${candidates.length} topic(s), ${items.length} question(s). Answer honestly; ` +
+        "topics you pass (≥85%) are marked read and scheduled for review, so you can skip them.",
+    );
+    const answers = runSession(items);
+    recordSession(state, nodes, answers, "placement", new Map(items.map((i) => [i.question.id, i.question])));
+    saveState(state);
+    writeMap(state);
+    printNext();
+    return;
+  }
+
+  if (cmd === "session") {
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const minutes = Number(flag(args, "--minutes") ?? positional(args)[0] ?? 30);
+    const plan = planSession(state, nodes, nextNode(state, nodes), minutes, docInfo);
+    if (plan.steps.length === 0) {
+      console.log(
+        state.current_goal_id
+          ? "Nothing to plan: no reviews due and the next topic's primer is not written yet."
+          : "Nothing to plan: no reviews due and no goal set. Run: bun run learn -- goal list",
+      );
+      return;
+    }
+    console.log(`Session plan for ${minutes} min (about ${plan.planned} min planned):\n`);
+    plan.steps.forEach((s, i) => {
+      const head = `${i + 1}. [${String(s.minutes).padStart(2)} min]`;
+      if (s.kind === "review") console.log(`${head} Review ${s.title}: ${s.questions} question(s)  → learn review --start`);
+      if (s.kind === "quiz") console.log(`${head} Self-check ${s.title}: ${s.questions} question(s)  → learn quiz ${s.nodeId}`);
+      if (s.kind === "read") {
+        console.log(`${head} ${s.resume ? "Resume" : "Read"} ${s.title}:`);
+        for (const sec of s.sections) console.log(`      ${sec.title} (${sec.minutes} min)`);
+        console.log(`      When done with a section: learn read ${s.nodeId} "<section title>"`);
+      }
+    });
+    return;
+  }
+
+  if (cmd === "read") {
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const id = args[1] ?? nextNode(state, nodes)?.id;
+    const node = nodes.find((n) => n.id === id);
+    const info = node && primerInfo(node);
+    if (!node || !info) throw new Error(`No written primer for ${id ?? "(next topic)"}`);
+    const done = new Set(state.topics[node.id]?.sections_read ?? []);
+    const name = positional(args, 2).join(" ").toLowerCase();
+    if (!name) {
+      for (const s of info.bodySections) console.log(`  [${done.has(s.slug) ? "x" : " "}] ${s.title} (${s.minutes} min)`);
+      return;
+    }
+    const sec = info.bodySections.find((s) => s.slug === name || s.title.toLowerCase().includes(name));
+    if (!sec) throw new Error(`No section matching "${name}" in ${node.primer_path}`);
+    markSectionRead(state, node.id, sec.slug, !args.includes("--undo"));
+    saveState(state);
+    const left = info.bodySections.filter((s) => !state.topics[node.id].sections_read.includes(s.slug));
+    console.log(`${args.includes("--undo") ? "Unmarked" : "Read"}: ${sec.title}. ${left.length} section(s) left.`);
+    if (left.length === 0) console.log(`All sections read. Self-check: bun run learn -- quiz ${node.id}`);
+    return;
+  }
+
+  if (cmd === "notes") {
+    const state = loadOrCreateState(LEARNER);
+    if (args[1] === "add") {
+      const path = args[2];
+      const note = flag(args, "--note");
+      if (!path || !note) usage();
+      const n = addNote(state, { path, note, section: flag(args, "--section"), quote: flag(args, "--quote") });
+      saveState(state);
+      console.log(`Noted ${n.id}.`);
+      return;
+    }
+    if (args[1] === "resolve") {
+      const n = resolveNote(state, args[2] ?? "");
+      saveState(state);
+      console.log(`Resolved ${n.id}.`);
+      return;
+    }
+    const list = state.notes.filter((n) => args.includes("--all") || !n.resolved);
+    if (list.length === 0) console.log("No open confusion notes.");
+    for (const n of list) {
+      const where = [n.path, n.section].filter(Boolean).join(" § ");
+      console.log(`${n.id}  ${n.date}${n.resolved ? ` (resolved ${n.resolved})` : ""}  ${where}`);
+      if (n.quote) console.log(`    "${n.quote}"`);
+      console.log(`    ${n.note}`);
+    }
+    return;
+  }
+
+  if (cmd === "search") {
+    const q = positional(args).join(" ");
+    if (!q) usage();
+    const hits = searchLibrary(repoRoot(), q, Number(flag(args, "--limit") ?? 20));
+    if (hits.length === 0) console.log(`No matches for "${q}".`);
+    for (const h of hits) {
+      console.log(`${h.path}:${h.line}  ${h.title}${h.section ? ` § ${h.section}` : ""}`);
+      console.log(`    ${h.snippet}`);
+    }
+    return;
+  }
+
+  if (cmd === "glossary") {
+    const q = positional(args).join(" ").toLowerCase();
+    const entries = collectGlossary(repoRoot()).filter(
+      (e) => !q || e.term.toLowerCase().includes(q) || (args.includes("--deep") && e.definition.toLowerCase().includes(q)),
+    );
+    if (entries.length === 0) console.log(`No glossary terms matching "${q}".`);
+    for (const e of entries) console.log(`${e.term}  (${e.docTitle})\n    ${e.definition}`);
+    return;
+  }
+
+  if (cmd === "quiz") {
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const id = args[1] && !args[1].startsWith("--") ? args[1] : nextNode(state, nodes)?.id;
+    if (!id) {
+      console.log("No topic given and no next topic. Usage: bun run learn -- quiz <node-id>");
+      return;
+    }
+    const node = nodes.find((n) => n.id === id);
+    if (!node) throw new Error(`Unknown node ${id}`);
+    if (!node.primer_path) throw new Error(`${id} is planned; its primer is not written yet.`);
+    const pretest = args.includes("--pretest");
+    const { questions, fallback } = questionsFor(node);
+    if (pretest && fallback) throw new Error(`${node.title} has no self-check questions to pretest with.`);
+    const max = Number(flag(args, "--max") ?? questions.length);
+    const picked = pretest ? questions : selectQuestions(questions, state.topics[id], max);
+    if (fallback) console.log("This primer has no self-check questions yet, so this is a free-recall check.");
+    console.log(`${pretest ? "Pretest" : "Self-check"}: ${node.title}, ${picked.length} question(s). Answer before you look.`);
+    const answers = runSession(picked.map((question) => ({ node, question })), { pretest });
+    recordSession(state, nodes, answers, pretest ? "pretest" : "quiz", new Map(picked.map((q) => [q.id, q])));
+    saveState(state);
+    writeMap(state);
+    return;
+  }
+
+  if (cmd === "review") {
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const today = localToday();
+    const due = dueTopics(state, nodes, today);
+    if (due.length === 0) {
+      const upcoming = nodes
+        .flatMap((n) => (state.topics[n.id]?.due ? [{ n, due: state.topics[n.id].due! }] : []))
+        .sort((a, b) => a.due.localeCompare(b.due))[0];
+      console.log(
+        upcoming
+          ? `Nothing due. Next review: ${upcoming.n.title} on ${upcoming.due}.`
+          : "No reviews scheduled yet. Finish a topic with: bun run learn -- quiz <node-id>",
+      );
+      return;
+    }
+    if (!args.includes("--start")) {
+      console.log(`${due.length} topic(s) due for review:`);
+      for (const d of due) {
+        const late = d.overdueDays > 0 ? `, ${d.overdueDays}d overdue` : "";
+        const free = questionsFor(d.node).fallback ? " · free recall" : "";
+        console.log(`  ${d.node.title.padEnd(40)} ${mastery(d.topic)} · due ${d.topic.due}${late}${free}`);
+      }
+      for (const c of changedTopics(state, due.map((d) => d.node))) {
+        console.log(`  note: ${c.node.title} was edited since you learned it: ${c.sections.map((s) => `"${s.title}"`).join(", ")}`);
+      }
+      console.log("\nStart: bun run learn -- review --start [--per-topic 4] [--max-topics 5]");
+      return;
+    }
+    const perTopic = Number(flag(args, "--per-topic") ?? 4);
+    const chosen = due.slice(0, Number(flag(args, "--max-topics") ?? 5));
+    const groups = chosen.map((d) =>
+      selectQuestions(questionsFor(d.node).questions, d.topic, perTopic).map((question) => ({ node: d.node, question })),
+    );
+    const items = interleave(groups);
+    console.log(`Review: ${chosen.length} topic(s), ${items.length} question(s), mixed together.`);
+    const answers = runSession(items);
+    recordSession(state, nodes, answers, "quiz", new Map(items.map((i) => [i.question.id, i.question])));
+    saveState(state);
+    writeMap(state);
+    const left = due.length - chosen.length;
+    console.log(left > 0 ? `\n${left} more topic(s) due. Run review --start again when ready.` : "\nAll caught up for today.");
     return;
   }
 
@@ -138,6 +471,7 @@ async function main() {
     }
     const node = nodes.find((n) => n.id === id);
     if (!node) throw new Error(`Unknown node ${id}`);
+    if (!node.primer_path) throw new Error(`${id} is planned; its primer is not written yet.`);
     const abs = join(repoRoot(), node.primer_path);
     console.log(abs);
     if (process.env.EDITOR) {
@@ -175,14 +509,69 @@ async function main() {
     return;
   }
 
+  if (cmd === "schema") {
+    const type = args[1] ? DocTypeSchema.parse(args[1]) : undefined;
+    console.log(describeSchema(type));
+    return;
+  }
+
+  if (cmd === "check") {
+    const paths = args.slice(1).filter((a) => !a.startsWith("--"));
+    const report = await checkLibrary(repoRoot(), {
+      only: paths.length > 0 ? paths.map((p) => resolve(p)) : undefined,
+      online: args.includes("--online"),
+      citations: args.includes("--citations"),
+    });
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const feedback = learnerFindings(state, nodes, (id, qid) => questionPrompt(nodes, id, qid)).filter(
+      (f) => paths.length === 0 || paths.some((p) => resolve(p) === resolve(repoRoot(), f.path)),
+    );
+    if (args.includes("--json")) console.log(JSON.stringify({ ...report, learner: feedback }, null, 2));
+    else {
+      printReport(report, args.includes("--errors"));
+      if (feedback.length > 0 && !args.includes("--errors")) {
+        console.log(`\nLearner feedback (${LEARNER}): signs a doc may be unclear`);
+        for (const f of feedback) console.log(`  warn   ${f.rule.padEnd(28)} ${f.path}\n         ${f.message}`);
+      }
+    }
+    const failed = report.totals.errors > 0 || (args.includes("--strict") && report.totals.warnings > 0);
+    process.exit(failed ? 1 : 0);
+  }
+
+  if (cmd === "verify") {
+    const path = args[1];
+    const scope = flag(args, "--scope");
+    if (!path || !scope) usage();
+    const status = flag(args, "--status");
+    const result = recordReview(
+      resolve(path),
+      {
+        date: todayIso(),
+        by: flag(args, "--by") ?? process.env.USER ?? "unknown",
+        scope: ReviewScopeSchema.parse(scope),
+        notes: flag(args, "--notes"),
+      },
+      { status: status ? DocStatusSchema.parse(status) : undefined },
+    );
+    console.log(`Recorded ${scope} review on ${path} (status: ${result.frontMatter?.status}).`);
+    const left = result.findings.filter((f) => !f.rule.startsWith("review."));
+    if (left.length > 0) console.log(`${left.length} open finding(s); run: bun run learn -- check ${path}`);
+    return;
+  }
+
   if (cmd === "maintain") {
-    let staleDays = 90;
+    let staleDays: number | undefined;
     for (let i = 1; i < args.length; i++) {
       if (args[i] === "--stale-days" && args[i + 1]) {
         staleDays = Number(args[++i]);
       }
     }
-    console.log(`Maintain scan (staleDays=${staleDays})…`);
+    console.log(
+      staleDays === undefined
+        ? "Maintain scan (fact-check windows from doc schema)…"
+        : `Maintain scan (staleDays=${staleDays})…`,
+    );
     const { proposals } = await runMaintainScan({ staleDays });
     console.log(`Wrote ${proposals.length} proposal(s):`);
     for (const p of proposals) console.log(`  ${p}`);
