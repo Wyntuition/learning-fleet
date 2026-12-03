@@ -1,0 +1,11 @@
+id: science.thermodynamics-and-entropy
+title: Thermodynamics and Entropy
+one_liner: Heat, temperature, and the second law — why engines have limits, time has a direction, and life needs a flow of energy.
+tier: 2
+prerequisites:
+  - science.motion-forces-and-energy
+related:
+  - science.chemistry
+  - science.ecology
+primer_path: library/science/thermodynamics-and-entropy.md
+discipline: science

@@ -1,0 +1,11 @@
+id: science.relativity
+title: "Relativity: Space, Time, and Gravity"
+one_liner: Special and general relativity — why the speed of light is fixed, clocks disagree, and gravity is curved spacetime.
+tier: 2
+prerequisites:
+  - science.motion-forces-and-energy
+  - science.electromagnetism-and-light
+related:
+  - science.cosmology
+primer_path: library/science/relativity.md
+discipline: science

@@ -1,0 +1,11 @@
+id: science.motion-forces-and-energy
+title: Motion, Forces, and Energy
+one_liner: Newton's laws, gravity, and the conservation laws that every other branch of physics builds on.
+tier: 1
+prerequisites:
+  - science.how-science-works
+related:
+  - science.thermodynamics-and-entropy
+  - science.relativity
+primer_path: library/science/motion-forces-and-energy.md
+discipline: science

@@ -1,0 +1,10 @@
+id: science.climate
+title: Climate Science
+one_liner: The greenhouse effect, the carbon cycle, feedbacks, and how we know the climate is changing and why.
+tier: 4
+prerequisites:
+  - science.earth-systems
+  - science.electromagnetism-and-light
+related:
+  - science.ecology
+discipline: science

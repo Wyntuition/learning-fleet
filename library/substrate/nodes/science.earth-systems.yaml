@@ -1,0 +1,11 @@
+id: science.earth-systems
+title: "Earth Systems: Rock, Water, and Air"
+one_liner: Plate tectonics, the rock and water cycles, oceans, and atmosphere — the planet as one connected machine.
+tier: 4
+prerequisites:
+  - science.chemistry
+  - science.thermodynamics-and-entropy
+related:
+  - science.climate
+  - science.ecology
+discipline: science

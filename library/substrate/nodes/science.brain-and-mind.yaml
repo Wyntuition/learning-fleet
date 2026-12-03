@@ -1,0 +1,9 @@
+id: science.brain-and-mind
+title: The Brain and Mind
+one_liner: Neurons, brain systems, perception, memory, and what neuroscience can and cannot yet say about the mind.
+tier: 3
+prerequisites:
+  - science.human-body
+related:
+  - science.genetics-and-evolution
+discipline: science

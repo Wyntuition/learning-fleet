@@ -1,0 +1,12 @@
+id: ai-foundations.hallucination-and-limits
+title: "Why Models Hallucinate and Fail"
+one_liner: Fluent falsehoods, calibration, brittle reasoning, and sycophancy — where errors come from and what actually reduces them.
+tier: 4
+prerequisites:
+  - ai-foundations.post-training-and-alignment
+  - ai-foundations.inference-and-sampling
+related:
+  - ai-engineering.evaluation-and-testing
+  - ai-engineering.rag-and-retrieval
+primer_path: library/ai-foundations/hallucination-and-limits.md
+discipline: ai-foundations

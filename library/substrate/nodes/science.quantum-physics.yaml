@@ -1,0 +1,11 @@
+id: science.quantum-physics
+title: The Quantum World
+one_liner: Quanta, wave-particle behavior, uncertainty, and atomic structure — the rules that make matter stable and chemistry possible.
+tier: 2
+prerequisites:
+  - science.electromagnetism-and-light
+related:
+  - science.chemistry
+  - science.cosmology
+primer_path: library/science/quantum-physics.md
+discipline: science

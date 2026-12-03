@@ -1,0 +1,9 @@
+id: science.how-science-works
+title: How Science Works
+one_liner: Evidence, models, uncertainty, and why science corrects itself — the toolkit for judging every other claim.
+tier: 1
+prerequisites: []
+related:
+  - science.motion-forces-and-energy
+primer_path: library/science/how-science-works.md
+discipline: science

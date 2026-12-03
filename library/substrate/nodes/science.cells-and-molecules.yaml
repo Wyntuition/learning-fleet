@@ -1,0 +1,10 @@
+id: science.cells-and-molecules
+title: Cells and the Molecules of Life
+one_liner: Cells, DNA, proteins, and metabolism — how chemistry becomes self-copying, self-maintaining life.
+tier: 3
+prerequisites:
+  - science.chemistry
+related:
+  - science.genetics-and-evolution
+  - science.human-body
+discipline: science

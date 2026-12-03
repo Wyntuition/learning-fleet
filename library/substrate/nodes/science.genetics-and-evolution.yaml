@@ -1,0 +1,10 @@
+id: science.genetics-and-evolution
+title: Genetics and Evolution
+one_liner: Inheritance, mutation, and natural selection — the single theory that explains the diversity and design of living things.
+tier: 3
+prerequisites:
+  - science.cells-and-molecules
+related:
+  - science.ecology
+  - science.brain-and-mind
+discipline: science

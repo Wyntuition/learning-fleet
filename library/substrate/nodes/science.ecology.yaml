@@ -1,0 +1,11 @@
+id: science.ecology
+title: Ecology and Ecosystems
+one_liner: Energy flow, nutrient cycles, populations, and biodiversity — how living things shape each other and the planet.
+tier: 3
+prerequisites:
+  - science.genetics-and-evolution
+  - science.thermodynamics-and-entropy
+related:
+  - science.climate
+  - science.earth-systems
+discipline: science

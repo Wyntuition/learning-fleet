@@ -1,0 +1,12 @@
+id: science.chemistry
+title: Atoms, Bonds, and Reactions
+one_liner: The periodic table, chemical bonding, and what drives reactions — how a hundred-odd elements build everything.
+tier: 2
+prerequisites:
+  - science.quantum-physics
+  - science.thermodynamics-and-entropy
+related:
+  - science.cells-and-molecules
+  - science.earth-systems
+primer_path: library/science/chemistry.md
+discipline: science

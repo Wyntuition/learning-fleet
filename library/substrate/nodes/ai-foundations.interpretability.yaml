@@ -1,0 +1,11 @@
+id: ai-foundations.interpretability
+title: "Inside the Model: Interpretability"
+one_liner: What researchers can see inside a network — features, superposition, circuits — and what that does and doesn't tell us.
+tier: 4
+prerequisites:
+  - ai-foundations.transformers-and-attention
+  - ai-foundations.pretraining-and-scaling
+related:
+  - ai-foundations.hallucination-and-limits
+primer_path: library/ai-foundations/interpretability.md
+discipline: ai-foundations

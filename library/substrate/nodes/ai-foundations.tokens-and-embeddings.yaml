@@ -1,0 +1,10 @@
+id: ai-foundations.tokens-and-embeddings
+title: "Tokens and Embeddings: Text as Numbers"
+one_liner: How text is split into tokens and mapped to vectors whose geometry captures meaning — and the quirks that follow from it.
+tier: 1
+prerequisites:
+  - ai-foundations.neural-networks-and-learning
+related:
+  - ai-engineering.embeddings-engineering
+primer_path: library/ai-foundations/tokens-and-embeddings.md
+discipline: ai-foundations

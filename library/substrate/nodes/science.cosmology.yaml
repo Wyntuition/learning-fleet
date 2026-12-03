@@ -1,0 +1,10 @@
+id: science.cosmology
+title: Stars, Galaxies, and the Universe
+one_liner: How stars shine and make the elements, what galaxies are, and the evidence for the Big Bang, dark matter, and dark energy.
+tier: 4
+prerequisites:
+  - science.relativity
+  - science.quantum-physics
+related:
+  - science.chemistry
+discipline: science

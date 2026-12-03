@@ -1,0 +1,12 @@
+id: science.electromagnetism-and-light
+title: Electromagnetism and Light
+one_liner: Charge, fields, and the discovery that light is an electromagnetic wave — the physics behind chemistry, electronics, and vision.
+tier: 2
+prerequisites:
+  - science.motion-forces-and-energy
+related:
+  - science.quantum-physics
+  - science.relativity
+  - science.climate
+primer_path: library/science/electromagnetism-and-light.md
+discipline: science
