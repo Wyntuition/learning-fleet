@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Embeddings Engineering"
+status: review
+node: ai-engineering.embeddings-engineering
+written: 2026-04-06
+reviews: []
+---
 # Lab: Embeddings Engineering
 
 Hands-on supplement to [Embeddings Engineering](../embeddings-engineering.md)

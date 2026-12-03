@@ -1,3 +1,11 @@
+---
+type: primer
+title: Context Engineering and Prompt Engineering
+status: review
+node: ai-engineering.context-and-prompt-engineering
+written: 2026-04-06
+reviews: []
+---
 # Context Engineering and Prompt Engineering
 
 What the model sees determines what it does. In 2026, the discipline formerly known as "prompt engineering" has been reframed as **context engineering** — the art and science of filling the context window with exactly the right information for the next step. This isn't about crafting clever sentences. It's about building systems that assemble, version, order, and manage everything the model reads before it writes a single token.
@@ -5,6 +13,8 @@ What the model sees determines what it does. In 2026, the discipline formerly kn
 Hands-on lab: [Context and Prompt Lab](labs/context-and-prompt-lab.md)
 
 Sister primers: [Agentic Harness Engineering](agentic-harness-engineering.md) · [Agentic Memory Systems](agentic-memory-systems.md) · [Agent Swarms and Fleets](agent-swarms-and-fleets.md)
+
+Background — how the models underneath work: [Inference: From Probabilities to Text](../ai-foundations/inference-and-sampling.md), [Reasoning Models and Test-Time Compute](../ai-foundations/reasoning-models.md).
 
 ---
 
@@ -90,9 +100,9 @@ Order matters. Place stable, high-priority content first (maximizes cache hits) 
 
 **Temporal grounding at the head.** Hardcode current date, deployment environment, and user identity at the prompt opening. These facts are stable across turns and should never be invalidated by changes below them.
 
-**Skills registry over inlined instructions.** Define skills declaratively with name, description, and filesystem path — not by inlining full instructions. This progressive disclosure pattern reduced context from ~77K to ~8.7K tokens in production systems (AgentPatterns.ai, 2026).
+**Skills registry over inlined instructions.** Define skills declaratively with name, description, and filesystem path — not by inlining full instructions. The agent loads a skill's full text only when it is relevant (progressive disclosure).
 
-**Deferred tool loading.** Use runtime masking to keep tool definitions unavailable until explicitly needed. Don't pay the token cost for 40 tool schemas when the agent only needs 3 for the current step.
+**Deferred tool loading.** Keep tool definitions out of context until a step needs them, for example by discovering them through a tool-search step. Don't pay the token cost for 40 tool schemas when the agent only needs 3 for the current step. Anthropic's Tool Search Tool cut a 50+ tool MCP setup from ~77K to ~8.7K tokens of context before any work (November 2025).
 
 **Modular composition.** Decompose system prompts into discrete, reusable components rather than monolithic instruction blocks. Production teams report up to 60% reduction in AI errors and 60–75% reduction in manual prompt maintenance time (AgentWiki, 2026).
 
@@ -171,7 +181,7 @@ Few-shot examples remain one of the most reliable techniques for steering model 
 | 0 (zero-shot) | Baseline. Works for simple, well-understood tasks. |
 | 1–2 | Strong accuracy gains. Best bang-per-token. |
 | 3–5 | Diminishing returns begin. Sweet spot for most tasks. |
-| 5+ | Token cost increases linearly while accuracy plateaus. Rarely justified. |
+| 5+ | Token cost increases linearly while gains usually flatten. Justify with evals; complex tasks can still improve. |
 
 ### Quality Over Quantity
 
@@ -197,7 +207,7 @@ Static examples are a blunt instrument. Dynamic few-shot selection retrieves the
 
 ### Standard Chain-of-Thought
 
-Prompting with "think step by step" or "explain your reasoning" forces the model to generate intermediate reasoning tokens before producing a final answer. This remains effective for multi-step problems — but with a critical caveat: on 2026 frontier models, forced CoT on simple tasks adds latency and cost with zero accuracy gain.
+Prompting with "think step by step" or "explain your reasoning" forces the model to generate intermediate reasoning tokens before producing a final answer. This remains effective for multi-step problems — but with a critical caveat: on 2026 frontier models, forced CoT on simple tasks adds latency and cost with little or no accuracy gain, and it can make answers more variable.
 
 **Rule of thumb:** Reserve explicit CoT for tasks with 3+ logical steps. Simple classification, extraction, and formatting tasks don't benefit.
 
@@ -228,16 +238,18 @@ Extended thinking (Claude) and reasoning tokens (o3, o4-mini) are fundamentally 
 - Straightforward Q&A
 - Tasks where latency matters more than accuracy
 
-### Budget Tokens (Claude)
+### Thinking Controls
 
-Claude's extended thinking accepts a `budget_tokens` parameter. Recommended ranges:
+As of November 2026, the major providers have moved from fixed thinking-token budgets to coarse effort levels, with the model deciding how much to think within them. Anthropic's current models use adaptive thinking steered by an effort setting (`low`, `medium`, `high`, and on some models `xhigh` and `max`). The older fixed `budget_tokens` mode is deprecated and rejected by Claude 4.7 and later. OpenAI exposes `reasoning.effort`. Effort is a behavioral signal, not a strict cap, so measure actual token use per task class.
 
-| Task complexity | Budget tokens |
-|-----------------|---------------|
-| Simple classification | 1,024–2,048 |
-| Moderate analysis | 4,096–8,192 |
-| Complex reasoning | 16,384–32,768 |
-| Research-grade work | 65,536+ |
+| Task complexity | Starting effort |
+|-----------------|-----------------|
+| Simple classification, extraction, routine Q&A | `low` (or a non-reasoning model) |
+| Moderate analysis | `medium` |
+| Complex multi-step reasoning, debugging, security analysis | `high` |
+| Hardest research-grade problems, latency no concern | `xhigh`/`max` where offered |
+
+See [Reasoning Models and Test-Time Compute](../ai-foundations/reasoning-models.md) for why these models think, and why more thinking can be waste on easy tasks.
 
 ### Chain of Draft
 
@@ -299,7 +311,7 @@ Context windows are expensive real estate. Every token you include displaces a t
 
 Models exhibit a U-shaped attention pattern (Liu et al., 2023; confirmed through 2026): they attend strongly to the beginning and end of context while underweighting content in the middle. At positions 40–60% through the context, relevant information is significantly more likely to be missed.
 
-**Root causes:**
+**Proposed causes** (the mechanism is still debated):
 1. **Causal attention masking** — early tokens accumulate attention from every subsequent token
 2. **Positional encoding bias** — beginning and end tokens have stronger signals from initial position embeddings and recency effects
 
@@ -498,7 +510,7 @@ Editing prompts without versioning, evaluation, or rollback capability. Someone 
 
 ### 7. Forced CoT on Simple Tasks
 
-Prepending "think step by step" to every prompt, regardless of task complexity. On 2026 frontier models, this adds latency on simple tasks with zero accuracy benefit.
+Prepending "think step by step" to every prompt, regardless of task complexity. On 2026 frontier models, this adds latency on simple tasks with little or no accuracy benefit.
 
 **Fix:** Reserve CoT for tasks with 3+ logical steps.
 
@@ -544,6 +556,60 @@ Prompt optimization is converging with fine-tuning. DSPy's **BetterTogether** st
 
 ---
 
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.context-and-prompt-engineering` to record how you did and schedule reviews.
+
+1. [explain] Why should a system prompt put stable, high-priority content (date, environment, role, constraints) first and per-turn dynamic context last?
+   <details><summary>Answer</summary>
+
+   Stable content at the head keeps the prompt prefix identical across turns, which maximizes KV-cache hits. Sections below can then change without invalidating the cached prefix above them. Dynamic content such as retrieved memories changes every turn, so it belongs at the end where its churn costs the least.
+   </details>
+
+2. [apply] Your agent's system prompt inlines full instructions for 30 skills and schemas for 40 tools, but any given step uses about 3 tools. What would you change?
+   <details><summary>Answer</summary>
+
+   Replace inlined skill instructions with a skills registry that lists each skill's name, description, and path, and load detail only when needed (progressive disclosure). Use deferred tool loading so tool schemas stay out of context until a step needs them, for example by discovering them through a tool-search step. The primer cites Anthropic's Tool Search Tool cutting a large MCP tool setup from about 77K to about 8.7K tokens of upfront context.
+   </details>
+
+3. [misconception] "Our model has a 200K-token window, so we should fill it with every document that might be relevant. More information is always better." What is wrong with this?
+   <details><summary>Answer</summary>
+
+   Quality degrades well before the window is full: Chroma found all 18 frontier models tested got worse as context grew, even below the advertised maximum, because irrelevant tokens dilute the signal. Content in the middle of long contexts is also more likely to be missed. The primer recommends triggering compaction at 70-80% usage and keeping a 20K+ token reserve for the model's working space.
+   </details>
+
+4. [explain] Why does the primer advise placing the most important information in the first and last 15% of the context?
+   <details><summary>Answer</summary>
+
+   Models show a U-shaped attention pattern ("lost in the middle"): they attend strongly to the beginning and end of context and underweight the middle, where relevant information at 40-60% depth is more likely to be missed. Proposed causes include causal attention masking, which lets early tokens accumulate attention, and positional encoding bias favoring the start and recent tokens; the mechanism is still debated. Placing critical content at the extremes costs nothing.
+   </details>
+
+5. [apply] A long debugging session has accumulated dozens of large file reads, and context usage just passed 75%. Which technique should you reach for first, and why?
+   <details><summary>Answer</summary>
+
+   Clear old tool results: remove the file contents but keep the record that each read happened. Tool results are re-fetchable, while conversation messages are not, so this frees the most space with the least loss. You are already in the 70-80% range where compaction should trigger, and you should track what was dropped so it can be re-retrieved if needed.
+   </details>
+
+6. [misconception] "Adding 'think step by step' to every prompt is a free accuracy boost." What is wrong with this claim?
+   <details><summary>Answer</summary>
+
+   It is not free: chain-of-thought spends extra tokens and latency on every call. On 2026 frontier models, forcing it on simple tasks buys little or no accuracy, and it can make answers more variable. The primer's rule of thumb is to reserve explicit CoT for tasks with 3+ logical steps. Simple classification, extraction, formatting, and summarization tasks do not benefit.
+   </details>
+
+7. [apply] A self-hosted model must emit JSON that always validates against a schema, because a downstream parser crashes on invalid input. Which approach fits, and why not just ask for JSON in the prompt?
+   <details><summary>Answer</summary>
+
+   Use constrained decoding with a library like Outlines or Guidance, which builds a finite state machine from the schema and masks logits for invalid tokens at each step. That gives 100% schema compliance with zero retries. Prompt-based "respond in JSON" achieves only about 90% compliance and needs retries, which is not acceptable when invalid output crashes the parser.
+   </details>
+
+8. [recall] How many few-shot examples does the primer recommend for most tasks?
+   <details><summary>Answer</summary>
+
+   Three to five examples is the sweet spot for most tasks, where diminishing returns begin. One or two examples give the best gain per token. Beyond five, token cost rises linearly while gains usually flatten (complex tasks can still improve, so justify more with evals), and quality matters more than count because poor examples can drop performance below zero-shot.
+   </details>
+
+---
+
 ## Key References
 
 ### Context Engineering (The Shift)
@@ -553,12 +619,13 @@ Prompt optimization is converging with fine-tuning. DSPy's **BetterTogether** st
 
 ### System Prompt Architecture
 - **AgentPatterns.ai.** "Production System Prompt Architecture and Techniques." 2026. XML-sectioned concern isolation, deferred tool loading, skills registry pattern.
+- **Anthropic.** "Introducing advanced tool use on the Claude Developer Platform." November 24, 2025. [anthropic.com/research/advanced-tool-use](https://www.anthropic.com/research/advanced-tool-use). Tool Search Tool with `defer_loading`: ~77K to ~8.7K tokens of upfront context.
 - **AgentWiki.** "System Prompt Composition: Building Effective System Prompts from Identity and Skills." 2026. Modular composition reducing errors by 60%.
 - **Anthropic.** Claude system prompt best practices. 2026. [docs.anthropic.com/claude/docs/use-xml-tags](https://docs.anthropic.com/claude/docs/use-xml-tags).
 
 ### Reasoning and Chain-of-Thought
 - **Xu et al.** "Chain of Draft: Efficient LLM Reasoning." February 2025. 80–92% token reduction vs. standard CoT.
-- **Anthropic.** Claude Opus 4.6 Extended Thinking production patterns. 2026. Budget token recommendations by task complexity.
+- **Anthropic.** "Extended thinking" and "Effort" documentation. Accessed November 2026. Adaptive thinking, effort levels, and the deprecation of `budget_tokens`. https://platform.claude.com/docs/en/build-with-claude/extended-thinking
 
 ### Structured Generation
 - **Outlines (dottxt-ai).** Token-level constrained generation via FSMs. JSON schema, regex, and grammar support. [github.com/dottxt-ai/outlines](https://github.com/dottxt-ai/outlines).
@@ -570,7 +637,7 @@ Prompt optimization is converging with fine-tuning. DSPy's **BetterTogether** st
 
 ### Context Window Research
 - **Liu et al.** "Lost in the Middle: How Language Models Use Long Contexts." 2023. The original U-shaped attention finding, confirmed through 2026.
-- **Google Research.** "Found in the Middle: Calibrating Positional Attention Bias." 2025. Up to 15pp improvement on RAG tasks.
+- **Google Research.** "Found in the Middle: Calibrating Positional Attention Bias." 2024. Up to 15pp improvement on RAG tasks.
 - **Chroma.** Context rot research. 2025. All 18 frontier models degrade as context increases.
 
 ### Prompt Optimization

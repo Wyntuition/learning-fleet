@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Agentic Memory Systems"
+status: review
+node: ai-engineering.agentic-memory-systems
+written: 2026-04-06
+reviews: []
+---
 # Lab: Agentic Memory Systems
 
 Hands-on supplement to [Agentic Memory Systems](../agentic-memory-systems.md)

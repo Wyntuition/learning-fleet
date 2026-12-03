@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Agent Swarms and Fleets"
+status: review
+node: ai-engineering.agent-swarms-and-fleets
+written: 2026-04-06
+reviews: []
+---
 # Lab: Agent Swarms and Fleets
 
 Hands-on supplement to [Agent Swarms and Fleets](../agent-swarms-and-fleets.md)

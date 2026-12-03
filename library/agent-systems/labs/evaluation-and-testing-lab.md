@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Evaluation and Testing"
+status: review
+node: ai-engineering.evaluation-and-testing
+written: 2026-04-06
+reviews: []
+---
 # Lab: Evaluation and Testing
 
 Hands-on supplement to [Evaluation and Testing](../evaluation-and-testing.md)

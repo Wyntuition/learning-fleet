@@ -1,3 +1,12 @@
+---
+type: design-note
+title: Customization for Domains
+status: review
+written: 2026-05-06
+reviews: []
+---
+# Customization for Domains
+
 You probably do **not** want a completely separate harness for every domain.
 
 What you want is:

@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Context and Prompt Engineering"
+status: review
+node: ai-engineering.context-and-prompt-engineering
+written: 2026-04-06
+reviews: []
+---
 # Lab: Context and Prompt Engineering
 
 Hands-on supplement to [Context Engineering and Prompt Engineering](../context-and-prompt-engineering.md)

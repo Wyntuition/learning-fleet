@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Agentic Harness Engineering"
+status: review
+node: ai-engineering.agentic-harness-engineering
+written: 2026-04-06
+reviews: []
+---
 # Lab: Agentic Harness Engineering
 
 Hands-on supplement to [Agentic Harness Engineering](../agentic-harness-engineering.md)

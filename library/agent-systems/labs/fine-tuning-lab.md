@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Fine-Tuning and Training"
+status: review
+node: ai-engineering.fine-tuning-and-training
+written: 2026-04-06
+reviews: []
+---
 # Lab: Fine-Tuning and Training
 
 Hands-on supplement to [Fine-Tuning and Training for Production AI Systems](../fine-tuning-and-training.md)

@@ -1,3 +1,10 @@
+---
+type: design-note
+title: Portfolio Analysis Runtime Architecture
+status: review
+written: 2026-05-06
+reviews: []
+---
 # Portfolio Analysis Runtime Architecture
 
 This document captures a practical runtime architecture for a domain-expert stock and portfolio analysis fleet. The central principle is the same as in Cloud Ops: do not bury policy, memory policy, recommendation scope, or verification semantics inside prompts alone or tie them too tightly to one vendor SDK. Put those concerns in your own runtime layer, and use an agent framework underneath it.

@@ -1,3 +1,10 @@
+---
+type: design-note
+title: Cloud Ops Runtime Architecture
+status: review
+written: 2026-05-06
+reviews: []
+---
 # Cloud Ops Runtime Architecture
 
 This document captures a practical runtime architecture for a domain-expert Cloud Ops agent system. The core idea is simple: do not bury policy, memory policy, approval logic, or verification semantics inside agent prompts or tie them too deeply to one vendor SDK. Put those concerns in your own runtime layer, and use an agent framework underneath it.

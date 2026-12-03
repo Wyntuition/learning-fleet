@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Model Selection and Routing"
+status: review
+node: ai-engineering.model-selection-and-routing
+written: 2026-04-06
+reviews: []
+---
 # Lab: Model Selection and Routing
 
 Hands-on supplement to [Model Selection and Routing](../model-selection-and-routing.md)
@@ -158,7 +166,7 @@ for (let i = 1; i <= 3; i++) {
 
 Run: `bun run caching.ts`
 
-**Look for:** Call 1 shows `cache_create` (full price). Calls 2–3 show `cache_read` at 90% discount. The system prompt is stored server-side for ~5 min. For agents with big system prompts, this cuts input costs dramatically.
+**Look for:** Call 1 shows `cache_create` (full price). Calls 2–3 show `cache_read` billed at a small fraction of the input price (5–10% on current flagship models as of November 2026). The system prompt is stored server-side for ~5 min. For agents with big system prompts, this cuts input costs dramatically.
 
 ---
 

@@ -1,3 +1,11 @@
+---
+type: primer
+title: Agentic Harness Engineering
+status: review
+node: ai-engineering.agentic-harness-engineering
+written: 2026-04-06
+reviews: []
+---
 # Agentic Harness Engineering
 
 An agent harness is the infrastructure layer that wraps an AI model and manages its lifecycle, context, tool access, verification, and safety in production. As of 2026, harness engineering has eclipsed model selection as the primary differentiator for agentic products. The model is commodity. The harness is moat.
@@ -92,7 +100,7 @@ Validates that the agent's outputs are correct before they reach the user or aff
 
 **Self-correction pitfalls (2026 finding):**
 Agents frequently misinterpret tool errors as reasoning errors. A timeout or rate limit gets treated as a formatting mistake, triggering cascading retries and plan rewrites that make things worse. Guard against this by classifying errors before triggering correction loops:
-- **Transient** (timeout, rate limit) → retry the same action
+- **Transient** (timeout, rate limit) → retry the same action with backoff (honor `Retry-After`) and a retry cap; if it keeps failing, treat it as persistent
 - **Persistent** (wrong credentials, missing resource) → surface to user
 - **Fundamental** (goal is impossible) → abort with explanation
 
@@ -190,7 +198,7 @@ Three patterns for delegating to subagents:
 
 ### Long-Running / Infinite Agents (HarnessOS pattern)
 For agents that operate indefinitely (monitoring, continuous improvement):
-- **Context rotation** — periodically summarize and reset context to prevent cliff-edge degradation at ~70% capacity
+- **Context rotation** — periodically summarize and reset context before quality degrades as the window fills (compact by ~70-80%)
 - **Goal evolution** — agents can generate next objectives after task completion
 - **Failure classification routing** — transient vs. persistent vs. fundamental, with different recovery strategies for each
 - **Hypothesis-driven debugging** — 43-50% better on causal/assumption bugs vs. pattern-matching retry
@@ -222,8 +230,8 @@ An open, tool-agnostic standard (adopted by the Agentic AI Foundation under the 
 **Override variant:** `AGENTS.override.md` replaces rather than supplements parent instructions. Use sparingly.
 
 **Optimal length:**
-- **Target: under 32 KB (~600-800 lines).** This is the standard truncation limit across most tools.
-- Longer files cause instruction adherence to drop. A 331 KB AGENTS.md consumes ~83,000 tokens — 81% of a 128K context window before any work begins.
+- **Target: under 32 KB (~600-800 lines).** That is Codex's default cap on combined instruction files (`project_doc_max_bytes`); other tools set their own limits, and Claude Code's docs target under 200 lines per CLAUDE.md.
+- Longer files cause instruction adherence to drop. A 331 KB AGENTS.md consumes ~83,000 tokens — about 65% of a 128K context window before any work begins.
 - Files exceeding the limit are silently truncated by some tools (Codex), or trigger explicit warnings (Claude Code).
 
 **What to put in AGENTS.md:**
@@ -252,7 +260,7 @@ An open, tool-agnostic standard (adopted by the Agentic AI Foundation under the 
 
 Anthropic's native configuration format, optimized for Claude Code. Uses pure Markdown with free-form sections. Supports hierarchical file systems, path-scoped rules, and an import system (e.g., `@AGENTS.md` to import).
 
-**Relationship to AGENTS.md:** Claude Code reads both. Use `CLAUDE.md` as a lightweight pointer (`@AGENTS.md`) and put the substance in the tool-agnostic `AGENTS.md`.
+**Relationship to AGENTS.md:** Recent Claude Code versions read `AGENTS.md` directly only when no `CLAUDE.md` exists. Use `CLAUDE.md` as a lightweight pointer (`@AGENTS.md`) and put the substance in the tool-agnostic `AGENTS.md`.
 
 ### Cursor Rules (`.cursor/rules/*.mdc`)
 
@@ -280,7 +288,7 @@ Intelligent-loading instruction sets. The agent reads skill descriptions and dec
 
 **Characteristics:**
 - Loaded on demand — token-efficient
-- Agent decides relevance — may not load when you expect (53% load rate without explicit instructions, per Vercel data)
+- Agent decides relevance — may not load when you expect (in Vercel's evals the skill was never invoked in 56% of cases without explicit instructions)
 - Best for knowledge that is deep but narrow
 
 ### The Layered Approach (2026 Consensus)
@@ -293,7 +301,7 @@ Combine all three mechanisms:
 | **Guardrails** | Cursor Rules | Universal standards, constraints | Always paid (small) |
 | **Expertise** | Skills | Domain workflows, task-specific knowledge | Paid only when relevant |
 
-**Key insight:** AGENTS.md achieved a 100% pass rate in Vercel's evaluations while Skills alone topped out at 53%. Use AGENTS.md as your foundation; use Skills for depth.
+**Key insight:** AGENTS.md achieved a 100% pass rate in Vercel's evaluations. Skills scored 53% by default, no better than having no docs at all, and reached 79% only when the agent was explicitly told to use them. Use AGENTS.md as your foundation; use Skills for depth.
 
 ---
 
@@ -328,7 +336,7 @@ A critical 2026 pattern: treat the filesystem as the agent's extended memory.
 - Plans and todo lists → write to a file, read back when needed
 - Investigation notes → append to a scratchpad file
 
-This keeps the context window lean and prevents the cliff-edge degradation that occurs when context fills beyond ~70% capacity.
+This keeps the context window lean. Quality degrades gradually as context grows, well before the window is full (context rot), which is why compaction triggers at ~70-80%.
 
 ---
 
@@ -374,7 +382,7 @@ This keeps the context window lean and prevents the cliff-edge degradation that 
 **Layer 2: Runtime enforcement (approval gates, classifiers)**
 - Deterministic policy checks before tool execution
 - Two-layer AI classifiers for ambiguous cases (fast pass + chain-of-thought review)
-- Claude Code's Auto Mode classifier: 0.4% false positive rate, 5.7% false negative rate on synthetic exfiltration attempts
+- Claude Code's Auto Mode classifier: 0.4% false positive rate on 10,000 real tool calls, and a 5.7% false negative rate on a separate set of 1,000 synthetic exfiltration attempts
 - The classifier should be "reasoning-blind" — it sees only user messages and tool calls, not the agent's reasoning, to prevent persuasive justifications from bypassing safety checks
 
 **Layer 3: OS-level sandboxing**
@@ -442,7 +450,22 @@ Beyond standard harness and CLI testing basics:
 
 ---
 
-## X. Production Readiness Checklist
+## X. Anti-Patterns
+
+| Anti-pattern | Why it fails | Do this instead |
+|--------------|--------------|-----------------|
+| **Prompt-only safety** | Instruction-level constraints depend on instruction-following fidelity. When the model ignores or misreads them, nothing stops the action. | Enforce in the runtime: approval gates before tool execution, plus OS-level sandboxing for every spawned command (§VII). |
+| **Treating every error as a reasoning error** | A timeout or rate limit gets read as a mistake in the plan, triggering cascading retries and plan rewrites that make things worse. | Classify first: retry transient errors, surface persistent ones to the user, abort with an explanation on fundamental ones (§II.4). |
+| **Dumping full tool output into context** | Large outputs fill the window, and quality degrades as context grows, well before the window is full. | Write large outputs to a file and inject a reference or summary. Read it back only when needed (§V). |
+| **Silent truncation** | The agent keeps answering from partial context, and the user can't tell why quality dropped. | Tell the user when context is truncated or compacted. Transparency about context state is a trust issue. |
+| **No hard ceiling** | A loop with only a soft budget can run indefinitely. One misconfigured loop can take daily spend from $200 to $16,800. | Enforce max turns, tokens, and wall-clock time, plus hard cost limits per session and user that throttle or suspend at 100%. |
+| **One tool per REST endpoint** | The agent must choreograph many low-level calls, and every extra tool raises misuse risk and description token cost. | Design outcome-level tools (`deploy_service`), keep the action space small, flatten arguments, and stay stateless by default. |
+| **Bloated or auto-generated AGENTS.md** | Past ~32 KB, files get truncated or adherence drops. Auto-generated content lowers success rates and raises cost. | Keep AGENTS.md human-maintained, command-first, and under 32 KB. Move deep, narrow knowledge into Skills. |
+| **Shipping the first draft** | The agent marks a task complete with output nobody checked: invalid JSON, a file that doesn't lint. | Verify before exit: run a reflection loop and validate output against its expected schema, then route to deliver, retry, escalate, or abort. |
+
+---
+
+## XI. Production Readiness Checklist
 
 ### Orchestration
 ```
@@ -501,3 +524,104 @@ Beyond standard harness and CLI testing basics:
 [ ] --debug mode shows system prompt, token counts, tool traces
 [ ] Crash reports are saved to disk with full context
 ```
+
+---
+
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.agentic-harness-engineering` to record how you did and schedule reviews.
+
+1. [explain] Why does the primer insist that safety enforcement lives in the runtime rather than in the prompt?
+   <details><summary>Answer</summary>
+
+   Instruction-level constraints such as AGENTS.md rules only work as well as the model follows instructions, so they are necessary but not sufficient. Runtime enforcement applies deterministic policy checks before a tool executes, and OS-level sandboxing constrains every spawned command, so both still hold when instruction-following fails. In CI or headless use, where no human approves anything, sandboxing becomes the primary safety mechanism.
+   </details>
+
+2. [apply] Mid-task, your agent's call to a deployment-status API returns HTTP 429 (rate limited). The agent responds by rewriting its whole plan. What should the harness have done instead?
+   <details><summary>Answer</summary>
+
+   A rate limit is a transient error, so the harness should classify it and retry the same action after a backoff (honoring any `Retry-After` header), with a retry cap, rather than trigger a correction loop. Treating tool errors as reasoning errors is the self-correction pitfall the primer warns about: it causes cascading retries and plan rewrites that make things worse. If retries run out, treat the error as persistent and surface it to the user; fundamental errors end in an abort with an explanation.
+   </details>
+
+3. [apply] A log-search tool returns about 30,000 tokens of output, and the agent only needs a few lines from it. How should the harness handle the result?
+   <details><summary>Answer</summary>
+
+   Write the full output to a file and inject a reference plus a short summary into context, rather than the raw content. This treats the filesystem as working memory and keeps the window lean, which matters because quality degrades as context grows, well before the window is full. If the agent later needs details, it reads the file back.
+   </details>
+
+4. [misconception] A teammate says: "Skills load on demand and save tokens, so let's move everything out of AGENTS.md into Skills." What is wrong with this plan?
+   <details><summary>Answer</summary>
+
+   Skills load only when the agent decides they are relevant, so they may not load when you expect. AGENTS.md is always in context, which is why it is the foundation layer for commands, architecture, and constraints. The layered approach keeps AGENTS.md as the foundation, Rules for universal constraints, and Skills for deep but narrow, task-specific knowledge.
+   </details>
+
+5. [explain] Why should a safety classifier be "reasoning-blind"?
+   <details><summary>Answer</summary>
+
+   The classifier sees only user messages and tool calls, not the agent's own reasoning. That stops a persuasive justification, possibly produced by prompt-injected content, from talking the classifier into approving a dangerous call. It judges each tool call against the user's original intent rather than the agent's possibly manipulated reasoning.
+   </details>
+
+6. [explain] What does storing session state as an append-only event log buy you over mutating a state object in place?
+   <details><summary>Answer</summary>
+
+   An append-only log with typed snapshots gives a stable prefix for KV-cache hits, deterministic replay of a session, and crash recovery from the last snapshot. It also doubles as the audit trail, the forensics layer for answering "why did the agent do that?" Replay then supports post-mortem debugging and regression testing against new harness versions.
+   </details>
+
+7. [apply] A user wants an agent to migrate twelve independent services, and they want to approve the list of steps before anything runs. Which harness archetype fits, and why?
+   <details><summary>Answer</summary>
+
+   Planner-Executor. The planning phase produces a structured task list the user can review before execution begins, and the execution phase then works through the independent tasks and ends with verification. The primer recommends it for exactly this case: decomposable work, or work where a human should review the plan first.
+   </details>
+
+8. [recall] What size target does the primer give for AGENTS.md, and what happens to files that exceed it?
+   <details><summary>Answer</summary>
+
+   Under 32 KB, roughly 600-800 lines. That figure is Codex's default cap on combined instruction files; other tools set their own limits. Longer files lower instruction adherence and eat context before work begins. Some tools (Codex) silently truncate oversized files, and others (Claude Code) show explicit warnings.
+   </details>
+
+---
+
+## Key References
+
+- **Yao, S. et al.** "ReAct: Synergizing Reasoning and Acting in Language Models." 2022 (ICLR 2023). [arxiv.org/abs/2210.03629](https://arxiv.org/abs/2210.03629). The original think → act → observe pattern behind the ReAct archetype in §III.
+- **Shinn, N. et al.** "Reflexion: Language Agents with Verbal Reinforcement Learning." 2023 (NeurIPS 2023). [arxiv.org/abs/2303.11366](https://arxiv.org/abs/2303.11366). Self-reflection on task feedback, the basis for reflection loops and reflection agents.
+- **Schluntz, E. and Zhang, B. (Anthropic).** "Building effective agents." December 19, 2024. [anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents). Workflow vs. agent patterns, including orchestrator-workers and evaluator-optimizer loops, plus stopping conditions.
+- **Anthropic.** "Writing effective tools for agents — with agents." September 11, 2025. [anthropic.com/research/writing-tools-for-agents](https://www.anthropic.com/research/writing-tools-for-agents). Argues for fewer, consolidated, workflow-level tools over thin API wrappers.
+- **Anthropic.** "Effective context engineering for AI agents." September 29, 2025. [anthropic.com/research/effective-context-engineering-for-ai-agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Context as a finite resource: compaction, structured note-taking, and subagents that return summaries.
+- **Anthropic.** "Beyond permission prompts: making Claude Code more secure and autonomous." October 20, 2025. [anthropic.com/engineering/claude-code-sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing). OS-level filesystem and network isolation that covers spawned subprocesses.
+- **Anthropic.** "How we built Claude Code auto mode: a safer way to skip permissions." March 25, 2026. [anthropic.com/research/claude-code-auto-mode](https://www.anthropic.com/research/claude-code-auto-mode). The two-stage, reasoning-blind transcript classifier. Its 0.4% false-positive rate (10,000 real tool calls) and 5.7% false-negative rate (1,000 synthetic exfiltration attempts) come from separate datasets.
+- **Gao, J. (Vercel).** "AGENTS.md outperforms skills in our agent evals." January 27, 2026. [vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals). Source for the AGENTS.md vs. Skills comparison in §IV.
+- **Linux Foundation.** "Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF)." December 9, 2025. [linuxfoundation.org/press](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation). AGENTS.md and MCP contributed as founding projects.
+- **Model Context Protocol.** Specification revision 2025-03-26, "Transports." 2025. [modelcontextprotocol.io](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports). Introduces Streamable HTTP as the replacement for the HTTP+SSE transport.
+
+---
+
+## Glossary
+
+| Term | Definition |
+|------|-----------|
+| **Agent harness** | The runtime that wraps a model and manages its loop, context, tools, verification, operations, and safety |
+| **Orchestration** | The execution engine that runs the agent loop and decides when to call tools, think, or stop |
+| **Step budget** | Hard limits on turns, tokens, and wall-clock time that forcibly stop an agent |
+| **Termination condition** | An explicit "done" criterion that keeps an agent from running forever or stopping too early |
+| **Context management** | Curating what the model sees each step: prompt assembly, window monitoring, history curation |
+| **Compaction** | Shrinking conversation history, by trimming or summarizing, when the window nears capacity |
+| **Working memory** | Scratchpad state for the current task, often offloaded to files and referenced by handle |
+| **Tool catalog** | The set of tools available to the agent, each with a typed input schema |
+| **MCP** | Model Context Protocol, the standard interface for connecting agents to tools and data |
+| **Streamable HTTP** | The MCP transport for cloud deployments that replaced HTTP+SSE |
+| **Reflection loop** | A generate → evaluate → correct cycle that treats agent output as a draft |
+| **Error classification** | Sorting failures into transient (retry), persistent (surface to user), or fundamental (abort) |
+| **Approval gate** | A runtime check that blocks a tool call until it is approved, based on its risk level |
+| **Sandboxing** | OS-level limits on file writes and network access for every command the agent spawns |
+| **Audit trail** | An append-only log of every tool call with inputs, outputs, and timing |
+| **Reasoning-blind classifier** | A safety classifier that sees user messages and tool calls but not the agent's reasoning |
+| **Prompt injection** | Untrusted content that tries to redirect the agent's behavior |
+| **ReAct** | Reasoning + Acting: an iterative think → act → observe loop |
+| **Planner-Executor** | An archetype that produces a task list first, then executes and verifies it |
+| **Subagent** | A delegated agent with its own context that returns a summary to its parent |
+| **AGENTS.md** | An open, tool-agnostic markdown file giving agents persistent project instructions on every turn |
+| **Skill** | An instruction set the agent loads on demand when it judges the task relevant |
+| **Cursor Rules** | Always-loaded, deterministic rule files scoped by `alwaysApply` or glob patterns |
+| **Session replay** | Re-running a saved session log to debug, regression-test, or evaluate agent decisions |
+| **KV-cache hit** | Reuse of a cached, stable prompt prefix, which cuts cost and latency on each turn |

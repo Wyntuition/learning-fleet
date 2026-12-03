@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Safety, Guardrails, and Governance"
+status: review
+node: ai-engineering.safety-guardrails-and-governance
+written: 2026-04-06
+reviews: []
+---
 # Lab: Safety, Guardrails, and Governance
 
 Hands-on supplement to [Safety, Guardrails, and Governance](../safety-guardrails-and-governance.md)

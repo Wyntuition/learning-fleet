@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Observability and LLMOps"
+status: review
+node: ai-engineering.observability-and-llmops
+written: 2026-04-06
+reviews: []
+---
 # Lab: Observability and LLMOps
 
 Hands-on supplement to [Observability and LLMOps](../observability-and-llmops.md)

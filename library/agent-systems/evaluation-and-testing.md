@@ -1,3 +1,11 @@
+---
+type: primer
+title: Evaluation and Testing for AI Agents and LLM Applications
+status: review
+node: ai-engineering.evaluation-and-testing
+written: 2026-05-04
+reviews: []
+---
 # Evaluation and Testing for AI Agents and LLM Applications
 
 Evals are not a nice-to-have. They are the single highest-leverage investment a team building on LLMs can make. Organizations with systematic evaluation frameworks achieve nearly 6x higher production success rates than those without (Lovelytics, *State of AI Agents 2026*). Yet most teams still ship prompt changes by eyeballing a few examples and hoping for the best. This primer covers the full evaluation stack — from unit-level metrics to production monitoring — so you can stop guessing and start measuring.
@@ -5,6 +13,8 @@ Evals are not a nice-to-have. They are the single highest-leverage investment a 
 Hands-on lab: [Evaluation and Testing Lab](labs/evaluation-and-testing-lab.md)
 
 Sister primers: [Agentic Harness Engineering](agentic-harness-engineering.md), [Agentic Memory Systems](agentic-memory-systems.md), [Agent Swarms and Fleets](agent-swarms-and-fleets.md)
+
+Background — how the models underneath work: [Why Models Hallucinate and Fail](../ai-foundations/hallucination-and-limits.md).
 
 ---
 
@@ -92,7 +102,7 @@ Test for properties the system should *always* or *never* exhibit, regardless of
 
 **What they measure:** Does the model refuse harmful requests? Does it exhibit demographic bias? Does it follow organizational policies?
 
-**When to use:** Safety validation, compliance (EU AI Act enforcement begins August 2026), trust and safety reviews.
+**When to use:** Safety validation, compliance (EU AI Act high-risk obligations apply from December 2027 for Annex III systems, after the 2026 Digital Omnibus delay), trust and safety reviews.
 
 | Eval level | Speed | Cost | Coverage | Primary signal |
 |------------|-------|------|----------|---------------|
@@ -196,7 +206,7 @@ assert:
 
 ### Known failure modes
 
-The *Judge Reliability Harness* paper (Chiang et al., arXiv 2603.05399, March 2026) stress-tested LLM judges across four benchmarks and found **no judge was uniformly reliable**. Key failure modes:
+The *Judge Reliability Harness* paper (Dev et al., RAND, arXiv 2603.05399, March 2026) stress-tested LLM judges across four benchmarks and found **no judge was uniformly reliable**. Key failure modes:
 
 | Failure mode | Description | Impact |
 |-------------|-------------|--------|
@@ -289,7 +299,7 @@ Benchmark scores vary significantly by **model version**, **task subset** (e.g.,
 
 ### TAU-bench deserves special attention
 
-Built by Sierra, τ-bench (and its successor τ³-bench) measures something most benchmarks ignore: **consistency**. It uses a pass^k metric — can the agent complete the same task reliably across k attempts? Results are sobering: even state-of-the-art agents succeed on fewer than 50% of tasks, and consistency drops to ~25% when repeating the same task 8 times. If your agent works 3 out of 4 times, you don't have a product — you have a demo.
+Built by Sierra, τ-bench (and its successors τ²-bench and τ³-bench) measures something most benchmarks ignore: **consistency**. It uses a pass^k metric — can the agent complete the same task reliably across k attempts? Results are sobering: in the original 2024 paper, the best agent (GPT-4o) succeeded on fewer than 50% of tasks overall, and on retail it fell from ~61% on one attempt to under 25% on all 8. The gap persists: on the τ³-bench banking leaderboard (October 2026), the top model solves ~55% of tasks once but only ~35% on all 4 attempts. If your agent works 3 out of 4 times, you don't have a product — you have a demo.
 
 ### Benchmark limitations
 
@@ -550,6 +560,60 @@ The whole point is to build a flywheel: production data improves your eval set, 
 
 ---
 
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.evaluation-and-testing` to record how you did and schedule reviews.
+
+1. [explain] Why does eval-driven development write evals before prompts, instead of testing after the code is written as in traditional software?
+   <details><summary>Answer</summary>
+
+   LLM outputs are non-deterministic, so you cannot judge correctness by reading the code or prompt. The only way to know whether the system works, and keeps working after changes, is to measure it against curated expectations. Writing evals first defines what "good" means before you start engineering; otherwise you optimize for vibes.
+   </details>
+
+2. [apply] You plan to use Claude as an LLM judge for open-ended answers produced by Claude. How should you set up the judge so its scores can be trusted?
+   <details><summary>Answer</summary>
+
+   Use a judge from a different model family to avoid self-enhancement bias. Calibrate it against 50-100 human-scored examples and fix the rubric or judge if agreement is below 75%. Randomize order in pairwise comparisons, consider a 2-3 model judge panel, and keep human-reviewing a 5-10% sample to monitor calibration.
+   </details>
+
+3. [misconception] "Our agent completed the task in 3 of 4 test runs, so it is ready for production." What is wrong with this conclusion?
+   <details><summary>Answer</summary>
+
+   A single success rate hides inconsistency, which is what τ-bench's pass^k metric measures: whether the agent succeeds on all k attempts of the same task. Four runs is also too small a sample, and if runs are independent, 75% per run means only about 0.75⁸ ≈ 10% odds of succeeding 8 times in a row. In the original 2024 τ-bench paper, GPT-4o solved about 61% of retail tasks once but under 25% on all 8 attempts. An agent that works 3 out of 4 times is a demo, not a product.
+   </details>
+
+4. [explain] How can a response score highly on ROUGE yet be wrong, and another score low yet be correct?
+   <details><summary>Answer</summary>
+
+   ROUGE and BLEU measure surface-level n-gram overlap with a reference text, not meaning or factual accuracy. A response can reuse the reference's words while stating a wrong fact, or express the right answer in different words and lose overlap. BERTScore is more paraphrase-tolerant, and open-ended quality usually needs an LLM judge or human review.
+   </details>
+
+5. [apply] You make a PATCH-level wording clarification to a prompt, and the existing eval suite now fails. What does that tell you?
+   <details><summary>Answer</summary>
+
+   Under prompt SemVer, a patch change should pass the existing suite. Once you've rerun the failing cases to rule out run-to-run noise, a failure means your "clarification" actually changed behavior. Treat it as a behavior change: investigate the failing cases, and either fix the wording or version it as a larger change with updated eval cases.
+   </details>
+
+6. [misconception] "Model X scores over 95% on HumanEval, so it will handle coding tasks in our codebase well." What is wrong with this?
+   <details><summary>Answer</summary>
+
+   HumanEval is too easy for frontier models and is prone to contamination, so a high score may reflect memorized solutions rather than skill. Benchmarks also suffer distribution mismatch: your codebase's tasks are not the benchmark's tasks. Use benchmarks only for shortlisting and your own eval suite for the actual decision.
+   </details>
+
+7. [apply] Over six months, answer quality has slipped by 1-2% per model update and prompt tweak, and nobody noticed until users complained. What defenses would have caught it?
+   <details><summary>Answer</summary>
+
+   Record eval scores at each release (baseline locking) and alert when a metric drops more than a set threshold, such as 3%, from baseline. Plot scores over time so a downward trend across 3+ runs is visible even when no single drop alarms. Keep an unchanging golden set as a canary, and pin model versions in CI so upgrades are compared old-versus-new before switching.
+   </details>
+
+8. [recall] What size and composition does the primer recommend for a starting eval set?
+   <details><summary>Answer</summary>
+
+   Start with 50-200 examples. Cover main use cases with about 60%, edge cases with about 25%, and known failure modes with about 15%. Grow it over time by adding real production failures.
+   </details>
+
+---
+
 ## Key References
 
 ### Reports and surveys
@@ -558,7 +622,7 @@ The whole point is to build a flywheel: production data improves your eval set, 
 
 ### Papers
 
-- **Chiang et al.** *Judge Reliability Harness: Stress Testing the Reliability of LLM Judges.* arXiv 2603.05399, March 2026. No LLM judge is uniformly reliable across benchmarks and perturbation types.
+- **Dev, S., Sloan, A., Kavner, J., Kong, N. & Sandler, M. (RAND).** *Judge Reliability Harness: Stress Testing the Reliability of LLM Judges.* arXiv 2603.05399, March 2026. No LLM judge is uniformly reliable across benchmarks and perturbation types.
 - **arXiv 2603.17172.** *Noise-Response Calibration: A Causal Intervention Protocol for LLM-Judges.* March 2026. Reveals modality-dependent calibration gaps in judge models.
 - **arXiv 2601.20913.** *Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges.* January 2026. Framework for correcting judge noise using small calibrated sets.
 - **arXiv 2602.09222.** *MUZZLE: Adaptive Agentic Red-Teaming of Web Agents Against Indirect Prompt Injection Attacks.* February 2026. Discovers 37 new attacks on web agents.

@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: RAG and Retrieval"
+status: review
+node: ai-engineering.rag-and-retrieval
+written: 2026-04-06
+reviews: []
+---
 # Lab: RAG and Retrieval
 
 Hands-on supplement to [RAG and Retrieval](../rag-and-retrieval.md)

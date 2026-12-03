@@ -1,3 +1,10 @@
+---
+type: index
+title: AI Engineering Primer Library
+status: review
+written: 2026-05-06
+reviews: []
+---
 # AI Engineering Primer Library
 
 A comprehensive reference for building production AI agent systems. Twelve primers covering the full discipline — from the runtime that wraps a model to the evals that tell you if it's working.
@@ -5,9 +12,9 @@ A comprehensive reference for building production AI agent systems. Twelve prime
 Written April 2026. Each primer is opinionated, practical, and focused on engineering decisions rather than academic theory.
 
 For the curriculum methodology and the automation plan behind this library, see:
-- [Engineering Learning Library](../README.md)
-- [Learning Strategy: Engineering Primer Libraries](../LEARNING-STRATEGY.md)
-- [PRD: Learning Agent Fleet](../prd-learning-agent-fleet.md)
+- [Engineering Learning Library](../../README.md)
+- [Learning Strategy: Engineering Primer Libraries](../../LEARNING-STRATEGY.md)
+- [PRD: Learning Agent Fleet](../../prd-learning-agent-fleet.md)
 
 ---
 
@@ -91,6 +98,10 @@ Use these for architecture walkthroughs, design-session material, and implementa
 - [Agentic Harness System Design Session](agentic-harness-system-design-session.md) — facilitator-friendly walkthrough of a fleet-first visible harness with runtime states, event model, policy flow, replay, and protocol boundaries.
 - [Cloud Ops Runtime Architecture](cloud-ops-runtime-architecture.md) — practical runtime stack for a domain-expert Cloud Ops agent system, including policy, approvals, memory, verifier, and tool gateway boundaries.
 - [Portfolio Analysis Runtime Architecture](portfolio-analysis-runtime-architecture.md) — practical runtime stack for a domain-expert stock and portfolio analysis fleet, including evidence enforcement, recommendation scope, deterministic finance truth, and verifier design.
+- [Customization for Domains](customization-for-domains.md) — why most domains need a customized shared harness (tools, policy, prompts, evals) rather than a separate runtime, and when a separate one is justified.
+- [Cutting-Edge Players](cutting-edge-players.md) — the 2026 shortlist of agent frameworks and runtime stacks worth watching, and what each is good for.
+
+The [Agentic Harness Engineering talk-through deck](agentic-harness-ops-primer.md) condenses primer 1 into slides for presenting it.
 
 ---
 

@@ -1,3 +1,10 @@
+---
+type: design-note
+title: Agentic Harness System Design Session
+status: review
+written: 2026-05-06
+reviews: []
+---
 # Agentic Harness System Design Session
 
 This document is a facilitator-friendly system design walkthrough for a fleet-first, service-runtime agentic harness in `learning-fleet`. It translates the visible harness decision into a concrete architecture discussion with recommended defaults, trade-offs, and diagrams.

@@ -1,3 +1,11 @@
+---
+type: primer
+title: Agent Swarms and Fleets
+status: review
+node: ai-engineering.agent-swarms-and-fleets
+written: 2026-05-04
+reviews: []
+---
 # Agent Swarms and Fleets
 
 Most agent systems today are single-agent: one model, one context window, one tool set, one conversation. This works until it doesn't. When the task requires specialized expertise across multiple domains, parallel execution of independent subtasks, or more context than a single window can hold, you need multiple agents working together.
@@ -47,7 +55,7 @@ Multi-agent is not free. Every agent you add costs:
 | Error amplification | 4.4x to 17.2x depending on architecture |
 | Operational incidents | 3.2x more than single-agent systems |
 
-A single handoff between two agents costs 42% overhead (5.93 seconds of a 13.93-second total). Communication complexity grows quadratically: 10 agents = 45 communication pairs; 20 agents = 190 pairs.
+A single handoff between two agents costs 42% overhead (5.93 seconds of a 13.93-second total). When agents talk peer-to-peer, communication complexity grows quadratically: 10 agents = 45 communication pairs; 20 agents = 190 pairs. Hub-and-spoke keeps links linear but concentrates the load on the orchestrator.
 
 ### When to split a single agent into multiple
 
@@ -84,7 +92,7 @@ A coordinator agent receives the task, decomposes it, delegates subtasks to spec
 
 **When to use:** Most production multi-agent systems. Customer support triage, code review pipelines, investigation workflows.
 
-**Key principle (2026):** The orchestrator must never execute. It decomposes, delegates, validates, and escalates — but it does not write code, make API calls, or perform analysis itself. This is Anthropic's and Google's shared guidance.
+**Key principle (2026):** The orchestrator must never execute. It decomposes, delegates, validates, and escalates — but it does not write code, make API calls, or perform analysis itself. This is a widely repeated practitioner guideline (see Key References), not a vendor rule.
 
 ### 2. Pipeline (Sequential Chain)
 
@@ -173,7 +181,7 @@ One agent transfers the full conversation to another. The receiving agent "takes
 
 **When to use:** Triage → specialist routing. "This is a billing question, routing to the billing agent."
 
-**Tradeoff:** Clean separation, but the receiving agent loses the handing-off agent's reasoning context unless it's explicitly passed.
+**Tradeoff:** Clean separation, but the handing-off agent drops out, so nobody stays in charge to synthesize or validate. The receiver sees only the history the handoff forwards (in OpenAI's SDK, the full conversation by default, optionally filtered); conclusions not in that history must be passed explicitly.
 
 ### Agent-as-tool (delegation)
 
@@ -215,7 +223,7 @@ Three protocols are converging into a standard stack for agent communication. Un
 
 **Scope:** Vertical integration — one agent connecting to many tools. Does not handle agent-to-agent communication.
 
-### A2A — Agent-to-Agent Protocol (Google + Anthropic, 2025)
+### A2A — Agent-to-Agent Protocol (Google, 2025; now a Linux Foundation project)
 
 **What it does:** Enables agents built on different frameworks, by different vendors, to discover each other and collaborate on tasks — without exposing internal state, memory, or proprietary logic.
 
@@ -232,7 +240,7 @@ Three protocols are converging into a standard stack for agent communication. Un
 
 ### AG-UI — Agent-User Interaction Protocol (CopilotKit, 2025)
 
-**What it does:** Standardizes communication between an agent backend and a user-facing frontend. A unidirectional event stream (SSE over HTTP) carries structured events: run lifecycle, text streaming, tool calls, state deltas, step progress.
+**What it does:** Standardizes communication between an agent backend and a user-facing frontend. A typed event stream (typically SSE over HTTP; WebSockets also supported) carries structured events: run lifecycle, text streaming, tool calls, state deltas, step progress.
 
 **Key concepts:**
 - Event-driven, not request-response. The frontend sends one POST; the agent streams events back.
@@ -450,7 +458,76 @@ Each step adds complexity, cost, and failure surface. Move to the next step only
 
 ---
 
-## IX. Key References
+## IX. Anti-Patterns
+
+| Anti-pattern | Why it fails | Do this instead |
+|--------------|--------------|-----------------|
+| **Multi-agent by default** | Coordination degrades sequential reasoning, and single agents matched or beat multi-agent systems on most benchmarked tasks. You pay the coordination tax for nothing. | Start with one agent. Split only for parallelizable work, context overflow, per-subtask model choices, or tool isolation (§I, §VIII). |
+| **An orchestrator that executes** | Doing the work itself makes the orchestrator a bottleneck and fills its context with results until it is expensive and attention-degraded. | The orchestrator decomposes, delegates, validates, and escalates. Specialists do the work and return summaries, not full traces. |
+| **Free-form text handoffs** | The receiving agent gets a task but not the reasoning, re-investigates from scratch, and may reach a different conclusion (state desynchronization, context amnesia). | Pass structured data (JSON) that carries the parent's conclusions, constraints, and what is already known. |
+| **Trusting upstream output as ground truth** | Subtle errors flow downstream and amplify through the chain, from 4.4x to 17.2x depending on architecture. | Put verification steps between stages. The orchestrator validates specialist output before passing it on. |
+| **Dispatching parallel agents without a contract** | Each agent makes internally consistent but mutually incompatible decisions, like path parameters on one side and query parameters on the other. | Define the interface contract before fan-out, assign non-overlapping scopes, and keep shared decisions in a coordination document. |
+| **Scaling by adding agents** | Communication pairs grow quadratically (10 agents = 45 pairs, 20 = 190), so each new agent adds more overhead than the last. | Use the minimum number of agents that covers the decomposition. Add one only when monitoring shows a bottleneck that parallelism would solve. |
+| **Shared credentials across the fleet** | Every agent gets more access than its task needs, which violates least privilege and makes rotation harder. | Inject per-agent, minimally scoped credentials from a vault, with automated and monitored rotation. |
+| **Monitoring only "is it up?"** | An agent can be running and completing tasks while producing wrong answers, burning tokens, or drifting from its intended behavior. | Track task success, per-agent cost, coordination overhead, and behavioral drift, and add per-agent circuit breakers. |
+
+---
+
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.agent-swarms-and-fleets` to record how you did and schedule reviews.
+
+1. [apply] A team wants to split a step-by-step refactor, where each change depends on the previous one, across three agents. Their single agent already passes about 60% of the eval suite. What does the three-question framework recommend?
+   <details><summary>Answer</summary>
+
+   Keep the single agent. The task is sequential, and multi-agent coordination degrades sequential reasoning. The baseline is also above the ~45% threshold, where coordination overhead tends to exceed the marginal gains. Multi-agent wins decisively only when the task has parallelizable subtasks, and this one doesn't.
+   </details>
+
+2. [apply] You need to audit 40 AWS accounts and 12 Azure subscriptions independently, then merge the findings into one report. Which architecture pattern fits, and why?
+   <details><summary>Answer</summary>
+
+   A DAG: a parse step fans out to independent per-account audit agents that run in parallel, then a merge step combines their results. An orchestrator that fans the audits out in parallel and synthesizes them is also a fair answer, since it has the same fan-out/fan-in shape; a sequential pipeline or a swarm is not. This is the case multi-agent is good at, genuinely parallel work across independent subtasks. The cost is a DAG definition that must be correct, since missing edges cause data races and cycles cause hangs.
+   </details>
+
+3. [explain] Why does the primer say the orchestrator must never execute work itself?
+   <details><summary>Answer</summary>
+
+   The orchestrator is already the bottleneck and single point of failure in hub-and-spoke, and its context grows with every specialist result. If it also writes code or runs analysis, it bloats faster and loses the clean, debuggable control flow that makes the pattern work. Its job is to decompose, delegate, validate, and escalate.
+   </details>
+
+4. [explain] What is the tradeoff between a handoff and agent-as-tool delegation?
+   <details><summary>Answer</summary>
+
+   In a handoff, control transfers completely: the receiving agent takes over the conversation and the first agent is done, so nobody stays in charge to combine or check results. The receiver gets only the history the handoff forwards (the full conversation by default in OpenAI's Agents SDK, optionally filtered), so anything not in it must be passed explicitly. In agent-as-tool, the parent keeps control and receives the child's work as a compact tool result, which is good for the parent's window, but the parent can't inspect the child's intermediate steps.
+   </details>
+
+5. [misconception] An architect argues: "Going from 10 agents to 20 will roughly double our coordination overhead." What is wrong with this estimate?
+   <details><summary>Answer</summary>
+
+   When agents can all talk to each other, communication complexity grows quadratically, not linearly. Ten agents have 45 communication pairs and twenty have 190, more than four times as many. A hub-and-spoke topology keeps links linear, but piles that load onto the orchestrator. That is why the primer advises the minimum number of agents and notes most production systems use 3-7, not dozens.
+   </details>
+
+6. [explain] How do MCP, A2A, and AG-UI divide the work in a production agent stack?
+   <details><summary>Answer</summary>
+
+   MCP is vertical integration: it connects one agent to many tools and data sources. A2A is horizontal: it lets agents from different frameworks or vendors discover each other through Agent Cards and collaborate on tasks without exposing internal state. AG-UI is the presentation layer: a typed event stream (typically SSE over HTTP) between the agent backend and the user interface.
+   </details>
+
+7. [apply] Two agents run in parallel. One designs a REST API with path parameters, and the other builds the client expecting query parameters. Which failure mode is this, and how should the orchestrator have prevented it?
+   <details><summary>Answer</summary>
+
+   This is a parallel conflict: each agent is internally consistent, but their decisions are mutually incompatible. The orchestrator should define the interface contract before dispatching the parallel agents. Shared decisions should go in a coordination document that every agent reads.
+   </details>
+
+8. [recall] What is an A2A Agent Card?
+   <details><summary>Answer</summary>
+
+   A JSON descriptor of an agent's capabilities, published at a well-known URL. Other agents fetch the card to discover what the agent can do before sending it tasks. It is part of how A2A enables opaque collaboration across frameworks and vendors.
+   </details>
+
+---
+
+## X. Key References
 
 ### Architecture and patterns
 
@@ -493,7 +570,7 @@ Each step adds complexity, cost, and failure surface. Move to the next step only
 
 ---
 
-## X. Glossary
+## XI. Glossary
 
 | Term | Definition |
 |------|-----------|

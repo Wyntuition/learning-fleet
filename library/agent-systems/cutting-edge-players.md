@@ -1,3 +1,12 @@
+---
+type: design-note
+title: Cutting-Edge Players
+status: review
+written: 2026-05-06
+reviews: []
+---
+# Cutting-Edge Players
+
 ## Most Cutting-Edge Hierarchical Agent Frameworks
 If you mean frameworks/runtime stacks people are actually watching closely in 2026, the shortlist is roughly:
 

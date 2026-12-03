@@ -1,3 +1,11 @@
+---
+type: primer
+title: RAG and Retrieval Systems
+status: review
+node: ai-engineering.rag-and-retrieval
+written: 2026-04-06
+reviews: []
+---
 # RAG and Retrieval Systems
 
 Retrieval-Augmented Generation is the practice of fetching relevant knowledge at inference time and injecting it into an LLM's context before generation. In 2026, despite million-token context windows and models that can ingest entire codebases in a single prompt, RAG remains the dominant architecture for production AI systems — because stuffing everything into context is expensive, slow, stale, and measurably worse than retrieving the right 2K tokens surgically. The models got bigger. The attention problem didn't go away.
@@ -5,6 +13,8 @@ Retrieval-Augmented Generation is the practice of fetching relevant knowledge at
 Hands-on lab: [RAG and Retrieval Lab](labs/rag-and-retrieval-lab.md)
 
 Sister primers: [Agentic Harness Engineering](agentic-harness-engineering.md), [Agentic Memory Systems](agentic-memory-systems.md), [Agent Swarms and Fleets](agent-swarms-and-fleets.md)
+
+Background — how the models underneath work: [Tokens and Embeddings: Text as Numbers](../ai-foundations/tokens-and-embeddings.md), [Why Models Hallucinate and Fail](../ai-foundations/hallucination-and-limits.md).
 
 ---
 
@@ -16,7 +26,7 @@ The "just use a bigger context window" argument fails on five axes:
 |---------|-------------|-----|
 | **Cost** | Pay per token every call — 200K tokens × $3/MTok = $0.60/call | Retrieve 2-4K tokens — $0.006-$0.012/call |
 | **Latency** | TTFT scales with input length — 200K tokens → 5-15s | Retrieval adds 50-200ms, generation over small context is fast |
-| **Freshness** | Knowledge frozen at training cutoff | Index updated continuously — minutes, not months |
+| **Freshness** | Current only if you re-assemble and resend the whole corpus on every change (and lose prompt-cache hits) | Index updated incrementally — minutes, and only the changed documents |
 | **Access control** | Entire corpus visible to model | Filter at retrieval time by user, role, tenant |
 | **Attention quality** | Degrades with context size (context rot) | You control signal density — only relevant content enters context |
 
@@ -142,7 +152,7 @@ Named after Russian nesting dolls. A Matryoshka embedding model is trained so th
 - **Multimodal:** Cohere `embed-v4` — unified text + image embeddings in one space
 - **Multilingual:** `BGE-M3` — designed for cross-lingual retrieval
 
-**Critical rule:** Switching embedding models requires re-embedding your entire corpus. Choose carefully upfront. If you're unsure, pick the cheapest model that meets your quality bar and budget for a re-embed if you outgrow it.
+**Critical rule:** Switching embedding models requires re-embedding your entire corpus, because each model maps text into its own vector space and old and new vectors can't be compared. The exception is a family documented as sharing one space, such as Voyage 4. Choose carefully upfront. If you're unsure, pick the cheapest model that meets your quality bar and budget for a re-embed if you outgrow it.
 
 ---
 
@@ -179,7 +189,7 @@ All vector databases use some form of approximate nearest neighbor (ANN) search.
 | **Qdrant** | Self-hosted / cloud | High throughput (~850 QPS), Rust performance | Operational overhead if self-hosted |
 | **Weaviate** | Self-hosted / cloud | Hybrid search native, multi-tenancy | Complex schema-first design, steep learning curve |
 | **Chroma** | Embedded (Python) | Prototyping, small datasets | Struggles above 1M vectors, Python-only |
-| **pgvector** | PostgreSQL extension | Already using Postgres, <10M vectors | HNSW index rebuilds block writes; single-node scaling limit |
+| **pgvector** | PostgreSQL extension | Already using Postgres, <10M vectors | Plain `CREATE INDEX` blocks writes (use `CONCURRENTLY`); single-node scaling limit |
 | **sqlite-vec** | SQLite extension | Embedded apps, CLI tools, edge | Early-stage, limited ecosystem |
 | **LanceDB** | Embedded (multi-lang) | Serverless, multimodal, versioned data | Beta stability, smaller community |
 | **Milvus** | Self-hosted / cloud | Billion-scale enterprise | Heavy operational footprint, complex deployment |
@@ -198,7 +208,7 @@ Choose **hosted/self-hosted** (Pinecone, Qdrant, Weaviate) when:
 - You need multi-tenancy, access control, or replication
 - You have an ops team to manage infrastructure (or budget for managed)
 
-**pgvector deserves special mention:** If you already run PostgreSQL, pgvector eliminates an entire infrastructure dependency. It handles 2M vectors without special tuning and supports HNSW indexing as of v0.7. But it's a single-node solution — if you outgrow one Postgres instance, you're migrating anyway. And the HNSW index rebuild lock (`ShareUpdateExclusiveLock`) blocks concurrent inserts — plan maintenance windows.
+**pgvector deserves special mention:** If you already run PostgreSQL, pgvector eliminates an entire infrastructure dependency. It handles 2M vectors without special tuning and supports HNSW indexing since v0.5.0. But it's a single-node solution — if you outgrow one Postgres instance, you're migrating anyway. And building or rebuilding an HNSW index is slow and memory-hungry: a plain `CREATE INDEX` (or `REINDEX`) takes a lock that blocks inserts for the whole build, so use `CREATE INDEX CONCURRENTLY` / `REINDEX CONCURRENTLY`, which let writes continue at the cost of a slower build, and set `maintenance_work_mem` high enough that the graph fits in memory.
 
 ---
 
@@ -555,6 +565,60 @@ The embedding model landscape changes every 3-6 months. A model that was state-o
 ### 7. No chunk overlap
 
 Fixed-size chunking without overlap guarantees that some concepts are split across chunk boundaries. A sentence that starts at token 510 and ends at token 520 is split in half. Use 10-15% overlap (50-75 tokens for 512-token chunks) to ensure boundary concepts appear in at least one chunk intact.
+
+---
+
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.rag-and-retrieval` to record how you did and schedule reviews.
+
+1. [explain] With million-token context windows available, why does RAG remain the dominant production architecture?
+   <details><summary>Answer</summary>
+
+   Stuffing everything into context costs more per call, raises time to first token, and can't filter content per user, role, or tenant. It also hurts answer quality: performance degrades as context grows (context rot), and models underweight content in the middle of long contexts. Retrieving the right 2K tokens and placing them where the model attends gives better answers more cheaply.
+   </details>
+
+2. [apply] Retrieval metrics show the relevant chunk is in the top results for almost every eval question, yet many answers are still wrong. What do you check first?
+   <details><summary>Answer</summary>
+
+   Because retrieval looks healthy, focus on the generation layer: measure faithfulness to see whether answers are grounded in the retrieved context or the model is ignoring it. Check how much context you send, since stuffing in dozens of chunks dilutes attention. The primer recommends retrieving 20–50, reranking, and passing only the top 3–5. Also check where the key chunk lands, because content in the middle of a long context is underweighted.
+   </details>
+
+3. [apply] Engineers search your internal docs for error codes like `ERR_CONN_REFUSED`, and pure vector search keeps returning semantically similar but wrong pages. What change do you make?
+   <details><summary>Answer</summary>
+
+   Add hybrid search: run BM25 alongside vector search and fuse the results, because BM25 handles exact tokens such as error codes and SKUs where dense embeddings fail. Merge the two result lists with Reciprocal Rank Fusion. If your database lacks native hybrid support, run both searches in parallel and fuse client-side, since concurrent execution keeps the latency cost minimal.
+   </details>
+
+4. [explain] Why does hybrid search fuse results with Reciprocal Rank Fusion instead of adding the BM25 and vector scores together?
+   <details><summary>Answer</summary>
+
+   BM25 and vector search produce scores on completely different scales, so adding them is meaningless. RRF uses only each document's rank in each list, summing 1 / (k + rank) with k typically 60. Documents ranked highly by both methods rise to the top, and it works well without manual weight tuning.
+   </details>
+
+5. [explain] Why is a cross-encoder reranker more accurate than the embedding similarity used in first-stage retrieval, and why isn't it used for the whole search?
+   <details><summary>Answer</summary>
+
+   Embedding search compares single fixed-size vectors, which are compressed and lossy summaries of each text. A cross-encoder reads the query and document together and models fine-grained interactions between their tokens, which is much more accurate but too slow to run over a whole corpus. So you use the two-stage pattern: fast retrieval of 50–100 candidates, then reranking of the top 20–50.
+   </details>
+
+6. [misconception] "Bigger chunks are always safer. We'll use 1,500-token chunks so the model never lacks context." What's wrong with this reasoning?
+   <details><summary>Answer</summary>
+
+   Chunks above roughly 1,024 tokens usually cover several topics, so the embedding averages over all of them and matches none well. Retrieval precision drops because signal is diluted by noise. Start around 256–512 tokens; if the LLM needs more surrounding context, use parent-child retrieval, which matches on small child chunks but returns the larger parent section.
+   </details>
+
+7. [apply] In your multi-tenant SaaS, a user from tenant A received an answer citing a tenant B document. What controls should have prevented this?
+   <details><summary>Answer</summary>
+
+   RAG without access control is a data leak. Store `tenant_id`, role, and classification as metadata on every chunk and filter at query time, or use separate per-tenant collections for stronger isolation. Checking permissions before retrieval is safest; filtering after retrieval risks wasting retrieval budget on documents the user can't see.
+   </details>
+
+8. [misconception] "When a better embedding model ships, we'll just switch query embeddings to it. The existing index will keep working." What's wrong?
+   <details><summary>Answer</summary>
+
+   Each embedding model maps text into its own vector space, so new-model query vectors can't be meaningfully compared with old-model document vectors and retrieval breaks. Switching models requires re-embedding the entire corpus, unless the vendor documents the two models as sharing one space (as the Voyage 4 family does). That cost is why the primer advises choosing carefully upfront and budgeting for a full re-embed. It also recommends re-evaluating new models quarterly and switching only when the quality gain justifies the cost.
+   </details>
 
 ---
 

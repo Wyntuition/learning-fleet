@@ -1,3 +1,11 @@
+---
+type: lab
+title: "Lab: Computer Use and Browser Agents"
+status: review
+node: ai-engineering.computer-use-and-browser-agents
+written: 2026-04-06
+reviews: []
+---
 # Lab: Computer Use and Browser Agents
 
 Hands-on supplement to [Computer Use and Browser Agents](../computer-use-and-browser-agents.md)

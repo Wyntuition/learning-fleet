@@ -1,3 +1,10 @@
+---
+type: primer
+title: Agentic Harness Engineering — Primer
+status: review
+written: 2026-04-09
+reviews: []
+---
 # Agentic Harness Engineering — Primer
 
 Talk-through deck. Each `---` is a slide break.
@@ -7,6 +14,8 @@ Deep dive: [Full reference](agentic-harness-engineering.md)
 ---
 
 ## Part 1 — General Harness Engineering
+
+What every production harness needs, whatever the domain: the six core components, the agent loop, context and tool design, verification, safety, operations, and replay.
 
 ---
 
@@ -142,6 +151,8 @@ Enables: post-mortem debugging, regression testing against new harness versions,
 ---
 
 ## Part 2 — Ops Harness: Cloud & DevOps
+
+The same foundations applied to agents that touch real infrastructure, where the harness also has to deliver operational safety, auditability, and change governance.
 
 ---
 
@@ -364,3 +375,117 @@ graph LR
 - [ ] Service API outline
 - [ ] Replay and redaction rules
 - [ ] Explicit v1 non-goals
+
+---
+
+## Part 3 — Anti-Patterns
+
+The failure patterns this deck warns against, collected in one place.
+
+| Anti-pattern | Why it fails | Do this instead |
+|--------------|--------------|-----------------|
+| **LLM as system of record** | Model output is narrative, not infrastructure truth. Acting on it means acting on stale, partial, or inferred state. | Read infra state, deploy status, and policy compliance from deterministic sources. Tag outputs `fact` / `inference` / `proposal` / `approved_action`. |
+| **Retry amplification** | A transient tool failure read as a reasoning problem leads to repeated change attempts. | Classify errors first: retry transient ones, surface persistent ones, abort on fundamental ones. |
+| **Runbook cargo culting** | A familiar remediation gets applied without proof that it matches the current incident. | Require evidence that the diagnosis fits before proposing the runbook step. |
+| **Orchestrator doing domain work** | Interpreting domain data or diagnosing from raw logs blurs the control plane and hides judgment where it can't be checked. | Keep the orchestrator to routing and validation. Domain judgment belongs to specialists or deterministic tools. |
+| **Verifier as a second opinion** | A verifier that just re-opines lets unsupported claims and skipped steps through. | Make it a gate that checks evidence, deterministic matches, policy scope, freshness, and skipped steps, then returns pass, retry_with_feedback, escalate_for_human, or fail. |
+| **Raw logs injected into context** | Long logs and traces crowd out high-signal context. | Store them out-of-band and inject a handle plus a summary. Inject directly only what is short and needed next. |
+| **Approval without blast radius** | Approvers sign off on changes without seeing which environments, resources, and accounts they touch. | Force blast-radius visibility, including rollback dependencies, before approval, and record the execution scope. |
+| **Mutable event history** | If history can be rewritten, you can't audit what happened, and post-incident forensics become guesswork. | Write every run to an append-only event store that supports replay and audit. |
+| **Improvised swarm** | A fleet without a strict control plane adds coordination cost and incident risk, with poor debuggability and governance. | Use hub-and-spoke: one orchestrator, agent-as-tool specialists, and a policy engine on every decision. |
+
+---
+
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz` on its topic to record how you did.
+
+1. [explain] Why must an ops agent's LLM never be the system of record for infrastructure state?
+   <details><summary>Answer</summary>
+
+   LLMs are good at language work such as decomposition, summarization, diagnosis hypotheses, and change explanation, but not at being the source of truth for infra state, deploy status, policy compliance, or rollback safety. Acting on model output as truth means acting on stale or partial state. Tagging every output as `fact`, `inference`, `proposal`, or `approved_action` keeps observed truth separate from interpretation and from what is actually authorized.
+   </details>
+
+2. [apply] A specialist returns "rollback is safe" with no evidence handles, based on data older than the run's freshness requirement. What should the verifier do?
+   <details><summary>Answer</summary>
+
+   It should not pass the result. The verifier is a gate, not a second opinion: it checks that claims have evidence and that data freshness is met, and this result fails both checks. It should return `retry_with_feedback` so the specialist can gather fresh evidence, or `escalate_for_human` if a retry can't resolve it.
+   </details>
+
+3. [misconception] An engineer proposes: "To save a hop, let the orchestrator read the raw logs and diagnose the incident itself." What is wrong with this?
+   <details><summary>Answer</summary>
+
+   The orchestrator's boundaries exclude exactly this. It handles routing, input, schema, coverage, policy, and completion validation, but it does not interpret domain data or diagnose from raw logs. That work belongs to specialists or deterministic tools, and raw logs should be stored out-of-band with only a handle and summary injected into context.
+   </details>
+
+4. [apply] A change plan updates a security group used by both staging and production. What has to happen before and after it executes?
+   <details><summary>Answer</summary>
+
+   Before approval, the proposal must show its blast radius (environments, resources, accounts, rollback dependencies), and the execution scope must be recorded as a production action. Execution then crosses the stricter approval boundary, should prefer a reversible change, and must carry rollback metadata. Afterwards, completion means verifying post-action state through deterministic sources such as cloud APIs, deploy controllers, policy engines, and observability.
+   </details>
+
+5. [explain] Why does the deck choose a hub-and-spoke fleet over a decentralized swarm for ops?
+   <details><summary>Answer</summary>
+
+   Hub-and-spoke gives a clear control plane and replay and audit, and it keeps the LLM separate from infrastructure truth. A decentralized swarm is flexible but hard to debug, has high overhead, and its governance is unacceptable for infrastructure changes. The cost of hub-and-spoke is more infrastructure and orchestration work.
+   </details>
+
+6. [explain] Why does the deck call replay one of the strongest signals that you have a real harness?
+   <details><summary>Answer</summary>
+
+   Replay requires saving the full message history and tool calls, ideally in an append-only event store, so you can reconstruct exactly what happened. That enables post-mortem debugging, regression testing against new harness versions, and quality review. Without it, post-incident forensics are guesswork and you can't audit what the agent did.
+   </details>
+
+7. [apply] During an incident, a tool call produces three things: a policy decision, a top-5 list of failing pods, and 30k tokens of raw logs. Which go straight into context and which don't?
+   <details><summary>Answer</summary>
+
+   The policy decision and the top-5 list are short, high-signal, and needed for the next step, so inject them directly. The raw logs should be stored out-of-band by the harness, with only a handle (e.g., `artifact://run-123/logs-4`) and a one-line summary placed in context.
+   </details>
+
+8. [recall] What are the four tool risk tiers, and what policy applies to each?
+   <details><summary>Answer</summary>
+
+   Read-only tools are auto-approved. Side-effectful tools require approval, and destructive tools require explicit confirmation. Network-exfiltrating tools are blocked or inspected.
+   </details>
+
+---
+
+## Key References
+
+- **Schluntz, E. and Zhang, B. (Anthropic).** "Building effective agents." December 19, 2024. [anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents). Workflows vs. agents, the orchestrator-workers pattern, and stopping conditions.
+- **Model Context Protocol.** Specification revision 2025-03-26, "Transports." 2025. [modelcontextprotocol.io](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports). Defines Streamable HTTP, which replaced the earlier HTTP+SSE transport.
+- **A2A Project (Linux Foundation).** "Agent2Agent (A2A) Protocol Specification," latest release v1.0.0. [a2a-protocol.org](https://a2a-protocol.org/latest/specification/). Created by Google and moved to the Linux Foundation on June 23, 2025. The agent-to-agent protocol the deck reserves for cases that need it: Agent Cards, tasks, and opaque collaboration.
+- **Fowler, M.** "Event Sourcing." December 12, 2005. [martinfowler.com/eaaDev/EventSourcing.html](https://martinfowler.com/eaaDev/EventSourcing.html). Capturing every state change as an event, which enables rebuild, temporal query, and replay, the basis of an append-only event store.
+- **Open Policy Agent.** Documentation. [openpolicyagent.org/docs](https://www.openpolicyagent.org/docs). A CNCF-graduated, general-purpose policy-as-code engine that decouples policy decisions from enforcement, the role the PolicyEngine plays here.
+- **Anthropic.** "Beyond permission prompts: making Claude Code more secure and autonomous." October 20, 2025. [anthropic.com/engineering/claude-code-sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing). OS-level filesystem and network sandboxing that covers spawned subprocesses.
+- **Anthropic.** "How we built Claude Code auto mode: a safer way to skip permissions." March 25, 2026. [anthropic.com/research/claude-code-auto-mode](https://www.anthropic.com/research/claude-code-auto-mode). A two-stage, reasoning-blind classifier that gates tool calls before execution.
+
+---
+
+## Glossary
+
+| Term | Definition |
+|------|-----------|
+| **Harness** | The runtime around a model that controls steps, context, tool access, validation, cost, and failure handling |
+| **Agent loop** | The state machine of thinking, tool calling, approval, observing, and delivering |
+| **Compaction** | Shrinking context as it nears capacity (around 70-80%) while keeping a reserve |
+| **Artifact handle** | A reference such as `artifact://run-123/logs-4` that stands in for large out-of-band output |
+| **MCP** | Model Context Protocol, the standard interface between agents and tools |
+| **Tool risk tiers** | Read-only, side-effectful, destructive, and network-exfiltrating, each with its own approval policy |
+| **Error classification** | Sorting failures into transient (retry), persistent (surface), or fundamental (abort) |
+| **Reasoning-blind classifier** | A safety check that judges tool calls without seeing the agent's reasoning |
+| **Sandboxing** | OS-level constraints on everything the agent spawns. The primary safety layer in CI and headless runs |
+| **RunAPI** | The front door that starts and queries runs |
+| **Orchestrator** | Manages run lifecycle and fan-out/fan-in. Validates but does not do domain work |
+| **Specialist** | A narrow-domain agent that receives an objective, context slice, budget, and tools, and returns a structured result |
+| **Verifier** | The gate before completion: pass, retry_with_feedback, escalate_for_human, or fail |
+| **PolicyEngine** | Decides whether an action is allowed, denied, or needs approval |
+| **EventStream** | Live run progress for UI and monitoring |
+| **Append-only event store** | Durable, never-rewritten facts about a run, used for replay and audit |
+| **Agent-as-tool** | Delegation where the orchestrator calls a specialist like a tool and keeps control |
+| **Hub-and-spoke** | One orchestrator delegating to specialists. The topology chosen for ops |
+| **A2A** | Agent-to-Agent protocol for cross-agent communication, used only if needed |
+| **Blast radius** | The environments, resources, accounts, and rollback dependencies a change can affect |
+| **Execution scope** | Recorded level of a run: read-only, proposal, staged, or production action |
+| **Retry amplification** | Repeated change attempts caused by misreading a transient failure as a reasoning problem |
+| **Runbook cargo culting** | Applying a familiar remediation without proving it matches the current incident |

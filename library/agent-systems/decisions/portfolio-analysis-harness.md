@@ -1,3 +1,11 @@
+---
+type: decision
+title: "Decision Record: Portfolio Analysis Harness"
+status: review
+written: 2026-04-08
+decision_status: proposed
+reviews: []
+---
 # Decision Record: Portfolio Analysis Harness
 
 Status: proposed for `learning-fleet` portfolio-analysis design

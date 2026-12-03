@@ -1,3 +1,11 @@
+---
+type: primer
+title: Embeddings Engineering
+status: review
+node: ai-engineering.embeddings-engineering
+written: 2026-04-06
+reviews: []
+---
 # Embeddings Engineering
 
 Embeddings are the bridge between human language and machine computation. Every time you search semantically, retrieve context for a prompt, or ask "have I seen something like this before?", an embedding model is doing the heavy lifting — converting variable-length text into fixed-length vectors where proximity encodes meaning. In 2026, with RAG architectures dominating production agent systems and vector databases becoming infrastructure primitives, understanding embeddings at an engineering level is no longer optional — it's table stakes.
@@ -5,6 +13,8 @@ Embeddings are the bridge between human language and machine computation. Every 
 Hands-on lab: [Embeddings Lab](labs/embeddings-lab.md)
 
 Sister primer: [Agentic Memory Systems](agentic-memory-systems.md) covers memory architectures that consume embeddings. [RAG and Retrieval](rag-and-retrieval.md) covers the retrieval pipelines that depend on them. [Model Selection and Routing](model-selection-and-routing.md) covers how to choose the right model for the right job.
+
+Background — how the models underneath work: [Tokens and Embeddings: Text as Numbers](../ai-foundations/tokens-and-embeddings.md).
 
 ---
 
@@ -61,9 +71,9 @@ The field has fractured into tiers: cheap-and-good-enough API models, premium AP
 |-------|----------|------|------------|-----------------|----------------|-----|------------------|
 | text-embedding-3-small | OpenAI | 1536 (flex) | 8,191 | 62.3 | $0.02 | Yes | Best cost/quality ratio for API |
 | text-embedding-3-large | OpenAI | 3072 (flex) | 8,191 | 64.6 | $0.13 | Yes | Configurable down to 256 dims |
-| Cohere embed-v4 | Cohere | 1024 | 128,000 | 65.2 | $0.10 | No | Binary/int8 output, multimodal |
+| Cohere embed-v4 | Cohere | 1536 (flex) | 128,000 | 65.2 | $0.10 | Yes | Binary/int8 output, multimodal; 256–1536 dims |
 | Voyage-3-large | Voyage AI | 2048 (flex) | 32,000 | 67.1 | $0.18 | Yes | Strong on code and legal domains |
-| Gemini Embedding 001 | Google | 3072 (flex) | 8,192 | 68.3 | $0.004 | Yes | Best MTEB score for API models |
+| Gemini Embedding 001 | Google | 3072 (flex) | 2,048 | 68.3 | $0.15 | Yes | Strong MTEB score; batch tier $0.075 |
 | jina-embeddings-v3 | Jina AI | 1024 (flex) | 8,192 | 65.5 | $0.02 | Yes | Task-specific LoRA adapters |
 | nomic-embed-text-v1.5 | Nomic AI | 768 | 8,192 | 62.3 | Free (OSS) | Yes | 137M params, Apache 2.0 |
 | BGE-M3 | BAAI | 1024 | 8,192 | 64.1 | Free (OSS) | No | Dense + sparse + multi-vector |
@@ -71,11 +81,11 @@ The field has fractured into tiers: cheap-and-good-enough API models, premium AP
 | GTE-Qwen3-8B | Alibaba | 4096 (flex) | 32,768 | 70.6 | Free (OSS) | Yes | Decoder-based, Apache 2.0 |
 | NV-Embed-v2 | NVIDIA | 4096 | 32,768 | 72.3 | Free (OSS) | No | MTEB #1, Mistral-7B backbone |
 
-*"flex" = supports Matryoshka-style dimension reduction. Scores approximate as of March 2026.*
+*"flex" = supports Matryoshka-style dimension reduction. Scores approximate as of March 2026; Gemini price and token limit checked November 2026.*
 
 ### How to read this table
 
-- **If cost dominates:** text-embedding-3-small or Gemini Embedding 001 (absurdly cheap at $0.004/1M).
+- **If cost dominates:** text-embedding-3-small ($0.02/1M) or a self-hosted open model. Gemini Embedding 001 is $0.15/1M ($0.075 batch) and accepts only 2,048 tokens per input, so chunk accordingly.
 - **If quality dominates and you have GPU:** NV-Embed-v2 or GTE-Qwen3-8B.
 - **If you need self-hosted, CPU-only:** nomic-embed-text or arctic-embed-l-v2.0.
 - **If you need 128K context:** Cohere embed-v4 is the only API option with long-context support at this scale.
@@ -101,7 +111,7 @@ for d in dimensions:
     total_loss += contrastive_loss(truncated, labels)
 ```
 
-The result: the first 64 dimensions capture the coarsest semantic signal. Each additional slice adds fidelity. You don't need to retrain anything — just truncate the vector at query time.
+The result: the first 64 dimensions capture the coarsest semantic signal. Each additional slice adds fidelity. You don't need to retrain anything: truncate stored and query vectors to the same length, then re-normalize them, because a truncated unit vector is no longer unit length (see §VI).
 
 ### Why it matters
 
@@ -193,7 +203,7 @@ You have a million vectors. A query comes in. Finding the nearest neighbors by c
 
 ### HNSW (Hierarchical Navigable Small World)
 
-HNSW is the dominant algorithm in production vector search. It's used by Qdrant, Weaviate, pgvector (as of v0.7+), Chroma, and most other serious vector databases.
+HNSW is the dominant algorithm in production vector search. It's used by Qdrant, Weaviate, pgvector (since v0.5.0), Chroma, and most other serious vector databases.
 
 **How it works — construction:**
 
@@ -406,7 +416,7 @@ This means:
 
 - You need a migration strategy before you ever change models.
 - Index names should encode the model version: `docs_openai-v3-small_256d_v1`.
-- Never mix vectors from different models in the same index. Ever. (DevOpsNess, March 2026)
+- Never mix vectors from different models in the same index. Ever. (DevOpsNess, March 2026) The one exception is a family trained to share a space and documented as compatible, such as Voyage 4 (January 2026), where documents embedded with `voyage-4-large` can be queried with `voyage-4-lite`.
 
 ### Migration strategy
 
@@ -471,6 +481,60 @@ Vector databases are append-optimized. Updates and deletes are expensive because
 **7. Over-dimensioning.** Using 3072 dimensions when 256 would give you 93% of the quality at 8% of the storage. Always test lower dimensions with MRL-capable models before committing to full-dimensional embeddings.
 
 **8. Skipping evaluation entirely.** "We just picked the model with the highest MTEB score" is not an evaluation strategy. Build a domain-specific test set. It takes a day. It saves months of silent quality problems.
+
+---
+
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.embeddings-engineering` to record how you did and schedule reviews.
+
+1. [explain] Why can't you switch to a better embedding model and keep querying your existing index?
+   <details><summary>Answer</summary>
+
+   Vectors from different models live in different vector spaces, so comparing a new-model query vector against old-model document vectors is meaningless. Changing the model invalidates every stored vector, and the corpus must be re-embedded. That is why indexes should encode the model version in their names and never mix vectors from different models. The only exception is a model family whose vendor explicitly guarantees a shared embedding space, such as Voyage 4.
+   </details>
+
+2. [apply] You have decided to move production retrieval from one embedding model to another. Outline a safe migration.
+   <details><summary>Answer</summary>
+
+   Build a shadow index by re-embedding the corpus with the new model, then replay real production queries against both indexes and compare retrieval quality. Roll out in stages: internal users, then a small cohort, then everyone. Keep the old index until the new one proves better in production, and do not change chunking at the same time.
+   </details>
+
+3. [misconception] "Model A has the highest MTEB score, so it will be the best choice for our legal contract search." What is wrong with this reasoning?
+   <details><summary>Answer</summary>
+
+   MTEB scores are saturated, with often less than 5 points between the #1 and #10 models, and they average across academic datasets that do not resemble your data. A model scoring 68 on MTEB might score 45 on internal legal documents. Build a 50-200 pair test set from your own data and compare candidates on nDCG@10 and Recall@100, plus latency and cost.
+   </details>
+
+4. [explain] How does Matryoshka Representation Learning let you truncate a vector to fewer dimensions without retraining?
+   <details><summary>Answer</summary>
+
+   MRL changes the training loss to optimize the embedding at several dimensional checkpoints at once (for example 64, 128, 256, and up). As a result, every prefix of the vector is itself a valid embedding: the first dimensions carry the coarsest semantic signal and each further slice adds fidelity. You cut both document and query vectors to the same size and re-normalize them before dot-product search.
+   </details>
+
+5. [apply] You need to search 30 million vectors and memory is the constraint, but final ranking quality still matters. What design does the primer point you toward?
+   <details><summary>Answer</summary>
+
+   Use a two-stage design: a compact first pass (MRL-truncated low-dimensional vectors or binary embeddings held in memory) to find candidates quickly, then rerank the top-k with full-dimensional or int8/float32 vectors kept on disk. For the index itself, the decision framework recommends HNSW with quantized vectors at 10M-100M scale. Binary is fine for filtering but not as the final similarity score.
+   </details>
+
+6. [misconception] "Our vector database uses dot product internally, so we automatically get cosine-similarity rankings." What is wrong with this?
+   <details><summary>Answer</summary>
+
+   Dot product only gives cosine-equivalent rankings when vectors are L2-normalized to unit length. If your model outputs unnormalized vectors, magnitude leaks into the score and rankings are wrong. Normalize vectors at insertion time (or confirm your model already outputs normalized vectors) and then use dot product.
+   </details>
+
+7. [apply] Users of your support search frequently type exact error codes and account IDs, and pure vector search keeps returning loosely related documents. What should you change?
+   <details><summary>Answer</summary>
+
+   Add keyword search (BM25) alongside vector search. Exact identifiers and phrases are a case where keyword matching is faster and more accurate than semantic similarity. The primer treats hybrid search (vector plus keyword) as the right default for most production systems.
+   </details>
+
+8. [recall] Which HNSW parameter should you tune first, and why?
+   <details><summary>Answer</summary>
+
+   Tune `efSearch` first, because it is adjustable at query time without rebuilding the index. Higher values improve recall at the cost of slower queries. Increase `M` only if recall is still insufficient at high `efSearch`, starting from `M=16, efConstruction=128, efSearch=64`.
+   </details>
 
 ---
 

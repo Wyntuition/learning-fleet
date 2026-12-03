@@ -1,3 +1,11 @@
+---
+type: primer
+title: Fine-Tuning and Training for Production AI Systems
+status: review
+node: ai-engineering.fine-tuning-and-training
+written: 2026-05-04
+reviews: []
+---
 # Fine-Tuning and Training for Production AI Systems
 
 Fine-tuning is the most powerful — and most misused — lever in the production AI toolkit. In 2026, the gap between teams that fine-tune well and teams that fine-tune badly is wider than ever: the good teams ship 7B models that outperform GPT-4 on narrow tasks at 1/40th the cost, while the bad teams burn GPU hours on data they never validated, produce models they can't evaluate, and end up reverting to prompt engineering anyway. This primer is about being the first kind of team.
@@ -5,6 +13,8 @@ Fine-tuning is the most powerful — and most misused — lever in the productio
 Hands-on lab: [Fine-Tuning Lab](labs/fine-tuning-lab.md)
 
 Sister primer: [Agentic Harness Engineering](agentic-harness-engineering.md) covers orchestration and tool integration. [Agentic Memory Systems](agentic-memory-systems.md) covers what the agent remembers. [Agent Swarms and Fleets](agent-swarms-and-fleets.md) covers multi-agent coordination. [Model Selection and Routing](model-selection-and-routing.md) covers choosing the right model for each task.
+
+Background — how the models underneath work: [Neural Networks and How They Learn](../ai-foundations/neural-networks-and-learning.md), [Post-Training: From Predictor to Assistant](../ai-foundations/post-training-and-alignment.md).
 
 ---
 
@@ -127,7 +137,7 @@ Dettmers et al. (2023). The base model is quantized to 4-bit (NF4 format) while 
 - **Double quantization:** Quantize the quantization constants themselves, saving ~0.37 bits per parameter
 - **Paged optimizers:** Spill optimizer states to CPU RAM to prevent OOM errors
 
-QLoRA enables fine-tuning a 70B model on a single 48GB GPU (A6000, RTX 5090). Fine-tuning an 8B model fits comfortably on a consumer RTX 4090 (24GB).
+QLoRA enables fine-tuning a 70B-class model on a single 48GB GPU such as an RTX A6000 or L40S (the paper demonstrated 65B). Because the base weights are frozen, gradients and optimizer states exist only for the small adapters. Fine-tuning an 8B model fits comfortably on a consumer RTX 4090 (24GB).
 
 ### DoRA (Weight-Decomposed Low-Rank Adaptation)
 
@@ -172,6 +182,8 @@ This is the most important and most neglected step. Teams spend weeks choosing h
 | Format adaptation | 500–1,000 | Consistent formatting is the goal |
 | Domain instruction following | 1,000–5,000 | Breadth of instruction types matters |
 | Complex multi-task | 5,000–20,000 | Each sub-task needs adequate coverage |
+
+These are targets for reliable results, not hard minimums: OpenAI's fine-tuning guide reports clear improvements from as few as 50–100 well-crafted examples.
 
 ### Data formats
 
@@ -258,7 +270,7 @@ The tools have matured dramatically. A single RTX 4090 can fine-tune 8B models i
 | **Axolotl** | 11K | Config-driven production | YAML config, DeepSpeed/FSDP, sample packing |
 | **TRL** | 18K | Alignment training | HuggingFace official, DPO/PPO/GRPO/ORPO native |
 
-Unsloth Studio (released March 2026) added a no-code local interface with visual data pipelines and synthetic data generation. It supports fine-tuning 70B models on a single RTX 5090 via aggressive memory optimization.
+Unsloth Studio (released March 2026) added a no-code local interface with visual data pipelines and synthetic data generation. Its memory optimizations stretch consumer GPUs: by Unsloth's own minimums, QLoRA fits up to about 32B parameters on a 32GB RTX 5090, while a 70B QLoRA run needs at least 41GB (an 80GB data-center GPU or a 128GB DGX Spark).
 
 **Example: Unsloth QLoRA training setup:**
 
@@ -557,6 +569,60 @@ Your fine-tuned model will degrade as the world changes around it. Monitor outpu
 
 ---
 
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.fine-tuning-and-training` to record how you did and schedule reviews.
+
+1. [apply] A team has 300 labeled examples, their requirements change weekly, and they want more consistent JSON output. Should they fine-tune now?
+   <details><summary>Answer</summary>
+
+   Not yet. Requirements that change weekly are the decisive signal: a prompt can be rewritten in minutes, while every change would mean new training data and another run. The data is also thin: 300 examples is below the primer's 500-1,000 rule of thumb for format adaptation, although managed APIs can show gains from 50-100, so the count alone would not rule it out. They should push prompting first with explicit output schemas and few-shot examples, and consider fine-tuning once the task is stable, prompting has hit a ceiling, and the dataset has grown.
+   </details>
+
+2. [explain] How does QLoRA make it possible to fine-tune a 70B model on a single 48GB GPU?
+   <details><summary>Answer</summary>
+
+   The frozen base model is quantized to 4-bit NF4 while only small LoRA adapters train in BF16, so the bulk of the weights take a fraction of their usual memory, and gradients and optimizer states are needed only for the adapters. Double quantization also compresses the quantization constants themselves. Paged optimizers spill optimizer states to CPU RAM to avoid out-of-memory errors.
+   </details>
+
+3. [misconception] "Our fine-tuned model scores 88% on our eval set, so the fine-tuning clearly worked." What is missing from this conclusion?
+   <details><summary>Answer</summary>
+
+   There is no comparison against the base model, or the base model with the best prompt you can write, on the same held-out set. If the prompted base model scores about the same, fine-tuning was not worth its operational cost, which the primer says happens more often than people admit. You should also check for regression on general tasks.
+   </details>
+
+4. [apply] During a run, training loss drops toward zero while validation loss starts rising after epoch 3, and outputs are getting repetitive. What is happening, and what do you do?
+   <details><summary>Answer</summary>
+
+   The model is overfitting, memorizing the training set instead of generalizing. Stop when validation loss starts rising and train for fewer epochs; most jobs converge in 1-3. Adding more data, increasing dropout, or lowering LoRA rank also help.
+   </details>
+
+5. [apply] After fine-tuning on support tickets, the model is excellent on your task eval but noticeably worse at general instructions. What is this, and how do you fix it?
+   <details><summary>Answer</summary>
+
+   This is catastrophic forgetting: the model learned your task and lost general capabilities. Mix 10-20% general instruction data into training and lower the learning rate. For later retraining, the primer's data mix is 60-70% new task data, 20-30% replayed previous data, and about 10% general instruction data.
+   </details>
+
+6. [explain] Why does a distilled student model typically hold up on narrow tasks but degrade on out-of-distribution inputs?
+   <details><summary>Answer</summary>
+
+   The student learns the teacher's behavior on the training distribution, not the teacher's general intelligence. On the narrow task it was trained for, it typically reaches 90-97% of teacher quality. Inputs outside that distribution were never demonstrated, so you should plan for the gap.
+   </details>
+
+7. [misconception] "Synthetic examples generated by a strong frontier model are high quality, so we can train on them as soon as they are generated." What is wrong with this?
+   <details><summary>Answer</summary>
+
+   The strong model makes errors too, and whatever is in the training data becomes the fine-tuned model's confident mistakes. Synthetic data must be filtered with automated checks plus a human spot-check before training. Also hold out 10-15% as a validation set before any augmentation.
+   </details>
+
+8. [recall] What does DPO remove from the RLHF pipeline?
+   <details><summary>Answer</summary>
+
+   DPO removes the separate reward model and PPO's finicky training loop. It optimizes the policy directly on paired preference data (chosen versus rejected responses). That simplicity, with often competitive results, is why it is the default alignment method for most teams.
+   </details>
+
+---
+
 ## Key References
 
 | Reference | Year | Relevance |
@@ -587,7 +653,7 @@ Your fine-tuned model will degrade as the world changes around it. Monitor outpu
 | **SimPO** | Simple Preference Optimization — simplified DPO variant with better stability |
 | **ORPO** | Odds Ratio Preference Optimization — combined SFT + alignment |
 | **KTO** | Kahneman-Tversky Optimization — alignment from binary feedback only |
-| **DAPO** | Dynamic Advantage Policy Optimization — ByteDance's approach for long-horizon reasoning |
+| **DAPO** | Decoupled Clip and Dynamic sAmpling Policy Optimization — a GRPO refinement from ByteDance Seed and Tsinghua (2025) for long chain-of-thought RL |
 | **LoRA** | Low-Rank Adaptation — inject trainable low-rank matrices into frozen weights |
 | **QLoRA** | Quantized LoRA — LoRA with 4-bit quantized base model |
 | **DoRA** | Weight-Decomposed Low-Rank Adaptation — magnitude/direction decomposition + LoRA |

@@ -1,3 +1,11 @@
+---
+type: decision
+title: "Decision Record: DevOps and Cloud Ops Harness"
+status: review
+written: 2026-04-08
+decision_status: proposed
+reviews: []
+---
 # Decision Record: DevOps and Cloud Ops Harness
 
 Status: proposed for `learning-fleet` DevOps and Cloud Ops design

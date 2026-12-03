@@ -1,3 +1,11 @@
+---
+type: primer
+title: Observability and LLMOps
+status: review
+node: ai-engineering.observability-and-llmops
+written: 2026-05-04
+reviews: []
+---
 # Observability and LLMOps
 
 Your LLM application is a black box that hallucinates, costs money per keystroke, and changes behavior when the provider ships a silent model update on a Tuesday afternoon. Traditional observability — metrics, logs, dashboards — was built for deterministic systems where the same input produces the same output. That assumption is gone. LLMOps is the operational discipline that replaces it: tracing non-deterministic execution, tracking cost as a first-class signal, detecting behavioral drift without ground truth, and closing the loop from production observations back to evals and prompts.
@@ -75,12 +83,12 @@ Two competing specifications define how LLM traces are structured. As of early 2
 
 ### OpenTelemetry GenAI Semantic Conventions
 
-The OpenTelemetry GenAI Special Interest Group (active since April 2024) is building standardized semantic conventions for AI workloads on top of existing OTel primitives. Most conventions remain **experimental** as of March 2026, but major vendors — Datadog (native since OTel v1.37), Grafana, New Relic — already support them.
+The OpenTelemetry GenAI Special Interest Group (active since April 2024) is building standardized semantic conventions for AI workloads on top of existing OTel primitives. All GenAI conventions remain **experimental** ("Development" status) as of November 2026, after moving to a dedicated `semantic-conventions-genai` repo (first release v0.1.0, November 2026), but major vendors — Datadog (native since OTel v1.37), Grafana, New Relic — already support them.
 
 Key attributes:
 
 ```yaml
-gen_ai.system: "anthropic"
+gen_ai.provider.name: "anthropic"   # replaced the deprecated gen_ai.system
 gen_ai.request.model: "claude-4-sonnet-20260301"
 gen_ai.response.model: "claude-4-sonnet-20260301"
 gen_ai.operation.name: "chat"
@@ -91,7 +99,7 @@ gen_ai.request.max_tokens: 4096
 gen_ai.response.finish_reasons: ["stop"]
 ```
 
-The conventions also cover agent spans, MCP tool calls, and prompt/completion events. Opt-in via `OTEL_SEMCONV_STABILITY_OPT_IN=genai` to use the latest experimental version.
+The conventions also cover agent spans, MCP tool calls, and prompt/completion events. Opt-in via `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` to use the latest experimental version.
 
 **Strength:** Vendor-neutral, backed by the CNCF, integrates with existing OTel infrastructure (Jaeger, Grafana Tempo, Datadog).
 **Weakness:** Still experimental — attribute names may change. Agent-specific conventions (task tracking, memory management) are still in draft.
@@ -435,7 +443,7 @@ When an agent fails — produces a wrong answer, gets stuck in a loop, calls the
 | **Infinite loop** | Count agent spans. If step_number exceeds your budget, the termination condition failed. |
 | **Hallucinated completion** | Final LLM span — model declared success without actually completing the task. |
 
-**3. Replay the trace.** Re-run the exact sequence of LLM calls with the same inputs. If the output differs, the issue was non-determinism (set temperature to 0 and retry). If the output is the same, the issue is in the prompt, context, or tool.
+**3. Replay the trace.** Re-run the exact sequence of LLM calls with the same inputs, several times. If the failure doesn't reproduce, it is intermittent sampling variance: measure how often it recurs (temperature 0 reduces but doesn't guarantee determinism on hosted APIs). If it reproduces consistently, the issue is in the prompt, context, or tool.
 
 **4. Compare prompt variants.** If you suspect the prompt, create a variant with more explicit instructions for the failure case. Run both against the same input. A/B comparison in Langfuse or Braintrust makes this easy.
 
@@ -543,6 +551,60 @@ You have great visibility into individual LLM calls but no visibility into the a
 ### 8. Treating fleet monitoring as single-agent monitoring at scale
 
 Multi-agent fleets introduce fleet-specific signals — coordination overhead, per-agent behavioral drift, credential rotation, circuit breakers — that single-agent dashboards don't cover. If you're running agent fleets, see [Agent Swarms and Fleets](agent-swarms-and-fleets.md) §VII for fleet-specific observability patterns built on top of the generic LLM monitoring described here.
+
+---
+
+## Check Your Understanding
+
+Answer each question before opening its answer. Run `bun run learn -- quiz ai-engineering.observability-and-llmops` to record how you did and schedule reviews.
+
+1. [explain] Which assumptions of traditional APM break for LLM applications, and why does that matter for error detection?
+   <details><summary>Answer</summary>
+
+   Traditional APM assumes deterministic outputs, binary correctness, and drift that only follows a code or config change. LLM applications produce different outputs for the same input, have no ground truth at runtime, and drift when providers update models behind stable version strings. Their worst failures, such as hallucinations, refusals, and off-topic or unsafe content, all return 200 OK, so status codes and exceptions don't reveal them.
+   </details>
+
+2. [apply] An agent gave a user a wrong answer, but every LLM span in the trace looks reasonable. How do you find the cause?
+   <details><summary>Answer</summary>
+
+   The LLM call is one node in a tree, and the failure is usually in a different node. Walk the full trace from the start to find the divergence point, inspecting retriever spans for bad context, tool spans for fabricated arguments or unexpected results, and routing decisions. Then replay the trace with the same inputs: if the failure doesn't reproduce, it is intermittent sampling variance, so measure how often it recurs; if it reproduces consistently, the problem is in the prompt, context, or tool.
+   </details>
+
+3. [explain] Why are synthetic canaries considered the most reliable way to detect behavioral drift?
+   <details><summary>Answer</summary>
+
+   A synthetic canary runs a fixed set of test prompts on a schedule and compares the outputs to known-good baselines. Because you control the inputs, any change in output can be attributed to the model or system rather than to shifts in user behavior. Statistical signals from live traffic, such as output length or tool call frequency, can move just because users started asking different things.
+   </details>
+
+4. [apply] Daily spend has jumped well above its usual level, but nobody shipped application code. What instrumentation lets you find the cause quickly?
+   <details><summary>Answer</summary>
+
+   Compute cost on every LLM call and attribute it by user or tenant, feature, agent, model, prompt version, and environment. With `prompt_version` and `prompt_hash` on every span, you can see whether a prompt change added tokens, since a 500-token regression per call can double a bill. Cost alerts such as daily pace and >2σ anomaly detection should include that attribution, because an alert without the why is just a panic notification.
+   </details>
+
+5. [misconception] A teammate proposes paging on-call whenever latency exceeds 3 seconds or more than 50 errors occur in an hour. What's wrong with this design?
+   <details><summary>Answer</summary>
+
+   LLM workloads are bursty, so a static latency threshold will fire constantly and cause alert fatigue. Use dynamic baselines instead, such as p95 above twice the trailing 7-day p95 for 10+ minutes. Alert on rates rather than counts, because 50 errors means nothing without total volume, while a 5% error rate sustained for minutes is actionable. Also reserve paging for money burning, safety spikes, and full outages; latency drift belongs in a Slack-tier alert.
+   </details>
+
+6. [apply] You have a new prompt version that cuts 400 tokens. Describe how it should get from pull request to 100% of production traffic.
+   <details><summary>Answer</summary>
+
+   The PR triggers an eval suite that compares the candidate against the baseline. It merges only if quality drops no more than 1.5%, latency rises no more than 20%, cost rises no more than 10% without approval, and there are zero safety regressions. Then canary it: route 5% of traffic for 24–48 hours, move to 25%, 50%, and 100% if metrics hold, and keep the previous version pinned so you can roll back instantly by switching the `prompt_version` pointer.
+   </details>
+
+7. [explain] Why should an eval dataset grow from production traffic rather than stay as the hand-written set you launched with?
+   <details><summary>Answer</summary>
+
+   Production reveals failure modes nobody imagined at launch, and a static suite can't regression-test fixes for them. The flywheel samples suspicious traces, such as user retries, safety filter triggers, exceeded step budgets, or outlier embedding distance, for human review. Each confirmed failure becomes a new eval case, so the suite turns into a regression set built from real scenarios.
+   </details>
+
+8. [recall] What are the two competing specifications for structuring LLM traces, and how do they differ?
+   <details><summary>Answer</summary>
+
+   The OpenTelemetry GenAI Semantic Conventions are vendor-neutral, backed by the CNCF, and integrate with existing OTel backends, but are still experimental (Development status as of November 2026), so names can change. OpenInference, which originated at Arize, is also built on OTel but defines richer AI-specific span kinds such as `AGENT`, `RETRIEVER`, `RERANKER`, and `GUARDRAIL`. Its weakness is its single-vendor origin.
+   </details>
 
 ---
 

@@ -1,3 +1,11 @@
+---
+type: decision
+title: "Decision Record: Visible Agent Harness"
+status: review
+written: 2026-04-07
+decision_status: accepted
+reviews: []
+---
 # Decision Record: Visible Agent Harness
 
 Status: accepted for `learning-fleet` v0.2 planning
