@@ -33,7 +33,7 @@ bun run learn -- search <words>      # full-text search; `glossary [term]` for d
 bun run learn -- viz                 # map coloured by mastery
 ```
 
-**On your phone:** deploy it to Railway and add it to your home screen. See [Deploy to Railway](docs/deploy-railway.md) (`bun run deploy`, or merge to `main`).
+**On your phone:** deploy it to Railway and add it to your home screen. See [Deploy to Railway](docs/deploy-railway.md): run `scripts/deploy.sh setup` once, then `scripts/deploy.sh up` (or merge to `main`). All scripts: [scripts/README.md](scripts/README.md).
 
 Why quiz instead of just marking read: see [the learning science behind quiz and review](docs/learner/learning-science.md).
 

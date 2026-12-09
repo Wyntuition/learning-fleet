@@ -8,32 +8,40 @@ On your phone, open the URL and add it to your home screen. It then opens full s
 | Way | When | What runs |
 |---|---|---|
 | **CI/CD** | You merge to `main` | GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, tests and a Docker build. Railway's GitHub integration builds `main` and deploys it. |
-| **Local** | Any time, without CI | `bun run deploy` runs typecheck and tests, then `railway up` uploads this folder. Railway builds it with the same `Dockerfile` and `railway.json`. |
-| **Local, no Railway** | To try the production image | `bun run docker` builds the image and runs it on http://localhost:8788 with `./learners` as the volume. |
+| **Local** | Any time, without CI | `scripts/deploy.sh up` runs typecheck and tests, then `railway up` uploads this folder. Railway builds it with the same `Dockerfile` and `railway.json`. |
+| **Local, no Railway** | To try the production image | `scripts/deploy.sh docker` builds the image and runs it on http://localhost:8788 with `./learners` as the volume. |
 
 This is the same model as the stocks repo: Dockerfile builder, `railway.json` in the repo, a health check path, and Railway deploys `main`.
 
 ## One-time setup
 
-1. Install the Railway CLI and sign in: `npm i -g @railway/cli` (or `brew install railway`), then `railway login`.
-2. Run `bun run deploy:setup`. It does these steps for you:
+All the install steps are in [`scripts/deploy.sh`](../scripts/README.md). On a new computer you need only bash and curl.
+
+1. Run `scripts/deploy.sh setup`. It does these steps, and skips each one that is already done:
+   - installs Bun if it is missing (it asks first),
+   - installs the Railway CLI (Homebrew, else npm, else Bun) and runs `bun install`,
+   - signs you in to Railway (`railway login`),
    - links this folder to a Railway project (pick an existing one or create one),
    - creates the service `learning-fleet` (use `--service NAME` to change it),
    - adds a volume at `/app/learners`, so your progress survives deploys,
    - asks for a password and sets `LEARNING_FLEET_PASSWORD` (12+ characters). The password goes in on stdin, not on the command line.
-3. Give the service a public URL: Railway dashboard > the service > Settings > Networking > Generate Domain (or `railway domain`).
-4. Deploy once with `bun run deploy`.
-5. For CI/CD: in the service's Settings > Source, connect the GitHub repo `learning-fleet`, branch `main`. Turn on **Wait for CI**, so a red build does not deploy.
+2. Give the service a public URL: Railway dashboard > the service > Settings > Networking > Generate Domain (or `railway domain`).
+3. Deploy once with `scripts/deploy.sh up`.
+4. For CI/CD: in the service's Settings > Source, connect the GitHub repo `learning-fleet`, branch `main`. Turn on **Wait for CI**, so a red build does not deploy.
+
+To only install the tools (for example on a second computer), run `scripts/deploy.sh install`.
 
 ## Day to day
 
 ```bash
-bun run deploy                       # checks, then deploy what is in this folder (also uncommitted changes)
+scripts/deploy.sh up                 # checks, then deploy what is in this folder (also uncommitted changes)
 scripts/deploy.sh up --skip-checks   # deploy without typecheck and tests
-bun run deploy:logs                  # follow the logs
+scripts/deploy.sh logs               # follow the logs
 scripts/deploy.sh open               # open the Railway dashboard
-bun run docker                       # run the production image locally
+scripts/deploy.sh docker             # run the production image locally
 ```
+
+Each command also has a `bun run` alias (`deploy`, `deploy:logs`, `docker`, ...). See [scripts/README.md](../scripts/README.md).
 
 ## Put it on your phone
 

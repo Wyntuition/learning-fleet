@@ -1,6 +1,6 @@
 # Checks every PR and every push to main.
 # Railway deploys main by itself (GitHub integration). Turn on "Wait for CI" in the Railway
-# service settings so a red build does not deploy. To deploy without CI, run: bun run deploy
+# service settings so a red build does not deploy. To deploy without CI, run: scripts/deploy.sh up
 name: CI
 
 on:

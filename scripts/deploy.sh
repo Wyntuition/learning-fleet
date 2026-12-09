@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Deploy or run the Learning Fleet web app without CI.
 #
-#   scripts/deploy.sh setup    one time: link this folder to a Railway project, add the volume, set the password
+#   scripts/deploy.sh install  install what deploys need (Bun, the Railway CLI, packages) and sign in to Railway
+#   scripts/deploy.sh setup    one time: install, link this folder to a Railway project, add the volume, set the password
 #   scripts/deploy.sh up       check, then upload this folder to Railway and deploy it (same build as CI)
 #   scripts/deploy.sh logs     follow the Railway deploy logs
 #   scripts/deploy.sh open     open the deployed app
@@ -23,25 +24,69 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-need_railway() {
-  if ! command -v railway >/dev/null; then
-    echo "The Railway CLI is not installed. Install it with: npm i -g @railway/cli  (or: brew install railway)" >&2
-    exit 1
+confirm() {
+  local reply
+  read -r -p "$1 [Y/n] " reply
+  [[ -z "$reply" || "$reply" =~ ^[Yy] ]]
+}
+
+ensure_bun() {
+  command -v bun >/dev/null && return
+  [[ -x "$HOME/.bun/bin/bun" ]] && { export PATH="$HOME/.bun/bin:$PATH"; return; }
+  confirm "Bun is not installed. Install it now (official installer from bun.sh)?" \
+    || { echo "Install Bun from https://bun.sh, then run this again." >&2; exit 1; }
+  curl -fsSL https://bun.sh/install | bash
+  export PATH="$HOME/.bun/bin:$PATH"
+}
+
+ensure_railway_cli() {
+  command -v railway >/dev/null && return
+  echo "Installing the Railway CLI..."
+  if command -v brew >/dev/null; then brew install railway
+  elif command -v npm >/dev/null; then npm install -g @railway/cli
+  else
+    ensure_bun
+    bun add -g @railway/cli
+    export PATH="$HOME/.bun/bin:$PATH"
   fi
-  railway whoami >/dev/null 2>&1 || { echo "Not signed in. Run: railway login" >&2; exit 1; }
+  command -v railway >/dev/null || { echo "The Railway CLI did not install. See https://docs.railway.com/guides/cli" >&2; exit 1; }
+}
+
+ensure_login() {
+  railway whoami >/dev/null 2>&1 && return
+  echo "Sign in to Railway (a browser window opens; use --browserless on a machine without one)..."
+  railway login
+}
+
+install_all() {
+  ensure_bun
+  ensure_railway_cli
+  echo "Installing packages..."
+  bun install --frozen-lockfile
+  ensure_login
+  echo "Tools ready: bun $(bun --version), $(railway --version), signed in as $(railway whoami 2>/dev/null)"
+}
+
+need_railway() {
+  ensure_railway_cli
+  ensure_login
 }
 
 checks() {
   [[ $SKIP_CHECKS == 1 ]] && { echo "Skipping checks."; return; }
   echo "Running typecheck and tests (use --skip-checks to skip)..."
+  ensure_bun
   bun install --frozen-lockfile >/dev/null
   bun run typecheck
   bun test
 }
 
 case "$cmd" in
+  install)
+    install_all
+    ;;
   setup)
-    need_railway
+    install_all
     if ! railway status >/dev/null 2>&1; then
       echo "Pick or create the Railway project for this folder:"
       railway link || railway init
@@ -87,6 +132,6 @@ case "$cmd" in
     docker run --rm -it -p 8788:8788 -e "LEARNING_FLEET_PASSWORD=$PASS" -v "$PWD/learners:/app/learners" learning-fleet
     ;;
   *)
-    sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
     ;;
 esac
