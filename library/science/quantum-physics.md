@@ -237,7 +237,7 @@ A large share of modern technology was designed with quantum mechanics:
 | Electrons orbit the nucleus like tiny planets. | That was Bohr's 1913 stepping stone. In quantum mechanics an electron has no path; it occupies an orbital, a pattern of probability for where it would be found. |
 | An electron is secretly a tiny ball, or is "a wave until you look." | It is neither ball nor classical wave. It is a quantum object that spreads and interferes like a wave and is detected in single, particle-like events. |
 | Quantum effects only matter for the very small, so they are irrelevant to daily life. | Quantum rules make atoms stable, give chemistry its structure, make solids solid, make the Sun shine, and run every computer chip. |
-| A "quantum leap" is a huge, dramatic change. | A quantum jump is the smallest possible change in a system's energy, an electron dropping between neighboring levels. |
+| A "quantum leap" is a huge, dramatic change. | A quantum jump is a sudden change between two allowed energy levels. For an atom it is tiny by everyday standards, not dramatic. |
 | Quantum mechanics is a speculative theory that might be overturned. | It is among the most precisely tested theories in science. Its interpretation is debated, but its predictions have passed every experimental test so far. |
 | Schrödinger's cat shows that cats really are alive and dead at once. | Schrödinger proposed it in 1935 as an absurdity to criticize the theory. Decoherence explains why large objects are never observed in such superpositions. |
 
