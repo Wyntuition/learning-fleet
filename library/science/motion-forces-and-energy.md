@@ -70,7 +70,7 @@ Daily life seems full of different forces: friction, tension in a rope, the push
 | **Gravity** | Everything with mass or energy | Unlimited | Holds planets, stars, and galaxies together |
 | **Electromagnetism** | Electric charges | Unlimited | Holds atoms and molecules together; light; nearly all everyday forces |
 | **Strong nuclear force** | Quarks (inside protons and neutrons) | ~10⁻¹⁵ m | Binds atomic nuclei |
-| **Weak nuclear force** | All matter particles | ~10⁻¹⁸ m | Some radioactive decay; powers fusion in the Sun |
+| **Weak nuclear force** | All matter particles | ~10⁻¹⁸ m | Some radioactive decay; makes the first step of the Sun's fusion possible |
 
 Gravity is by far the weakest. Between two protons, the electric repulsion is about 10³⁶ times stronger than their gravitational attraction. Gravity dominates at large scales only because it always attracts and accumulates, while positive and negative charges cancel each other out in bulk matter.
 
@@ -99,7 +99,7 @@ The Moon pulls harder on the side of Earth facing it than on Earth's center, and
 
 ### Weighing the Earth
 
-Gravity between everyday objects is so weak that it went unmeasured until 1798, when Henry Cavendish used a torsion balance to detect the attraction between lead spheres. That measurement fixed the strength of gravity (the constant G) and, with it, the mass and average density of Earth.
+Gravity between everyday objects is so weak that it went unmeasured until 1798, when Henry Cavendish used a torsion balance to detect the attraction between lead spheres. That measurement fixed the mass and average density of Earth, and with them the strength of gravity (the constant G), which later physicists calculated from his data.
 
 ---
 
@@ -192,7 +192,7 @@ Newtonian mechanics is a model with a domain of validity. Outside it, other theo
 
 | Regime | What goes wrong | Replacement theory |
 |--------|-----------------|---------------------|
-| Speeds near light speed | Times, lengths, and masses don't add up the Newtonian way | Special relativity (1905) |
+| Speeds near light speed | Times, lengths, and velocities don't add up the Newtonian way | Special relativity (1905) |
 | Strong gravity, or very precise measurement | Mercury's orbit drifts by an extra 43 arcseconds per century | General relativity (1915) |
 | Atoms and smaller | Particles behave like waves; energy comes in discrete steps | Quantum mechanics (1920s) |
 | Many interacting parts | Tiny differences in starting conditions grow exponentially | Still Newtonian, but **chaotic** |

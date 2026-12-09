@@ -223,7 +223,7 @@ Acids taste sour and dissolve some metals; bases taste bitter and feel slippery.
 
 ### The pH scale
 
-In 1909 Søren Sørensen, working at the Carlsberg Laboratory in Copenhagen, introduced **pH** to express hydrogen ion concentration compactly. pH 7 is neutral (pure water at 25 °C); lower is acidic, higher is basic. The scale is logarithmic: each step of one unit is a **tenfold** change in hydrogen ion concentration, so pH 3 is a hundred times more acidic than pH 5.
+In 1909 Søren Sørensen, working at the Carlsberg Laboratory in Copenhagen, introduced **pH** to express hydrogen ion concentration compactly. pH 7 is neutral (pure water at 25 °C); lower is acidic, higher is basic. The scale is logarithmic: each step of one unit is a **tenfold** change in hydrogen ion concentration, so pH 3 has a hundred times the hydrogen ion concentration of pH 5.
 
 | Substance | Approximate pH |
 |-----------|----------------|
@@ -236,7 +236,7 @@ In 1909 Søren Sørensen, working at the Carlsberg Laboratory in Copenhagen, int
 | Household ammonia | About 11–12 |
 | Drain cleaner (lye) | 13–14 |
 
-Your body holds blood pH in that narrow range using **buffers**, mixtures of weak acids and bases that soak up added acid or base. The oceans have absorbed much of the carbon dioxide from fossil fuels; dissolved CO₂ forms carbonic acid, and surface seawater has become measurably more acidic since the industrial revolution, which makes it harder for corals and shellfish to build their shells.
+Your body holds blood pH in that narrow range using **buffers**, mixtures of weak acids and bases that soak up added acid or base. The oceans have absorbed much of the carbon dioxide from fossil fuels; dissolved CO₂ forms carbonic acid, and surface seawater has become measurably more acidic since the industrial revolution, which makes it harder for corals and shellfish to build their skeletons and shells.
 
 **Strength is not concentration.** A *strong* acid, like hydrochloric acid, gives up essentially all its protons in water; a *weak* acid, like the acetic acid in vinegar, gives up only a small fraction. A dilute strong acid can be milder than a concentrated weak one.
 
@@ -290,7 +290,7 @@ About 96% of the mass of your body is just four elements — oxygen, carbon, hyd
 |---------------|---------|
 | "Chemicals are bad; natural is safe." | Everything is made of chemicals, including water, air, and you. Toxicity depends on the substance and the dose, not whether it came from a plant or a factory. |
 | "Breaking bonds releases energy." | Breaking a bond always costs energy. Reactions like burning release energy because the new bonds formed are stronger than the old bonds broken. |
-| "Atoms *want* a full outer shell, and noble gases can't react." | Atoms don't want anything; arrangements with lower energy are more likely. Full shells make atoms unreactive, not inert — xenon compounds have been made since 1962. |
+| "Atoms *want* a full outer shell, and noble gases can't react." | Atoms don't want anything; arrangements with lower energy are more likely. Full shells make atoms much less reactive, not completely inert — xenon compounds have been made since 1962. |
 | "Salt is made of NaCl molecules." | Ionic compounds are lattices of alternating ions with no individual molecules, as X-ray crystallography showed in 1913. |
 | "When wood burns, matter is destroyed." | Mass is conserved. Most of the wood's mass leaves as invisible carbon dioxide and water vapor; collect them and the totals balance. |
 | "The bubbles in boiling water are air, or hydrogen and oxygen." | They are water vapor. Boiling is a physical change; no water molecules are broken apart. |
