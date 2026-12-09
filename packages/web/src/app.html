@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d2027" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Learning">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <title>Learning Fleet</title>
 <style>
   :root { --bg:#f7f7f4; --card:#fff; --ink:#1d2330; --muted:#667085; --line:#e3e3dc; --accent:#2f5bea;
@@ -84,6 +93,67 @@
   .verdict { font-size:.85rem; padding:.2rem 0; } .verdict .fix { color:var(--warn); font-weight:600; } .verdict .okv { color:var(--good); }
   .why { font-size:.82rem; color:var(--muted); margin:.3rem 0 0; }
   .doc .flash { outline:3px solid var(--warn); outline-offset:4px; border-radius:4px; transition:outline-color 1.5s; }
+  .doc img, .doc svg, .doc video { max-width:100%; height:auto; }
+  .doc { overflow-wrap:anywhere; }
+  .doc table { display:block; overflow-x:auto; }
+  .doc pre { overflow-wrap:normal; }
+
+  /* ---------- Phone ---------- */
+  #tabs, #more { display:none; }
+  header { padding-top:calc(.6rem + env(safe-area-inset-top)); padding-left:max(1.2rem, env(safe-area-inset-left)); padding-right:max(1.2rem, env(safe-area-inset-right)); }
+  @media (max-width: 640px) {
+    :root { --tabs-h:3.6rem; }
+    body { font-size:16px; -webkit-text-size-adjust:100%; }
+    header { padding:calc(.5rem + env(safe-area-inset-top)) 1rem .5rem; gap:.5rem; }
+    header nav, .who { display:none; }
+    main, main.wide { margin:.6rem auto; padding:0 .6rem calc(var(--tabs-h) + 2rem + env(safe-area-inset-bottom)); }
+    h2 { font-size:1.1rem; }
+    .card { padding:.85rem .9rem; border-radius:12px; }
+    .doc { padding:.6rem 1rem; border-radius:12px; font-size:17px; line-height:1.6; }
+    .doc h2 { font-size:1.2rem; } .doc h1 { font-size:1.35rem; }
+    .doc h2 .sec { display:inline-block; margin:.3rem 0 0; font-size:.8rem; min-height:32px; }
+    .doc h1, .doc h2, .doc h3, .doc h4 { scroll-margin-top:3.5rem; }
+    .grow { min-width:0; flex-basis:100%; }
+    .row > .btn, .row > button, .row > select { flex:1 1 auto; text-align:center; }
+    .stats { grid-template-columns:1fr 1fr; gap:.5rem; } .stat b { font-size:1.3rem; }
+    .stats .card { margin:0; }
+    /* Tables become stacked cards; each cell shows its column name. */
+    .card > table, .card > table tbody, .card > table tr, .card > table td,
+    #gl table, #gl tbody, #gl tr, #gl td { display:block; width:100%; }
+    .card > table tr:has(th), #gl tr:has(th) { display:none; }
+    .card > table tr, #gl tr { padding:.6rem 0; border-bottom:1px solid var(--line); }
+    .card > table tr:last-child, #gl tr:last-child { border-bottom:0; }
+    .card > table td, #gl td { border:0; padding:.15rem 0; }
+    .card > table td:first-child, #gl td:first-child { font-weight:600; font-size:1rem; }
+    .card > table td[data-label]:not(:first-child):not(:empty)::before { content:attr(data-label) ": "; color:var(--muted); font-size:.8rem; }
+    .card > table td:empty { display:none; }
+    .card > table td.row { display:flex; padding-top:.4rem; }
+    .split { gap:.6rem; }
+    .panel { top:auto; }
+    .toast { left:1rem; right:1rem; bottom:calc(var(--tabs-h) + 1rem + env(safe-area-inset-bottom)); text-align:center; }
+    .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
+                 bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
+    #confuse { position:fixed !important; left:50% !important; top:auto !important; transform:translateX(-50%);
+               bottom:calc(var(--tabs-h) + 1rem + env(safe-area-inset-bottom)); box-shadow:0 4px 16px rgba(0,0,0,.3); }
+
+    #tabs { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:7; background:var(--card); border-top:1px solid var(--line);
+            padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    #tabs a, #tabs button { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem;
+            height:var(--tabs-h); color:var(--muted); text-decoration:none; font-size:.72rem; border:0; border-radius:0; background:none; padding:0; }
+    #tabs .ico { font-size:1.25rem; line-height:1; }
+    #tabs .on { color:var(--accent); }
+    #more.open { display:block; position:fixed; inset:0; z-index:6; background:rgba(0,0,0,.35); }
+    #more .sheet { position:absolute; left:0; right:0; bottom:0; background:var(--card); border-radius:16px 16px 0 0;
+            padding:.5rem 0 calc(var(--tabs-h) + env(safe-area-inset-bottom)); }
+    #more a { display:block; padding:.95rem 1.4rem; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
+    #more a.on { color:var(--accent); }
+  }
+  @media (pointer: coarse) {
+    button, .btn, select, input { min-height:44px; }
+    input, select, textarea { font-size:16px; } /* stops iOS zooming into fields */
+    .choices button { min-width:3rem; }
+  }
+  @media (display-mode: standalone) { header h1 { font-size:1.05rem; } }
 </style>
 </head>
 <body>
@@ -93,6 +163,8 @@
   <span class="who" id="who"></span>
 </header>
 <main id="main">Loading…</main>
+<nav id="tabs" aria-label="Main"></nav>
+<div id="more" onclick="if (event.target === this) toggleMore(false)"><div class="sheet" id="moreSheet"></div></div>
 
 <script>
 const $ = (s, el = document) => el.querySelector(s);
@@ -102,6 +174,7 @@ let O = null; // overview
 
 async function api(path, body) {
   const res = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  if (res.status === 401) { location.href = `/login?next=${encodeURIComponent("/" + location.hash)}`; throw new Error("Signed out"); }
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
@@ -117,10 +190,21 @@ const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v
 const NAV = [["today", "Today"], ["path", "Path"], ["topics", "All topics"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
+// Phone: the first four views are tabs; the rest are under "More".
+const TABS = [["today", "Today", "◎"], ["path", "Path", "↗"], ["topics", "Topics", "▤"], ["search", "Search", "⌕"]];
 function renderNav(active) {
   $("#nav").innerHTML = NAV.map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
-    `<a href="/map" target="_blank">Map ↗</a>`;
+    `<a href="/map" target="_blank">Map ↗</a>` + (O?.auth ? `<a href="/logout">Sign out</a>` : "");
+  const inMore = !TABS.some(([id]) => id === active);
+  $("#tabs").innerHTML = TABS.map(([id, label, ico]) => `<a href="#${id}" class="${id === active ? "on" : ""}"><span class="ico">${ico}</span>${label}</a>`).join("") +
+    `<button type="button" class="${inMore ? "on" : ""}" onclick="toggleMore()"><span class="ico">⋯</span>More</button>`;
+  $("#moreSheet").innerHTML = NAV.filter(([id]) => !TABS.some(([t]) => t === id))
+    .map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
+    `<a href="/map" target="_blank">Map ↗</a>` + (O?.auth ? `<a href="/logout">Sign out</a>` : "") +
+    `<a class="muted" style="border:0">learner: ${esc(O?.learner ?? "")}</a>`;
+  toggleMore(false);
 }
+function toggleMore(open) { $("#more").classList.toggle("open", open ?? !$("#more").classList.contains("open")); }
 
 /* ---------- Today ---------- */
 function goalPicker() {
@@ -200,10 +284,10 @@ async function planSession(minutes) {
 /* ---------- Path / topics ---------- */
 function topicRow(t) {
   const when = t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
-  return `<tr><td>${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
-    <td><span class="pill ${t.status === "read" || t.status === "practiced" ? "good" : ""}">${t.status}</span></td>
-    <td>${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
-    <td>${t.last_score === null ? "" : pct(t.last_score)}</td><td>${when}</td>
+  return `<tr><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
+    <td data-label="Status"><span class="pill ${t.status === "read" || t.status === "practiced" ? "good" : ""}">${t.status}</span></td>
+    <td data-label="Mastery">${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
+    <td data-label="Last score">${t.last_score === null ? "" : pct(t.last_score)}</td><td data-label="Review">${when}</td>
     <td class="row">${t.planned ? "" : topicActions(t)}
       ${t.planned ? "" : `<select onchange="mark('${t.id}', this.value)"><option value="">Mark…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>`}</td></tr>`;
 }
@@ -377,7 +461,9 @@ async function resolveNote(id) {
 }
 function wireConfusion() {
   const btn = $("#confuse"), doc = $(".doc");
-  let pending = null;
+  let pending = null, timer = null;
+  // Phones select text without a mouseup, so also watch selection changes (the button then sits above the tab bar).
+  document.onselectionchange = () => { clearTimeout(timer); timer = setTimeout(() => document.onmouseup?.({ target: null }), 350); };
   document.onmouseup = (e) => {
     if (e.target === btn) return;
     const sel = getSelection(), text = sel?.toString().trim();
@@ -703,6 +789,7 @@ async function route() {
     if (!O) await refresh();
     renderNav(name === "doc" ? "library" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     document.onmouseup = null;
+    document.onselectionchange = null;
     main.className = "";
     if (name === "today") main.innerHTML = viewToday();
     else if (name === "path") main.innerHTML = viewPath();
@@ -727,6 +814,7 @@ async function route() {
 }
 addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; refresh().then(route); });
 refresh().then(route);
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 </script>
 </body>
 </html>

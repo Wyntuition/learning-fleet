@@ -33,6 +33,8 @@ bun run learn -- search <words>      # full-text search; `glossary [term]` for d
 bun run learn -- viz                 # map coloured by mastery
 ```
 
+**On your phone:** deploy it to Railway and add it to your home screen. See [Deploy to Railway](docs/deploy-railway.md) (`bun run deploy`, or merge to `main`).
+
 Why quiz instead of just marking read: see [the learning science behind quiz and review](docs/learner/learning-science.md).
 
 Seed curriculum: [AI Engineering Primer Library](library/agent-systems/README.md) · [How Models Work](library/ai-foundations/README.md) · [Science Library](library/science/README.md)

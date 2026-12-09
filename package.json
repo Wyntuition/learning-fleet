@@ -1,13 +1,19 @@
 {
   "name": "learning-fleet",
   "private": true,
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "learn": "bun run packages/cli/src/index.ts",
     "bookshelf": "bun run packages/bookshelf/src/serve.ts",
     "web": "bun run packages/web/src/server.ts",
     "test": "bun test",
-    "typecheck": "bun run --filter '*' typecheck"
+    "typecheck": "bun run --filter '*' typecheck",
+    "deploy": "scripts/deploy.sh up",
+    "deploy:setup": "scripts/deploy.sh setup",
+    "deploy:logs": "scripts/deploy.sh logs",
+    "docker": "scripts/deploy.sh docker"
   },
   "devDependencies": {
     "@types/bun": "latest",
