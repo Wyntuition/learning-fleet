@@ -1,0 +1,21 @@
+# Checks every PR and every push to main.
+# Railway deploys main by itself (GitHub integration). Turn on "Wait for CI" in the Railway
+# service settings so a red build does not deploy. To deploy without CI, run: scripts/deploy.sh up
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - name: Docker image builds
+        run: docker build -t learning-fleet .

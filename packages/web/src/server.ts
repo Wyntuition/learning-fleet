@@ -70,11 +70,35 @@ import {
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadDisciplines, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
 import { renderMapHtml, writeMap } from "@learning-fleet/viz";
+import {
+  checkPassword,
+  clearCookie,
+  isPublicPath,
+  isSignedIn,
+  loginPage,
+  safeNext,
+  sessionCookie,
+  startupProblem,
+} from "./auth";
 
 const LEARNER = process.env.LEARNER_ID ?? "default";
-const PORT = Number(process.env.WEB_PORT ?? 8788);
+// Railway (and most hosts) set PORT; WEB_PORT keeps working for local use.
+const PORT = Number(process.env.PORT ?? process.env.WEB_PORT ?? 8788);
+const HOST = process.env.HOST ?? "127.0.0.1";
+const PASSWORD = process.env.LEARNING_FLEET_PASSWORD || undefined;
 const root = repoRoot();
 const PAGE = join(import.meta.dir, "app.html");
+const PUBLIC_DIR = join(import.meta.dir, "public");
+const STATIC: Record<string, string> = {
+  "/manifest.webmanifest": "application/manifest+json",
+  "/sw.js": "text/javascript; charset=utf-8",
+};
+
+const problem = startupProblem(HOST, PASSWORD);
+if (problem) {
+  console.error(problem);
+  process.exit(1);
+}
 
 class HttpError extends Error {
   constructor(public status: number, message: string) {
@@ -162,6 +186,7 @@ function overview() {
   const views = path.map((n) => nodeView(n, state, nodes));
   return {
     learner: state.id,
+    auth: !!PASSWORD,
     today,
     goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
     goal: goal && { id: goal.id, title: goal.title },
@@ -310,8 +335,31 @@ async function route(req: Request): Promise<Response> {
   const p = url.pathname;
   const body = async <T>() => (await req.json()) as T;
 
+  if (p === "/healthz") return new Response("ok", { headers: { "cache-control": "no-store" } });
+  if (STATIC[p] || p.startsWith("/icons/")) return staticFile(p);
+
+  if (PASSWORD) {
+    if (p === "/login" && req.method === "POST") {
+      const form = await req.formData();
+      const next = safeNext(String(form.get("next") ?? "/"));
+      if (!checkPassword(String(form.get("password") ?? ""), PASSWORD)) {
+        await Bun.sleep(750); // slow down guessing
+        return html(loginPage("Wrong password.", next), 401);
+      }
+      return new Response(null, { status: 303, headers: { location: next, "set-cookie": sessionCookie(req, PASSWORD) } });
+    }
+    if (p === "/login") return html(loginPage(null, safeNext(url.searchParams.get("next"))));
+    if (p === "/logout") return new Response(null, { status: 303, headers: { location: "/login", "set-cookie": clearCookie() } });
+    if (!isPublicPath(p) && !isSignedIn(req, PASSWORD)) {
+      if (p.startsWith("/api/")) throw new HttpError(401, "Sign in again.");
+      return new Response(null, { status: 303, headers: { location: `/login?next=${encodeURIComponent(p + url.search)}` } });
+    }
+  } else if (p === "/login" || p === "/logout") {
+    return new Response(null, { status: 303, headers: { location: "/" } });
+  }
+
   if (p === "/" ) {
-    return new Response(readFileSync(PAGE, "utf8"), { headers: { "content-type": "text/html; charset=utf-8" } });
+    return html(readFileSync(PAGE, "utf8"));
   }
   if (p === "/map") {
     return new Response(
@@ -487,6 +535,19 @@ async function route(req: Request): Promise<Response> {
   throw new HttpError(404, "Not found");
 }
 
+function html(body: string, status = 200): Response {
+  return new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+}
+
+function staticFile(p: string): Response {
+  const abs = resolve(PUBLIC_DIR, "." + p);
+  if (!abs.startsWith(PUBLIC_DIR + sep) || !existsSync(abs)) throw new HttpError(404, "Not found");
+  const type = STATIC[p] ?? (abs.endsWith(".png") ? "image/png" : abs.endsWith(".svg") ? "image/svg+xml" : "application/octet-stream");
+  // The service worker must be re-checked on every load so updates reach the phone.
+  const cache = p === "/sw.js" || p === "/manifest.webmanifest" ? "no-cache" : "public, max-age=604800";
+  return new Response(Bun.file(abs), { headers: { "content-type": type, "cache-control": cache } });
+}
+
 async function docView(abs: string) {
   const text = readFileSync(abs, "utf8");
   const split = splitFrontMatter(text);
@@ -522,7 +583,7 @@ async function docView(abs: string) {
 
 const server = Bun.serve({
   port: PORT,
-  hostname: "127.0.0.1",
+  hostname: HOST,
   async fetch(req) {
     try {
       return await route(req);
@@ -533,4 +594,7 @@ const server = Bun.serve({
   },
 });
 
-console.log(`Learning Fleet at http://localhost:${server.port}/  (learner: ${LEARNER})`);
+const shown = HOST === "0.0.0.0" || HOST === "::" ? "localhost" : HOST;
+console.log(
+  `Learning Fleet at http://${shown}:${server.port}/  (learner: ${LEARNER}${PASSWORD ? ", password on" : ""})`,
+);
