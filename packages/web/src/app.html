@@ -761,39 +761,60 @@ async function viewSearch(q) {
 function viewAccount() {
   return `<h2 style="margin-top:0">Account</h2>
   <div class="card"><div class="muted">Signed in as</div><b>${esc(O.user)}</b> <span class="pill">${O.admin ? "admin" : "learner"}</span></div>
-  <div class="card"><b>Change password</b><p class="muted">At least 12 characters. Your other devices will be signed out.</p>
+  <div class="card"><b>${O.has_password ? "Change password" : "Add a password"}</b><p class="muted">${O.has_password
+    ? "At least 12 characters. Your other devices will be signed out."
+    : "You sign in with Google. A password (12+ characters) lets you also sign in with your name."}</p>
     <form onsubmit="event.preventDefault(); changePassword()" class="stack">
-      <input type="password" id="pwCur" placeholder="Current password" autocomplete="current-password" required>
+      ${O.has_password ? `<input type="password" id="pwCur" placeholder="Current password" autocomplete="current-password" required>` : ""}
       <input type="password" id="pwNew" placeholder="New password" autocomplete="new-password" minlength="12" required>
       <button class="primary" type="submit">Change password</button></form></div>
   <div class="card"><a class="btn" href="/logout">Sign out</a></div>`;
 }
 async function changePassword() {
-  const r = await act(() => api("/api/account/password", { current: $("#pwCur").value, next: $("#pwNew").value }));
-  if (r) { toast("Password changed"); $("#pwCur").value = $("#pwNew").value = ""; }
+  const r = await act(() => api("/api/account/password", { current: $("#pwCur")?.value ?? "", next: $("#pwNew").value }));
+  if (r) { toast("Password saved"); await refresh(); route(); }
 }
 const genPassword = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("").replace(/(.{4})(?!$)/g, "$1-");
 async function viewUsers() {
   const { users } = await api("/api/users");
   return `<h2 style="margin-top:0">Users</h2>
-  <div class="card"><b>Invite someone</b><p class="muted">Send them the app's address, their name and this password. They can change it under Account.</p>
+  <div class="card"><b>Invite someone</b><p class="muted">${O.google
+    ? "Add their Google email and they can use Continue with Google. A password is optional; clear it for Google only."
+    : "Send them the app's address, their name and this password. They can change it under Account."}</p>
     <form onsubmit="event.preventDefault(); addUser()" class="stack">
       <input id="uName" placeholder="Name" autocomplete="off" autocapitalize="words" required>
-      <div class="row"><input id="uPass" class="grow" value="${genPassword()}" autocomplete="off" minlength="12" required>
+      <input id="uEmail" type="email" placeholder="Google email${O.google ? "" : " (for Google sign-in later)"}" autocomplete="off" autocapitalize="none">
+      <div class="row"><input id="uPass" class="grow" value="${genPassword()}" placeholder="Password (optional with an email)" autocomplete="off" minlength="12">
         <button type="button" onclick="$('#uPass').value = genPassword()">New</button></div>
       <label class="check muted"><input type="checkbox" id="uAdmin"> Admin (can sign off, build and manage users)</label>
       <button class="primary" type="submit">Add user</button></form></div>
-  <div class="card"><table><tr><th>Name</th><th>Role</th><th>Added</th><th></th></tr>
-    ${users.map((u) => `<tr><td data-label="Name">${esc(u.name)}</td><td data-label="Role">${u.role}</td><td data-label="Added">${esc(u.createdAt.slice(0, 10))}</td>
-      <td class="row"><button onclick="resetUser('${u.id}', '${esc(u.name)}')">Reset password</button>
+  <div class="card"><table><tr><th>Name</th><th>Role</th><th>Email</th><th>Sign-in</th><th></th></tr>
+    ${users.map((u) => `<tr><td data-label="Name">${esc(u.name)}</td><td data-label="Role">${u.role}</td><td data-label="Email">${esc(u.email ?? "")}</td>
+      <td data-label="Sign-in">${[u.hasPassword ? "password" : "", u.email ? "Google" : ""].filter(Boolean).join(" + ")}</td>
+      <td class="row"><button onclick="emailUser('${u.id}', '${esc(u.name)}', '${esc(u.email ?? "")}')">${u.email ? "Change email" : "Add email"}</button>
+      <button onclick="resetUser('${u.id}', '${esc(u.name)}')">${u.hasPassword ? "Reset password" : "Add password"}</button>
       ${u.name === O.user ? "" : `<button onclick="removeUser('${u.id}', '${esc(u.name)}')">Remove</button>`}</td></tr>`).join("")}</table></div>`;
 }
 async function addUser() {
-  const name = $("#uName").value.trim(), password = $("#uPass").value;
-  const u = await act(() => api("/api/users", { name, password, role: $("#uAdmin").checked ? "admin" : "learner" }));
+  const name = $("#uName").value.trim(), password = $("#uPass").value, email = $("#uEmail").value.trim();
+  const u = await act(() => api("/api/users", { name, password, email, role: $("#uAdmin").checked ? "admin" : "learner" }));
   if (!u) return;
   await route();
-  $("#main").insertAdjacentHTML("afterbegin", `<div class="card"><b>Added ${esc(u.name)}.</b> Send them: <code>${esc(location.origin)}</code>, name <code>${esc(u.name)}</code>, password <code>${esc(password)}</code>. This password is not shown again.</div>`);
+  const how = [email && O.google ? `<b>Continue with Google</b> as <code>${esc(u.email)}</code>` : "",
+    password ? `name <code>${esc(u.name)}</code> and password <code>${esc(password)}</code> (not shown again)` : ""].filter(Boolean).join(", or ");
+  $("#main").insertAdjacentHTML("afterbegin", `<div class="card"><b>Added ${esc(u.name)}.</b> Send them <code>${esc(location.origin)}</code>${how ? `. They sign in with ${how}` : ""}.</div>`);
+}
+async function emailUser(id, name, current) {
+  const card = document.createElement("div");
+  card.className = "card notepanel";
+  card.innerHTML = `<b>Email for ${esc(name)}</b><p class="muted">Their Google account's email. Leave empty to remove it.</p>
+    <input id="eNew" type="email" value="${esc(current)}" autocapitalize="none" style="width:100%">
+    <div class="row" style="margin-top:.6rem"><button class="primary" id="eSave">Save</button><button id="eCancel">Cancel</button></div>`;
+  document.body.append(card);
+  $("#eCancel").onclick = () => card.remove();
+  $("#eSave").onclick = async () => {
+    if (await act(() => api("/api/users/email", { id, email: $("#eNew").value.trim() }))) { card.remove(); toast("Email saved"); route(); }
+  };
 }
 async function resetUser(id, name) {
   const password = genPassword();

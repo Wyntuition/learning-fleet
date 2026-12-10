@@ -64,8 +64,21 @@ You stay signed in for a year on each device. Updates arrive by themselves: afte
 - **First start:** if there are no users yet, the server creates one admin from `LEARNING_FLEET_PASSWORD`. The name is `LEARNING_FLEET_ADMIN` (default `admin`). This admin keeps the progress from before accounts (`learners/default`).
 - **Invite a friend:** sign in as an admin, open **More > Users**, type their name and press **Add user**. Send them the URL, their name and the password shown (it is shown only once). They can change it under **More > Account**.
 - **Admins vs learners:** only admins see Sign off, Build and Users. The server refuses those actions for learners.
+- **Google sign-in (optional):** see below. Invite a friend by their Google email; a password is then optional.
 - **Locked out?** Open a shell in the container with `railway ssh`, then run `scripts/users.sh reset admin`. It prints a new password. See [scripts/README.md](../scripts/README.md).
 - Users and progress are both on the volume. Back up `learners/` to keep them.
+
+## Google sign-in (optional, about 10 minutes)
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/), create a project (for example "learning-fleet").
+2. **Google Auth Platform > Branding:** app name "Learning Fleet", your email as support email. **Audience:** External, then **Publish app** (the scopes below need no review). If you keep it in Testing, add each friend under Test users.
+3. **Data access:** scopes `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile` only.
+4. **Clients > Create client > Web application.** Authorized redirect URIs:
+   `https://learning-fleet-production.up.railway.app/auth/google/callback` (and `http://localhost:8788/auth/google/callback` for local tests). Copy the client ID and secret.
+5. In Railway, service > Variables: set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. The app redeploys and the sign-in page shows **Continue with Google**.
+6. In the app, **More > Users:** add each friend with their Google email (password optional), or add your own email to your user.
+
+How it works and a reusable checklist: [docs/reference/google-sign-in.md](reference/google-sign-in.md).
 
 ## Settings
 
@@ -73,6 +86,8 @@ You stay signed in for a year on each device. Updates arrive by themselves: afte
 |---|---|---|
 | `LEARNING_FLEET_PASSWORD` | none | Password of the first admin, used only when no users exist yet. On a public `HOST` with no users, the server does not start without it. |
 | `LEARNING_FLEET_ADMIN` | `admin` | Name of that first admin. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | none | Turn on Continue with Google when both are set. |
+| `GOOGLE_REDIRECT_URI` | `<origin>/auth/google/callback` | Set it only if the URL Google returns to differs from the app's own URL. |
 | `SESSION_SECRET` | random, saved in `learners/.session-secret` | Signs session cookies. Changing it signs everyone out. |
 | `HOST` | `127.0.0.1` (`0.0.0.0` in the image) | Address to listen on. |
 | `PORT` | Railway sets it | Falls back to `WEB_PORT`, then `8788`. |

@@ -85,6 +85,7 @@ import {
   sessionValue,
   startupProblem,
 } from "./auth";
+import { clearFlowCookie, FLOW_COOKIE, finishFlow, GoogleError, googleConfig, startFlow } from "./google";
 import { toPublic, UserError, UserStore, type Role, type User } from "./users";
 
 // Learner used when accounts are off (local use). With accounts, each request uses the signed-in user's folder.
@@ -113,6 +114,8 @@ if (bootstrapped) console.log(`Created the first admin "${bootstrapped.name}" (p
 // Accounts are on whenever users exist, or when the app is reachable from outside this machine.
 const ACCOUNTS = users.exists() || !isLoopback(HOST);
 const SECRET = ACCOUNTS ? loadSecret(LEARNERS_DIR) : "";
+// Google sign-in is on when accounts are on and GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set.
+const GOOGLE = ACCOUNTS ? googleConfig() : null;
 
 type Ctx = { user: User | null; learnerId: string };
 const context = new AsyncLocalStorage<Ctx>();
@@ -212,6 +215,8 @@ function overview() {
     learner: state.id,
     auth: ACCOUNTS,
     user: currentUser()?.name ?? null,
+    has_password: !!currentUser()?.passwordHash,
+    google: !!GOOGLE,
     admin: isAdmin(),
     today,
     goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
@@ -372,11 +377,19 @@ async function route(req: Request): Promise<Response> {
       const u = await users.verify(name, String(form.get("password") ?? ""));
       if (!u) {
         await Bun.sleep(750); // slow down guessing
-        return html(loginPage("Wrong name or password.", next, name), 401);
+        return html(loginPage("Wrong name or password.", next, name, !!GOOGLE), 401);
       }
       return new Response(null, { status: 303, headers: { location: next, "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
     }
-    if (p === "/login") return html(loginPage(null, safeNext(url.searchParams.get("next"))));
+    if (p === "/login") return html(loginPage(null, safeNext(url.searchParams.get("next")), "", !!GOOGLE));
+    if (p === "/auth/google" || p === "/auth/google/callback") {
+      if (!GOOGLE) throw new HttpError(404, "Google sign-in is not set up.");
+      if (p === "/auth/google") {
+        const { location, cookie } = startFlow(GOOGLE, req, SECRET, safeNext(url.searchParams.get("next")));
+        return new Response(null, { status: 303, headers: { location, "set-cookie": cookie } });
+      }
+      return googleCallback(req);
+    }
     if (p === "/logout") return new Response(null, { status: 303, headers: { location: "/login", "set-cookie": clearCookie() } });
     const id = readSession(SECRET, readCookie(req, COOKIE), (x) => users.get(x));
     user = id ? (users.get(id) ?? null) : null;
@@ -400,7 +413,8 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
   if (p === "/api/account/password" && req.method === "POST") {
     if (!user) throw new HttpError(400, "Accounts are off.");
     const b = await body<{ current: string; next: string }>();
-    if (!(await users.verify(user.name, b.current ?? ""))) {
+    // A Google-only user has no current password to give.
+    if (user.passwordHash && !(await users.verify(user.name, b.current ?? ""))) {
       await Bun.sleep(750);
       throw new HttpError(400, "Your current password is wrong.");
     }
@@ -413,9 +427,15 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     if (!ACCOUNTS) throw new HttpError(400, "Accounts are off. Set LEARNING_FLEET_PASSWORD or add a user with scripts/users.sh.");
     if (p === "/api/users" && req.method === "GET") return Response.json({ users: users.all().map(toPublic) });
     if (p === "/api/users" && req.method === "POST") {
-      const b = await body<{ name: string; password: string; role?: Role }>();
+      const b = await body<{ name: string; password?: string; email?: string; role?: Role }>();
       const role: Role = b.role === "admin" ? "admin" : "learner";
-      return Response.json(toPublic(await userAction(() => users.add(b.name ?? "", b.password ?? "", role))));
+      return Response.json(
+        toPublic(await userAction(() => users.add(b.name ?? "", b.password || undefined, role, undefined, b.email?.trim() || undefined))),
+      );
+    }
+    if (p === "/api/users/email" && req.method === "POST") {
+      const b = await body<{ id: string; email: string }>();
+      return Response.json(toPublic(await userAction(async () => users.setEmail(b.id, b.email ?? ""))));
     }
     if (p === "/api/users/reset" && req.method === "POST") {
       const b = await body<{ id: string; password: string }>();
@@ -609,6 +629,29 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
   throw new HttpError(404, "Not found");
 }
 
+/** Google sends the browser back here. Only an invited, verified email signs in; nobody is created. */
+async function googleCallback(req: Request): Promise<Response> {
+  const fail = (msg: string) =>
+    new Response(loginPage(msg, "/", "", true), {
+      status: 401,
+      headers: { "content-type": "text/html; charset=utf-8", "set-cookie": clearFlowCookie() },
+    });
+  try {
+    const { identity, next } = await finishFlow(GOOGLE!, req, SECRET, readCookie(req, FLOW_COOKIE));
+    const u = users.findByGoogleSub(identity.sub) ?? users.findByEmail(identity.email);
+    if (!u) return fail(`No invite for ${identity.email}. Ask the person who invited you to add this email.`);
+    users.linkGoogle(u.id, identity.sub);
+    const headers = new Headers({ location: next });
+    headers.append("set-cookie", sessionCookie(req, sessionValue(SECRET, users.get(u.id)!)));
+    headers.append("set-cookie", clearFlowCookie());
+    return new Response(null, { status: 303, headers });
+  } catch (e) {
+    if (e instanceof GoogleError) return fail(e.message);
+    console.error("Google sign-in failed:", e);
+    return fail("Google sign-in failed. Try again, or use your name and password.");
+  }
+}
+
 async function userAction<T>(fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();
@@ -679,5 +722,5 @@ const server = Bun.serve({
 
 const shown = HOST === "0.0.0.0" || HOST === "::" ? "localhost" : HOST;
 console.log(
-  `Learning Fleet at http://${shown}:${server.port}/  (${ACCOUNTS ? `accounts on, ${users.all().length} user(s)` : `learner: ${LOCAL_LEARNER}`})`,
+  `Learning Fleet at http://${shown}:${server.port}/  (${ACCOUNTS ? `accounts on, ${users.all().length} user(s)${GOOGLE ? ", Google sign-in on" : ""}` : `learner: ${LOCAL_LEARNER}`})`,
 );
