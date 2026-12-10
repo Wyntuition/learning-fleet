@@ -28,3 +28,17 @@ Environment:
 - `RAILWAY_SERVICE`: default service name.
 
 The `bun run` aliases need Bun. On a new computer, run `scripts/deploy.sh install` first; it needs only bash and curl.
+
+## users.sh
+
+Manages the app's users on the machine that runs the app (your computer, or the Railway container through `railway ssh`). The app's **More > Users** screen does the same for signed-in admins.
+
+| Command | What it does |
+|---|---|
+| `scripts/users.sh list` | Lists users, their role and progress folder. |
+| `scripts/users.sh add <name> [--admin]` | Adds a user. Prints a new random password once. |
+| `scripts/users.sh reset <name>` | Sets a new password (printed once) and signs that user out everywhere. |
+| `scripts/users.sh remove <name>` | Removes the account. Their progress folder stays. You cannot remove the last admin. |
+
+Add `--stdin` to `add` or `reset` to give the password yourself, for example `printf '%s' "$PW" | scripts/users.sh reset admin --stdin`.
+Env: `LEARNERS_DIR` (default `<repo>/learners`).
