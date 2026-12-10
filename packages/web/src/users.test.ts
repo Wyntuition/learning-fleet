@@ -58,3 +58,29 @@ test("slug", () => {
   expect(slug("  Mary Ann  ")).toBe("mary-ann");
   expect(slug("José")).toBe("jose");
 });
+
+describe("email and Google", () => {
+  test("Google-only user: no password sign-in (G7), found by email any case", async () => {
+    const s = store();
+    await s.add("Sam", undefined, "learner", undefined, "Sam@Example.com");
+    expect(s.findByEmail("sam@example.COM")?.id).toBe("sam");
+    expect(await s.verify("sam", "anything-long-enough")).toBeNull();
+    s.linkGoogle("sam", "sub-1");
+    expect(s.findByGoogleSub("sub-1")?.id).toBe("sam");
+  });
+  test("email must be unique and valid (G8); a user needs password or email", async () => {
+    const s = store();
+    await s.add("Sam", undefined, "learner", undefined, "sam@example.com");
+    await expect(s.add("Jo", undefined, "learner", undefined, "SAM@example.com")).rejects.toThrow("taken");
+    await expect(s.add("Jo", undefined, "learner", undefined, "not-an-email")).rejects.toThrow("email");
+    await expect(s.add("Jo", undefined)).rejects.toThrow("password, an email");
+  });
+  test("changing the email unlinks the Google account; cannot clear the only way in", async () => {
+    const s = store();
+    await s.add("Sam", undefined, "learner", undefined, "sam@example.com");
+    s.linkGoogle("sam", "sub-1");
+    s.setEmail("sam", "new@example.com");
+    expect(s.get("sam")?.googleSub).toBeUndefined();
+    expect(() => s.setEmail("sam", "")).toThrow("need an email");
+  });
+});

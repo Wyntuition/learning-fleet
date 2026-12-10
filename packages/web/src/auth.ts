@@ -99,7 +99,9 @@ export function safeNext(next: string | null): string {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
 }
 
-export function loginPage(error: string | null, next: string, name = ""): string {
+const GOOGLE_G = `<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
+
+export function loginPage(error: string | null, next: string, name = "", google = false): string {
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -124,10 +126,15 @@ export function loginPage(error: string | null, next: string, name = ""): string
   button { border:0; background:var(--accent); color:#fff; font-weight:600; }
   .err { color:var(--bad); margin:0 0 .8rem; }
   .hint { color:var(--muted); font-size:.8rem; margin:.9rem 0 0; }
+  a.google { display:flex; align-items:center; justify-content:center; gap:.6rem; min-height:44px; border-radius:8px;
+             border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-weight:600; }
+  .or { display:flex; align-items:center; gap:.6rem; color:var(--muted); font-size:.8rem; margin:1rem 0; }
+  .or::before, .or::after { content:""; flex:1; border-top:1px solid var(--line); }
 </style></head>
 <body><form method="post" action="/login">
   <h1>Learning Fleet</h1>
   ${error ? `<p class="err">${esc(error)}</p>` : ""}
+  ${google ? `<a class="google" href="/auth/google?next=${encodeURIComponent(next)}">${GOOGLE_G}Continue with Google</a><div class="or">or</div>` : ""}
   <input type="hidden" name="next" value="${esc(next)}">
   <label for="name">Name</label>
   <input id="name" name="name" value="${esc(name)}" autocomplete="username" autocapitalize="none" spellcheck="false" ${name ? "" : "autofocus"} required>

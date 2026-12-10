@@ -36,7 +36,8 @@ Manages the app's users on the machine that runs the app (your computer, or the 
 | Command | What it does |
 |---|---|
 | `scripts/users.sh list` | Lists users, their role and progress folder. |
-| `scripts/users.sh add <name> [--admin]` | Adds a user. Prints a new random password once. |
+| `scripts/users.sh add <name> [--admin] [--email <addr>] [--no-password]` | Adds a user. Prints a new random password once. `--email` lets them use Continue with Google; `--no-password` makes a Google-only user. |
+| `scripts/users.sh email <name> <addr>` | Sets the email used for Google sign-in (`""` removes it). |
 | `scripts/users.sh reset <name>` | Sets a new password (printed once) and signs that user out everywhere. |
 | `scripts/users.sh remove <name>` | Removes the account. Their progress folder stays. You cannot remove the last admin. |
 

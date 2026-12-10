@@ -10,14 +10,19 @@ export interface User {
   role: Role;
   /** Folder under learners/ that holds this user's progress. */
   learnerId: string;
-  passwordHash: string;
+  /** Missing for users who sign in with Google only. */
+  passwordHash?: string;
+  /** Google sign-in matches this (verified, case-insensitive). */
+  email?: string;
+  /** Google's stable account id, saved on first Google sign-in. */
+  googleSub?: string;
   /** Raised on every password change or reset; sessions carry it, so old ones stop working. */
   sessionVersion: number;
   createdAt: string;
 }
 
 /** What the app may show about a user. */
-export type PublicUser = Pick<User, "id" | "name" | "role" | "createdAt">;
+export type PublicUser = Pick<User, "id" | "name" | "role" | "createdAt" | "email"> & { hasPassword: boolean };
 
 export class UserError extends Error {}
 
@@ -34,12 +39,20 @@ export function slug(name: string): string {
     .slice(0, 40);
 }
 
+export function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export function emailProblem(email: string): string | null {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? null : "That does not look like an email address.";
+}
+
 export function passwordProblem(password: string): string | null {
   return password.length < MIN_PASSWORD ? `Password must be at least ${MIN_PASSWORD} characters.` : null;
 }
 
 export function toPublic(u: User): PublicUser {
-  return { id: u.id, name: u.name, role: u.role, createdAt: u.createdAt };
+  return { id: u.id, name: u.name, role: u.role, createdAt: u.createdAt, email: u.email, hasPassword: !!u.passwordHash };
 }
 
 /** Users live in one JSON file next to the learner folders (the persistent volume on Railway). */
@@ -74,13 +87,40 @@ export class UserStore {
     return this.all().find((u) => u.name.toLowerCase() === n || u.id === slug(name));
   }
 
-  async add(name: string, password: string, role: Role = "learner", learnerId?: string): Promise<User> {
+  findByEmail(email: string): User | undefined {
+    const e = normalizeEmail(email);
+    return this.all().find((u) => u.email === e);
+  }
+
+  findByGoogleSub(sub: string): User | undefined {
+    return this.all().find((u) => u.googleSub === sub);
+  }
+
+  private checkEmail(users: User[], email: string, exceptId?: string): string {
+    const problem = emailProblem(email);
+    if (problem) throw new UserError(problem);
+    const e = normalizeEmail(email);
+    if (users.some((u) => u.email === e && u.id !== exceptId)) throw new UserError(`The email ${e} is taken.`);
+    return e;
+  }
+
+  /** A user needs a password, an email (for Google sign-in), or both. */
+  async add(
+    name: string,
+    password: string | undefined,
+    role: Role = "learner",
+    learnerId?: string,
+    email?: string,
+  ): Promise<User> {
     const clean = name.trim();
     const id = slug(clean);
     if (!id) throw new UserError("Name must have letters or numbers.");
     if (RESERVED.has(id)) throw new UserError(`"${clean}" is reserved. Pick another name.`);
-    const problem = passwordProblem(password);
-    if (problem) throw new UserError(problem);
+    if (!password && !email) throw new UserError("Give a password, an email for Google sign-in, or both.");
+    if (password) {
+      const problem = passwordProblem(password);
+      if (problem) throw new UserError(problem);
+    }
     const users = this.all();
     if (users.some((u) => u.id === id || u.name.toLowerCase() === clean.toLowerCase())) {
       throw new UserError(`The name "${clean}" is taken.`);
@@ -90,7 +130,8 @@ export class UserStore {
       name: clean,
       role,
       learnerId: learnerId ?? id,
-      passwordHash: await Bun.password.hash(password),
+      ...(password ? { passwordHash: await Bun.password.hash(password) } : {}),
+      ...(email ? { email: this.checkEmail(users, email) } : {}),
       sessionVersion: 1,
       createdAt: new Date().toISOString(),
     };
@@ -102,7 +143,7 @@ export class UserStore {
   async verify(name: string, password: string): Promise<User | null> {
     const u = this.findByName(name);
     const ok = await Bun.password.verify(password, u?.passwordHash ?? DUMMY_HASH).catch(() => false);
-    return u && ok ? u : null;
+    return u?.passwordHash && ok ? u : null;
   }
 
   async setPassword(id: string, password: string): Promise<User> {
@@ -115,6 +156,29 @@ export class UserStore {
     u.sessionVersion += 1;
     this.save(users);
     return u;
+  }
+
+  /** Set or clear (empty string) a user's email. */
+  setEmail(id: string, email: string): User {
+    const users = this.all();
+    const u = users.find((x) => x.id === id);
+    if (!u) throw new UserError("No such user.");
+    if (!email.trim()) {
+      if (!u.passwordHash) throw new UserError("This user has no password, so they need an email to sign in.");
+      delete u.email;
+    } else u.email = this.checkEmail(users, email, id);
+    delete u.googleSub; // a new email means a new Google account may sign in
+    this.save(users);
+    return u;
+  }
+
+  /** Remember the Google account on first sign-in, so a later email change at Google keeps working. */
+  linkGoogle(id: string, sub: string): void {
+    const users = this.all();
+    const u = users.find((x) => x.id === id);
+    if (!u || u.googleSub === sub) return;
+    u.googleSub = sub;
+    this.save(users);
   }
 
   /** Removes the account only. The learner folder stays, so a mistake can be undone. */
