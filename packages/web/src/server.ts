@@ -70,23 +70,32 @@ import {
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadDisciplines, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
 import { renderMapHtml, writeMap } from "@learning-fleet/viz";
+import { AsyncLocalStorage } from "node:async_hooks";
 import {
-  checkPassword,
   clearCookie,
+  COOKIE,
+  isLoopback,
   isPublicPath,
-  isSignedIn,
+  loadSecret,
   loginPage,
+  readCookie,
+  readSession,
   safeNext,
   sessionCookie,
+  sessionValue,
   startupProblem,
 } from "./auth";
+import { toPublic, UserError, UserStore, type Role, type User } from "./users";
 
-const LEARNER = process.env.LEARNER_ID ?? "default";
+// Learner used when accounts are off (local use). With accounts, each request uses the signed-in user's folder.
+const LOCAL_LEARNER = process.env.LEARNER_ID ?? "default";
 // Railway (and most hosts) set PORT; WEB_PORT keeps working for local use.
 const PORT = Number(process.env.PORT ?? process.env.WEB_PORT ?? 8788);
 const HOST = process.env.HOST ?? "127.0.0.1";
-const PASSWORD = process.env.LEARNING_FLEET_PASSWORD || undefined;
+const BOOTSTRAP_PASSWORD = process.env.LEARNING_FLEET_PASSWORD || undefined;
 const root = repoRoot();
+const LEARNERS_DIR = join(root, "learners");
+const users = new UserStore(LEARNERS_DIR);
 const PAGE = join(import.meta.dir, "app.html");
 const PUBLIC_DIR = join(import.meta.dir, "public");
 const STATIC: Record<string, string> = {
@@ -94,10 +103,25 @@ const STATIC: Record<string, string> = {
   "/sw.js": "text/javascript; charset=utf-8",
 };
 
-const problem = startupProblem(HOST, PASSWORD);
+const problem = startupProblem(HOST, BOOTSTRAP_PASSWORD, users.exists());
 if (problem) {
   console.error(problem);
   process.exit(1);
+}
+const bootstrapped = await users.bootstrap(process.env.LEARNING_FLEET_ADMIN ?? "admin", BOOTSTRAP_PASSWORD);
+if (bootstrapped) console.log(`Created the first admin "${bootstrapped.name}" (progress: learners/default). Sign in with LEARNING_FLEET_PASSWORD.`);
+// Accounts are on whenever users exist, or when the app is reachable from outside this machine.
+const ACCOUNTS = users.exists() || !isLoopback(HOST);
+const SECRET = ACCOUNTS ? loadSecret(LEARNERS_DIR) : "";
+
+type Ctx = { user: User | null; learnerId: string };
+const context = new AsyncLocalStorage<Ctx>();
+const learner = () => context.getStore()?.learnerId ?? LOCAL_LEARNER;
+const currentUser = () => context.getStore()?.user ?? null;
+/** Without accounts (local use) the person at the keyboard can do everything. */
+const isAdmin = () => !ACCOUNTS || currentUser()?.role === "admin";
+function requireAdmin() {
+  if (!isAdmin()) throw new HttpError(403, "Only an admin can do this.");
 }
 
 class HttpError extends Error {
@@ -175,7 +199,7 @@ function sectionRef(node: Node, q: SelfCheckQuestion) {
 }
 
 function overview() {
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
   const goals = loadGoals(root);
   const disciplines = loadDisciplines(root);
@@ -186,7 +210,9 @@ function overview() {
   const views = path.map((n) => nodeView(n, state, nodes));
   return {
     learner: state.id,
-    auth: !!PASSWORD,
+    auth: ACCOUNTS,
+    user: currentUser()?.name ?? null,
+    admin: isAdmin(),
     today,
     goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
     goal: goal && { id: goal.id, title: goal.title },
@@ -235,7 +261,7 @@ function toItems(node: Node, questions: SelfCheckQuestion[]) {
 
 function placementItems(perTopic: number) {
   const nodes = loadNodes(root);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const goal = loadGoals(root).find((g) => g.id === state.current_goal_id);
   if (!goal) throw new HttpError(400, "Set a goal first.");
   const candidates = placementCandidates(state, pathForGoal(goal, nodes)).filter((n) => !questionsFor(n).fallback);
@@ -247,7 +273,7 @@ function placementItems(perTopic: number) {
 }
 
 function sessionView(minutes: number) {
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
   const next = nextNode(state, nodes, loadGoals(root));
   return { ...planSession(state, nodes, next, minutes, docInfo), path: next?.primer_path ?? null };
@@ -265,7 +291,7 @@ function quizItems(nodeId: string, mode: string, max?: number) {
   const node = nodes.find((n) => n.id === nodeId);
   if (!node) throw new HttpError(404, `Unknown node ${nodeId}`);
   if (!node.primer_path) throw new HttpError(400, `${node.title} is planned; its primer is not written yet.`);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const { questions, fallback } = questionsFor(node);
   if (mode === "pretest" && fallback) throw new HttpError(400, `${node.title} has no self-check questions to pretest with.`);
   const picked = mode === "pretest" ? questions : selectQuestions(questions, state.topics[nodeId], max ?? questions.length);
@@ -274,7 +300,7 @@ function quizItems(nodeId: string, mode: string, max?: number) {
 
 function reviewItems(perTopic: number, maxTopics: number) {
   const nodes = loadNodes(root);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const chosen = dueTopics(state, nodes).slice(0, maxTopics);
   const groups = chosen.map((d) => toItems(d.node, selectQuestions(questionsFor(d.node).questions, d.topic, perTopic)));
   const items: ReturnType<typeof toItems> = [];
@@ -287,7 +313,7 @@ type Submission = { nodeId: string; qid: string; prompt?: string; grade: number;
 
 function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[]) {
   const nodes = loadNodes(root);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const today = localToday();
   const byNode = new Map<string, Submission[]>();
   for (const s of submissions) byNode.set(s.nodeId, [...(byNode.get(s.nodeId) ?? []), s]);
@@ -333,29 +359,74 @@ function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[
 async function route(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const p = url.pathname;
-  const body = async <T>() => (await req.json()) as T;
 
   if (p === "/healthz") return new Response("ok", { headers: { "cache-control": "no-store" } });
   if (STATIC[p] || p.startsWith("/icons/")) return staticFile(p);
 
-  if (PASSWORD) {
+  let user: User | null = null;
+  if (ACCOUNTS) {
     if (p === "/login" && req.method === "POST") {
       const form = await req.formData();
       const next = safeNext(String(form.get("next") ?? "/"));
-      if (!checkPassword(String(form.get("password") ?? ""), PASSWORD)) {
+      const name = String(form.get("name") ?? "");
+      const u = await users.verify(name, String(form.get("password") ?? ""));
+      if (!u) {
         await Bun.sleep(750); // slow down guessing
-        return html(loginPage("Wrong password.", next), 401);
+        return html(loginPage("Wrong name or password.", next, name), 401);
       }
-      return new Response(null, { status: 303, headers: { location: next, "set-cookie": sessionCookie(req, PASSWORD) } });
+      return new Response(null, { status: 303, headers: { location: next, "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
     }
     if (p === "/login") return html(loginPage(null, safeNext(url.searchParams.get("next"))));
     if (p === "/logout") return new Response(null, { status: 303, headers: { location: "/login", "set-cookie": clearCookie() } });
-    if (!isPublicPath(p) && !isSignedIn(req, PASSWORD)) {
+    const id = readSession(SECRET, readCookie(req, COOKIE), (x) => users.get(x));
+    user = id ? (users.get(id) ?? null) : null;
+    if (!user && !isPublicPath(p)) {
       if (p.startsWith("/api/")) throw new HttpError(401, "Sign in again.");
       return new Response(null, { status: 303, headers: { location: `/login?next=${encodeURIComponent(p + url.search)}` } });
     }
   } else if (p === "/login" || p === "/logout") {
     return new Response(null, { status: 303, headers: { location: "/" } });
+  }
+  return context.run({ user, learnerId: user?.learnerId ?? LOCAL_LEARNER }, () => app(req, url, user));
+}
+
+async function app(req: Request, url: URL, user: User | null): Promise<Response> {
+  const p = url.pathname;
+  const body = async <T>() => (await req.json()) as T;
+
+  if (p === "/api/me") {
+    return Response.json({ accounts: ACCOUNTS, user: user && toPublic(user), admin: isAdmin(), learner: learner() });
+  }
+  if (p === "/api/account/password" && req.method === "POST") {
+    if (!user) throw new HttpError(400, "Accounts are off.");
+    const b = await body<{ current: string; next: string }>();
+    if (!(await users.verify(user.name, b.current ?? ""))) {
+      await Bun.sleep(750);
+      throw new HttpError(400, "Your current password is wrong.");
+    }
+    const u = await userAction(() => users.setPassword(user.id, b.next ?? ""));
+    // Keep this device signed in with the new session version; other devices are signed out.
+    return Response.json({ ok: true }, { headers: { "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
+  }
+  if (p.startsWith("/api/users")) {
+    requireAdmin();
+    if (!ACCOUNTS) throw new HttpError(400, "Accounts are off. Set LEARNING_FLEET_PASSWORD or add a user with scripts/users.sh.");
+    if (p === "/api/users" && req.method === "GET") return Response.json({ users: users.all().map(toPublic) });
+    if (p === "/api/users" && req.method === "POST") {
+      const b = await body<{ name: string; password: string; role?: Role }>();
+      const role: Role = b.role === "admin" ? "admin" : "learner";
+      return Response.json(toPublic(await userAction(() => users.add(b.name ?? "", b.password ?? "", role))));
+    }
+    if (p === "/api/users/reset" && req.method === "POST") {
+      const b = await body<{ id: string; password: string }>();
+      return Response.json(toPublic(await userAction(() => users.setPassword(b.id, b.password ?? ""))));
+    }
+    if (p === "/api/users/remove" && req.method === "POST") {
+      const b = await body<{ id: string }>();
+      await userAction(async () => users.remove(b.id, user?.id));
+      return Response.json({ ok: true });
+    }
+    throw new HttpError(404, "Not found");
   }
 
   if (p === "/" ) {
@@ -363,7 +434,7 @@ async function route(req: Request): Promise<Response> {
   }
   if (p === "/map") {
     return new Response(
-      renderMapHtml(loadOrCreateState(LEARNER, root), loadNodes(root), loadGoals(root), loadDisciplines(root)),
+      renderMapHtml(loadOrCreateState(learner(), root), loadNodes(root), loadGoals(root), loadDisciplines(root)),
       { headers: { "content-type": "text/html; charset=utf-8" } },
     );
   }
@@ -371,13 +442,13 @@ async function route(req: Request): Promise<Response> {
 
   if (p === "/api/goal" && req.method === "POST") {
     const { id } = await body<{ id: string }>();
-    const state = setGoal(loadOrCreateState(LEARNER, root), id, loadGoals(root));
+    const state = setGoal(loadOrCreateState(learner(), root), id, loadGoals(root));
     saveState(state, root);
     return Response.json(overview());
   }
   if (p === "/api/mark" && req.method === "POST") {
     const { nodeId, status } = await body<{ nodeId: string; status: string }>();
-    const state = markTopic(loadOrCreateState(LEARNER, root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
+    const state = markTopic(loadOrCreateState(learner(), root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
     saveState(state, root);
     return Response.json(overview());
   }
@@ -410,13 +481,13 @@ async function route(req: Request): Promise<Response> {
   if (p === "/api/section" && req.method === "POST") {
     const b = await body<{ nodeId: string; slug: string; read: boolean }>();
     if (!loadNodes(root).some((n) => n.id === b.nodeId)) throw new HttpError(404, `Unknown node ${b.nodeId}`);
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     markSectionRead(state, b.nodeId, String(b.slug), b.read !== false);
     saveState(state, root);
     return Response.json({ sections_read: state.topics[b.nodeId].sections_read });
   }
   if (p === "/api/notes" && req.method === "GET") {
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     const path = url.searchParams.get("path");
     const all = url.searchParams.get("all") === "1";
     return Response.json({ notes: state.notes.filter((n) => (!path || n.path === path) && (all || !n.resolved)) });
@@ -425,7 +496,7 @@ async function route(req: Request): Promise<Response> {
     const b = await body<{ path: string; note: string; section?: string; quote?: string }>();
     libraryPath(b.path);
     if (!b.note?.trim()) throw new HttpError(400, "note required");
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     const n = addNote(state, {
       path: b.path,
       note: b.note.trim(),
@@ -437,7 +508,7 @@ async function route(req: Request): Promise<Response> {
   }
   if (p === "/api/notes/resolve" && req.method === "POST") {
     const { id } = await body<{ id: string }>();
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     let n;
     try {
       n = resolveNote(state, id);
@@ -455,9 +526,11 @@ async function route(req: Request): Promise<Response> {
   }
 
   if (p === "/api/doc") return Response.json(await docView(libraryPath(url.searchParams.get("path"))));
+  // Library writes and sign-off are for admins; learners read only.
+  if (p.startsWith("/api/signoff") || p === "/api/verify" || p === "/api/maintain" || p === "/api/author") requireAdmin();
   if (p === "/api/signoff") {
     const queue = signoffQueue(root, await checkLibrary(root));
-    return Response.json({ reviewer: process.env.USER ?? "", queue });
+    return Response.json({ reviewer: currentUser()?.name ?? process.env.USER ?? "", queue });
   }
   if (p === "/api/signoff/doc") {
     const abs = libraryPath(url.searchParams.get("path"));
@@ -469,7 +542,7 @@ async function route(req: Request): Promise<Response> {
     const questions = parseSelfCheck(text).length;
     return Response.json({
       ...doc,
-      reviewer: process.env.USER ?? "",
+      reviewer: currentUser()?.name ?? process.env.USER ?? "",
       reports,
       flags,
       references,
@@ -478,13 +551,14 @@ async function route(req: Request): Promise<Response> {
     });
   }
   if (p === "/api/check") {
+    if (url.searchParams.get("online") === "1" || url.searchParams.get("citations") === "1") requireAdmin();
     const report = await checkLibrary(root, {
       online: url.searchParams.get("online") === "1",
       citations: url.searchParams.get("citations") === "1",
     });
     const nodes = loadNodes(root);
-    const learner = learnerFindings(loadOrCreateState(LEARNER, root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
-    return Response.json({ ...report, learner });
+    const findings = learnerFindings(loadOrCreateState(learner(), root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
+    return Response.json({ ...report, learner: findings });
   }
   if (p === "/api/schema") {
     const t = url.searchParams.get("type");
@@ -502,7 +576,7 @@ async function route(req: Request): Promise<Response> {
     const abs = libraryPath(b.path);
     const status = b.status ? DocStatusSchema.parse(b.status) : undefined;
     let notes = b.notes?.trim();
-    let by = b.by?.trim() || process.env.USER || "unknown";
+    let by = b.by?.trim() || currentUser()?.name || process.env.USER || "unknown";
     if (b.signoff) {
       const input = { ...b.signoff, by: b.by ?? "", notes, status };
       const problem = signoffProblem(input);
@@ -535,6 +609,15 @@ async function route(req: Request): Promise<Response> {
   throw new HttpError(404, "Not found");
 }
 
+async function userAction<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof UserError) throw new HttpError(400, e.message);
+    throw e;
+  }
+}
+
 function html(body: string, status = 200): Response {
   return new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
 }
@@ -564,7 +647,7 @@ async function docView(abs: string) {
   const rel = abs.slice(root.length + 1);
   const nodes = loadNodes(root);
   const node = nodes.find((n) => n.primer_path === rel) ?? null;
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const read = new Set(node ? (state.topics[node.id]?.sections_read ?? []) : []);
   const changed = new Set(node ? (changedTopics(state, [node])[0]?.sections.map((s) => s.slug) ?? []) : []);
   return {
@@ -596,5 +679,5 @@ const server = Bun.serve({
 
 const shown = HOST === "0.0.0.0" || HOST === "::" ? "localhost" : HOST;
 console.log(
-  `Learning Fleet at http://${shown}:${server.port}/  (learner: ${LEARNER}${PASSWORD ? ", password on" : ""})`,
+  `Learning Fleet at http://${shown}:${server.port}/  (${ACCOUNTS ? `accounts on, ${users.all().length} user(s)` : `learner: ${LOCAL_LEARNER}`})`,
 );

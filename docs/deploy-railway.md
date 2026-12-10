@@ -43,25 +43,45 @@ scripts/deploy.sh docker             # run the production image locally
 
 Each command also has a `bun run` alias (`deploy`, `deploy:logs`, `docker`, ...). See [scripts/README.md](../scripts/README.md).
 
-## Put it on your phone
+## Put it on your phone (PWA)
 
-1. Open the Railway URL in Safari (iPhone) or Chrome (Android) and sign in.
-2. iPhone: Share > **Add to Home Screen**. Android: menu > **Install app** (or **Add to Home screen**).
-3. Open it from the home screen. It stays signed in for a year on that device. Change the password to sign every device out.
+The app is a Progressive Web App: once added to the home screen it opens full screen, with its own icon, like an installed app.
+
+**iPhone (Safari):**
+1. Open the app's URL in **Safari** (other iPhone browsers may not offer it).
+2. Tap the **Share** button (square with an arrow), then **Add to Home Screen**, then **Add**.
+3. Open **Learning** from the home screen and sign in. The home-screen app keeps its own sign-in, separate from Safari, so you sign in once more here.
+
+**Android (Chrome):**
+1. Open the URL in **Chrome** and sign in.
+2. Tap **Install app** in the banner, or the menu (three dots) > **Install app** / **Add to Home screen**.
+
+You stay signed in for a year on each device. Updates arrive by themselves: after a deploy, the next time you open the app it loads the new version.
+
+## Accounts (you and your friends)
+
+- Each person signs in with their **own name and password** and has their own progress in `learners/<name>/`.
+- **First start:** if there are no users yet, the server creates one admin from `LEARNING_FLEET_PASSWORD`. The name is `LEARNING_FLEET_ADMIN` (default `admin`). This admin keeps the progress from before accounts (`learners/default`).
+- **Invite a friend:** sign in as an admin, open **More > Users**, type their name and press **Add user**. Send them the URL, their name and the password shown (it is shown only once). They can change it under **More > Account**.
+- **Admins vs learners:** only admins see Sign off, Build and Users. The server refuses those actions for learners.
+- **Locked out?** Open a shell in the container with `railway ssh`, then run `scripts/users.sh reset admin`. It prints a new password. See [scripts/README.md](../scripts/README.md).
+- Users and progress are both on the volume. Back up `learners/` to keep them.
 
 ## Settings
 
 | Variable | Default | Notes |
 |---|---|---|
-| `LEARNING_FLEET_PASSWORD` | none | Required when `HOST` is not loopback. The server does not start without it. |
+| `LEARNING_FLEET_PASSWORD` | none | Password of the first admin, used only when no users exist yet. On a public `HOST` with no users, the server does not start without it. |
+| `LEARNING_FLEET_ADMIN` | `admin` | Name of that first admin. |
+| `SESSION_SECRET` | random, saved in `learners/.session-secret` | Signs session cookies. Changing it signs everyone out. |
 | `HOST` | `127.0.0.1` (`0.0.0.0` in the image) | Address to listen on. |
 | `PORT` | Railway sets it | Falls back to `WEB_PORT`, then `8788`. |
-| `LEARNER_ID` | `default` | Which learner's progress to use. |
+| `LEARNER_ID` | `default` | Learner used when accounts are off (local use with no users). |
 
 `/healthz` answers `ok` without sign-in. Railway uses it to know the deploy is healthy.
 
 ## What is kept, and what is not
 
-- **Kept:** your progress, notes and reviews in `learners/` (on the volume).
+- **Kept:** users, and everyone's progress, notes and reviews in `learners/` (on the volume).
 - **Not kept across deploys:** changes the app writes into `library/`, `reports/` or `proposals/` on the server, for example a sign-off from the **Sign off** screen or a draft from **Build**. Each deploy starts again from the repo. Do sign-offs and authoring locally and commit them, or accept that server edits are temporary.
 - Back up your progress with `railway volume` or by downloading `learners/default/state.yaml` from a shell (`railway ssh`).

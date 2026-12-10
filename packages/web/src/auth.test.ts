@@ -1,32 +1,51 @@
 import { describe, expect, test } from "bun:test";
-import { checkPassword, isPublicPath, isSignedIn, safeNext, sessionCookie, startupProblem } from "./auth";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { isPublicPath, loadSecret, readSession, safeNext, sessionCookie, sessionValue, startupProblem } from "./auth";
 
-const PW = "correct-horse-battery";
+const SECRET = "test-secret";
+const sam = { id: "sam", sessionVersion: 1 };
+const lookup = (id: string) => (id === "sam" ? sam : undefined);
 
 describe("startupProblem", () => {
-  test("loopback needs no password", () => expect(startupProblem("127.0.0.1", undefined)).toBeNull());
-  test("public bind needs a password", () => expect(startupProblem("0.0.0.0", undefined)).toContain("LEARNING_FLEET_PASSWORD"));
-  test("short password is refused", () => expect(startupProblem("0.0.0.0", "short")).toContain("12"));
-  test("public bind with password is fine", () => expect(startupProblem("0.0.0.0", PW)).toBeNull());
+  test("loopback needs nothing", () => expect(startupProblem("127.0.0.1", undefined, false)).toBeNull());
+  test("public bind with no users and no password is refused", () =>
+    expect(startupProblem("0.0.0.0", undefined, false)).toContain("LEARNING_FLEET_PASSWORD"));
+  test("public bind with users is fine", () => expect(startupProblem("0.0.0.0", undefined, true)).toBeNull());
+  test("public bind with bootstrap password is fine", () =>
+    expect(startupProblem("0.0.0.0", "correct-horse-battery", false)).toBeNull());
+  test("short bootstrap password is refused", () => expect(startupProblem("0.0.0.0", "short", false)).toContain("12"));
 });
 
-describe("session", () => {
-  test("cookie from sign-in is accepted", () => {
-    const cookie = sessionCookie(new Request("https://x.test/"), PW).split(";")[0];
-    expect(isSignedIn(new Request("https://x.test/", { headers: { cookie } }), PW)).toBe(true);
+describe("sessions", () => {
+  test("valid session reads back", () => expect(readSession(SECRET, sessionValue(SECRET, sam), lookup)).toBe("sam"));
+  test("tampered id is refused", () => {
+    const v = sessionValue(SECRET, sam).replace(/^sam/, "eve");
+    expect(readSession(SECRET, v, () => ({ id: "eve", sessionVersion: 1 }))).toBeNull();
   });
-  test("cookie is Secure behind https proxy", () => {
-    expect(sessionCookie(new Request("http://x/", { headers: { "x-forwarded-proto": "https" } }), PW)).toContain("Secure");
+  test("other secret is refused", () => expect(readSession("other", sessionValue(SECRET, sam), lookup)).toBeNull());
+  test("expired is refused", () => {
+    const old = sessionValue(SECRET, sam, Date.now() - 400 * 24 * 3600 * 1000);
+    expect(readSession(SECRET, old, lookup)).toBeNull();
   });
-  test("cookie for another password is refused", () => {
-    const cookie = sessionCookie(new Request("http://x/"), "another-password-x").split(";")[0];
-    expect(isSignedIn(new Request("http://x/", { headers: { cookie } }), PW)).toBe(false);
+  test("old password version is refused", () =>
+    expect(readSession(SECRET, sessionValue(SECRET, sam), () => ({ id: "sam", sessionVersion: 2 }))).toBeNull());
+  test("removed user is refused", () => expect(readSession(SECRET, sessionValue(SECRET, sam), () => undefined)).toBeNull());
+  test("garbage is refused", () => {
+    expect(readSession(SECRET, "abc", lookup)).toBeNull();
+    expect(readSession(SECRET, null, lookup)).toBeNull();
   });
-  test("no cookie is refused", () => expect(isSignedIn(new Request("http://x/"), PW)).toBe(false));
-  test("password check", () => {
-    expect(checkPassword(PW, PW)).toBe(true);
-    expect(checkPassword("nope", PW)).toBe(false);
-  });
+  test("cookie is Secure behind https proxy", () =>
+    expect(sessionCookie(new Request("http://x/", { headers: { "x-forwarded-proto": "https" } }), "v")).toContain("Secure"));
+});
+
+test("secret is created once and reused", () => {
+  const dir = mkdtempSync(join(tmpdir(), "lf-secret-"));
+  const a = loadSecret(dir, undefined);
+  expect(loadSecret(dir, undefined)).toBe(a);
+  expect(readFileSync(join(dir, ".session-secret"), "utf8")).toBe(a);
+  expect(loadSecret(dir, "from-env")).toBe("from-env");
 });
 
 test("public paths", () => {

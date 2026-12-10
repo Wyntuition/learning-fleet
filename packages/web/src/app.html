@@ -94,6 +94,8 @@
   .why { font-size:.82rem; color:var(--muted); margin:.3rem 0 0; }
   .doc .flash { outline:3px solid var(--warn); outline-offset:4px; border-radius:4px; transition:outline-color 1.5s; }
   .doc img, .doc svg, .doc video { max-width:100%; height:auto; }
+  form.stack { display:grid; gap:.6rem; max-width:28rem; } form.stack input:not([type=checkbox]) { width:100%; }
+  label.check { display:flex; gap:.6rem; align-items:center; } label.check input { width:1.2rem; height:1.2rem; min-height:0; flex:none; }
   .doc { overflow-wrap:anywhere; }
   .doc table { display:block; overflow-x:auto; }
   .doc pre { overflow-wrap:normal; }
@@ -181,7 +183,7 @@ async function api(path, body) {
 }
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 async function act(fn) { try { return await fn(); } catch (e) { toast(e.message); } }
-async function refresh() { O = await api("/api/overview"); $("#who").textContent = `learner: ${O.learner}`; }
+async function refresh() { O = await api("/api/overview"); $("#who").textContent = O.user ? O.user : `learner: ${O.learner}`; }
 
 const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable", "good"] };
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
@@ -192,16 +194,25 @@ const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${enc
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
 const TABS = [["today", "Today", "◎"], ["path", "Path", "↗"], ["topics", "Topics", "▤"], ["search", "Search", "⌕"]];
+// Sign off and Build change the shared library, so only admins see them. The server checks too.
+const ADMIN_ONLY = new Set(["signoff", "build", "users"]);
+function navItems() {
+  const items = NAV.filter(([id]) => O?.admin !== false || !ADMIN_ONLY.has(id));
+  if (O?.auth && O?.admin) items.push(["users", "Users"]);
+  if (O?.auth) items.push(["account", "Account"]);
+  return items;
+}
 function renderNav(active) {
-  $("#nav").innerHTML = NAV.map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
-    `<a href="/map" target="_blank">Map ↗</a>` + (O?.auth ? `<a href="/logout">Sign out</a>` : "");
+  const items = navItems();
+  $("#nav").innerHTML = items.map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
+    `<a href="/map" target="_blank">Map ↗</a>`;
   const inMore = !TABS.some(([id]) => id === active);
   $("#tabs").innerHTML = TABS.map(([id, label, ico]) => `<a href="#${id}" class="${id === active ? "on" : ""}"><span class="ico">${ico}</span>${label}</a>`).join("") +
     `<button type="button" class="${inMore ? "on" : ""}" onclick="toggleMore()"><span class="ico">⋯</span>More</button>`;
-  $("#moreSheet").innerHTML = NAV.filter(([id]) => !TABS.some(([t]) => t === id))
+  $("#moreSheet").innerHTML = items.filter(([id]) => !TABS.some(([t]) => t === id))
     .map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
     `<a href="/map" target="_blank">Map ↗</a>` + (O?.auth ? `<a href="/logout">Sign out</a>` : "") +
-    `<a class="muted" style="border:0">learner: ${esc(O?.learner ?? "")}</a>`;
+    `<a class="muted" style="border:0">${O?.user ? `Signed in as ${esc(O.user)}` : `learner: ${esc(O?.learner ?? "")}`}</a>`;
   toggleMore(false);
 }
 function toggleMore(open) { $("#more").classList.toggle("open", open ?? !$("#more").classList.contains("open")); }
@@ -746,6 +757,56 @@ async function viewSearch(q) {
 }
 
 /* ---------- Build ---------- */
+/* ---------- Account and users ---------- */
+function viewAccount() {
+  return `<h2 style="margin-top:0">Account</h2>
+  <div class="card"><div class="muted">Signed in as</div><b>${esc(O.user)}</b> <span class="pill">${O.admin ? "admin" : "learner"}</span></div>
+  <div class="card"><b>Change password</b><p class="muted">At least 12 characters. Your other devices will be signed out.</p>
+    <form onsubmit="event.preventDefault(); changePassword()" class="stack">
+      <input type="password" id="pwCur" placeholder="Current password" autocomplete="current-password" required>
+      <input type="password" id="pwNew" placeholder="New password" autocomplete="new-password" minlength="12" required>
+      <button class="primary" type="submit">Change password</button></form></div>
+  <div class="card"><a class="btn" href="/logout">Sign out</a></div>`;
+}
+async function changePassword() {
+  const r = await act(() => api("/api/account/password", { current: $("#pwCur").value, next: $("#pwNew").value }));
+  if (r) { toast("Password changed"); $("#pwCur").value = $("#pwNew").value = ""; }
+}
+const genPassword = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("").replace(/(.{4})(?!$)/g, "$1-");
+async function viewUsers() {
+  const { users } = await api("/api/users");
+  return `<h2 style="margin-top:0">Users</h2>
+  <div class="card"><b>Invite someone</b><p class="muted">Send them the app's address, their name and this password. They can change it under Account.</p>
+    <form onsubmit="event.preventDefault(); addUser()" class="stack">
+      <input id="uName" placeholder="Name" autocomplete="off" autocapitalize="words" required>
+      <div class="row"><input id="uPass" class="grow" value="${genPassword()}" autocomplete="off" minlength="12" required>
+        <button type="button" onclick="$('#uPass').value = genPassword()">New</button></div>
+      <label class="check muted"><input type="checkbox" id="uAdmin"> Admin (can sign off, build and manage users)</label>
+      <button class="primary" type="submit">Add user</button></form></div>
+  <div class="card"><table><tr><th>Name</th><th>Role</th><th>Added</th><th></th></tr>
+    ${users.map((u) => `<tr><td data-label="Name">${esc(u.name)}</td><td data-label="Role">${u.role}</td><td data-label="Added">${esc(u.createdAt.slice(0, 10))}</td>
+      <td class="row"><button onclick="resetUser('${u.id}', '${esc(u.name)}')">Reset password</button>
+      ${u.name === O.user ? "" : `<button onclick="removeUser('${u.id}', '${esc(u.name)}')">Remove</button>`}</td></tr>`).join("")}</table></div>`;
+}
+async function addUser() {
+  const name = $("#uName").value.trim(), password = $("#uPass").value;
+  const u = await act(() => api("/api/users", { name, password, role: $("#uAdmin").checked ? "admin" : "learner" }));
+  if (!u) return;
+  await route();
+  $("#main").insertAdjacentHTML("afterbegin", `<div class="card"><b>Added ${esc(u.name)}.</b> Send them: <code>${esc(location.origin)}</code>, name <code>${esc(u.name)}</code>, password <code>${esc(password)}</code>. This password is not shown again.</div>`);
+}
+async function resetUser(id, name) {
+  const password = genPassword();
+  if (!(await act(() => api("/api/users/reset", { id, password })))) return;
+  await route();
+  $("#main").insertAdjacentHTML("afterbegin", `<div class="card"><b>New password for ${esc(name)}:</b> <code>${esc(password)}</code>. Their other sessions are signed out. This password is not shown again.</div>`);
+}
+async function removeUser(id, name) {
+  const btn = event.target;
+  if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.textContent = `Tap again to remove ${name}`; btn.classList.add("primary"); return; }
+  if (await act(() => api("/api/users/remove", { id }))) { toast(`${name} removed. Their progress files are kept.`); route(); }
+}
+
 function viewBuild() {
   return `<h2 style="margin-top:0">Author a primer</h2><div class="card">
     <p class="muted">Runs the Research and Writer stages and produces a draft skeleton plus a review, using the doc schema. No LLM is wired in yet, so the draft is a structured starting point.</p>
@@ -798,6 +859,8 @@ async function route() {
     else if (name.startsWith("library")) await viewLibrary();
     else if (name === "build") main.innerHTML = viewBuild();
     else if (name === "schema") main.innerHTML = await viewSchema(arg || null);
+    else if (name === "account") main.innerHTML = viewAccount();
+    else if (name === "users") main.innerHTML = await viewUsers();
     else if (name === "doc") {
       const [p, ...q] = arg.split("&");
       const at = new URLSearchParams(q.join("&")).get("at");
