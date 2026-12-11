@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Cards for each bite
-The app SHALL provide flash cards with a front, a back, a source and the bite they come from, from four sources: glossary rows, self-check questions, authored card files next to primers (`<primer>.cards.yaml`), and cards the learner makes. `bun run check` SHALL report an authored card whose bite is not found, a duplicate card id, or an empty side.
+The app SHALL provide flash cards with a front, a back, a source and the bite they come from, from four sources: glossary rows, self-check questions, authored card files next to primers (`<primer>.cards.yaml`), and cards the learner makes. `bun run learn check` SHALL report an authored card whose bite is not found, a duplicate card id, or an empty side.
 
 #### Scenario: Glossary card
 - **GIVEN** a glossary row "Isotope | One of the forms of an element whose atoms have different numbers of neutrons."
@@ -9,7 +9,7 @@ The app SHALL provide flash cards with a front, a back, a source and the bite th
 
 #### Scenario: Bad authored card
 - **GIVEN** an authored card whose bite names a heading that is not in the primer
-- **WHEN** the owner runs `bun run check`
+- **WHEN** the owner runs `bun run learn check`
 - **THEN** the check reports an error for that card
 
 #### Scenario: Make your own card

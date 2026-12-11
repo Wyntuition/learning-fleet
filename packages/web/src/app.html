@@ -72,7 +72,24 @@
   .doc h2 .sec.done { background:var(--good); border-color:var(--good); color:#fff; }
   .doc h2.changed::after { content:"edited since you learned it"; font-size:.72rem; font-weight:normal; margin-left:.5rem;
                            color:var(--warn); border:1px solid var(--warn); border-radius:99px; padding:.05rem .5rem; vertical-align:middle; }
-  #confuse { position:absolute; z-index:8; display:none; }
+  #confuse { position:absolute; z-index:8; display:none; gap:.4rem; }
+  #confuse button { box-shadow:0 4px 16px rgba(0,0,0,.25); }
+  /* Bite reader and flash cards */
+  .bitehead { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-bottom:.4rem; }
+  .bitehead .grow { min-width:0; }
+  .doc.bite { min-height:50vh; }
+  .doc.bite h3:first-child { margin-top:.3rem; }
+  .bitebar { position:sticky; bottom:0; display:flex; gap:.6rem; padding:.6rem 0; background:var(--bg); z-index:4; }
+  .bitebar button { flex:1; min-height:48px; font-size:1rem; }
+  .fcard { max-width:40rem; margin-left:auto; margin-right:auto; }
+  .fcard .face { font-size:1.15rem; line-height:1.5; margin:.6rem 0 1rem; }
+  .fcard .back { background:var(--soft); border-radius:10px; padding:.8rem 1rem; margin:.6rem 0; white-space:pre-wrap; }
+  .grades { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-top:.6rem; }
+  .grades button { min-height:52px; font-size:1rem; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.2; }
+  .grades button small { color:var(--muted); font-size:.75rem; }
+  .grades .again { border-color:var(--bad); color:var(--bad); } .grades .good { border-color:var(--good); color:var(--good); }
+  .grades .easy { border-color:var(--accent); color:var(--accent); }
+  .linkbtn { background:none; border:0; color:var(--muted); text-decoration:underline; padding:.3rem 0; min-height:0 !important; font-size:.85rem; }
   .notepanel { position:fixed; right:1rem; bottom:1rem; width:min(26rem, 90vw); z-index:9; box-shadow:0 6px 24px rgba(0,0,0,.25); }
   .quote { border-left:3px solid var(--warn); padding-left:.6rem; color:var(--muted); font-style:italic; margin:.3rem 0; }
   mark { background:var(--soft); color:inherit; padding:0 .1rem; border-radius:3px; }
@@ -135,7 +152,11 @@
     .toast { left:1rem; right:1rem; bottom:calc(var(--tabs-h) + 1rem + env(safe-area-inset-bottom)); text-align:center; }
     .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
                  bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
-    #confuse { position:fixed !important; left:50% !important; top:auto !important; transform:translateX(-50%);
+    .bitebar { bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding:.5rem 0; }
+    #confuse.above { bottom:calc(var(--tabs-h) + 5rem + env(safe-area-inset-bottom)); }
+    .doc.bite { min-height:55vh; }
+    .fcard .face { font-size:1.1rem; }
+    #confuse { position:fixed !important; left:50% !important; top:auto !important; transform:translateX(-50%); white-space:nowrap;
                bottom:calc(var(--tabs-h) + 1rem + env(safe-area-inset-bottom)); box-shadow:0 4px 16px rgba(0,0,0,.3); }
 
     #tabs { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:7; background:var(--card); border-top:1px solid var(--line);
@@ -189,11 +210,15 @@ const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", 
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["path", "Path"], ["topics", "All topics"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
-const TABS = [["today", "Today", "◎"], ["path", "Path", "↗"], ["topics", "Topics", "▤"], ["search", "Search", "⌕"]];
+const TABS = [["today", "Today", "◎"], ["cards", "Cards", "❏"], ["path", "Path", "↗"], ["topics", "Topics", "▤"], ["search", "Search", "⌕"]];
+const isPhone = () => matchMedia("(max-width: 640px)").matches;
+const bitesHref = (path, at) => `#bites=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
+// Phones read primers in bites by default; desktop opens the full page.
+const readHref = (path) => (isPhone() ? bitesHref(path) : docHref(path));
 // Sign off and Build change the shared library, so only admins see them. The server checks too.
 const ADMIN_ONLY = new Set(["signoff", "build", "users"]);
 function navItems() {
@@ -228,7 +253,8 @@ async function setGoal() {
 }
 function topicActions(t) {
   const out = [];
-  if (t.primer_path) out.push(`<a class="btn" href="#doc=${encodeURIComponent(t.primer_path)}">Read primer</a>`);
+  if (t.primer_path) out.push(`<a class="btn" href="${readHref(t.primer_path)}">Read primer</a>`);
+  if (t.primer_path && !isPhone()) out.push(`<a class="btn" href="${bitesHref(t.primer_path)}">Read in bites</a>`);
   if (t.lab_path) out.push(`<a class="btn" href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>`);
   if (t.primer_path && t.status === "unread" && !t.pretested && t.has_questions) out.push(`<a class="btn" href="#quiz=${t.id}&mode=pretest">Pretest (guess first)</a>`);
   if (t.primer_path) out.push(`<a class="btn primary" href="#quiz=${t.id}&mode=quiz">Self-check</a>`);
@@ -243,6 +269,11 @@ function viewToday() {
     h += `<div class="card"><div class="row"><div class="grow"><b>${O.due.length} review${O.due.length > 1 ? "s" : ""} due</b>
       <div class="muted">${O.due.map((d) => esc(d.title) + (d.overdue_days ? ` (${d.overdue_days}d late)` : "")).join(" · ")}</div></div>
       <a class="btn primary" href="#review">Start review</a></div></div>`;
+  }
+  if (O.cards_due) {
+    h += `<div class="card"><div class="row"><div class="grow"><b>${O.cards_due} card${O.cards_due > 1 ? "s" : ""} due</b>
+      <div class="muted">Flash cards from what you read. About ${Math.max(1, Math.round(O.cards_due * 8 / 60))} min.</div></div>
+      <a class="btn primary" href="#cards">Start cards</a></div></div>`;
   }
   h += `<div class="card"><div class="row"><div class="grow"><b>Plan a session</b><div class="muted">Due reviews first, then the next sections to read, then a self-check.</div></div>
     ${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m})">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
@@ -409,14 +440,15 @@ async function viewDoc(path, at) {
     ${errs.length ? `<span class="pill bad">${errs.length} error(s)</span>` : ""}</div>
     <div class="row" style="margin-top:.6rem">
       ${node ? `<select onchange="mark('${node.id}', this.value)"><option value="">Mark ${esc(node.status)}…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>
+        <a class="btn" href="${bitesHref(d.path)}">Read in bites</a>
         <a class="btn primary" href="#quiz=${node.id}&mode=quiz">Self-check</a>` : ""}
       <a class="btn" href="#signoff=${encodeURIComponent(d.path)}">Review &amp; sign off</a></div>
     ${d.nodeId && d.sections.length ? `<div id="secProg" style="margin-top:.6rem"></div>` : ""}
-    <div class="muted" style="margin-top:.4rem">Select any passage you don't get to leave a note; notes show up as doc findings so the primer gets fixed.</div></div>
+    <div class="muted" style="margin-top:.4rem">Select a passage to make a flash card from it, or to leave a note if you don't get it; notes show up as doc findings so the primer gets fixed.</div></div>
     <div id="docNotes"></div>
     <div class="doc">${d.html}</div>`;
   if (d.findings.length) h += `<details class="card f"><summary>${d.findings.length} check finding(s)</summary>${findingsHtml(d.findings)}</details>`;
-  $("#main").innerHTML = h + `<button id="confuse" class="primary">I don't get this</button>`;
+  $("#main").innerHTML = h + selMenu(!!d.nodeId);
   // In-page anchors would otherwise be read as app routes.
   for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
     const h2 = a.getAttribute("href");
@@ -470,23 +502,52 @@ async function resolveNote(id) {
   renderDocNotes();
   if (location.hash.startsWith("#library")) route();
 }
-function wireConfusion() {
+const selMenu = (cards) => `<div id="confuse"><button class="primary" id="cfNote">I don't get this</button>${cards ? `<button class="primary" id="cfCard">Make a card</button>` : ""}</div>`;
+/** Text selection menu. `where(sel)` names the section (and bite) the selection is in. */
+function wireConfusion(where) {
   const btn = $("#confuse"), doc = $(".doc");
   let pending = null, timer = null;
-  // Phones select text without a mouseup, so also watch selection changes (the button then sits above the tab bar).
+  where ??= (sel) => {
+    const heads = [...doc.querySelectorAll("h2")].filter((h) => h.compareDocumentPosition(sel.anchorNode) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const sec = heads.at(-1);
+    return { section: (sec && (D.sections.find((s) => s.slug === sec.id)?.title ?? sec.textContent.replace(/(✓ read|mark read)$/, "").trim())) || null, bite: null };
+  };
+  // Phones select text without a mouseup, so also watch selection changes (the menu then sits above the tab bar).
   document.onselectionchange = () => { clearTimeout(timer); timer = setTimeout(() => document.onmouseup?.({ target: null }), 350); };
   document.onmouseup = (e) => {
-    if (e.target === btn) return;
+    if (e.target && btn.contains(e.target)) return;
     const sel = getSelection(), text = sel?.toString().trim();
     if (!text || !sel.rangeCount || !doc.contains(sel.anchorNode)) { btn.style.display = "none"; return; }
     const r = sel.getRangeAt(0).getBoundingClientRect();
-    const heads = [...doc.querySelectorAll("h2")].filter((h) => h.compareDocumentPosition(sel.anchorNode) & Node.DOCUMENT_POSITION_FOLLOWING);
-    const sec = heads.at(-1);
-    const title = sec && (D.sections.find((s) => s.slug === sec.id)?.title ?? sec.textContent.replace(/(✓ read|mark read)$/, "").trim());
-    pending = { quote: text.slice(0, 500), section: title || null };
-    Object.assign(btn.style, { display: "block", left: `${r.left + scrollX}px`, top: `${r.bottom + scrollY + 6}px` });
+    pending = { quote: text.slice(0, 500), ...where(sel) };
+    Object.assign(btn.style, { display: "flex", left: `${r.left + scrollX}px`, top: `${r.bottom + scrollY + 6}px` });
   };
-  btn.onclick = () => { btn.style.display = "none"; if (pending) noteForm(pending); };
+  $("#cfNote").onclick = () => { btn.style.display = "none"; if (pending) noteForm(pending); };
+  const cf = $("#cfCard");
+  if (cf) cf.onclick = () => { btn.style.display = "none"; if (pending) cardForm(pending); };
+}
+function cardForm(p) {
+  document.querySelector(".notepanel")?.remove();
+  const el = document.createElement("div");
+  el.className = "card notepanel";
+  el.innerHTML = `<b>Make a card</b>${p.section ? ` <span class="muted">from ${esc(p.section)}</span>` : ""}
+    <div class="muted" style="margin-top:.4rem">Front: a question that this passage answers</div>
+    <textarea id="cardFront" style="min-height:3.5rem" placeholder="e.g. Why can't a chemical reaction turn lead into gold?"></textarea>
+    <div class="muted">Back: the answer</div>
+    <textarea id="cardBack" style="min-height:5rem">${esc(p.quote)}</textarea>
+    <div class="row" style="margin-top:.5rem"><button class="primary" id="cardSave">Save card</button><button id="cardCancel">Cancel</button></div>`;
+  document.body.append(el);
+  $("#cardFront").focus();
+  $("#cardCancel").onclick = () => el.remove();
+  $("#cardSave").onclick = async () => {
+    const front = $("#cardFront").value.trim(), back = $("#cardBack").value.trim();
+    if (!front || !back) return toast("Write a front and a back.");
+    const c = await act(() => api("/api/cards", { nodeId: D.nodeId, bite: p.bite, section: p.section, quote: p.quote, front, back }));
+    if (!c) return;
+    el.remove();
+    if (B) B.bites.find((b) => b.id === c.bite)?.cards.push({ key: `${D.nodeId}:${c.id}`, front, back, source: "mine", in_deck: true });
+    toast("Card saved. It comes up for review tomorrow.");
+  };
 }
 function noteForm(p) {
   document.querySelector(".notepanel")?.remove();
@@ -507,6 +568,154 @@ function noteForm(p) {
 }
 function findingsHtml(fs) {
   return fs.map((f) => `<div class="finding"><span class="${f.severity === "error" ? "err" : "muted"}">${f.severity}</span> <code>${esc(f.rule)}</code> ${esc(f.message)}${f.line ? ` <span class="muted">[line ${f.line}]</span>` : ""}</div>`).join("");
+}
+
+/* ---------- Bite reader ---------- */
+let B = null; // primer being read in bites
+async function viewBites(path, at) {
+  const d = await api(`/api/bites?path=${encodeURIComponent(path)}`);
+  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : d.start;
+  B = { ...d, i, phase: "read", ci: 0, show: false, added: 0 };
+  D = { path: d.path, nodeId: d.nodeId, notes: [], sections: [] };
+  renderBite();
+}
+function renderBite() {
+  const m = $("#main"), b = B.bites[B.i], n = B.bites.length;
+  if (B.phase === "done") return renderBitesDone(m);
+  const read = B.bites.filter((x) => x.read).length;
+  const top = `<div class="bitehead"><div style="flex:1;min-width:0"><b>${esc(B.title)}</b><div class="muted">${B.i + 1} of ${n} · ${esc(b.section.title)}</div></div>
+    <a href="${docHref(B.path, b.section.slug)}" style="color:var(--accent)">Full page</a></div>${bar(read, n)}`;
+  if (B.phase === "cards") {
+    const c = b.cards[B.ci];
+    m.innerHTML = `${top}<div class="card fcard" style="margin-top:.6rem"><div class="row"><span class="pill blue">Quick recall ${B.ci + 1}/${b.cards.length}</span>
+      <span class="muted">${esc(b.title)}</span></div>
+      <div class="face">${mdLite(c.front)}</div>
+      ${B.show ? `<div class="back">${mdLite(c.back)}</div>${gradeButtons("recallBite")}` : `<button class="primary" style="width:100%;min-height:48px" onclick="B.show=true;renderBite()">Show answer</button>`}
+      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back tomorrow either way.</div></div>`;
+    return;
+  }
+  m.innerHTML = `${top}<div class="doc bite" style="margin-top:.6rem">${b.html}</div>
+    <div class="bitebar"><button onclick="biteBack()" ${B.i === 0 ? "disabled" : ""}>← Back</button>
+    <button class="primary" onclick="biteNext()">${B.i + 1 === n ? "Finish" : "Next →"}</button></div>${selMenu(true)}`;
+  for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
+    const h = a.getAttribute("href");
+    if (!h.startsWith("#doc=")) a.setAttribute("href", docHref(B.path, h.slice(1)));
+  }
+  $("#confuse").classList.add("above"); // keep clear of Back / Next
+  wireConfusion(() => ({ section: b.section.title, bite: b.id }));
+  wireSwipe($(".doc.bite"));
+  history.replaceState(null, "", bitesHref(B.path, b.id));
+  scrollTo(0, 0);
+}
+const gradeButtons = (fn) => `<div class="grades">
+  <button class="again" onclick="${fn}('again')">Again<small>missed it</small></button>
+  <button class="good" onclick="${fn}('good')">Good<small>got it</small></button>
+  <button class="easy" onclick="${fn}('easy')">Easy<small>no effort</small></button></div>`;
+function wireSwipe(el) {
+  let x0 = null, y0 = null;
+  el.ontouchstart = (e) => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } };
+  el.ontouchend = (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (getSelection()?.toString().trim()) return; // selecting text, not swiping
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50) dx < 0 ? biteNext() : B.i > 0 && biteBack();
+  };
+}
+function biteBack() { if (B.i > 0) { B.i--; B.phase = "read"; renderBite(); } }
+async function biteNext() {
+  const b = B.bites[B.i];
+  if (!b.read) {
+    const r = await act(() => api("/api/bite/read", { nodeId: B.nodeId, bite: b.id }));
+    if (!r) return;
+    b.read = true;
+    B.added += r.added;
+    if (r.section_done) toast(`Section read: ${b.section.title}`);
+    // Fresh cards: recall them right away, once.
+    if (b.cards.length) { B.phase = "cards"; B.ci = 0; B.show = false; return renderBite(); }
+  }
+  nextBite();
+}
+function nextBite() {
+  B.phase = "read";
+  if (B.i + 1 >= B.bites.length) B.phase = "done"; else B.i++;
+  renderBite();
+}
+async function recallBite(grade) {
+  const c = B.bites[B.i].cards[B.ci];
+  await act(() => api("/api/cards/recall", { key: c.key, grade }));
+  B.show = false;
+  if (++B.ci >= B.bites[B.i].cards.length) nextBite(); else renderBite();
+}
+function renderBitesDone(m) {
+  const left = B.bites.filter((b) => !b.read);
+  history.replaceState(null, "", bitesHref(B.path));
+  m.innerHTML = `<div class="card"><h2 style="margin-top:0">${left.length ? "End of the primer" : "All bites read"}</h2>
+    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is tomorrow.` : ""}</p>
+    <div class="row">${left.length ? `<a class="btn" href="${bitesHref(B.path, left[0].id)}">Go to the first unread bite</a>` : ""}
+    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
+}
+
+/* ---------- Flash card review ---------- */
+let C = null;
+async function viewCards() {
+  const d = await api("/api/cards/due");
+  C = { ...d, i: 0, show: false, tally: { again: 0, good: 0, easy: 0 }, missed: [] };
+  renderCards();
+}
+function renderCards() {
+  const m = $("#main");
+  if (!C.items.length) {
+    m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due</h2>
+      <p class="muted">${C.deck ? `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck. They come back when they are due.` : "Your deck is empty. Cards join it as you read primers in bites."}</p>
+      ${C.can_backfill ? `<p>You read some topics before cards existed. <button onclick="backfillCards()">Add cards for topics I've read</button></p>` : ""}
+      <a class="btn" href="#today">Today</a></div>`;
+    return;
+  }
+  if (C.i >= C.items.length) return renderCardsDone(m);
+  const c = C.items[C.i];
+  const from = c.bite ? `<a href="${bitesHref(c.bite.path, c.bite.id)}">${esc(c.bite.title)}</a>` : "";
+  m.innerHTML = `<div class="muted">Cards · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
+    <div class="bar" style="margin:.4rem 0"><i style="width:${100 * C.i / C.items.length}%"></i></div>
+    <div class="card fcard"><div class="row"><span class="pill blue">${esc(c.topic)}</span>${c.updated ? `<span class="pill warn">Updated</span>` : ""}
+      <span class="pill">${{ glossary: "term", check: "question", authored: "card", mine: "your card" }[c.source] ?? c.source}</span></div>
+      ${c.updated ? `<div class="muted" style="margin-top:.4rem">The text behind this card changed. ${from ? `Reread ${from} if the answer looks new.` : ""}</div>` : ""}
+      <div class="face">${mdLite(c.front)}</div>
+      ${C.show ? `<div class="back">${mdLite(c.back)}</div>${from ? `<div class="muted">From ${from}</div>` : ""}${gradeButtons("gradeCard")}
+        <button class="linkbtn" onclick="suspendCard()">Not useful: don't show this card again</button>`
+      : `<button class="primary" style="width:100%;min-height:48px" onclick="C.show=true;renderCards()">Show answer</button>`}
+    </div><a href="#today">Stop for now</a>`;
+}
+async function gradeCard(grade) {
+  const c = C.items[C.i];
+  const r = await act(() => api("/api/cards/grade", { key: c.key, grade }));
+  if (!r) return;
+  C.tally[grade]++;
+  if (grade === "again") C.missed.push(c);
+  C.i++; C.show = false;
+  renderCards();
+}
+async function suspendCard() {
+  const c = C.items[C.i];
+  if (!(await act(() => api("/api/cards/suspend", { key: c.key })))) return;
+  toast("Card set aside.");
+  C.i++; C.show = false;
+  renderCards();
+}
+async function backfillCards() {
+  const r = await act(() => api("/api/cards/backfill", {}));
+  if (!r) return;
+  toast(r.added ? `${r.added} cards added. Up to 20 new cards start each day.` : "No cards to add.");
+  await viewCards();
+}
+function renderCardsDone(m) {
+  const t = C.tally;
+  m.innerHTML = `<div class="card"><h2 style="margin-top:0">Done</h2>
+    <p><span class="pill bad">Again ${t.again}</span> <span class="pill good">Good ${t.good}</span> <span class="pill blue">Easy ${t.easy}</span></p>
+    ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
+      <p class="muted">They come back tomorrow.</p>` : `<p class="muted">Each card you recalled now waits longer before it comes back.</p>`}
+    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}<a class="btn" href="#today">Today</a></div>`;
+  refresh();
 }
 
 /* ---------- Sign off ---------- */
@@ -869,7 +1078,7 @@ async function route() {
   const main = $("#main");
   try {
     if (!O) await refresh();
-    renderNav(name === "doc" ? "library" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
+    renderNav(name === "doc" ? "library" : name === "bites" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     document.onmouseup = null;
     document.onselectionchange = null;
     main.className = "";
@@ -887,6 +1096,11 @@ async function route() {
       const at = new URLSearchParams(q.join("&")).get("at");
       await viewDoc(decodeURIComponent(p), at);
     }
+    else if (name === "bites") {
+      const [p, ...q] = arg.split("&");
+      await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
+    }
+    else if (name === "cards") await viewCards();
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
     else if (name === "review") { await refresh(); await startReview(); }
     else if (name === "placement") { await refresh(); await startPlacement(); }
@@ -896,7 +1110,11 @@ async function route() {
     main.innerHTML = `<div class="card err">${esc(e.message)}</div><a href="#today">Back</a>`;
   }
 }
-addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; refresh().then(route); });
+addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; refresh().then(route); });
+addEventListener("keydown", (e) => {
+  if (!B || B.phase !== "read" || /input|textarea|select/i.test(document.activeElement?.tagName ?? "")) return;
+  if (e.key === "ArrowRight") biteNext(); else if (e.key === "ArrowLeft") biteBack();
+});
 refresh().then(route);
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 </script>

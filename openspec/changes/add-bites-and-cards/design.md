@@ -20,10 +20,11 @@
 Rules, applied to the body sections only (not self-check, references or glossary):
 
 1. Text from a `##` heading to its first `###` is one bite (the section intro). Each `###` subsection is one bite.
-2. A bite over about 200 words is split at paragraph breaks into parts of 80–200 words. A table, list or code block is never split.
-3. A bite under 40 words joins the next bite in the same section.
+2. A bite over about 200 words is split into parts of about equal size, cutting only between paragraphs, between the top-level items of a long list, or between the rows of a long table (each part repeats the table header). A code block and a list item are never split.
+3. A paragraph that ends with ":" stays with what it introduces, so a bite can go a little over 200 words to keep a lead-in with its table or list.
+4. A bite under 40 words joins the next bite in the same section.
 
-The bite id is `<section-slug>/<n>`, plus a hash of its text. About 150 words is about one minute at the study pace `sections.ts` already uses. The chemistry primer gives about 35 bites.
+The bite id is `<section-slug>/<n>`, plus a hash of its text. About 150 words is about one minute at the study pace `sections.ts` already uses. The chemistry primer gives 39 bites.
 
 **Why:** headings are where authors already broke the ideas, so bites read naturally. Splitting at read time means every primer gets bites with no author work. Alternative: authors mark bites by hand. Rejected: 53 docs to edit, and new docs would drift.
 
@@ -33,7 +34,7 @@ The bite id is `<section-slug>/<n>`, plus a hash of its text. About 150 words is
 
 - **Glossary:** one card per glossary row. Its bite is the first bite where the term is in bold; if none, the first bite that names it. Front: the definition; back: the term (recall the word from the idea). Id: `g:<term-slug>`.
 - **Check:** each existing self-check question, linked to the bite where its answer is (the section the reader already links for "reread"). Id: the existing `qid`.
-- **Authored:** `library/<dir>/<primer>.cards.yaml` next to the primer, a list of `{ id, bite: <section-slug or heading>, front, back }`. Written with Claude for each primer, 1–2 cards per bite, then signed off by an admin like the primer. `bun run check` errors on a card whose bite is not found, a duplicate id, or an empty side.
+- **Authored:** `library/<dir>/<primer>.cards.yaml` next to the primer, a list of `{ id, bite: <heading, section title or bite id>, front, back }`. Written with Claude for each primer, 1–2 cards per bite, and reviewed by the owner in the pull request, like primer edits. `bun run learn check` errors on a card whose bite is not found, a duplicate id, or an empty side. An in-app sign-off for card files is left for later.
 - **Mine:** select text in a bite, choose **Make a card**, edit front and back. Stored in the learner's own file. Id: `m:<random>`.
 
 **Why sidecar files, not cards inside the primer:** the primer stays a clean read, and cards can be added or fixed without touching the reviewed text.

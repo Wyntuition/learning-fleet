@@ -96,7 +96,9 @@ function splitBlocks(bs: Block[]): Block[][] {
   bs.forEach((b, i) => {
     const left = bs.slice(i).reduce((a, x) => a + x.words, 0);
     // Cut before this block when the part is big enough, or would grow too big, and enough is left for a real part.
-    if (cur.length && (words >= target || words + b.words > BITE_MAX_WORDS) && left >= BITE_MIN_WORDS) {
+    // A lead-in that ends with ":" stays with what it introduces.
+    const leadIn = /:\s*$/.test(cur.at(-1)?.lines.at(-1) ?? "");
+    if (cur.length && !leadIn && (words >= target || words + b.words > BITE_MAX_WORDS) && left >= BITE_MIN_WORDS) {
       out.push(cur);
       cur = [];
       words = 0;

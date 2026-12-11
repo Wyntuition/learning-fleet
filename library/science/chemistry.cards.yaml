@@ -1,0 +1,207 @@
+# Flash cards for chemistry.md, one or two per bite.
+# `bite` is a ### heading, a ## section title, or a bite id (<section-slug>/<n>).
+# Every answer comes from the text of its bite. `bun run check` checks the bites exist.
+cards:
+  - id: nucleus-share
+    bite: i-atoms/1
+    front: How much of an atom's mass is in its nucleus, and how big is the nucleus compared with the atom?
+    back: More than 99.9% of the mass, in a nucleus roughly 100,000 times smaller across than the atom.
+  - id: atomic-number-defines
+    bite: i-atoms/1
+    front: What decides which element an atom is?
+    back: Its number of protons, the atomic number. Six protons is always carbon; eight is always oxygen.
+
+  - id: isotopes-same-chemistry
+    bite: Isotopes
+    front: Why do carbon-12 and carbon-14 behave almost the same in reactions?
+    back: They have the same six protons and so the same electrons. Only the neutrons, and so the mass, differ.
+  - id: alchemy
+    bite: Isotopes
+    front: Why could the alchemists never turn lead into gold?
+    back: Changing one element into another means changing the nucleus, and no chemical reaction touches the nucleus.
+
+  - id: dalton
+    bite: i-atoms/3
+    front: What did Dalton's atomic theory (1803–1808) explain?
+    back: Why elements always combine in fixed proportions by weight. Each element is made of identical atoms with a characteristic weight, and compounds form from small whole-number ratios of atoms.
+  - id: brownian-proof
+    bite: i-atoms/4
+    front: What evidence finally convinced doubters such as Ostwald that atoms are real?
+    back: Brownian motion. Einstein (1905) predicted how far molecular kicks should make particles wander, and Perrin's measurements (from 1908) gave molecule counts that matched independent estimates.
+
+  - id: mendeleev-risk
+    bite: II. The Periodic Table
+    front: What made Mendeleev's 1871 periodic table a risky, testable claim?
+    back: He predicted detailed properties of missing elements. Gallium, scandium and germanium were found within fifteen years with properties close to his numbers.
+  - id: moseley
+    bite: Reading the table
+    front: What did Moseley show in 1913 about how the periodic table is ordered?
+    back: The true ordering is atomic number (the charge on the nucleus), not atomic weight. That explained Mendeleev's swaps.
+
+  - id: pauli-shells
+    bite: iii-why-the-table-has-its-shape/1
+    front: Why can't all of an atom's electrons sit in the lowest energy level?
+    back: The Pauli exclusion principle forbids two electrons from sharing the same state, so each new electron goes to the next open slot in the shells and subshells.
+  - id: same-column
+    bite: iii-why-the-table-has-its-shape/1
+    front: Why do elements in the same column of the periodic table behave alike?
+    back: They have the same arrangement of outer (valence) electrons, and chemistry is mostly about what those electrons do.
+  - id: size-trends
+    bite: iii-why-the-table-has-its-shape/2
+    front: How does atom size change across a row and down a column, and why?
+    back: Across a row atoms get smaller, because nuclear charge grows while electrons fill the same shell. Down a column they get larger, because each new shell sits farther out.
+
+  - id: bond-styles
+    bite: iv-chemical-bonds/1
+    front: What happens to electrons in ionic, covalent and metallic bonds?
+    back: Ionic, transferred from one atom to another. Covalent, shared in pairs between two atoms. Metallic, outer electrons shared across the whole solid.
+  - id: salt-melts-high
+    bite: iv-chemical-bonds/2
+    front: Why does table salt melt only at about 801 °C?
+    back: It is a lattice of Na⁺ and Cl⁻ ions, each surrounded by six of the opposite charge. Melting means fighting electric attraction in every direction.
+  - id: lewis-pair
+    bite: iv-chemical-bonds/2
+    front: What did Gilbert N. Lewis propose in 1916?
+    back: The covalent bond is a shared pair of electrons, which each atom counts toward its own outer shell.
+  - id: polar-bond
+    bite: Electronegativity and polarity
+    front: What makes a covalent bond polar?
+    back: Unequal pull on the shared electrons (different electronegativity). The electrons spend more time near the greedier atom, which becomes slightly negative.
+
+  - id: water-bent
+    bite: Shape
+    front: Why is water polar when carbon dioxide is not?
+    back: Water is bent (about 104.5°) because of two unshared pairs on the oxygen, so its polar bonds do not cancel. Carbon dioxide is straight, so its two polar bonds cancel.
+  - id: gecko
+    bite: Intermolecular forces
+    front: What lets geckos cling to walls?
+    back: Dispersion (London) forces acting through millions of microscopic hairs on their toes, not a film of water.
+  - id: ice-floats
+    bite: Why water is weird
+    front: Why does ice float, and why does it matter for lakes?
+    back: Hydrogen bonds lock frozen water into an open lattice about 9% less dense than the liquid. Lakes freeze from the top, and the ice insulates the water below.
+  - id: water-boils-high
+    bite: Why water is weird
+    front: Why does water boil at 100 °C when the heavier H₂S boils at about −60 °C?
+    back: Hydrogen bonds hold water molecules together.
+  - id: micelles
+    bite: Like dissolves like, and soap
+    front: How does soap remove grease?
+    back: Its molecules have a water-loving charged head and a grease-loving tail. They surround oily dirt, tails in and heads out, forming micelles that rinse away.
+
+  - id: lavoisier-mass
+    bite: vi-reactions-rearranging-atoms/1
+    front: A log burns to light ash. Where did the mass go?
+    back: "Most of it left as carbon dioxide and water vapor. Ash plus gases weigh as much as the log plus the oxygen taken from the air: mass is conserved."
+  - id: rust-heavier
+    bite: vi-reactions-rearranging-atoms/1
+    front: Why does iron get heavier when it rusts?
+    back: It gains oxygen (and water) from the air.
+  - id: balancing
+    bite: vi-reactions-rearranging-atoms/2
+    front: What does balancing a chemical equation do?
+    back: Makes the atoms add up on both sides, because atoms are only rearranged, never created or destroyed.
+  - id: mole
+    bite: "The mole: counting by weighing"
+    front: What is a mole, and why is it useful?
+    back: Exactly 6.02214076 × 10²³ particles. A mole of a substance weighs, in grams, about what one molecule weighs in atomic mass units, so you can count atoms by weighing.
+
+  - id: exothermic
+    bite: vii-why-reactions-happen-energy-and-entropy/1
+    front: When does a reaction give off heat (exothermic)?
+    back: When the bonds formed are, overall, stronger than the bonds broken.
+  - id: gibbs
+    bite: vii-why-reactions-happen-energy-and-entropy/2
+    front: What two factors does Gibbs free energy combine, and when can a reaction go on its own?
+    back: Heat released and entropy gained. At constant temperature and pressure, a reaction can proceed on its own only if it lowers the free energy.
+  - id: cold-pack
+    bite: vii-why-reactions-happen-energy-and-entropy/3
+    front: An instant cold pack absorbs heat. Why does it run on its own?
+    back: Dissolving ammonium nitrate greatly increases entropy, which outweighs the heat it absorbs.
+  - id: equilibrium
+    bite: Equilibrium
+    front: What is happening at chemical equilibrium?
+    back: Forward and reverse reactions run at equal rates, so the amounts stop changing, though molecules keep reacting.
+
+  - id: favorable-not-fast
+    bite: viii-how-fast-rates-activation-energy-and-catalysts/1
+    front: Paper is eager to burn in air. Why doesn't a book on a shelf catch fire?
+    back: Activation energy. Molecules must collide hard enough to break existing bonds first. Free energy says whether a reaction can go, not how fast.
+  - id: rate-factors
+    bite: viii-how-fast-rates-activation-energy-and-catalysts/2
+    front: Name four things that make a reaction go faster.
+    back: Higher temperature, higher concentration, more surface area, and a catalyst.
+  - id: catalyst-equilibrium
+    bite: Catalysts
+    front: Does a catalyst change where a reaction's equilibrium lies?
+    back: No. It lowers the barrier for both directions so they get there faster, and it is not used up.
+  - id: haber-bosch
+    bite: Catalysts
+    front: Why does the Haber–Bosch process matter so much?
+    back: It makes ammonia from nitrogen in the air for fertilizer, which by Smil's 2001 estimate keeps roughly 40% of humanity fed.
+  - id: enzyme-shape
+    bite: viii-how-fast-rates-activation-energy-and-catalysts/4
+    front: Why does cooking turn an egg solid?
+    back: Heat unfolds the egg's proteins, which then tangle together. Enzymes and other proteins depend on their folded shape.
+
+  - id: bronsted
+    bite: IX. Acids, Bases, and pH
+    front: In the Brønsted–Lowry definition, what are an acid and a base?
+    back: An acid donates a proton (H⁺); a base accepts one.
+  - id: ph-log
+    bite: The pH scale
+    front: How much more acidic is pH 3 than pH 5?
+    back: A hundred times. The scale is logarithmic; each unit is a tenfold change in hydrogen ion concentration.
+  - id: strong-vs-concentrated
+    bite: ix-acids-bases-and-ph/3
+    front: What is the difference between a strong acid and a concentrated acid?
+    back: Strength is how completely it gives up its protons; concentration is how much is dissolved. A dilute strong acid can be milder than a concentrated weak one.
+
+  - id: redox
+    bite: X. Oxidation and Reduction
+    front: What are oxidation and reduction, in terms of electrons?
+    back: Oxidation is losing electrons; reduction is gaining them. One cannot happen without the other.
+  - id: battery
+    bite: x-oxidation-and-reduction/2
+    front: How does a battery get work out of a redox reaction?
+    back: It separates the two halves of the reaction and makes the electrons travel between them through an external wire.
+
+  - id: carbon-builder
+    bite: XI. Carbon and the Chemistry of Life
+    front: Why can carbon build such a huge variety of compounds?
+    back: It forms four bonds and bonds strongly to itself, so carbon atoms link into chains, branches and rings of almost any size.
+  - id: starch-cellulose
+    bite: "Small differences, big consequences"
+    front: Starch and cellulose are both chains of glucose. Why can you digest only one?
+    back: They differ in the geometry of the links, and your enzymes fit the starch linkage but not the cellulose one.
+
+  - id: proportions
+    bite: xii-how-we-know/1
+    front: How did the law of multiple proportions point to atoms?
+    back: When two elements form several compounds, their proportions by weight stand in small whole-number ratios, exactly what discrete atoms would produce.
+  - id: bartlett
+    bite: xii-how-we-know/2
+    front: What did Neil Bartlett show in 1962?
+    back: He made the first noble gas compound (xenon with platinum hexafluoride). Full outer shells make atoms reluctant to react, not incapable.
+
+  - id: dose
+    bite: xiii-common-misconceptions/1
+    front: Is "natural is safe, chemicals are bad" correct?
+    back: No. Everything is made of chemicals. Toxicity depends on the substance and the dose, not where it came from.
+  - id: boiling-bubbles
+    bite: xiii-common-misconceptions/1
+    front: What are the bubbles in boiling water?
+    back: Water vapor. Boiling is a physical change; no water molecules are broken apart.
+  - id: electrons-orbit
+    bite: xiii-common-misconceptions/2
+    front: Do electrons orbit the nucleus like planets?
+    back: No. They occupy orbitals, regions where they are likely to be found, described by quantum mechanics.
+
+  - id: relativity-gold
+    bite: xiv-open-questions/1
+    front: What effect in very heavy atoms helps explain why gold is yellow and mercury is liquid?
+    back: Relativity. Inner electrons move so fast that relativity distorts their behavior.
+  - id: nitrogenase
+    bite: xiv-open-questions/2
+    front: What do soil bacteria do that Haber–Bosch needs high heat and pressure for?
+    back: They fix nitrogen at room temperature, with the enzyme nitrogenase. Exactly how it works is not fully understood.

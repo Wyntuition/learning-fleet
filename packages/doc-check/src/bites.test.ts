@@ -69,11 +69,11 @@ describe("bites", () => {
     expect(findBite(b, "Nope")).toBeNull();
   });
 
-  test("the chemistry primer splits into 25-45 bites of at most ~200 words", () => {
+  test("the chemistry primer splits into 25-45 bites of at most ~250 words (a lead-in stays with its table)", () => {
     const b = docBites(readFileSync(join(repoRoot(), "library/science/chemistry.md"), "utf8"));
     expect(b.length).toBeGreaterThanOrEqual(25);
     expect(b.length).toBeLessThanOrEqual(45);
-    expect(Math.max(...b.map((x) => x.words))).toBeLessThanOrEqual(200);
+    expect(Math.max(...b.map((x) => x.words))).toBeLessThanOrEqual(250);
   });
 });
 
@@ -113,4 +113,11 @@ describe("cards", () => {
     const rules = parseCardFile(yaml, bites).findings.map((f) => f.rule);
     expect(rules).toEqual(["cards.bite", "cards.duplicate", "cards.empty"]);
   });
+});
+
+test("a lead-in ending with a colon stays with the table it introduces", () => {
+  const rows = Array.from({ length: 3 }, (_, i) => `| row ${i} | ${words(20)} |`).join("\n");
+  const b = docBites(doc(`## I. Table\n\n${words(150)}\n\n${words(30)} found these:\n\n| A | B |\n|---|---|\n${rows}\n`));
+  const withTable = b.find((x) => x.text.includes("| A | B |"))!;
+  expect(withTable.text).toContain("found these:");
 });

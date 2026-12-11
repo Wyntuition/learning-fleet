@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Split primers into bites
-The app SHALL split the body sections of each primer into bites, using the `##` intro and each `###` subsection as a bite, splitting a bite over about 200 words at paragraph breaks, never splitting a table, list or code block, and joining a bite under 40 words with the next bite in its section. Self-check, references and glossary sections SHALL NOT become bites. Each bite SHALL have a stable id of the form `<section-slug>/<n>` and a hash of its text.
+The app SHALL split the body sections of each primer into bites, using the `##` intro and each `###` subsection as a bite. It SHALL split a bite over about 200 words only between paragraphs, between top-level list items, or between table rows (repeating the table header), SHALL never split a code block or a list item, SHALL keep a paragraph that ends with ":" with what follows it, and SHALL join a bite under 40 words with the next bite in its section. Self-check, references and glossary sections SHALL NOT become bites. Each bite SHALL have a stable id of the form `<section-slug>/<n>` and a hash of its text.
 
 #### Scenario: Subsections become bites
 - **GIVEN** a section with an intro paragraph and three `###` subsections, each under 200 words
@@ -13,10 +13,15 @@ The app SHALL split the body sections of each primer into bites, using the `##` 
 - **WHEN** the app splits the primer
 - **THEN** it becomes two or three bites, each between 80 and 200 words, broken only between paragraphs
 
-#### Scenario: Table is kept whole
-- **GIVEN** a bite that holds a table of 260 words
+#### Scenario: Long table splits between rows
+- **GIVEN** a bite that holds a table of 300 words
 - **WHEN** the app splits the primer
-- **THEN** the table stays in one bite
+- **THEN** it becomes bites that each start with the table header, cut only between rows
+
+#### Scenario: Lead-in stays with its table
+- **GIVEN** a paragraph ending "They were found within fifteen years:" followed by a table
+- **WHEN** the app splits the primer
+- **THEN** the paragraph and the table are in the same bite
 
 ### Requirement: Read one bite at a time
 The app SHALL offer a bite reader that shows one bite per screen with the section name, progress through the topic, and Back and Next actions by button and by swipe. It SHALL work at 390px wide with touch, and SHALL offer a link to the full page at the same place.

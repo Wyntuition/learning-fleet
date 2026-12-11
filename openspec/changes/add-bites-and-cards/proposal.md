@@ -12,13 +12,13 @@ Both the owner and invited learners. Admins also review the cards that come with
 
 ## What Changes
 
-- **Bites.** The app splits each primer into small bites of about one minute (one `###` subsection, or a run of paragraphs of at most about 200 words). Bites come from the Markdown at read time. Authors do not have to change the primers.
+- **Bites.** The app splits each primer into small bites of about one minute (one `###` subsection, or a run of paragraphs, list items or table rows of about 200 words at most). Bites come from the Markdown at read time. Authors do not have to change the primers.
 - **Bite reader.** A new reading mode shows one bite per screen with Next and Back (buttons and swipe), a progress bar, and resume where you stopped. The full-page reader stays.
 - **Cards from what you read.** Each bite can have flash cards (front, back). A card joins your deck only when you have read its bite, so the deck grows as you read. After each bite you get its cards at once, for a first recall.
 - **Where cards come from:**
   1. Glossary terms, made automatically (term on one side, definition on the other).
   2. The existing "Check Your Understanding" questions, linked to the bite they test.
-  3. Authored cards in a file next to the primer (`<primer>.cards.yaml`), written with Claude and signed off by an admin, like primers.
+  3. Authored cards in a file next to the primer (`<primer>.cards.yaml`), written with Claude and reviewed by the owner in the pull request.
   4. Your own cards: select text in the reader and choose **Make a card**.
 - **Daily card review.** A **Cards** screen shows the cards that are due today, one at a time: think, show the answer, then tap **Again**, **Good** or **Easy**. Gaps grow after good recall and reset after a miss. A missed card links back to its bite, so you can relearn it.
 - **Today** shows how many cards are due, next to the topic reviews.
@@ -45,7 +45,7 @@ Both the owner and invited learners. Admins also review the cards that come with
 
 ## Impact
 
-- `packages/doc-check`: new `bites.ts` (split sections into bites with ids and hashes) and `cards.ts` (glossary and self-check cards, parse and check `*.cards.yaml`). `bun run check` reports bad card files.
+- `packages/doc-check`: new `bites.ts` (split sections into bites with ids and hashes) and `cards.ts` (glossary and self-check cards, parse and check `*.cards.yaml`). `bun run learn check` reports bad card files.
 - `packages/contract`: `CardState`, `LearnerCard` and `bites_read` schemas.
 - `packages/learner`: card scheduling in `retention.ts` (reuses `nextStability`).
 - `packages/web/src/server.ts`: `/api/bites`, `/api/bite/read`, `/api/cards/due`, `/api/cards/grade`, `/api/cards` (make your own).
