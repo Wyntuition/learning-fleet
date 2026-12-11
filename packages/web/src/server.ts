@@ -7,7 +7,10 @@ import {
   DocTypeSchema,
   ReviewScopeSchema,
   TopicStatusSchema,
+  CardGradeSchema,
+  type CardState,
   type CheckAnswer,
+  type LearnerCards,
   type Node,
 } from "@learning-fleet/contract";
 import {
@@ -66,6 +69,22 @@ import {
   setGoal,
   topicStatus,
   troubleQuestions,
+  addBiteCards,
+  addOwnCard,
+  backfill,
+  deckKey,
+  dueCards,
+  gradeCard,
+  loadCards,
+  markBiteRead,
+  ownCards,
+  primerDeck,
+  recallInReader,
+  refreshDeck,
+  saveCards,
+  sectionBites,
+  SECONDS_PER_CARD,
+  splitKey,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadDisciplines, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
@@ -248,6 +267,7 @@ function overview() {
       return { ...t, title: node?.title ?? t.nodeId, prompt: q?.prompt ?? t.qid, section: node && q ? sectionRef(node, q) : null };
     }),
     notes_open: state.notes.filter((n) => !n.resolved).length,
+    cards_due: dueCards(loadCards(learner(), root), today).total,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
 }
@@ -359,6 +379,120 @@ function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[
   saveState(state, root);
   writeMap(state, root);
   return { results };
+}
+
+// ---------- Bites and flash cards ----------
+
+function nodeById(nodeId: string): Node {
+  const node = loadNodes(root).find((n) => n.id === nodeId);
+  if (!node) throw new HttpError(404, `Unknown node ${nodeId}`);
+  return node;
+}
+
+function deckFor(node: Node) {
+  const deck = primerDeck(node, root);
+  if (!deck) throw new HttpError(400, `${node.title} has no primer yet.`);
+  return deck;
+}
+
+function cardView(key: string, cs: CardState | undefined, cards: LearnerCards, nodes: Node[]) {
+  const { nodeId, cardId } = splitKey(key);
+  const node = nodes.find((n) => n.id === nodeId);
+  const deck = node ? primerDeck(node, root) : null;
+  if (!node || !deck) return null;
+  const card = deck.cards.find((c) => c.id === cardId) ?? ownCards(cards, nodeId).find((c) => c.id === cardId);
+  if (!card) return null;
+  const bite = deck.bites.find((b) => b.id === card.bite);
+  return {
+    key,
+    front: card.front,
+    back: card.back,
+    source: card.source,
+    node: nodeId,
+    topic: node.title,
+    bite: bite ? { id: bite.id, title: bite.title, path: node.primer_path } : null,
+    in_deck: !!cs,
+    updated: cs?.updated ?? false,
+    due: cs?.due ?? null,
+  };
+}
+
+async function bitesView(abs: string) {
+  const rel = abs.slice(root.length + 1);
+  const nodes = loadNodes(root);
+  const node = nodes.find((n) => n.primer_path === rel);
+  if (!node) throw new HttpError(400, "Only topic primers can be read in bites.");
+  const deck = deckFor(node);
+  const state = loadOrCreateState(learner(), root);
+  const cards = loadCards(learner(), root);
+  const read = new Set(state.topics[node.id]?.bites_read ?? []);
+  const sectionsRead = new Set(state.topics[node.id]?.sections_read ?? []);
+  const all = [...deck.cards, ...ownCards(cards, node.id)];
+  const bites = await Promise.all(
+    deck.bites.map(async (b) => ({
+      id: b.id,
+      title: b.title,
+      section: b.section,
+      minutes: b.minutes,
+      html: await renderDoc(b.text, abs),
+      read: read.has(b.id) || sectionsRead.has(b.section.slug),
+      cards: all
+        .filter((c) => c.bite === b.id)
+        .map((c) => cardView(deckKey(node.id, c.id), cards.deck[deckKey(node.id, c.id)], cards, nodes))
+        .filter((c) => c !== null && !cards.deck[c.key]?.suspended),
+    })),
+  );
+  const firstUnread = bites.findIndex((b) => !b.read);
+  return { path: rel, nodeId: node.id, title: node.title, bites, start: firstUnread === -1 ? 0 : firstUnread };
+}
+
+function biteRead(nodeId: string, biteId: string) {
+  const node = nodeById(nodeId);
+  const deck = deckFor(node);
+  if (!deck.bites.some((b) => b.id === biteId)) throw new HttpError(404, `Unknown bite ${biteId}`);
+  const state = loadOrCreateState(learner(), root);
+  const cards = loadCards(learner(), root);
+  const section = markBiteRead(state, nodeId, deck.bites, biteId);
+  const added = addBiteCards(cards, nodeId, deck, [biteId]);
+  saveState(state, root);
+  saveCards(learner(), cards, root);
+  return { added, section_done: section, bites_read: state.topics[nodeId].bites_read.length, bites_total: deck.bites.length };
+}
+
+function cardsDue() {
+  const nodes = loadNodes(root);
+  const cards = loadCards(learner(), root);
+  const lookup = (nodeId: string) => {
+    const node = nodes.find((n) => n.id === nodeId);
+    const deck = node ? primerDeck(node, root) : null;
+    return deck ? { deck, own: ownCards(cards, nodeId) } : null;
+  };
+  if (refreshDeck(cards, lookup)) saveCards(learner(), cards, root);
+  const due = dueCards(cards);
+  const items = due.keys.map((k) => cardView(k, cards.deck[k], cards, nodes)).filter((x) => x !== null);
+  return {
+    items,
+    total: due.total,
+    minutes: Math.max(1, Math.round((items.length * SECONDS_PER_CARD) / 60)),
+    deck: Object.values(cards.deck).filter((c) => !c.suspended).length,
+    can_backfill: canBackfill(cards),
+  };
+}
+
+/** Topics read before bites existed, with no cards in the deck yet. */
+function canBackfill(cards: LearnerCards): boolean {
+  const state = loadOrCreateState(learner(), root);
+  const inDeck = new Set(Object.keys(cards.deck).map((k) => splitKey(k).nodeId));
+  return Object.entries(state.topics).some(([id, ts]) => ts.sections_read.length > 0 && !inDeck.has(id));
+}
+
+function withCard<T>(key: string, fn: (cs: CardState, cards: LearnerCards) => T): T {
+  const cards = loadCards(learner(), root);
+  const cs = cards.deck[key];
+  if (!cs) throw new HttpError(404, "That card is not in your deck.");
+  const out = fn(cs, cards);
+  saveCards(learner(), cards, root);
+  return out;
 }
 
 async function route(req: Request): Promise<Response> {
@@ -503,8 +637,66 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     if (!loadNodes(root).some((n) => n.id === b.nodeId)) throw new HttpError(404, `Unknown node ${b.nodeId}`);
     const state = loadOrCreateState(learner(), root);
     markSectionRead(state, b.nodeId, String(b.slug), b.read !== false);
+    // Ticking a whole section read counts as reading its bites: their cards join the deck.
+    const node = loadNodes(root).find((n) => n.id === b.nodeId)!;
+    const deck = primerDeck(node, root);
+    if (deck && b.read !== false) {
+      const ids = sectionBites(deck.bites, String(b.slug));
+      const ts = state.topics[b.nodeId];
+      ts.bites_read = [...new Set([...ts.bites_read, ...ids])];
+      const cards = loadCards(learner(), root);
+      if (addBiteCards(cards, b.nodeId, deck, ids)) saveCards(learner(), cards, root);
+    }
     saveState(state, root);
     return Response.json({ sections_read: state.topics[b.nodeId].sections_read });
+  }
+  if (p === "/api/bites") return Response.json(await bitesView(libraryPath(url.searchParams.get("path"))));
+  if (p === "/api/bite/read" && req.method === "POST") {
+    const b = await body<{ nodeId: string; bite: string }>();
+    return Response.json(biteRead(String(b.nodeId), String(b.bite)));
+  }
+  if (p === "/api/cards/due") return Response.json(cardsDue());
+  if ((p === "/api/cards/grade" || p === "/api/cards/recall") && req.method === "POST") {
+    const b = await body<{ key: string; grade: string }>();
+    const grade = CardGradeSchema.safeParse(b.grade);
+    if (!grade.success) throw new HttpError(400, "grade must be again, good or easy");
+    return Response.json(
+      withCard(String(b.key), (cs) => {
+        if (p === "/api/cards/recall") recallInReader(cs, grade.data);
+        else gradeCard(cs, grade.data);
+        return { due: cs.due, stability_days: cs.stability_days, due_in_days: daysBetween(localToday(), cs.due) };
+      }),
+    );
+  }
+  if (p === "/api/cards/suspend" && req.method === "POST") {
+    const b = await body<{ key: string }>();
+    return Response.json(withCard(String(b.key), (cs) => ((cs.suspended = true), { ok: true })));
+  }
+  if (p === "/api/cards/backfill" && req.method === "POST") {
+    const cards = loadCards(learner(), root);
+    const added = backfill(cards, loadOrCreateState(learner(), root), loadNodes(root), root);
+    saveCards(learner(), cards, root);
+    return Response.json({ added });
+  }
+  if (p === "/api/cards" && req.method === "POST") {
+    const b = await body<{ nodeId: string; bite?: string; section?: string; quote?: string; front: string; back: string }>();
+    const deck = deckFor(nodeById(String(b.nodeId)));
+    // From the full-page reader: the bite in that section that holds the selected text.
+    const squash = (x: string) => x.replace(/[*_`#|>\[\]()-]/g, "").replace(/\s+/g, " ").toLowerCase().trim();
+    const inSection = b.section ? deck.bites.filter((x) => x.section.slug === slugify(b.section!) || x.section.title === b.section) : [];
+    const q = squash(b.quote ?? "").slice(0, 60);
+    const bite =
+      deck.bites.find((x) => x.id === b.bite) ?? (q ? inSection.find((x) => squash(x.text).includes(q)) : undefined) ?? inSection[0];
+    if (!bite) throw new HttpError(404, "Couldn't tell which bite this card belongs to.");
+    const cards = loadCards(learner(), root);
+    let card;
+    try {
+      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash);
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    saveCards(learner(), cards, root);
+    return Response.json(card);
   }
   if (p === "/api/notes" && req.method === "GET") {
     const state = loadOrCreateState(learner(), root);
@@ -674,18 +866,22 @@ function staticFile(p: string): Response {
   return new Response(Bun.file(abs), { headers: { "content-type": type, "cache-control": cache } });
 }
 
-async function docView(abs: string) {
-  const text = readFileSync(abs, "utf8");
-  const split = splitFrontMatter(text);
-  // Relative .md links open inside the app; images and others are left alone.
+/** Markdown to reader HTML: heading ids, and relative .md links that open inside the app. */
+async function renderDoc(markdown: string, abs: string): Promise<string> {
   const dir = abs.slice(0, abs.lastIndexOf(sep));
-  const html = anchorHeadings(await marked.parse(split.body)).replace(
+  return anchorHeadings(await marked.parse(markdown)).replace(
     /href="([^"#:]+\.md)(#[^"]*)?"/g,
     (_m, target: string, hash?: string) => {
       const rel = resolve(dir, target).slice(root.length + 1);
       return `href="#doc=${encodeURIComponent(rel)}${hash ? `&at=${hash.slice(1)}` : ""}" data-doc="${rel}"`;
     },
   );
+}
+
+async function docView(abs: string) {
+  const text = readFileSync(abs, "utf8");
+  const split = splitFrontMatter(text);
+  const html = await renderDoc(split.body, abs);
   const check = checkDoc(text);
   const rel = abs.slice(root.length + 1);
   const nodes = loadNodes(root);

@@ -84,6 +84,8 @@ export const TopicStateSchema = z.object({
   fingerprint: z.record(z.string()).nullable().default(null),
   /** Section slugs finished in the reader, for resuming long primers. */
   sections_read: z.array(z.string()).default([]),
+  /** Bite ids (`<section-slug>/<n>`) read in the bite reader. */
+  bites_read: z.array(z.string()).default([]),
 });
 
 /** "I don't get this" note left on a library doc; open notes surface as doc findings. */
@@ -98,6 +100,51 @@ export const ConfusionNoteSchema = z.object({
 });
 export type ConfusionNote = z.infer<typeof ConfusionNoteSchema>;
 export type TopicState = z.infer<typeof TopicStateSchema>;
+
+/** Grade given to a flash card: missed it, recalled it, recalled it with no effort. */
+export const CardGradeSchema = z.enum(["again", "good", "easy"]);
+export type CardGrade = z.infer<typeof CardGradeSchema>;
+
+/** One card in a learner's deck. Keyed in the deck by `<nodeId>:<cardId>`. */
+export const CardStateSchema = z.object({
+  /** Date the card joined the deck (its bite was read). */
+  added: z.string(),
+  due: z.string(),
+  stability_days: z.number().positive().default(1),
+  /** Scheduled reviews done (the recall right after reading does not count). */
+  reps: z.number().int().min(0).default(0),
+  lapses: z.number().int().min(0).default(0),
+  /** Date of the last recall, in the reader or in a review. */
+  last: z.string().nullable().default(null),
+  /** Date of the first scheduled review; used for the new-cards-a-day cap. */
+  first_review: z.string().nullable().default(null),
+  /** Hash of the bite text when the card was added or last graded. */
+  bite_hash: z.string().default(""),
+  /** The bite changed since the card was last graded. */
+  updated: z.boolean().default(false),
+  /** Set aside with "Not useful": never shown again. */
+  suspended: z.boolean().default(false),
+  log: z.array(z.object({ date: z.string(), grade: CardGradeSchema, in_reader: z.boolean().optional() })).default([]),
+});
+export type CardState = z.infer<typeof CardStateSchema>;
+
+/** A card the learner made from a selection in the reader. */
+export const OwnCardSchema = z.object({
+  id: z.string(),
+  node: z.string(),
+  bite: z.string(),
+  front: z.string().min(1),
+  back: z.string().min(1),
+  created: z.string(),
+});
+export type OwnCard = z.infer<typeof OwnCardSchema>;
+
+/** learners/<id>/cards.yaml */
+export const LearnerCardsSchema = z.object({
+  deck: z.record(CardStateSchema).default({}),
+  own: z.array(OwnCardSchema).default([]),
+});
+export type LearnerCards = z.infer<typeof LearnerCardsSchema>;
 
 export const LearnerStateSchema = z.object({
   id: z.string().min(1),

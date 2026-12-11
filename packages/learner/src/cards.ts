@@ -1,0 +1,248 @@
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
+import {
+  LearnerCardsSchema,
+  type CardGrade,
+  type CardState,
+  type LearnerCards,
+  type LearnerState,
+  type Node,
+  type OwnCard,
+} from "@learning-fleet/contract";
+import { cardFilePath, docBites, primerCards, type Bite, type Card } from "@learning-fleet/doc-check";
+import { repoRoot } from "@learning-fleet/substrate";
+import { addDays, daysBetween, emptyTopic, localToday, nextStability, PASS } from "./retention";
+
+/** New cards that may start scheduled review on one day. */
+export const NEW_CARDS_PER_DAY = 20;
+/** Cards in one review session. */
+export const SESSION_CARDS = 30;
+/** Easy grows the gap this much more than Good. */
+export const EASY_BONUS = 1.3;
+/** Rough time per card, for "about N min". */
+export const SECONDS_PER_CARD = 8;
+
+export interface PrimerDeck {
+  bites: Bite[];
+  cards: Card[];
+}
+
+const cache = new Map<string, { key: string; deck: PrimerDeck }>();
+const mtime = (abs: string) => {
+  try {
+    return statSync(abs).mtimeMs;
+  } catch {
+    return -1;
+  }
+};
+
+/** Bites and library cards of a node's primer; cached by the mtimes of the primer and its cards file. */
+export function primerDeck(node: Node, root = repoRoot()): PrimerDeck | null {
+  if (!node.primer_path) return null;
+  const abs = join(root, node.primer_path);
+  const cardsAbs = cardFilePath(abs);
+  const key = `${mtime(abs)}:${mtime(cardsAbs)}`;
+  if (key.startsWith("-1:")) return null;
+  const hit = cache.get(abs);
+  if (hit?.key === key) return hit.deck;
+  const text = readFileSync(abs, "utf8");
+  const bites = docBites(text);
+  const cards = primerCards(text, existsSync(cardsAbs) ? readFileSync(cardsAbs, "utf8") : null, bites);
+  const deck = { bites, cards };
+  cache.set(abs, { key, deck });
+  return deck;
+}
+
+export const deckKey = (nodeId: string, cardId: string) => `${nodeId}:${cardId}`;
+export function splitKey(key: string): { nodeId: string; cardId: string } {
+  const i = key.indexOf(":");
+  return { nodeId: key.slice(0, i), cardId: key.slice(i + 1) };
+}
+
+export function cardsPath(learnerId: string, root = repoRoot()): string {
+  return join(root, "learners", learnerId, "cards.yaml");
+}
+
+export function loadCards(learnerId: string, root = repoRoot()): LearnerCards {
+  const path = cardsPath(learnerId, root);
+  if (!existsSync(path)) return { deck: {}, own: [] };
+  return LearnerCardsSchema.parse(parseYaml(readFileSync(path, "utf8")) ?? {});
+}
+
+export function saveCards(learnerId: string, cards: LearnerCards, root = repoRoot()): void {
+  const path = cardsPath(learnerId, root);
+  mkdirSync(dirname(path), { recursive: true });
+  const tmp = `${path}.tmp`;
+  writeFileSync(tmp, stringifyYaml(cards));
+  renameSync(tmp, path);
+}
+
+/** A learner's own cards for a node, in the same shape as library cards. */
+export function ownCards(cards: LearnerCards, nodeId: string): Card[] {
+  return cards.own.filter((c) => c.node === nodeId).map((c) => ({ id: c.id, bite: c.bite, front: c.front, back: c.back, source: "mine" as const }));
+}
+
+function newCard(today: string, biteHash: string): CardState {
+  return {
+    added: today,
+    due: addDays(today, 1),
+    stability_days: 1,
+    reps: 0,
+    lapses: 0,
+    last: today,
+    first_review: null,
+    bite_hash: biteHash,
+    updated: false,
+    suspended: false,
+    log: [],
+  };
+}
+
+/** Add the cards of these bites to the deck (first review tomorrow). Returns how many were new. */
+export function addBiteCards(cards: LearnerCards, nodeId: string, deck: PrimerDeck, biteIds: string[], today = localToday()): number {
+  const wanted = new Set(biteIds);
+  const hash = new Map(deck.bites.map((b) => [b.id, b.hash]));
+  let added = 0;
+  for (const c of deck.cards) {
+    if (!wanted.has(c.bite)) continue;
+    const key = deckKey(nodeId, c.id);
+    if (cards.deck[key]) continue;
+    cards.deck[key] = newCard(today, hash.get(c.bite) ?? "");
+    added++;
+  }
+  return added;
+}
+
+/**
+ * Mark a bite read. A section counts as read once all its bites are. Returns the
+ * section slug when this bite finished it.
+ */
+export function markBiteRead(state: LearnerState, nodeId: string, bites: Bite[], biteId: string, today = localToday()): string | null {
+  const bite = bites.find((b) => b.id === biteId);
+  if (!bite) throw new Error(`Unknown bite ${biteId}`);
+  const ts = (state.topics[nodeId] ??= { ...emptyTopic() });
+  if (ts.status === "unread") {
+    ts.status = "reading";
+    ts.last_read = today;
+  }
+  if (!ts.bites_read.includes(biteId)) ts.bites_read.push(biteId);
+  const read = new Set(ts.bites_read);
+  const sectionDone = bites.filter((b) => b.section.slug === bite.section.slug).every((b) => read.has(b.id));
+  if (sectionDone && !ts.sections_read.includes(bite.section.slug)) {
+    ts.sections_read.push(bite.section.slug);
+    return bite.section.slug;
+  }
+  return null;
+}
+
+/** Bites of a section, for when the whole section is ticked read in the full-page reader. */
+export const sectionBites = (bites: Bite[], slug: string) => bites.filter((b) => b.section.slug === slug).map((b) => b.id);
+
+/** The recall right after reading: logged, does not move the schedule (first review is tomorrow either way). */
+export function recallInReader(cs: CardState, grade: CardGrade, today = localToday()): void {
+  cs.log.push({ date: today, grade, in_reader: true });
+  cs.last = today;
+}
+
+/** A scheduled review. Good and Easy grow the gap; Again resets it to one day. */
+export function gradeCard(cs: CardState, grade: CardGrade, today = localToday()): CardState {
+  const elapsed = cs.last ? Math.max(0, daysBetween(cs.last, today)) : 0;
+  if (grade === "again") {
+    cs.stability_days = 1;
+    cs.lapses++;
+  } else {
+    const s = nextStability(cs.stability_days, elapsed, PASS);
+    cs.stability_days = Math.round((grade === "easy" ? s * EASY_BONUS : s) * 10) / 10;
+  }
+  cs.due = addDays(today, Math.max(1, Math.round(cs.stability_days)));
+  if (cs.reps === 0) cs.first_review = today;
+  cs.reps++;
+  cs.last = today;
+  cs.updated = false;
+  cs.log.push({ date: today, grade });
+  return cs;
+}
+
+/** Look up any card in the deck: library cards by node, own cards by id. */
+export type CardLookup = (nodeId: string) => { deck: PrimerDeck; own: Card[] } | null;
+
+/**
+ * Bring the deck in line with the library: a card whose bite text changed is
+ * marked updated and made due by tomorrow; a library card that was removed
+ * leaves the deck. Returns true when anything changed.
+ */
+export function refreshDeck(cards: LearnerCards, lookup: CardLookup, today = localToday()): boolean {
+  let changed = false;
+  const byNode = new Map<string, ReturnType<CardLookup>>();
+  for (const [key, cs] of Object.entries(cards.deck)) {
+    const { nodeId, cardId } = splitKey(key);
+    if (!byNode.has(nodeId)) byNode.set(nodeId, lookup(nodeId));
+    const found = byNode.get(nodeId);
+    if (!found) continue; // primer missing for now; keep the card
+    const card = found.deck.cards.find((c) => c.id === cardId) ?? found.own.find((c) => c.id === cardId);
+    if (!card) {
+      if (!cardId.startsWith("m:")) {
+        delete cards.deck[key];
+        changed = true;
+      }
+      continue;
+    }
+    const bite = found.deck.bites.find((b) => b.id === card.bite);
+    if (!bite || !cs.bite_hash || bite.hash === cs.bite_hash) continue;
+    cs.bite_hash = bite.hash;
+    cs.updated = true;
+    const tomorrow = addDays(today, 1);
+    if (cs.due > tomorrow) cs.due = tomorrow;
+    changed = true;
+  }
+  return changed;
+}
+
+export interface DueList {
+  keys: string[];
+  /** All due today, before the caps. */
+  total: number;
+  /** New cards still allowed today. */
+  newLeft: number;
+}
+
+/** Cards to review today: due reviews first (most overdue first), then new cards up to the daily cap. */
+export function dueCards(cards: LearnerCards, today = localToday(), max = SESSION_CARDS): DueList {
+  const entries = Object.entries(cards.deck).filter(([, cs]) => !cs.suspended && cs.due <= today);
+  const startedToday = Object.values(cards.deck).filter((cs) => cs.first_review === today).length;
+  const newLeft = Math.max(0, NEW_CARDS_PER_DAY - startedToday);
+  const reviews = entries.filter(([, cs]) => cs.reps > 0).sort((a, b) => a[1].due.localeCompare(b[1].due));
+  const fresh = entries.filter(([, cs]) => cs.reps === 0).sort((a, b) => a[1].added.localeCompare(b[1].added)).slice(0, newLeft);
+  return { keys: [...reviews, ...fresh].slice(0, max).map(([k]) => k), total: reviews.length + fresh.length, newLeft };
+}
+
+export function addOwnCard(
+  cards: LearnerCards,
+  input: { node: string; bite: string; front: string; back: string },
+  biteHash: string,
+  today = localToday(),
+): OwnCard {
+  const front = input.front.trim();
+  const back = input.back.trim();
+  if (!front || !back) throw new Error("A card needs a front and a back.");
+  const card: OwnCard = { id: `m:${crypto.randomUUID().slice(0, 8)}`, node: input.node, bite: input.bite, front, back, created: today };
+  cards.own.push(card);
+  cards.deck[deckKey(input.node, card.id)] = newCard(today, biteHash);
+  return card;
+}
+
+/** Cards for sections read before bites existed. The daily cap spreads them out. */
+export function backfill(cards: LearnerCards, state: LearnerState, nodes: Node[], root = repoRoot(), today = localToday()): number {
+  let added = 0;
+  for (const node of nodes) {
+    const ts = state.topics[node.id];
+    if (!ts || (ts.sections_read.length === 0 && ts.bites_read.length === 0)) continue;
+    const deck = primerDeck(node, root);
+    if (!deck) continue;
+    const ids = new Set(ts.bites_read);
+    for (const slug of ts.sections_read) for (const id of sectionBites(deck.bites, slug)) ids.add(id);
+    added += addBiteCards(cards, node.id, deck, [...ids], today);
+  }
+  return added;
+}
