@@ -15,6 +15,7 @@ import { emptyTopic, localToday, scheduleFirstReview } from "./retention";
 export * from "./retention";
 export * from "./plan";
 export * from "./primers";
+export * from "./cards";
 
 export function learnerDir(learnerId: string, root = repoRoot()): string {
   return join(root, "learners", learnerId);
