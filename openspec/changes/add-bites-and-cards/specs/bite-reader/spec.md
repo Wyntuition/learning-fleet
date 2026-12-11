@@ -1,12 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Split primers into bites
-The app SHALL split the body sections of each primer into bites, using the `##` intro and each `###` subsection as a bite. It SHALL split a bite over about 200 words only between paragraphs, between top-level list items, or between table rows (repeating the table header), SHALL never split a code block or a list item, SHALL keep a paragraph that ends with ":" with what follows it, and SHALL join a bite under 40 words with the next bite in its section. Self-check, references and glossary sections SHALL NOT become bites. Each bite SHALL have a stable id of the form `<section-slug>/<n>` and a hash of its text.
+The app SHALL split the body sections of each primer into bites, using the `##` intro and each `###` subsection as a bite, and SHALL join a bite under 40 words with the next bite in its section. Self-check, references and glossary sections SHALL NOT become bites. Each bite SHALL have an id of the form `<section-slug>/<n>` and a hash of its text.
 
 #### Scenario: Subsections become bites
 - **GIVEN** a section with an intro paragraph and three `###` subsections, each under 200 words
 - **WHEN** the app splits the primer
 - **THEN** the section has four bites, in order
+
+### Requirement: Split long bites at natural breaks
+A bite over about 200 words SHALL be split only between paragraphs, between top-level list items, or between table rows, with each part of a table repeating its header. A code block or a list item SHALL NOT be split, and a paragraph that ends with ":" SHALL stay with what follows it.
 
 #### Scenario: Long subsection is split
 - **GIVEN** a `###` subsection of 450 words in five paragraphs
