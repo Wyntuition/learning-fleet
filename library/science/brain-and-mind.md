@@ -10,7 +10,7 @@ reviews: []
 
 Your brain weighs about 1.4 kilograms, about 2% of your body weight, and it uses about 20% of your energy at rest. It has about 86 billion nerve cells (Azevedo et al. 2009). Every thought, feeling, memory and choice you have depends on signals passing between them. This primer shows how nerve cells signal, how the brain is laid out, how it builds what you see and remember, and where science still has no answer: how all this activity becomes a mind that feels.
 
-Sister primers: [The Human Body and Health](human-body.md), [Genetics and Evolution](genetics-and-evolution.md), [How Science Works](how-science-works.md)
+Sister primers: [The Human Body and Health](human-body.md), [Genetics and Evolution](genetics-and-evolution.md), [How Science Works](how-science-works.md), [How to Learn](../thinking/how-to-learn.md)
 
 ---
 

@@ -10,7 +10,7 @@ reviews: []
 
 The human mind is fast and mostly accurate. You recognise a friend's face in a crowd, understand a sentence, and judge a car's speed without effort. To do this, the mind uses shortcuts. Most of the time they work well. But in some situations they lead to errors that are regular and predictable: biases. Since the 1970s, psychologists have mapped many of them. This primer covers the main shortcuts and the errors they cause, which famous findings have held up and which have not, and what actually helps.
 
-Sister primers: [Critical Thinking and Reasoning](critical-thinking.md), [Probability and Chance](probability-and-chance.md), [The Brain and Mind](../science/brain-and-mind.md)
+Sister primers: [Critical Thinking and Reasoning](critical-thinking.md), [Probability and Chance](probability-and-chance.md), [The Brain and Mind](../science/brain-and-mind.md), [How to Learn](how-to-learn.md), [How to Teach and Explain](how-to-teach-and-explain.md), [News and Media Literacy](news-and-media-literacy.md)
 
 ---
 

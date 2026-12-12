@@ -1,0 +1,93 @@
+# Reference outline for how-to-teach-and-explain.md: the key ideas a complete treatment needs.
+# Groups follow Rosenshine, Principles of Instruction (2012), Deans for Impact,
+# The Science of Learning (2015), and Hattie and Timperley, The Power of Feedback (2007).
+sources:
+  - title: Rosenshine, B. Principles of Instruction. American Educator 36(1), 2012
+    url: https://www.aft.org/sites/default/files/periodicals/Rosenshine.pdf
+  - title: Deans for Impact. The Science of Learning (2015)
+    url: https://deansforimpact.org/resources/the-science-of-learning/
+  - title: Hattie, J., and Timperley, H. The Power of Feedback. Review of Educational Research 77, 2007
+    url: https://doi.org/10.3102/003465430298487
+  - title: Kirschner, P. A., Sweller, J., and Clark, R. E. Why Minimal Guidance During Instruction Does Not Work. Educational Psychologist 41, 2006
+    url: https://doi.org/10.1207/s15326985ep4102_1
+ideas:
+  - id: curse-of-knowledge
+    group: Seeing it from the learner's side
+    idea: Experts forget what it is like not to know (curse of knowledge, tapping study)
+    terms: [curse of knowledge]
+  - id: prior-knowledge
+    group: Seeing it from the learner's side
+    idea: Find out what learners already know and build on it
+    terms: [prior knowledge]
+  - id: cognitive-load
+    group: Seeing it from the learner's side
+    idea: Working memory is small; avoid overloading it
+    terms: [cognitive load, working memory]
+  - id: misconceptions
+    group: Seeing it from the learner's side
+    idea: Learners bring misconceptions that must be named and corrected, not ignored
+    terms: [misconception]
+  - id: small-steps
+    group: Building an explanation
+    idea: Present new material in small steps, with the big picture first
+    terms: [small steps, big picture]
+  - id: concrete-examples
+    group: Building an explanation
+    idea: Concrete examples, several and varied, make abstract ideas clear
+    terms: [concrete example]
+  - id: analogy
+    group: Building an explanation
+    idea: Analogies link the new to the familiar, but say where they break
+    terms: [analogy]
+  - id: dual-coding
+    group: Building an explanation
+    idea: Words plus meaningful pictures; cut what does not help
+    terms: [dual coding]
+  - id: worked-examples
+    group: Guided practice
+    idea: Worked examples help beginners more than solving problems alone
+    terms: [worked example]
+  - id: gradual-release
+    group: Guided practice
+    idea: Gradual release - I do, we do, you do
+    terms: [gradual release, i do]
+    diagram: process
+  - id: guidance
+    group: Guided practice
+    idea: Beginners need strong guidance; minimal-guidance discovery works poorly for them
+    terms: [guidance, discovery]
+  - id: check-understanding
+    group: Checking and feedback
+    idea: Ask many questions and check the understanding of all learners
+    terms: [check for understanding]
+  - id: wait-time
+    group: Checking and feedback
+    idea: Wait a few seconds after asking a question
+    terms: [wait time]
+  - id: feedback
+    group: Checking and feedback
+    idea: Good feedback is about the task and the next step; some feedback makes things worse
+    terms: [feedback]
+    diagram: comparison
+  - id: formative
+    group: Checking and feedback
+    idea: Formative assessment - using checks to adjust teaching while learning goes on
+    terms: [formative assessment]
+  - id: review
+    group: Checking and feedback
+    idea: Build retrieval and spaced review into teaching
+    terms: [review, retrieval]
+  - id: teach-to-learn
+    group: Teaching to learn
+    idea: Explaining to others and to yourself deepens your own learning
+    terms: [self-explanation, protégé effect]
+  - id: expertise-reversal
+    group: Teaching to learn
+    idea: Methods that help beginners can hinder experts (expertise reversal)
+    terms: [expertise reversal]
+    level: intermediate
+  - id: tutoring
+    group: Teaching to learn
+    idea: One-to-one tutoring is very effective (Bloom's two sigma), though later estimates are smaller
+    terms: [tutoring, two sigma]
+    level: intermediate

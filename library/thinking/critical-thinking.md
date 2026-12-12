@@ -10,7 +10,7 @@ reviews: []
 
 Every day you meet claims: in the news, from friends, from adverts, at work, and in your own head. Some are true, some are false, and many are partly true. Critical thinking is the skill of judging them well: seeing what a claim rests on, how strong the reasons are, and how sure you should be. It is not the same as being negative or doubting everything. A good critical thinker accepts good arguments as readily as they reject bad ones. This primer covers the structure of arguments, the main kinds of reasoning, how to weigh evidence, the common fallacies, and the habits that make thinking clear.
 
-Sister primers: [How We Think: Heuristics and Biases](thinking-biases.md), [News and Media Literacy](news-and-media-literacy.md), [How Science Works](../science/how-science-works.md)
+Sister primers: [How We Think: Heuristics and Biases](thinking-biases.md), [News and Media Literacy](news-and-media-literacy.md), [How Science Works](../science/how-science-works.md), [Clear Writing](clear-writing.md)
 
 ---
 
