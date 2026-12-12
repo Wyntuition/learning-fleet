@@ -1,0 +1,97 @@
+# Reference outline for how-to-learn.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Psychology 2e chapter 8 (Memory), Dunlosky et al. (2013)
+# on learning techniques, and Deans for Impact, The Science of Learning (2015).
+sources:
+  - title: OpenStax Psychology 2e (Rice University, 2020), chapter 8 Memory
+    url: https://openstax.org/books/psychology-2e/pages/8-introduction
+  - title: Dunlosky, J., et al. Improving Students' Learning With Effective Learning Techniques. Psychological Science in the Public Interest 14, 2013
+    url: https://doi.org/10.1177/1529100612453266
+  - title: Deans for Impact. The Science of Learning (2015)
+    url: https://deansforimpact.org/resources/the-science-of-learning/
+  - title: Brown, P. C., Roediger, H. L., and McDaniel, M. A. Make It Stick (Harvard University Press, 2014)
+ideas:
+  - id: three-stages
+    group: How memory works
+    idea: Memory has three stages - encoding, storage and retrieval
+    terms: [encoding, storage, retrieval]
+    diagram: process
+  - id: working-memory
+    group: How memory works
+    idea: Working memory is small and short; it holds only a few chunks at once
+    terms: [working memory, chunk]
+  - id: long-term-memory
+    group: How memory works
+    idea: Long-term memory is large and organised in connected schemas
+    terms: [long-term memory, schema]
+  - id: prior-knowledge
+    group: How memory works
+    idea: New learning builds on what you already know
+    terms: [prior knowledge]
+  - id: forgetting-curve
+    group: How memory works
+    idea: Forgetting is fast at first, then slows (Ebbinghaus forgetting curve)
+    terms: [forgetting curve, ebbinghaus]
+    diagram: graph
+  - id: meaning
+    group: How memory works
+    idea: You remember what you think about; meaning and elaboration help encoding
+    terms: [elaboration, meaning]
+  - id: retrieval-practice
+    group: Methods that work
+    idea: Retrieval practice (testing yourself) strengthens memory more than restudying
+    terms: [retrieval practice, testing effect]
+  - id: spacing
+    group: Methods that work
+    idea: Spacing study sessions over time beats cramming
+    terms: [spacing, cramming]
+  - id: spaced-repetition
+    group: Methods that work
+    idea: Flash cards with growing intervals put retrieval and spacing together
+    terms: [flash card, spaced repetition]
+  - id: interleaving
+    group: Methods that work
+    idea: Interleaving (mixing kinds of problems) helps you choose the right method
+    terms: [interleaving]
+  - id: dual-coding
+    group: Methods that work
+    idea: Combining words with pictures gives two routes into memory
+    terms: [dual coding]
+  - id: technique-ratings
+    group: Methods that work
+    idea: Dunlosky's ratings - high utility for practice testing and distributed practice, low for rereading and highlighting
+    terms: [high utility, low utility, rereading, highlighting]
+    diagram: comparison
+  - id: fluency-illusion
+    group: Judging your own learning
+    idea: Easy rereading feels like learning but is not (illusion of fluency)
+    terms: [fluency, illusion]
+  - id: desirable-difficulty
+    group: Judging your own learning
+    idea: Some difficulty during study helps long-term learning (desirable difficulties)
+    terms: [desirable difficult]
+  - id: metacognition
+    group: Judging your own learning
+    idea: Metacognition - knowing what you know, and checking it with tests not feelings
+    terms: [metacognition]
+  - id: learning-styles
+    group: Judging your own learning
+    idea: Matching teaching to "learning styles" has no good evidence
+    terms: [learning styles]
+  - id: deliberate-practice
+    group: Skills, sleep and motivation
+    idea: Skills grow through focused practice on weak points with feedback
+    terms: [deliberate practice, feedback]
+  - id: sleep
+    group: Skills, sleep and motivation
+    idea: Sleep helps memories consolidate
+    terms: [sleep, consolidation]
+  - id: mindset
+    group: Skills, sleep and motivation
+    idea: Growth mindset interventions have small, debated effects
+    terms: [mindset]
+    level: intermediate
+  - id: cognitive-load
+    group: Skills, sleep and motivation
+    idea: Cognitive load theory - learning fails when working memory is overloaded
+    terms: [cognitive load]
+    level: intermediate
