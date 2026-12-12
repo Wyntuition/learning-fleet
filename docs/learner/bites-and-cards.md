@@ -2,12 +2,12 @@
 
 ## Reading in bites
 
-The web app splits each primer into **bites** of about one minute and shows one bite per screen (**Read in bites**; the default for **Read primer** on a phone). Tap **Next** or swipe left. On a desktop, the arrow keys also work.
+The web app splits each primer into **bites**, one cohesive idea each (usually one to three minutes), and shows one bite per screen (**Read in bites**; the default for **Read primer** on a phone). Tap **Next** or swipe left. On a desktop, the arrow keys also work.
 
 How a primer splits (`packages/doc-check/src/bites.ts`):
 
 - The text from a `##` heading to its first `###` is one bite. Each `###` subsection is one bite.
-- A bite over about 200 words splits into parts of about equal size, only between paragraphs, between top-level list items, or between table rows (each part repeats the table header).
+- Only a bite over about 450 words splits into parts of about equal size, only between paragraphs, between top-level list items, or between table rows (each part repeats the table header).
 - A paragraph that ends with ":" stays with the table or list it introduces.
 - A bite under 40 words joins the next bite in its section.
 - Self-check, references and glossary are not bites.

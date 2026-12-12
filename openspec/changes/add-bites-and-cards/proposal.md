@@ -12,7 +12,7 @@ Both the owner and invited learners. Admins also review the cards that come with
 
 ## What Changes
 
-- **Bites.** The app splits each primer into small bites of about one minute (one `###` subsection, or a run of paragraphs, list items or table rows of about 200 words at most). Bites come from the Markdown at read time. Authors do not have to change the primers.
+- **Bites.** The app splits each primer into bites of one cohesive idea each: the section intro and each `###` subsection, usually one to three minutes. Only a very long subsection (over about 450 words) is split. Bites come from the Markdown at read time. Authors do not have to change the primers.
 - **Bite reader.** A new reading mode shows one bite per screen with Next and Back (buttons and swipe), a progress bar, and resume where you stopped. The full-page reader stays.
 - **Cards from what you read.** Each bite can have flash cards (front, back). A card joins your deck only when you have read its bite, so the deck grows as you read. After each bite you get its cards at once, for a first recall.
 - **Where cards come from:**

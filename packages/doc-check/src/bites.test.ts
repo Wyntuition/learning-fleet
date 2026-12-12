@@ -18,14 +18,19 @@ describe("bites", () => {
     expect(b[1].text.startsWith("### Isotopes")).toBe(true);
   });
 
-  test("a long subsection splits between paragraphs into parts of at most ~200 words", () => {
-    const paras = Array.from({ length: 5 }, () => words(90)).join("\n\n");
+  test("a subsection of a few paragraphs stays one bite", () => {
+    const paras = Array.from({ length: 4 }, () => words(90)).join("\n\n");
+    expect(docBites(doc(`## I. Long\n\n### Big\n\n${paras}\n`))).toHaveLength(1);
+  });
+
+  test("a very long subsection splits between paragraphs into parts of at most ~450 words", () => {
+    const paras = Array.from({ length: 8 }, () => words(90)).join("\n\n");
     const b = docBites(doc(`## I. Long\n\n### Big\n\n${paras}\n`));
     expect(b.length).toBeGreaterThanOrEqual(2);
     expect(b.length).toBeLessThanOrEqual(3);
     for (const x of b) {
-      expect(x.words).toBeGreaterThanOrEqual(80);
-      expect(x.words).toBeLessThanOrEqual(200);
+      expect(x.words).toBeGreaterThanOrEqual(200);
+      expect(x.words).toBeLessThanOrEqual(450);
     }
     expect(b[0].title).toBe(`Big (1/${b.length})`);
   });
@@ -37,7 +42,7 @@ describe("bites", () => {
   });
 
   test("a long table splits between rows and keeps its header", () => {
-    const rows = Array.from({ length: 12 }, (_, i) => `| row ${i} | ${words(25)} |`).join("\n");
+    const rows = Array.from({ length: 24 }, (_, i) => `| row ${i} | ${words(25)} |`).join("\n");
     const b = docBites(doc(`## I. Table\n\n| A | B |\n|---|---|\n${rows}\n`));
     expect(b.length).toBeGreaterThan(1);
     for (const x of b) expect(x.text.startsWith("| A | B |\n|---|---|")).toBe(true);
@@ -69,11 +74,12 @@ describe("bites", () => {
     expect(findBite(b, "Nope")).toBeNull();
   });
 
-  test("the chemistry primer splits into 25-45 bites of at most ~250 words (a lead-in stays with its table)", () => {
+  test("the chemistry primer gives one bite per subsection: 20-35 bites, none over ~450 words", () => {
     const b = docBites(readFileSync(join(repoRoot(), "library/science/chemistry.md"), "utf8"));
-    expect(b.length).toBeGreaterThanOrEqual(25);
-    expect(b.length).toBeLessThanOrEqual(45);
-    expect(Math.max(...b.map((x) => x.words))).toBeLessThanOrEqual(250);
+    expect(b.length).toBeGreaterThanOrEqual(20);
+    expect(b.length).toBeLessThanOrEqual(35);
+    expect(b.every((x) => !/\(\d\/\d\)$/.test(x.title))).toBe(true); // nothing split in two
+    expect(Math.max(...b.map((x) => x.words))).toBeLessThanOrEqual(450);
   });
 });
 

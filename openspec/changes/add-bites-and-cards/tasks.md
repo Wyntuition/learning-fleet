@@ -2,7 +2,7 @@
 
 ## 1. Bites
 
-- [x] 1.1 Add `packages/doc-check/src/bites.ts`: split body sections into bites (rules in design.md), ids `<section-slug>/<n>`, text hash, words, minutes. Verify: unit tests for intro + subsections, long split, table kept whole, tiny bite joined; chemistry primer gives 25–45 bites.
+- [x] 1.1 Add `packages/doc-check/src/bites.ts`: split body sections into bites (rules in design.md), ids `<section-slug>/<n>`, text hash, words, minutes. Verify: unit tests for intro + subsections, long split, table kept whole, tiny bite joined; chemistry primer gives 20–35 bites, none split.
 - [x] 1.2 Contract: `bites_read` on `TopicState` (default `[]`). Mark a section read when all its bites are read. Verify: `bun run typecheck`; old `state.yaml` files still load.
 
 ## 2. Cards

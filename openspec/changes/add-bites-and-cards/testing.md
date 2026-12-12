@@ -18,7 +18,7 @@ Start: `bun run web` with a copy of `learners/`. Use a phone-sized window (390px
 
 | # | Case | Expect |
 |---|---|---|
-| A1 | Chemistry primer split | 25–45 bites (39 today); none over ~250 words |
+| A1 | Chemistry primer split | 20–35 bites (27 today), one per subsection; none over ~450 words |
 | A2 | Bite with no cards | Next goes straight to the next bite |
 | A3 | Card for an unread bite | Not in the deck |
 | A4 | Good on a card with stability 3, last seen 3 days ago | Next due in about 7 days |

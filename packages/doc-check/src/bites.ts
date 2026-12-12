@@ -3,12 +3,14 @@ import { parseMarkdown, sectionRange, splitFrontMatter, type ParsedMarkdown } fr
 import { sectionsOf, slugify } from "./sections";
 
 /**
- * Bites: about one minute of reading each. A section's intro and each `###`
- * subsection are bites; long ones split at paragraph breaks, tiny ones join the
- * next bite in the same section. A table, code block or list item is never split;
+ * Bites: one cohesive idea each, read in one sitting (usually 1-3 minutes).
+ * A section's intro and each `###` subsection are bites, because headings are
+ * where the author broke the ideas. Only a very long one (over ~450 words) is
+ * split, at paragraph breaks; a tiny one (a one-line intro) joins the next bite
+ * in the same section. A table, code block or list item is never split;
  * a long list may break between its top-level items.
  */
-export const BITE_MAX_WORDS = 200;
+export const BITE_MAX_WORDS = 450;
 export const BITE_MIN_WORDS = 40;
 const WORDS_PER_MINUTE = 150;
 
@@ -18,7 +20,7 @@ export interface Bite {
   section: { slug: string; title: string };
   /** `###` heading this bite belongs to, or null for the section intro. */
   heading: string | null;
-  /** e.g. "Isotopes", "Isotopes (2/3)", "I. Atoms". */
+  /** e.g. "Isotopes", "I. Atoms", or "Long topic (2/2)" for a split one. */
   title: string;
   /** Markdown of the bite, its `###` heading line included. */
   text: string;
