@@ -2,6 +2,7 @@ id: ai-foundations.post-training-and-alignment
 title: "Post-Training: From Predictor to Assistant"
 one_liner: Instruction tuning, RLHF, preference optimization, and constitutional methods — how a text predictor becomes a helpful, careful assistant.
 tier: 3
+level: intro
 prerequisites:
   - ai-foundations.pretraining-and-scaling
 related:

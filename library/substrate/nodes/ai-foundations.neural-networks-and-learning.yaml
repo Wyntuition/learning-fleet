@@ -2,6 +2,7 @@ id: ai-foundations.neural-networks-and-learning
 title: "Neural Networks and How They Learn"
 one_liner: Loss, gradient descent, and backpropagation — how a pile of numbers gets tuned until it predicts well, and why it generalizes at all.
 tier: 1
+level: intro
 prerequisites: []
 related:
   - ai-foundations.tokens-and-embeddings

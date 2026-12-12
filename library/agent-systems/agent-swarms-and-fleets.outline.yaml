@@ -1,0 +1,94 @@
+# Reference outline for agent-swarms-and-fleets.md: the key ideas a complete treatment needs.
+# Groups follow Anthropic's Building effective agents and multi-agent research system posts, MCP and A2A specs.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Anthropic, Building effective agents (2024)"
+    url: https://www.anthropic.com/engineering/building-effective-agents
+  - title: "Anthropic, How we built our multi-agent research system (2025)"
+    url: https://www.anthropic.com/engineering/multi-agent-research-system
+  - title: "Model Context Protocol specification"
+    url: https://modelcontextprotocol.io/
+  - title: "Agent2Agent (A2A) Protocol"
+    url: https://a2a-protocol.org/
+ideas:
+  - id: when-multi
+    group: "Decision"
+    idea: "When several agents beat one, and when they do not"
+    terms: ["single agent"]
+  - id: coordination-cost
+    group: "Decision"
+    idea: "Coordination overhead and token cost of many agents"
+    terms: ["coordination", "token"]
+  - id: context-isolation
+    group: "Decision"
+    idea: "Separate agents keep separate context windows"
+    terms: ["context"]
+  - id: orchestrator
+    group: "Patterns"
+    idea: "Orchestrator-workers (hub and spoke)"
+    terms: ["orchestrator"]
+    diagram: hierarchy
+  - id: pipeline
+    group: "Patterns"
+    idea: "Sequential pipeline"
+    terms: ["pipeline"]
+    diagram: process
+  - id: dag
+    group: "Patterns"
+    idea: "DAG of dependent tasks"
+    terms: ["dag"]
+  - id: swarm
+    group: "Patterns"
+    idea: "Decentralized swarm"
+    terms: ["swarm"]
+  - id: handoff
+    group: "Communication"
+    idea: "Handoff of control between agents"
+    terms: ["handoff"]
+  - id: agent-as-tool
+    group: "Communication"
+    idea: "Agent as a tool (delegation)"
+    terms: ["agent-as-tool"]
+  - id: messaging
+    group: "Communication"
+    idea: "Message passing and publish-subscribe"
+    terms: ["message passing"]
+  - id: shared-state
+    group: "Communication"
+    idea: "Shared state or blackboard"
+    terms: ["shared"]
+  - id: mcp
+    group: "Protocols"
+    idea: "MCP for agent-to-tool"
+    terms: ["mcp"]
+  - id: a2a
+    group: "Protocols"
+    idea: "A2A for agent-to-agent"
+    terms: ["a2a"]
+  - id: frameworks
+    group: "Frameworks"
+    idea: "Frameworks: LangGraph, CrewAI, AutoGen, Agents SDK"
+    terms: ["langgraph"]
+  - id: failure-modes
+    group: "Reliability"
+    idea: "Multi-agent failure modes: loops, conflicts, error spread"
+    terms: ["failure"]
+  - id: conflicts
+    group: "Reliability"
+    idea: "Parallel agents editing the same files conflict"
+    terms: ["conflict"]
+    level: intermediate
+  - id: evaluation
+    group: "Reliability"
+    idea: "Evaluating multi-agent systems end to end"
+    terms: ["evaluat"]
+    level: intermediate
+  - id: cost-control
+    group: "Operations"
+    idea: "Budgets and limits per agent"
+    terms: ["budget"]
+  - id: observability
+    group: "Operations"
+    idea: "Tracing across agents"
+    terms: ["trac"]
+    level: intermediate

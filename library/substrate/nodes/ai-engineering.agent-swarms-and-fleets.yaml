@@ -2,6 +2,7 @@ id: ai-engineering.agent-swarms-and-fleets
 title: Agent Swarms and Fleets
 one_liner: Multi-agent architectures, protocols, and fleet operations.
 tier: 4
+level: intermediate
 prerequisites:
   - ai-engineering.agentic-harness-engineering
   - ai-engineering.context-and-prompt-engineering

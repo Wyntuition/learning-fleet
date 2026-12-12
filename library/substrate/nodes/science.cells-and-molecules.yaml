@@ -2,6 +2,7 @@ id: science.cells-and-molecules
 title: Cells and the Molecules of Life
 one_liner: Cells, DNA, proteins, and metabolism — how chemistry becomes self-copying, self-maintaining life.
 tier: 3
+level: intro
 prerequisites:
   - science.chemistry
 related:

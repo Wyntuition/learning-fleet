@@ -1,0 +1,78 @@
+# Reference outline for observability-and-llmops.md: the key ideas a complete treatment needs.
+# Groups follow the OpenTelemetry GenAI semantic conventions and Huyen's AI Engineering, chapter 10.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "OpenTelemetry semantic conventions for generative AI"
+    url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapter 10"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+ideas:
+  - id: why-different
+    group: "Basics"
+    idea: "LLM apps fail in ways classic monitoring misses"
+    terms: ["traditional"]
+  - id: traces
+    group: "Tracing"
+    idea: "Traces and spans form a tree per request"
+    terms: ["trace", "span"]
+    diagram: hierarchy
+  - id: span-types
+    group: "Tracing"
+    idea: "Span types: LLM call, tool, retrieval, agent step"
+    terms: ["span"]
+  - id: otel
+    group: "Tracing"
+    idea: "OpenTelemetry GenAI semantic conventions"
+    terms: ["opentelemetry"]
+  - id: what-to-record
+    group: "Tracing"
+    idea: "What to record: model, tokens, latency, cost, prompt"
+    terms: ["latency"]
+  - id: platforms
+    group: "Platforms"
+    idea: "Observability platforms (Langfuse, LangSmith, Arize)"
+    terms: ["langfuse"]
+  - id: cost-tracking
+    group: "Cost"
+    idea: "Per-call cost tracking and attribution"
+    terms: ["attribution"]
+  - id: budget-alerts
+    group: "Cost"
+    idea: "Budget alerts"
+    terms: ["budget"]
+  - id: drift
+    group: "Quality"
+    idea: "Behavioral drift detection"
+    terms: ["drift"]
+  - id: online-evals
+    group: "Quality"
+    idea: "Online evals on sampled traffic"
+    terms: ["sampl"]
+  - id: feedback
+    group: "Quality"
+    idea: "User feedback signals"
+    terms: ["feedback"]
+  - id: dashboards
+    group: "Monitoring"
+    idea: "Dashboards: latency, errors, cost, quality"
+    terms: ["dashboard"]
+  - id: alerting
+    group: "Monitoring"
+    idea: "Alerting and alert fatigue"
+    terms: ["alert fatigue"]
+  - id: prompt-versioning
+    group: "CI/CD"
+    idea: "Prompt versioning"
+    terms: ["prompt version"]
+  - id: eval-gates
+    group: "CI/CD"
+    idea: "Eval gates before deploy"
+    terms: ["gate"]
+  - id: canary
+    group: "CI/CD"
+    idea: "Canary and shadow deployments"
+    terms: ["canary"]
+  - id: privacy
+    group: "Governance"
+    idea: "PII redaction in logs"
+    terms: ["pii"]

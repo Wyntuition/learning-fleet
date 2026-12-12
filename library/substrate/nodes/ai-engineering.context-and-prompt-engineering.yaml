@@ -2,6 +2,7 @@ id: ai-engineering.context-and-prompt-engineering
 title: Context and Prompt Engineering
 one_liner: Everything the model sees before it writes a token.
 tier: 1
+level: intermediate
 prerequisites:
   - ai-engineering.agentic-harness-engineering
 related:

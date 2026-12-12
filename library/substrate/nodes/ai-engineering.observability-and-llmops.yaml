@@ -2,6 +2,7 @@ id: ai-engineering.observability-and-llmops
 title: Observability and LLMOps
 one_liner: Tracing, cost, drift detection, and the production feedback loop.
 tier: 3
+level: intermediate
 prerequisites:
   - ai-engineering.evaluation-and-testing
 related:

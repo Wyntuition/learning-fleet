@@ -2,6 +2,7 @@ id: ai-engineering.fine-tuning-and-training
 title: Fine-Tuning and Training
 one_liner: When to fine-tune vs prompt, and how to ship adapted models.
 tier: 4
+level: intermediate
 prerequisites:
   - ai-engineering.model-selection-and-routing
 related:
