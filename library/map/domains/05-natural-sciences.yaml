@@ -53,7 +53,7 @@ disciplines:
     title: Earth sciences
     topics:
       - { id: earth-sciences.earth-systems, title: "Earth systems (rock, water and air)", level: intro, foundation: true, node: science.earth-systems }
-      - { id: earth-sciences.world-geography, title: "World geography (lands, climates, peoples)", level: intro, foundation: true }
+      - { id: earth-sciences.world-geography, title: "World geography (lands, climates, peoples)", level: intro, foundation: true, node: society.world-geography }
       - { id: earth-sciences.geology, title: Geology and plate tectonics, level: intermediate }
       - { id: earth-sciences.oceans-and-atmosphere, title: "Oceans, weather and atmosphere", level: intermediate }
       - { id: earth-sciences.physical-geography, title: Physical geography and maps, level: intermediate }

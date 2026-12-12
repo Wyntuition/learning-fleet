@@ -1,0 +1,11 @@
+id: society.how-societies-work
+title: How Societies Work
+one_liner: "Culture, norms, institutions, groups, status and inequality, and how societies change."
+tier: 4
+level: intro
+prerequisites: []
+related:
+  - society.how-organisations-work
+  - society.how-government-works
+primer_path: library/society/how-societies-work.md
+discipline: society

@@ -1,0 +1,11 @@
+id: society.how-organisations-work
+title: How Organisations Work
+one_liner: "Why organisations exist, structure and roles, decisions, incentives, culture, and how firms are run."
+tier: 4
+level: intro
+prerequisites:
+  - society.how-markets-work
+related:
+  - society.how-societies-work
+primer_path: library/society/how-organisations-work.md
+discipline: society

@@ -1,0 +1,131 @@
+# Flash cards for personal-finance.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: budget
+    bite: "Budgets"
+    front: "What is a budget?"
+    back: "A plan that compares income with expenses and decides in advance where each part of your money goes."
+  - id: fifty-thirty-twenty
+    bite: "Budgets"
+    front: "What is the 50/30/20 rule of thumb?"
+    back: "About half of net income for needs, 30% for wants, and 20% for saving and paying off debt."
+  - id: needs-wants
+    bite: "Needs and wants"
+    front: "Where do the biggest savings usually come from?"
+    back: "A few large fixed costs, such as housing and car, not small daily purchases."
+  - id: gross-net
+    bite: "Gross pay, net pay and tax"
+    front: "What is net pay, and why budget with it?"
+    back: "Pay after tax and deductions. It is what you can actually spend."
+  - id: tax-band
+    bite: "Gross pay, net pay and tax"
+    front: "Can a raise into a higher tax band leave you with less money?"
+    back: "No. With progressive tax, only the income above the threshold is taxed at the higher rate."
+  - id: emergency-fund
+    bite: "An emergency fund"
+    front: "How big should an emergency fund be, by the common guideline?"
+    back: "Three to six months of essential expenses. Even a few hundred dollars helps."
+  - id: four-hundred
+    bite: "An emergency fund"
+    front: "What share of US adults in 2023 could not cover a $400 surprise with cash?"
+    back: "37%."
+  - id: pay-yourself-first
+    bite: "Pay yourself first"
+    front: "What does \"pay yourself first\" mean?"
+    back: "Moving money to savings as soon as you are paid, before you spend, ideally automatically."
+  - id: auto-enrol
+    bite: "Pay yourself first"
+    front: "What happened when a company enrolled new workers in its pension automatically?"
+    back: "Participation rose from about 37% to about 86% (Madrian and Shea 2001)."
+  - id: rule-of-72
+    bite: "Compound interest"
+    front: "What is the rule of 72?"
+    back: "Divide 72 by the yearly rate to find roughly how many years money takes to double."
+  - id: start-early
+    bite: "Compound interest"
+    front: "What does $100 a month at 7% for 40 years become?"
+    back: "About $262,000, although only $48,000 was paid in."
+  - id: real-return
+    bite: "Inflation and real returns"
+    front: "What is the real return if savings earn 4% and inflation is 3%?"
+    back: "About 1%."
+  - id: apr
+    bite: "The cost of borrowing"
+    front: "What is APR, and why is it useful?"
+    back: "The annual percentage rate, including most fees. It makes loans easier to compare."
+  - id: card-rate
+    bite: "The cost of borrowing"
+    front: "About what did a US credit card cost per year in 2024, compared with a mortgage?"
+    back: "Over 20% for a card, about 6–7% for a mortgage."
+  - id: debt-rule
+    bite: "Useful and costly debt"
+    front: "When is a credit card not costly?"
+    back: "When you pay the full balance every month; then you pay no interest."
+  - id: minimum-trap
+    bite: "The minimum payment trap"
+    front: "How long does $1,000 at 20% APR take to clear with $25 minimum payments, and at what cost?"
+    back: "About five and a half years and about $1,660 in total."
+  - id: avalanche-snowball
+    bite: "Paying off debt"
+    front: "What is the difference between the avalanche and snowball methods?"
+    back: "Avalanche pays the highest interest rate first and saves the most. Snowball pays the smallest balance first for a sense of progress."
+  - id: credit-score
+    bite: "Credit scores"
+    front: "How do you build a good credit score?"
+    back: "Pay every bill on time, keep card balances low compared with limits, and do not open many new accounts at once."
+  - id: real-returns-table
+    bite: "Risk and return"
+    front: "About what real yearly returns did world stocks, bonds and cash give from 1900 to 2023?"
+    back: "Stocks about 5%, bonds about 1.7%, cash about 0.8%."
+  - id: horizon
+    bite: "Risk and return"
+    front: "Why should money for next year's rent not be in stocks?"
+    back: "Over one year, stocks often lose money. They suit money you will not need for many years."
+  - id: diversification
+    bite: "Diversification"
+    front: "Why is it risky to hold many shares of your own employer?"
+    back: "If the company fails, you can lose your job and your savings at once, as Enron staff did in 2001."
+  - id: index-funds
+    bite: "Index funds and fees"
+    front: "About how many US large-company active funds did worse than the S&P 500 over 15 years?"
+    back: "About 9 in 10."
+  - id: fees
+    bite: "Index funds and fees"
+    front: "How much does a 1% fee instead of 0.1% cost on $10,000 at 7% over 40 years?"
+    back: "About $144,000 falls to about $103,000, almost a third less."
+  - id: timing
+    bite: "Time in the market"
+    front: "Why does trying to time the market usually fail?"
+    back: "You must be right twice, and some of the best days come soon after the worst, so panic sellers miss the recovery."
+  - id: employer-match
+    bite: "Retirement saving"
+    front: "Why is not taking a full employer match an expensive mistake?"
+    back: "The match is an immediate return that no investment can beat."
+  - id: insurance-when
+    bite: "Insurance"
+    front: "Which losses should you insure, and which not?"
+    back: "Insure losses you could not afford, such as illness or fire. Skip small, affordable ones, such as electronics warranties."
+  - id: deductible
+    bite: "Insurance"
+    front: "When does a higher deductible make sense?"
+    back: "When you have an emergency fund, because it lowers the premium."
+  - id: scam-signs
+    bite: "Scams"
+    front: "Name four warning signs of a scam."
+    back: "Pressure to act now, high returns with no risk, payment by gift card or crypto or wire, and a request for secrecy."
+  - id: present-bias
+    bite: "The psychology of money"
+    front: "What is present bias, and what helps against it?"
+    back: "Valuing rewards now much more than later. Automatic systems and good defaults help."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name two limits of the evidence on investing returns."
+    back: "Past returns do not guarantee future ones, and most long-term data come from rich countries that did well."
+  - id: misconception-cash
+    bite: "VII. Common Misconceptions"
+    front: "Is cash in the bank the safest place for long-term savings?"
+    back: "It is safe from crashes, but inflation steadily reduces what it can buy."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions in personal finance."
+    back: "How much school money lessons change behaviour, and whether stocks will earn as much in the next century."

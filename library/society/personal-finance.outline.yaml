@@ -1,0 +1,95 @@
+# Reference outline for personal-finance.md: the key ideas a complete treatment needs.
+# Groups follow the Jump$tart National Standards for Personal Financial Education (2021)
+# and the US Consumer Financial Protection Bureau's Building Blocks framework.
+sources:
+  - title: National Standards for Personal Financial Education (Jump$tart Coalition and CEE, 2021)
+    url: https://www.jumpstart.org/what-we-do/support-financial-education/standards/
+  - title: Consumer Financial Protection Bureau, Building Blocks of Financial Capability (2016)
+    url: https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/
+  - title: OECD/INFE Core Competencies Framework on Financial Literacy for Adults (2016)
+    url: https://www.oecd.org/financial/education/
+ideas:
+  - id: budget
+    group: Earning and spending
+    idea: A budget compares income with expenses and plans where money goes
+    terms: [budget, income, expenses]
+    diagram: process
+  - id: needs-wants
+    group: Earning and spending
+    idea: Needs versus wants, and fixed versus variable costs
+    terms: [needs, wants]
+  - id: tax
+    group: Earning and spending
+    idea: Gross and net pay; taxes and deductions come out of income
+    terms: [gross, net, tax]
+  - id: emergency-fund
+    group: Saving
+    idea: An emergency fund of a few months of costs prevents debt when things go wrong
+    terms: [emergency fund]
+  - id: pay-yourself-first
+    group: Saving
+    idea: Automatic saving (pay yourself first) beats willpower
+    terms: [pay yourself first, automatic]
+  - id: compound-interest
+    group: Saving
+    idea: Compound interest - interest on interest - grows money over time (rule of 72)
+    terms: [compound interest, rule of 72]
+    diagram: graph
+  - id: inflation
+    group: Saving
+    idea: Inflation reduces what cash can buy; the real return is what counts
+    terms: [inflation, real return]
+  - id: borrowing-cost
+    group: Borrowing
+    idea: Interest rate and APR are the cost of borrowing
+    terms: [interest rate, apr]
+  - id: good-bad-debt
+    group: Borrowing
+    idea: Some debt builds assets (home, education); high-interest consumer debt is costly
+    terms: [mortgage, credit card]
+  - id: minimum-payment
+    group: Borrowing
+    idea: Paying only the minimum on a card takes years and costs much more
+    terms: [minimum payment]
+  - id: credit-score
+    group: Borrowing
+    idea: A credit score sums up your record of repaying, and affects the rates you pay
+    terms: [credit score]
+  - id: risk-return
+    group: Investing
+    idea: Higher expected return comes with higher risk; stocks, bonds and cash differ
+    terms: [risk, return, stock, bond]
+    diagram: comparison
+  - id: diversification
+    group: Investing
+    idea: Diversification - spreading money across many investments - reduces risk
+    terms: [diversification]
+  - id: index-funds
+    group: Investing
+    idea: Low-cost index funds beat most active funds over time; fees compound too
+    terms: [index fund, fee]
+  - id: time-not-timing
+    group: Investing
+    idea: Time in the market beats trying to time it
+    terms: [time in the market]
+  - id: retirement
+    group: Investing
+    idea: Retirement accounts, tax advantages and employer matches
+    terms: [retirement, employer match]
+  - id: insurance
+    group: Protecting yourself
+    idea: Insurance pools risk; premiums, deductibles, and insuring against large losses
+    terms: [insurance, premium, deductible]
+  - id: scams
+    group: Protecting yourself
+    idea: Scams use urgency and promises of high, safe returns
+    terms: [scam]
+  - id: present-bias
+    group: Protecting yourself
+    idea: Present bias and defaults shape money decisions
+    terms: [present bias, default]
+  - id: avalanche-snowball
+    group: Borrowing
+    idea: Debt payoff methods - avalanche (highest rate first) and snowball (smallest first)
+    terms: [avalanche, snowball]
+    level: intermediate
