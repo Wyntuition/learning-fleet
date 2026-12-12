@@ -1,0 +1,116 @@
+# Flash cards for clear-writing.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: reader-questions
+    bite: Who is the reader?
+    front: What three questions should you answer about your reader before you write?
+    back: Who will read it and what they know; what they need to do or decide; how they will read it.
+  - id: curse
+    bite: Who is the reader?
+    front: What is the "curse of knowledge"?
+    back: Experts struggle to imagine not knowing what they know, so they leave out what readers need.
+
+  - id: main-point
+    bite: Know your main point
+    front: What is a quick test that you are ready to write?
+    back: You can state your main point in one or two sentences.
+
+  - id: inverted-pyramid
+    bite: Lead with the point
+    front: What is the inverted pyramid (BLUF)?
+    back: Put the main point first, then key reasons, then details, then background.
+
+  - id: headings
+    bite: Show the structure
+    front: Why is "Costs will rise in May" a better heading than "Costs"?
+    back: It says something, so a reader who scans the headings gets the point.
+
+  - id: topic-sentence
+    bite: One idea per paragraph
+    front: How can you check the structure of a text quickly?
+    back: List the first (topic) sentence of each paragraph. The list should read as a clear summary.
+
+  - id: sentence-length
+    bite: Keep sentences short
+    front: What average sentence length do plain-language guides suggest?
+    back: About 15 to 20 words, with a mix of lengths.
+
+  - id: characters
+    bite: Characters as subjects, actions as verbs
+    front: What pattern makes sentences feel clear, according to Joseph Williams?
+    back: The character (who acts) is the subject, and the action is the verb.
+
+  - id: nominalization
+    bite: Find the hidden verbs
+    front: What is a nominalization? Give an example.
+    back: A noun made from a verb or adjective, such as "reduction" from "reduce". Too many hide who does what.
+
+  - id: passive-use
+    bite: Prefer the active voice
+    front: When is the passive voice a good choice?
+    back: When the actor is unknown, unimportant or obvious, or you want to focus on what was acted on.
+
+  - id: old-new
+    bite: Old information first, new information last
+    front: Where in a sentence should new information go?
+    back: At the end. Start with old information that links to the sentence before.
+
+  - id: long-words
+    bite: Plain words and jargon
+    front: What did Oppenheimer (2006) find about needless long words?
+    back: Readers judged the authors as less intelligent.
+
+  - id: cut
+    bite: Cut words that do no work
+    front: What is wrong with "future plans" and "end result"?
+    back: They are redundant. Plans are always for the future, and a result is an end.
+
+  - id: same-term
+    bite: Same thing, same word
+    front: Why should you use the same term for the same thing?
+    back: A new word makes readers think you mean a different thing.
+
+  - id: concrete
+    bite: Make it concrete
+    front: How do you make an abstract point clear?
+    back: Give a concrete example or a specific number.
+
+  - id: revise-order
+    bite: Draft, then revise
+    front: In what order should you revise?
+    back: From large to small. Structure first, then sentences, then words.
+
+  - id: test-reader
+    bite: Test it on a real reader
+    front: What is the best test of clarity?
+    back: A real reader from your audience says, in their own words, what the text says and what they would do.
+
+  - id: formula-limits
+    bite: Readability formulas
+    front: What can readability formulas not measure?
+    back: Whether words are familiar, ideas are in a sensible order, or the text makes sense.
+
+  - id: ste
+    bite: Controlled language
+    front: Name two rules of Simplified Technical English.
+    back: One meaning per word; active voice in procedures; no more than 20 words in a procedural sentence; one instruction per sentence.
+
+  - id: appeals
+    bite: Writing to persuade
+    front: What are ethos, pathos and logos?
+    back: Appeals to trust in the writer, to emotion, and to reason and evidence.
+
+  - id: jury
+    bite: VII. How We Know
+    front: What did plain-language rewrites of jury instructions show?
+    back: Jurors understood the plain versions better (Charrow and Charrow, 1979).
+
+  - id: first-draft-myth
+    bite: VIII. Common Misconceptions
+    front: Do good writers get it right the first time?
+    back: No. They revise a lot. The first draft is for the writer.
+
+  - id: screens
+    bite: IX. Open Questions
+    front: What did a 2018 meta-analysis find about reading on screens?
+    back: People understand long texts slightly less well on screens than on paper.
