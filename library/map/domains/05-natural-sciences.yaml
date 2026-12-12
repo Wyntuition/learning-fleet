@@ -80,7 +80,7 @@ disciplines:
     id: mathematics
     title: Mathematics
     topics:
-      - { id: mathematics.numbers-and-algebra, title: Numbers and algebra, level: intro, foundation: true }
+      - { id: mathematics.numbers-and-algebra, title: Numbers and algebra, level: intro, foundation: true, node: thinking.numbers-and-algebra }
       - { id: mathematics.geometry-and-trigonometry, title: Geometry and trigonometry, level: intro }
       - { id: mathematics.functions-and-graphs, title: Functions and graphs, level: intro }
       - { id: mathematics.calculus, title: Calculus (change and accumulation), level: intermediate }
