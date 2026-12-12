@@ -10,7 +10,7 @@ reviews: []
 
 Everything you can touch — your hands, the air, a loaf of bread, a smartphone — is built from fewer than a hundred kinds of atoms, combined and recombined. Chemistry is the science of how that works: why sodium, a metal that reacts violently with water, and chlorine, a poisonous gas, join to make table salt; why ice floats; why iron rusts and wood burns, but neither happens all at once. The rules turn out to be few. Atoms are held together by electric attraction, their electrons arrange themselves in shells, and reactions go where energy and entropy allow, at a speed set by the barriers in the way. This primer covers how chemists worked that out, and how far those few ideas reach.
 
-Sister primers: [Electromagnetism and Light](electromagnetism-and-light.md), [How Science Works](how-science-works.md)
+Sister primers: [Electromagnetism and Light](electromagnetism-and-light.md), [How Science Works](how-science-works.md), [Cells and the Molecules of Life](cells-and-molecules.md), [Stars, Galaxies, and the Universe](cosmology.md), [Earth Systems: Rock, Water, and Air](earth-systems.md)
 
 ---
 

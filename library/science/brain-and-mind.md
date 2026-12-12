@@ -180,7 +180,7 @@ Emotions are not the enemy of good thinking. The neurologist Antonio Damasio des
 
 ---
 
-## VI. How We Study the Brain
+## VI. How We Know
 
 ### Tools for looking inside
 

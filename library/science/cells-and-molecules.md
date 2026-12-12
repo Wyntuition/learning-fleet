@@ -10,7 +10,7 @@ reviews: []
 
 Every living thing is made of cells. A cell is a small bag of water and molecules that takes in energy, keeps itself in repair, and makes copies of itself. Nothing in a cell is alive on its own: each part is ordinary chemistry. Life is what those parts do together. This primer shows the molecules that cells use, how a cell is built, how it stores and reads information, and where it gets its energy.
 
-Sister primers: [Atoms, Bonds, and Reactions](chemistry.md), [Genetics and Evolution](genetics-and-evolution.md), [The Human Body and Health](human-body.md)
+Sister primers: [Atoms, Bonds, and Reactions](chemistry.md), [Genetics and Evolution](genetics-and-evolution.md), [The Human Body and Health](human-body.md), [Disease, Infection, and Immunity](disease-and-immunity.md)
 
 ---
 
