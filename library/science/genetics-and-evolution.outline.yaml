@@ -1,0 +1,106 @@
+# Reference outline for genetics-and-evolution.md: the key ideas a complete treatment needs.
+# Groups follow AP Biology units 5-7 (heredity, gene expression, natural selection)
+# and OpenStax Biology 2e chapters 11-12 and 18-20.
+sources:
+  - title: AP Biology Course and Exam Description, units 5-7 (College Board, effective fall 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-biology/course
+  - title: OpenStax Biology 2e (Rice University, 2018), chapters 11-12 and 18-20
+    url: https://openstax.org/books/biology-2e/pages/preface
+ideas:
+  - id: gene-allele
+    group: Heredity
+    idea: A gene can come in different versions (alleles); you get one copy from each parent
+    terms: [gene, allele]
+  - id: mendel
+    group: Heredity
+    idea: Mendel's pea experiments showed that traits pass on as separate units in fixed ratios
+    terms: [mendel, 3:1]
+  - id: dominant-recessive
+    group: Heredity
+    idea: Dominant and recessive alleles; genotype and phenotype
+    terms: [dominant, recessive, genotype, phenotype]
+  - id: punnett
+    group: Heredity
+    idea: A Punnett square predicts the chances of each type in the offspring
+    terms: [punnett]
+    diagram: comparison
+  - id: polygenic
+    group: Heredity
+    idea: Most traits depend on many genes and on the environment
+    terms: [many genes, environment]
+  - id: sex-linked
+    group: Heredity
+    idea: Genes on the X chromosome show different patterns in males and females
+    terms: [x chromosome]
+    level: intermediate
+  - id: mutation
+    group: Variation
+    idea: Mutations are random changes in DNA; most are neutral or harmful, a few are helpful
+    terms: [mutation]
+  - id: variation-sources
+    group: Variation
+    idea: Sexual reproduction shuffles alleles into new combinations
+    terms: [sexual reproduction, combination]
+  - id: natural-selection
+    group: Evolution
+    idea: Natural selection - variation, inheritance and different survival and reproduction
+    terms: [natural selection, variation, inherit]
+    diagram: cycle
+  - id: adaptation
+    group: Evolution
+    idea: Adaptations are traits that natural selection has shaped for a job
+    terms: [adaptation]
+  - id: fitness
+    group: Evolution
+    idea: Fitness means reproductive success, not strength
+    terms: [fitness]
+  - id: drift
+    group: Evolution
+    idea: Genetic drift changes small populations by chance
+    terms: [genetic drift]
+  - id: other-mechanisms
+    group: Evolution
+    idea: Gene flow and sexual selection also change populations
+    terms: [gene flow, sexual selection]
+    level: intermediate
+  - id: speciation
+    group: Evolution
+    idea: New species form when populations are cut off and stop interbreeding
+    terms: [species, isolat]
+    diagram: process
+  - id: common-ancestry
+    group: Evolution
+    idea: All life shares common ancestors; the tree of life
+    terms: [common ancestor, tree of life]
+    diagram: hierarchy
+  - id: fossils
+    group: Evidence
+    idea: Fossils and transitional forms record change over time
+    terms: [fossil, transitional]
+  - id: homology
+    group: Evidence
+    idea: Homologous structures and shared DNA show relationships
+    terms: [homolog, dna]
+  - id: observed-evolution
+    group: Evidence
+    idea: Evolution observed in real time (antibiotic resistance, finch beaks)
+    terms: [antibiotic resistance, finch]
+  - id: deep-time
+    group: Evidence
+    idea: Life is about 3.5 to 4 billion years old; humans appeared very late
+    terms: [billion years]
+    diagram: timeline
+  - id: genome
+    group: Modern genetics
+    idea: The human genome has about 20,000 protein-coding genes
+    terms: [genome, 20,000]
+  - id: epigenetics
+    group: Modern genetics
+    idea: Epigenetic marks change gene activity without changing DNA
+    terms: [epigenetic]
+    level: intermediate
+  - id: hardy-weinberg
+    group: Population genetics
+    idea: Hardy-Weinberg equilibrium as a baseline with no evolution
+    terms: [hardy-weinberg]
+    level: advanced
