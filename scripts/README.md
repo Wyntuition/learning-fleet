@@ -29,6 +29,16 @@ Environment:
 
 The `bun run` aliases need Bun. On a new computer, run `scripts/deploy.sh install` first; it needs only bash and curl.
 
+## preview.sh
+
+PR preview environments on Railway (see "PR previews" in [docs/deploy-railway.md](../docs/deploy-railway.md)). Needs `RAILWAY_API_TOKEN`.
+
+| Command | `bun run` alias | What it does |
+|---|---|---|
+| `scripts/preview.sh up <PR>` | `preview` | Creates environment `pr-<PR>` (copy of production, no volume) if needed, deploys the PR's latest commit, prints the URL. |
+| `scripts/preview.sh down <PR>` | `preview:down` | Deletes that environment. |
+| `scripts/preview.sh list` | none | Lists preview environments. |
+
 ## users.sh
 
 Manages the app's users on the machine that runs the app (your computer, or the Railway container through `railway ssh`). The app's **More > Users** screen does the same for signed-in admins.
