@@ -1,0 +1,118 @@
+# Reference outline for cells-and-molecules.md: the key ideas a complete treatment needs.
+# Groups follow AP Biology units 1-4 and OpenStax Biology 2e chapters 2-10.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# `bun run learn coverage library/science/cells-and-molecules.md` reports what is missing.
+sources:
+  - title: AP Biology Course and Exam Description, units 1-4 (College Board, effective fall 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-biology/course
+  - title: OpenStax Biology 2e (Rice University, 2018), chapters 2-10
+    url: https://openstax.org/books/biology-2e/pages/preface
+ideas:
+  - id: cell-theory
+    group: Cells
+    idea: All living things are made of cells, and every cell comes from an existing cell
+    terms: [cell theory, virchow]
+  - id: water
+    group: Chemistry of life
+    idea: Water is polar and forms hydrogen bonds, which makes it the solvent of life
+    terms: [water, polar, hydrogen bond]
+  - id: carbon
+    group: Chemistry of life
+    idea: Carbon forms four bonds, so it builds chains, rings and large molecules
+    terms: [carbon, four bonds]
+  - id: macromolecules
+    group: Chemistry of life
+    idea: Four kinds of large molecules (carbohydrates, lipids, proteins, nucleic acids), most built from monomers
+    terms: [carbohydrate, lipid, protein, nucleic acid, monomer]
+    diagram: comparison
+  - id: protein-folding
+    group: Chemistry of life
+    idea: A protein is a chain of amino acids that folds into a shape, and the shape sets its job
+    terms: [amino acid, fold]
+  - id: enzymes
+    group: Chemistry of life
+    idea: Enzymes are catalysts that speed reactions by binding a substrate at an active site
+    terms: [enzyme, active site, substrate]
+  - id: prokaryote-eukaryote
+    group: Cells
+    idea: Prokaryotes have no nucleus; eukaryotes have a nucleus and organelles
+    terms: [prokaryote, eukaryote, nucleus]
+    diagram: comparison
+  - id: organelles
+    group: Cells
+    idea: Organelles divide the work of a eukaryotic cell (ribosome, ER, Golgi, mitochondrion, chloroplast)
+    terms: [ribosome, golgi, mitochondri, chloroplast]
+    diagram: structure
+  - id: membrane
+    group: Cells
+    idea: The cell membrane is a lipid bilayer that controls what goes in and out
+    terms: [membrane, bilayer, phospholipid]
+  - id: transport
+    group: Cells
+    idea: Diffusion and osmosis move things down a gradient; active transport uses energy to move them up
+    terms: [diffusion, osmosis, active transport]
+  - id: surface-volume
+    group: Cells
+    idea: Cells stay small because surface area grows more slowly than volume
+    terms: [surface area, volume]
+    level: intermediate
+  - id: dna-structure
+    group: Information
+    idea: DNA is a double helix of two strands joined by base pairs (A-T, G-C)
+    terms: [double helix, base pair]
+    diagram: structure
+  - id: central-dogma
+    group: Information
+    idea: DNA is transcribed to RNA, and RNA is translated to protein at the ribosome
+    terms: [transcription, translation, rna]
+    diagram: process
+  - id: genetic-code
+    group: Information
+    idea: Three-letter codons name amino acids, and the code is nearly the same in all life
+    terms: [codon]
+  - id: replication
+    group: Information
+    idea: DNA copies itself before a cell divides; each new helix keeps one old strand
+    terms: [replication, semiconservative]
+  - id: atp
+    group: Energy
+    idea: ATP is the cell's energy currency
+    terms: [atp]
+  - id: respiration
+    group: Energy
+    idea: Cellular respiration releases the energy in glucose, mostly in mitochondria
+    terms: [cellular respiration, glucose, mitochondri]
+    diagram: process
+  - id: photosynthesis
+    group: Energy
+    idea: Photosynthesis uses light to build sugar from carbon dioxide and water, and releases oxygen
+    terms: [photosynthesis, carbon dioxide, oxygen]
+    diagram: process
+  - id: cell-division
+    group: Cell cycle
+    idea: Mitosis makes two identical cells; meiosis makes sex cells with half the chromosomes
+    terms: [mitosis, meiosis, chromosome]
+    diagram: comparison
+  - id: gene-regulation
+    group: Information
+    idea: Every cell has the same genes but switches different ones on
+    terms: [gene expression]
+  - id: viruses
+    group: Cells
+    idea: Viruses are genes in a protein coat that can only copy themselves inside a cell
+    terms: [virus]
+  - id: endosymbiosis
+    group: Cells
+    idea: Mitochondria and chloroplasts came from bacteria that lived inside other cells
+    terms: [endosymbio]
+    level: intermediate
+  - id: krebs-details
+    group: Energy
+    idea: Glycolysis, the Krebs cycle and the electron transport chain
+    terms: [glycolysis, krebs, electron transport]
+    level: advanced
+  - id: cell-signaling
+    group: Cell communication
+    idea: Cells signal each other with molecules that bind receptors
+    terms: [receptor, signal]
+    level: intermediate
