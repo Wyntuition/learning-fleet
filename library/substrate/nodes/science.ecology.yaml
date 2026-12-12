@@ -9,4 +9,5 @@ prerequisites:
 related:
   - science.climate
   - science.earth-systems
+primer_path: library/science/ecology.md
 discipline: science
