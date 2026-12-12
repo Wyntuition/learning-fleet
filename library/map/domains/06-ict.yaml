@@ -1,0 +1,77 @@
+code: "06"
+id: ict
+title: Information and Communication Technologies (ICTs)
+description: Computers, software, networks, data and artificial intelligence.
+disciplines:
+  - code: "0611"
+    id: computer-use
+    title: Computer use
+    topics:
+      - { id: computer-use.how-computers-work, title: How computers and the internet work, level: intro, foundation: true }
+      - { id: computer-use.digital-safety, title: Digital safety and privacy, level: intro }
+      - { id: computer-use.productivity-tools, title: Productivity tools and spreadsheets, level: intro }
+  - code: "0612"
+    id: databases-and-networks
+    title: Database and network design and administration
+    topics:
+      - { id: databases-and-networks.databases, title: Databases and SQL, level: intermediate }
+      - { id: databases-and-networks.computer-networks, title: Computer networks, level: intermediate }
+      - { id: databases-and-networks.cloud-and-operations, title: Cloud infrastructure and operations, level: intermediate }
+      - { id: databases-and-networks.security, title: Computer security, level: intermediate }
+      - { id: databases-and-networks.distributed-systems, title: Distributed systems, level: advanced }
+      - { id: databases-and-networks.cryptography, title: Cryptography, level: advanced }
+  - code: "0613"
+    id: software-development
+    title: Software and applications development and analysis
+    topics:
+      - { id: software-development.programming-basics, title: Programming basics, level: intro, foundation: true }
+      - { id: software-development.algorithms-and-data-structures, title: Algorithms and data structures, level: intermediate }
+      - { id: software-development.software-engineering, title: Software engineering practice, level: intermediate }
+      - { id: software-development.web-development, title: Web and mobile development, level: intermediate }
+      - { id: software-development.computer-architecture, title: Computer architecture and operating systems, level: intermediate }
+      - { id: software-development.cli-app-engineering, title: Command-line app engineering, level: intermediate }
+      - { id: software-development.programming-languages, title: Programming languages and compilers, level: advanced }
+      - { id: software-development.theory-of-computation, title: Theory of computation, level: advanced }
+      - { id: software-development.software-architecture, title: Software architecture, level: advanced }
+      - { id: software-development.human-computer-interaction, title: Human-computer interaction, level: advanced }
+  # Augmented: ISCED-F has no AI field. These two sit under narrow field 061 (ICTs).
+  - code: "061"
+    augmented: true
+    id: artificial-intelligence
+    title: Artificial intelligence and machine learning
+    topics:
+      - { id: artificial-intelligence.what-ai-is, title: What AI is and is not, level: intro, foundation: true }
+      - { id: artificial-intelligence.neural-networks-and-learning, title: Neural networks and how they learn, level: intro, node: ai-foundations.neural-networks-and-learning }
+      - { id: artificial-intelligence.tokens-and-embeddings, title: Tokens and embeddings, level: intro, node: ai-foundations.tokens-and-embeddings }
+      - { id: artificial-intelligence.transformers-and-attention, title: Transformers and attention, level: intro, node: ai-foundations.transformers-and-attention }
+      - { id: artificial-intelligence.inference-and-sampling, title: Inference and sampling, level: intro, node: ai-foundations.inference-and-sampling }
+      - { id: artificial-intelligence.pretraining-and-scaling, title: Pretraining and scaling laws, level: intro, node: ai-foundations.pretraining-and-scaling }
+      - { id: artificial-intelligence.post-training-and-alignment, title: Post-training and alignment, level: intro, node: ai-foundations.post-training-and-alignment }
+      - { id: artificial-intelligence.reasoning-models, title: Reasoning models and test-time compute, level: intro, node: ai-foundations.reasoning-models }
+      - { id: artificial-intelligence.hallucination-and-limits, title: Why models hallucinate and fail, level: intro, node: ai-foundations.hallucination-and-limits }
+      - { id: artificial-intelligence.interpretability, title: Interpretability, level: intro, node: ai-foundations.interpretability }
+      - { id: artificial-intelligence.classical-machine-learning, title: Classical machine learning, level: intermediate }
+      - { id: artificial-intelligence.reinforcement-learning, title: Reinforcement learning, level: intermediate }
+      - { id: artificial-intelligence.computer-vision, title: Computer vision, level: intermediate }
+      - { id: artificial-intelligence.ai-and-society, title: AI ethics and society, level: intermediate }
+      - { id: artificial-intelligence.deep-learning-theory, title: Deep learning theory, level: advanced }
+      - { id: artificial-intelligence.ai-safety-research, title: AI safety research, level: advanced }
+  - code: "061"
+    augmented: true
+    id: ai-engineering
+    title: AI engineering
+    topics:
+      - { id: ai-engineering.agentic-harness-engineering, title: Agentic harness engineering, level: intermediate, node: ai-engineering.agentic-harness-engineering }
+      - { id: ai-engineering.context-and-prompt-engineering, title: Context and prompt engineering, level: intermediate, node: ai-engineering.context-and-prompt-engineering }
+      - { id: ai-engineering.model-selection-and-routing, title: Model selection and routing, level: intermediate, node: ai-engineering.model-selection-and-routing }
+      - { id: ai-engineering.embeddings-engineering, title: Embeddings engineering, level: intermediate, node: ai-engineering.embeddings-engineering }
+      - { id: ai-engineering.rag-and-retrieval, title: RAG and retrieval, level: intermediate, node: ai-engineering.rag-and-retrieval }
+      - { id: ai-engineering.agentic-memory-systems, title: Agentic memory systems, level: intermediate, node: ai-engineering.agentic-memory-systems }
+      - { id: ai-engineering.evaluation-and-testing, title: Evaluation and testing, level: intermediate, node: ai-engineering.evaluation-and-testing }
+      - { id: ai-engineering.observability-and-llmops, title: Observability and LLMOps, level: intermediate, node: ai-engineering.observability-and-llmops }
+      - { id: ai-engineering.safety-guardrails-and-governance, title: "Safety, guardrails and governance", level: intermediate, node: ai-engineering.safety-guardrails-and-governance }
+      - { id: ai-engineering.computer-use-and-browser-agents, title: Computer use and browser agents, level: intermediate, node: ai-engineering.computer-use-and-browser-agents }
+      - { id: ai-engineering.fine-tuning-and-training, title: Fine-tuning and training, level: intermediate, node: ai-engineering.fine-tuning-and-training }
+      - { id: ai-engineering.agent-swarms-and-fleets, title: Agent swarms and fleets, level: intermediate, node: ai-engineering.agent-swarms-and-fleets }
+      - { id: ai-engineering.serving-at-scale, title: Serving models at scale, level: advanced }
+      - { id: ai-engineering.multi-agent-system-design, title: Multi-agent system design, level: advanced }

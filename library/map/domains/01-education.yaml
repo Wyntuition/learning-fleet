@@ -1,0 +1,34 @@
+code: "01"
+id: education
+title: Education
+description: How people learn and how to teach them.
+disciplines:
+  - code: "0111"
+    id: education-science
+    title: Education science
+    topics:
+      - { id: education-science.how-people-learn, title: How people learn, level: intro, foundation: true }
+      - { id: education-science.learning-theories, title: Learning theories (behaviourism to constructivism), level: intermediate }
+      - { id: education-science.assessment, title: Assessment and feedback, level: intermediate }
+      - { id: education-science.curriculum-design, title: Curriculum and instructional design, level: intermediate }
+      - { id: education-science.cognitive-load-and-retrieval, title: Cognitive load and retrieval practice, level: advanced }
+      - { id: education-science.education-policy, title: Education systems and policy, level: advanced }
+  - code: "0112"
+    id: early-childhood-education
+    title: Training for pre-school teachers
+    topics:
+      - { id: early-childhood-education.child-development, title: Child development, level: intro }
+      - { id: early-childhood-education.play-and-learning, title: Play and early learning, level: intermediate }
+  - code: "0113"
+    id: teaching-practice
+    title: Teacher training without subject specialisation
+    topics:
+      - { id: teaching-practice.classroom-teaching, title: Classroom teaching and explanation, level: intro }
+      - { id: teaching-practice.motivation-and-behaviour, title: Motivation and behaviour, level: intermediate }
+      - { id: teaching-practice.inclusive-teaching, title: Inclusive and special needs teaching, level: intermediate }
+  - code: "0114"
+    id: subject-teaching
+    title: Teacher training with subject specialisation
+    topics:
+      - { id: subject-teaching.teaching-a-subject, title: Teaching a subject (pedagogical content knowledge), level: intermediate }
+      - { id: subject-teaching.teaching-math-and-science, title: Teaching mathematics and science, level: advanced }
