@@ -1,0 +1,103 @@
+# Flash cards for how-government-works.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: weber-state
+    bite: "What a state is"
+    front: "What is Weber's definition of a state?"
+    back: "The organisation that successfully claims a monopoly on the legitimate use of physical force in a territory."
+  - id: state-nation-government
+    bite: "What a state is"
+    front: "What is the difference between a state, a nation and a government?"
+    back: "A state governs a territory; a nation is a people with a shared identity; a government is who runs the state now."
+  - id: hobbes
+    bite: "Why government exists"
+    front: "What did Hobbes say life would be like without government?"
+    back: "A \"war of all against all\", \"solitary, poor, nasty, brutish, and short\"."
+  - id: locke
+    bite: "Why government exists"
+    front: "How did Locke's social contract differ from Hobbes's?"
+    back: "Government exists to protect natural rights to life, liberty and property; if it violates them, people may replace it."
+  - id: legitimacy
+    bite: "Legitimacy"
+    front: "What are Weber's three sources of legitimacy?"
+    back: "Tradition, charisma, and legal-rational authority (rules and offices)."
+  - id: regimes
+    bite: "Democracies and authoritarian regimes"
+    front: "What share of the world's people lived in autocracies in 2023, according to V-Dem?"
+    back: "About 71%, up from 48% a decade earlier."
+  - id: electoral-autocracy
+    bite: "Democracies and authoritarian regimes"
+    front: "What is an electoral autocracy?"
+    back: "A regime that holds elections but tilts them by controlling media, jailing opponents or rigging counts."
+  - id: liberal-democracy
+    bite: "Liberal democracy"
+    front: "What does a liberal democracy add to elections?"
+    back: "Free speech and press, independent courts, the rule of law, and protection of individual and minority rights."
+  - id: constitution
+    bite: "Constitutions"
+    front: "Why are constitutions harder to change than ordinary laws?"
+    back: "So a temporary majority cannot easily rewrite the rules of the game."
+  - id: three-branches
+    bite: "Three branches"
+    front: "What do the legislature, executive and judiciary do?"
+    back: "The legislature makes laws, the executive carries them out, the judiciary interprets them and settles disputes."
+  - id: checks
+    bite: "Three branches"
+    front: "Give two examples of checks and balances."
+    back: "A legislature can refuse a budget, a president can veto a law, and courts can rule an action unlawful."
+  - id: presidential-parliamentary
+    bite: "Presidential and parliamentary systems"
+    front: "In a parliamentary system, what happens if the government loses a vote of confidence?"
+    back: "It falls, because the government depends on parliament's confidence."
+  - id: federal-unitary
+    bite: "Federal and unitary states"
+    front: "Name two federal and two unitary states."
+    back: "Federal - US, Germany, India, Brazil. Unitary - France, Japan, the UK."
+  - id: bill
+    bite: "How a law is made"
+    front: "Where is a bill studied in detail?"
+    back: "In committee, where small groups of members take evidence and propose amendments."
+  - id: fptp-uk
+    bite: "Electoral systems"
+    front: "In the 2024 UK election, what share of seats did Labour win with about 34% of votes?"
+    back: "About 63%."
+  - id: pr
+    bite: "Electoral systems"
+    front: "What does proportional representation trade off against first-past-the-post?"
+    back: "A parliament that mirrors voters more closely, but usually coalitions instead of single-party majorities."
+  - id: duverger
+    bite: "Two parties or many"
+    front: "What is Duverger's law?"
+    back: "First-past-the-post tends to produce two large parties, because voters avoid wasting votes on small ones."
+  - id: parties
+    bite: "Political parties"
+    front: "What do political parties do for voters?"
+    back: "Choose candidates, write programmes, and offer a simple choice between broad directions."
+  - id: interest-groups
+    bite: "Between elections"
+    front: "What is a risk of interest group lobbying?"
+    back: "Groups with more money and organisation can have more influence than their numbers justify."
+  - id: government-roles
+    bite: "Taxing, spending and rules"
+    front: "What are the three main things governments do?"
+    back: "Tax, spend on services, and regulate."
+  - id: welfare-state
+    bite: "Taxing, spending and rules"
+    front: "What is the welfare state?"
+    back: "Government programmes for pensions, health care, unemployment benefits and family support."
+  - id: backsliding
+    bite: "How democracies weaken"
+    front: "Name three steps in democratic backsliding."
+    back: "Packing courts, taking control of media, harassing opposition, and changing election rules."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name two datasets that rate democracy in every country."
+    back: "V-Dem and Freedom House."
+  - id: misconception-majority
+    bite: "VII. Common Misconceptions"
+    front: "Does democracy just mean majority rule?"
+    back: "No. Liberal democracy also protects individual and minority rights."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about government."
+    back: "Why democracy has weakened since the mid-2000s, and how technology is changing trust and campaigns."
