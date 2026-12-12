@@ -42,4 +42,4 @@ The owner (reviews the map, chooses what to write next). Later, invited learners
 - `packages/substrate/src/map.ts` (new): load, select by profile, check.
 - `packages/cli`: `map` command.
 - Data: `library/map/` (new). Docs: `docs/substrate/knowledge-map.md` (new), one link in `taxonomy.md`.
-- Depends on the open change `add-topic-completeness` (PR 6) for `level` on topic nodes.
+- Uses `level` on topic nodes from `add-topic-completeness` (PR 6, merged).
