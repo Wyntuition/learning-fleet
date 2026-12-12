@@ -1,0 +1,9 @@
+id: history.modern-world
+title: The Modern World
+one_liner: "Industry, revolutions, empire, world wars, decolonization and globalization, from 1750 to today."
+tier: 4
+level: intro
+related:
+  - history.early-modern-world
+  - science.climate
+discipline: history

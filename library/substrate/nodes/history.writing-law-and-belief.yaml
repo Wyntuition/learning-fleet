@@ -1,0 +1,10 @@
+id: history.writing-law-and-belief
+title: Writing, Law and Belief
+one_liner: "How writing grew from accounting, and how written law, literature and state religion followed it."
+tier: 1
+level: intro
+prerequisites:
+  - history.first-cities-and-states
+related:
+  - history.ancient-world
+discipline: history
