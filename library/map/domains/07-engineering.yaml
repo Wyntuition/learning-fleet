@@ -19,7 +19,7 @@ disciplines:
     id: electricity-and-energy
     title: Electricity and energy
     topics:
-      - { id: electricity-and-energy.how-electricity-reaches-you, title: How electricity is made and reaches you, level: intro }
+      - { id: electricity-and-energy.how-electricity-reaches-you, title: How electricity is made and reaches you, level: intro, foundation: true }
       - { id: electricity-and-energy.power-systems, title: Power systems and grids, level: intermediate }
       - { id: electricity-and-energy.renewable-energy, title: Renewable energy and storage, level: intermediate }
   - code: "0714"

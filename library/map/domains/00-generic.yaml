@@ -15,7 +15,7 @@ disciplines:
       - { id: literacy-and-numeracy.reading-for-understanding, title: Reading for understanding, level: intro }
       - { id: literacy-and-numeracy.clear-writing, title: Clear writing, level: intro, foundation: true }
       - { id: literacy-and-numeracy.everyday-numbers, title: "Everyday numbers, percentages and estimates", level: intro, foundation: true }
-      - { id: literacy-and-numeracy.reading-charts-and-data, title: Reading charts and data, level: intermediate }
+      - { id: literacy-and-numeracy.reading-charts-and-data, title: Reading charts and data, level: intro, foundation: true }
   - code: "0031"
     id: personal-skills
     title: Personal skills and development

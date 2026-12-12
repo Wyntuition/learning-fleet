@@ -10,10 +10,10 @@ The owner (reviews the map, chooses what to write next). Later, invited learners
 
 ## What Changes
 
-- **Map data** in `library/map/domains/`: all 11 ISCED-F 2013 broad fields (domains), their detailed fields (84 disciplines, 2 of them augmented for AI), and 334 topics.
+- **Map data** in `library/map/domains/`: all 11 ISCED-F 2013 broad fields (domains), their detailed fields (84 disciplines, 2 of them augmented for AI), and 340 topics.
 - **Levels:** every map topic has `level` (intro, intermediate, advanced), the same field that topic nodes have.
-- **Foundations:** 41 intro topics marked `foundation: true`, at least one in every domain.
-- **Planned and written:** the 36 existing topic nodes are linked from the map (`node:`). The other 298 topics are planned, with no primer.
+- **Foundations:** 50 intro topics marked `foundation: true`, at least one in every domain.
+- **Planned and written:** the 36 existing topic nodes are linked from the map (`node:`). The other 304 topics are planned, with no primer.
 - **Profiles** in `library/map/profiles/`: choose a depth (none, foundations, intro, intermediate, advanced) per domain and per discipline. Four profiles: foundations, ai-builder, well-rounded, everything.
 - **`bun run learn map [--profile ID] [--json]`**, and `checkMap` in `bun test`.
 - **Doc:** `docs/substrate/knowledge-map.md`.

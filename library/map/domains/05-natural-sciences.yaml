@@ -27,7 +27,7 @@ disciplines:
     id: environmental-sciences
     title: Environmental sciences
     topics:
-      - { id: environmental-sciences.ecology, title: Ecology and ecosystems, level: intro, node: science.ecology }
+      - { id: environmental-sciences.ecology, title: Ecology and ecosystems, level: intro, foundation: true, node: science.ecology }
       - { id: environmental-sciences.climate, title: Climate science, level: intro, foundation: true, node: science.climate }
       - { id: environmental-sciences.pollution-and-resources, title: "Pollution, resources and sustainability", level: intermediate }
       - { id: environmental-sciences.energy-systems, title: Energy systems and transitions, level: intermediate }
@@ -53,6 +53,7 @@ disciplines:
     title: Earth sciences
     topics:
       - { id: earth-sciences.earth-systems, title: "Earth systems (rock, water and air)", level: intro, foundation: true, node: science.earth-systems }
+      - { id: earth-sciences.world-geography, title: "World geography (lands, climates, peoples)", level: intro, foundation: true }
       - { id: earth-sciences.geology, title: Geology and plate tectonics, level: intermediate }
       - { id: earth-sciences.oceans-and-atmosphere, title: "Oceans, weather and atmosphere", level: intermediate }
       - { id: earth-sciences.physical-geography, title: Physical geography and maps, level: intermediate }

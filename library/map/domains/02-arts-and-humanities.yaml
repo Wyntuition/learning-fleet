@@ -59,9 +59,13 @@ disciplines:
     title: History and archaeology
     topics:
       - { id: history-and-archaeology.big-history, title: Big history (from the Big Bang to today), level: intro, foundation: true }
-      - { id: history-and-archaeology.ancient-world, title: The ancient world, level: intro, foundation: true }
-      - { id: history-and-archaeology.medieval-world, title: The medieval world, level: intro }
-      - { id: history-and-archaeology.early-modern-world, title: The early modern world (1450 to 1750), level: intro }
+      - { id: history-and-archaeology.human-origins, title: Human origins and prehistory, level: intro, foundation: true }
+      - { id: history-and-archaeology.farming-and-settlement, title: Farming and settlement, level: intro }
+      - { id: history-and-archaeology.first-cities-and-states, title: First cities and states, level: intro }
+      - { id: history-and-archaeology.writing-law-and-belief, title: "Writing, law and belief", level: intro }
+      - { id: history-and-archaeology.ancient-world, title: "The classical world (Greece, Rome, Persia, India, China)", level: intro, foundation: true }
+      - { id: history-and-archaeology.medieval-world, title: The medieval world, level: intro, foundation: true }
+      - { id: history-and-archaeology.early-modern-world, title: The early modern world (1450 to 1750), level: intro, foundation: true }
       - { id: history-and-archaeology.modern-world, title: The modern world (1750 to today), level: intro, foundation: true }
       - { id: history-and-archaeology.how-historians-work, title: How historians work (sources and evidence), level: intermediate }
       - { id: history-and-archaeology.history-of-science-and-technology, title: History of science and technology, level: intermediate }
@@ -93,7 +97,7 @@ disciplines:
     title: Literature and linguistics
     topics:
       - { id: literature-and-linguistics.great-books, title: Great books and why they last, level: intro, foundation: true }
-      - { id: literature-and-linguistics.how-language-works, title: How language works, level: intro }
+      - { id: literature-and-linguistics.how-language-works, title: How language works, level: intro, foundation: true }
       - { id: literature-and-linguistics.reading-poetry-and-fiction, title: Reading poetry and fiction, level: intermediate }
       - { id: literature-and-linguistics.world-literature, title: World literature, level: intermediate }
       - { id: literature-and-linguistics.linguistics, title: "Linguistics (sounds, grammar, meaning)", level: intermediate }

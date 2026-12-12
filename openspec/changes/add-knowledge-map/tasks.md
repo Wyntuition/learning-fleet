@@ -9,8 +9,8 @@
 ## 2. Data
 
 - [x] 2.1 11 domains and 84 disciplines from ISCED-F 2013, 2 augmented for AI. Verify: `checkMap` clean.
-- [x] 2.2 334 topics with levels; link all 36 topic nodes. Verify: `learn map` says 36 written.
-- [x] 2.3 41 foundation topics, at least one per domain. Verify: test.
+- [x] 2.2 340 topics with levels; link all 36 topic nodes. Verify: `learn map` says 36 written.
+- [x] 2.3 50 foundation topics, at least one per domain. Verify: test.
 - [x] 2.4 Profiles: foundations, ai-builder, well-rounded, everything. Verify: test.
 - [ ] 2.5 Owner reviews the topic lists and the foundations set.
 

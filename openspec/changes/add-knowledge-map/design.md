@@ -8,7 +8,7 @@ Domains and disciplines are ISCED-F 2013 broad and detailed fields, with officia
 
 ### The map is separate from topic nodes
 
-Map topics live in one YAML file per domain, not as 334 node files. A topic links its node with `node:` when the primer exists. Reason: the web app, shelves, goals and checks all read topic nodes and assume most have a primer. Planned map topics do not affect them. Alternative: planned nodes with no `primer_path` (the schema allows it). Rejected for now: 300 planned books would crowd the shelves and need web changes.
+Map topics live in one YAML file per domain, not as 340 node files. A topic links its node with `node:` when the primer exists. Reason: the web app, shelves, goals and checks all read topic nodes and assume most have a primer. Planned map topics do not affect them. Alternative: planned nodes with no `primer_path` (the schema allows it). Rejected for now: 300 planned books would crowd the shelves and need web changes.
 
 ### One level per topic; depth per profile
 

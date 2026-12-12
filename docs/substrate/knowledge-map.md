@@ -7,7 +7,7 @@ Data: `library/map/`. Code: `packages/substrate/src/map.ts`. Command: `bun run l
 ## Structure
 
 ```
-domain (11)  ->  discipline (84)  ->  topic (334)
+domain (11)  ->  discipline (84)  ->  topic (340)
 ```
 
 - **Domain:** an ISCED-F 2013 broad field, with its official 2-digit code (`05` Natural sciences, mathematics and statistics). All 11 are on the map.
@@ -32,7 +32,9 @@ For a linked topic, the map level must be the same as the node's `level` (the de
 
 ## Foundations
 
-A small set of intro topics has `foundation: true`. Together they are a core across all of knowledge, like a liberal-arts core: how to learn, clear writing, numbers and probability, big history, ethics, how markets and government work, how science works, the human body, how computers work, and more. Today there are 41, and every domain has at least one.
+A small set of intro topics has `foundation: true`. Together they are a core across all of knowledge, like a liberal-arts core: how to learn, clear writing, numbers, probability and data, world history from human origins to today, world geography, ethics, how markets and government work, how science works, the human body, how computers work, and more. Today there are 50, and every domain has at least one.
+
+History is the largest part of the core: six topics from human origins to today. The topics *Human origins and prehistory*, *Farming and settlement*, *First cities and states*, and *Writing, law and belief* match the four tiers of the planned History shelf.
 
 Rules:
 - A foundation topic must be `intro`.
@@ -69,10 +71,10 @@ Profiles today:
 
 | Profile | What it selects | Topics |
 |---|---|---|
-| `foundations` | The core set only | 41 |
-| `ai-builder` | Foundations, intro science, deep AI and software | 101 |
-| `well-rounded` | All intro topics, intermediate in core academic subjects | 138 |
-| `everything` | The whole map | 334 |
+| `foundations` | The core set only | 50 |
+| `ai-builder` | Foundations, intro science, deep AI and software | 109 |
+| `well-rounded` | All intro topics, intermediate in core academic subjects | 144 |
+| `everything` | The whole map | 340 |
 
 Profiles and goals are different. A **goal** (`library/goals/`) names target topics and builds a reading path from prerequisites. A **profile** chooses breadth and depth across the whole map. A later change can turn a profile into goals.
 
