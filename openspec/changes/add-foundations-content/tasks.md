@@ -11,8 +11,8 @@
 - [ ] 1.4 Checks pass; PR merged and deployed
 
 ## 2. Thinking, Numbers and Learning (11 primers)
-- [ ] 2.1 Discipline file `thinking.yaml`, shelf README
-- [ ] 2.2 11 nodes, outlines, primers, cards; map `node:` links
+- [x] 2.1 Discipline file `thinking.yaml`, shelf README
+- [x] 2.2 11 nodes, outlines, primers, cards; map `node:` links
 - [ ] 2.3 Checks pass; PR merged and deployed
 
 ## 3. Economy, Society and Law (8 primers)
