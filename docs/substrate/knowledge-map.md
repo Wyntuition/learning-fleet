@@ -14,7 +14,7 @@ domain (11)  ->  discipline (84)  ->  topic (340)
 - **Discipline:** an ISCED-F 2013 detailed field, with its 4-digit code (`0533` Physics). Inter-disciplinary fields use the ISCED `xx88` code (`0588`). ISCED-F has no field for AI, so two disciplines are **augmented** (`augmented: true`): *Artificial intelligence and machine learning* and *AI engineering*. They carry the code of their ISCED narrow field (`061`).
 - **Topic:** one thing to learn, about the size of one primer. Each topic has a `level` and can be a `foundation`.
 
-A topic is **written** when it links a topic node (`node: science.chemistry`). That node has the primer. All other topics are **planned**: they show the gap, and they do not have a primer yet.
+A topic **links** a topic node with `node: science.chemistry`. It is **written** when that node has a primer (`primer_path`). All other topics are **planned**: they show the gap. A linked node can still be planned (for example `science.climate` today), so it is planned on the map too.
 
 The map does not replace the shelves. A shelf (`library/substrate/disciplines/*.yaml`, for example *Science*) groups primers for reading and can hold topics from many map disciplines. Each topic node is on the map one time.
 

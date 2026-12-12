@@ -205,6 +205,8 @@ export const LearnerStateSchema = z.object({
   id: z.string().min(1),
   updated_at: z.string(),
   current_goal_id: z.string().nullable().default(null),
+  /** Knowledge-map profile the learner chose (library/map/profiles). Missing = foundations. */
+  map_profile: z.string().optional(),
   topics: z.record(TopicStateSchema).default({}),
   notes: z.array(ConfusionNoteSchema).default([]),
 });

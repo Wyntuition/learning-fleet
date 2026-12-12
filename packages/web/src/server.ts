@@ -86,9 +86,10 @@ import {
   sectionBites,
   SECONDS_PER_CARD,
   splitKey,
+  knowledgeView,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
-import { loadDisciplines, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
+import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, repoRoot } from "@learning-fleet/substrate";
 import { renderMapHtml, writeMap } from "@learning-fleet/viz";
 import { AsyncLocalStorage } from "node:async_hooks";
 import {
@@ -222,9 +223,15 @@ function sectionRef(node: Node, q: SelfCheckQuestion) {
   return q.section && node.primer_path ? { ...q.section, path: node.primer_path } : null;
 }
 
+function knowledge(profileId?: string) {
+  const state = loadOrCreateState(learner(), root);
+  return knowledgeView(state, loadMap(root), loadProfiles(root), loadNodes(root), profileId ?? state.map_profile);
+}
+
 function overview() {
   const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
+  const kv = knowledgeView(state, loadMap(root), loadProfiles(root), nodes);
   const goals = loadGoals(root);
   const disciplines = loadDisciplines(root);
   const goal = goals.find((g) => g.id === state.current_goal_id) ?? null;
@@ -268,6 +275,7 @@ function overview() {
       const q = node && questionsFor(node).questions.find((x) => x.id === t.qid);
       return { ...t, title: node?.title ?? t.nodeId, prompt: q?.prompt ?? t.qid, section: node && q ? sectionRef(node, q) : null };
     }),
+    knowledge: { profile: kv.profile.title, ...kv.summary },
     notes_open: state.notes.filter((n) => !n.resolved).length,
     cards_due: dueCards(loadCards(learner(), root), today).total,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
@@ -605,6 +613,16 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const state = setGoal(loadOrCreateState(learner(), root), id, loadGoals(root));
     saveState(state, root);
     return Response.json(overview());
+  }
+  if (p === "/api/knowledge") return Response.json(knowledge(url.searchParams.get("profile") ?? undefined));
+  if (p === "/api/knowledge/profile" && req.method === "POST") {
+    const { id } = await body<{ id: string }>();
+    const state = loadOrCreateState(learner(), root);
+    const profile = loadProfiles(root).find((x) => x.id === id);
+    if (!profile) throw new HttpError(400, `Unknown profile: ${id}`);
+    state.map_profile = profile.id;
+    saveState(state, root);
+    return Response.json(knowledge());
   }
   if (p === "/api/mark" && req.method === "POST") {
     const { nodeId, status } = await body<{ nodeId: string; status: string }>();

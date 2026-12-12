@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { MapDomain, Profile } from "@learning-fleet/contract";
-import { mapCounts, mapEntries, selectTopics } from "@learning-fleet/substrate";
+import type { MapDomain, Node, Profile } from "@learning-fleet/contract";
+import { mapCounts, mapEntries, selectTopics, writtenNodeIds } from "@learning-fleet/substrate";
 
 /** Where `learn map --html` writes the review page, relative to the repo root. */
 export const MAP_PAGE = "docs/substrate/knowledge-map.html";
@@ -9,7 +9,8 @@ export const MAP_PAGE = "docs/substrate/knowledge-map.html";
 const LEVEL = { intro: "i", intermediate: "m", advanced: "a" } as const;
 
 /** One self-contained HTML page that draws the knowledge map, with profile buttons and search. */
-export function renderMapPage(map: MapDomain[], profiles: Profile[]): string {
+export function renderMapPage(map: MapDomain[], profiles: Profile[], nodes: Node[]): string {
+  const written = writtenNodeIds(nodes);
   const D = map.map((d) => ({
     id: d.id,
     c: d.code,
@@ -20,7 +21,7 @@ export function renderMapPage(map: MapDomain[], profiles: Profile[]): string {
       a: x.augmented || undefined,
       t: x.title,
       id: x.id,
-      p: x.topics.map((t) => [t.id, t.title, LEVEL[t.level], t.foundation ? 1 : 0, t.node ? 1 : 0]),
+      p: x.topics.map((t) => [t.id, t.title, LEVEL[t.level], t.foundation ? 1 : 0, t.node && written.has(t.node) ? 1 : 0]),
     })),
   }));
   const P = profiles.map((p) => ({
@@ -32,7 +33,7 @@ export function renderMapPage(map: MapDomain[], profiles: Profile[]): string {
     ds: p.disciplines,
     n: selectTopics(map, p).length,
   }));
-  const c = mapCounts(mapEntries(map));
+  const c = mapCounts(mapEntries(map), written);
   // "<" escaped so no title can close the script tag.
   const data = JSON.stringify({ D, P }).replace(/</g, "\\u003c");
   const vars: Record<string, string> = {

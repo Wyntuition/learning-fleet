@@ -119,6 +119,29 @@
   .doc table { display:block; overflow-x:auto; }
   .doc pre { overflow-wrap:normal; }
 
+  /* ---------- Knowledge ---------- */
+  .kdom { padding:0; }
+  .kdom > summary { list-style:none; cursor:pointer; padding:.8rem 1.2rem; display:grid; grid-template-columns:auto minmax(0,1fr); gap:.1rem .8rem; align-items:center; }
+  .kdom > summary::-webkit-details-marker { display:none; }
+  .kdom > summary .code { font-size:1.5rem; font-weight:700; grid-row:span 2; color:var(--muted); }
+  .kdom[open] > summary { border-bottom:1px solid var(--line); }
+  .kdom .body { padding:.4rem 1.2rem 1rem; }
+  .kdisc { margin:.7rem 0 0; }
+  .kdisc > .muted { margin-bottom:.3rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .kc { display:inline-flex; align-items:center; gap:.35rem; padding:.3rem .65rem; border-radius:8px; border:1px solid var(--line);
+        background:var(--bg); color:var(--ink); text-decoration:none; font-size:.9rem; line-height:1.3; }
+  a.kc:hover { border-color:var(--accent); }
+  .kc.planned { color:var(--muted); border-style:dashed; }
+  .kc.found { border-color:var(--accent); border-width:2px; }
+  .kc.out { opacity:.4; }
+  .kc .g { font-size:.95rem; }
+  .kc .lv { font-size:.72rem; color:var(--muted); }
+  .kbar { display:flex; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
+  .kbar i { display:block; height:100%; } .kbar .r { background:var(--good); } .kbar .w { background:var(--accent); opacity:.35; }
+  .knext li { margin:.4rem 0; }
+  .klegend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.82rem; color:var(--muted); margin-top:.5rem; }
+
   /* ---------- Phone ---------- */
   #tabs, #more { display:none; }
   header { padding-top:calc(.6rem + env(safe-area-inset-top)); padding-left:max(1.2rem, env(safe-area-inset-left)); padding-right:max(1.2rem, env(safe-area-inset-right)); }
@@ -179,6 +202,8 @@
     button, .btn, select, input { min-height:44px; }
     input, select, textarea { font-size:16px; } /* stops iOS zooming into fields */
     .choices button { min-width:3rem; }
+    .kc { min-height:44px; }
+    .kdom > summary { min-height:56px; }
   }
   @media (display-mode: standalone) { header h1 { font-size:1.05rem; } }
 </style>
@@ -214,7 +239,7 @@ const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", 
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["knowledge", "Knowledge"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
@@ -234,13 +259,13 @@ function navItems() {
 function renderNav(active) {
   const items = navItems();
   $("#nav").innerHTML = items.map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
-    `<a href="/map" target="_blank">Map ↗</a>`;
+    `<a href="/map" target="_blank">Topic graph ↗</a>`;
   const inMore = !TABS.some(([id]) => id === active);
   $("#tabs").innerHTML = TABS.map(([id, label, ico]) => `<a href="#${id}" class="${id === active ? "on" : ""}"><span class="ico">${ico}</span>${label}</a>`).join("") +
     `<button type="button" class="${inMore ? "on" : ""}" onclick="toggleMore()"><span class="ico">⋯</span>More</button>`;
   $("#moreSheet").innerHTML = items.filter(([id]) => !TABS.some(([t]) => t === id))
     .map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
-    `<a href="/map" target="_blank">Map ↗</a>` + (O?.auth ? `<a href="/logout">Sign out</a>` : "") +
+    `<a href="/map" target="_blank">Topic graph ↗</a>` + (O?.auth ? `<a href="/logout">Sign out</a>` : "") +
     `<a class="muted" style="border:0">${O?.user ? `Signed in as ${esc(O.user)}` : `learner: ${esc(O?.learner ?? "")}`}</a>`;
   toggleMore(false);
 }
@@ -293,6 +318,11 @@ function viewToday() {
   if (O.trouble.length) {
     h += `<div class="card"><b>Questions that keep tripping you</b><div class="muted">Missed at least 3 times. Often the doc is unclear, not you; leave a note if so.</div><ul>
       ${O.trouble.map((t) => `<li>${esc(t.prompt)} <span class="muted">(${esc(t.title)}, missed ${t.misses}/${t.attempts})</span>${rereadLink(t.section)}</li>`).join("")}</ul></div>`;
+  }
+  if (O.knowledge) {
+    const k = O.knowledge;
+    h += `<div class="card"><div class="row"><div class="grow"><b>${esc(k.profile)}: ${k.read} read of ${k.written} written, ${k.topics} in all</b>
+      ${kbar(k)}</div><a class="btn" href="#knowledge">Your map</a></div></div>`;
   }
   if (O.notes_open) h += `<div class="card"><a href="#library">${O.notes_open} open confusion note(s)</a> <span class="muted">are listed under Library health.</span></div>`;
   if (n) {
@@ -355,6 +385,46 @@ function viewTopics() {
     }
   }
   return h;
+}
+
+/* ---------- Knowledge map ---------- */
+let K = null, kAll = false;
+const KGLYPH = { unread: ["○", "var(--muted)"], reading: ["◔", "var(--accent)"], unchecked: ["◐", "var(--accent)"], gap: ["✕", "var(--bad)"],
+                 shaky: ["◑", "var(--warn)"], solid: ["●", "var(--good)"], durable: ["◆", "var(--good)"] };
+const LEVELS = { intro: "intro", intermediate: "intermediate", advanced: "advanced" };
+const kbar = (c) => `<div class="kbar" title="${c.read} read, ${c.written} written, ${c.topics} in all">
+  <i class="r" style="width:${c.topics ? 100 * c.read / c.topics : 0}%"></i><i class="w" style="width:${c.topics ? 100 * (c.written - c.read) / c.topics : 0}%"></i></div>`;
+function kChip(t) {
+  const cls = ["kc", t.foundation ? "found" : "", t.selected ? "" : "out", t.primer_path ? "" : "planned"].join(" ");
+  if (!t.primer_path) return `<span class="${cls}" title="Planned: no primer yet">${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></span>`;
+  const [g, c] = KGLYPH[t.mastery] ?? KGLYPH.unread;
+  return `<a class="${cls}" href="${readHref(t.primer_path)}"><span class="g" style="color:${c}" aria-label="${esc(t.mastery)}">${g}</span>${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></a>`;
+}
+async function viewKnowledge(profileId) {
+  K = await api(`/api/knowledge${profileId ? `?profile=${encodeURIComponent(profileId)}` : ""}`);
+  renderKnowledge();
+}
+async function setProfile(id) { await act(async () => { K = await api("/api/knowledge/profile", { id }); O = null; renderKnowledge(); }); }
+function renderKnowledge() {
+  const s = K.summary;
+  let h = `<div class="card"><div class="row"><div class="grow"><div class="muted">Your map of knowledge</div><h2 style="margin:.1rem 0">${esc(K.profile.title)}</h2>
+    <div class="muted">${esc(K.profile.description)}</div></div>
+    <select id="kprof" aria-label="Profile" onchange="setProfile(this.value)">${K.profiles.map((p) => `<option value="${esc(p.id)}" ${p.id === K.profile.id ? "selected" : ""}>${esc(p.title)} (${p.topics})</option>`).join("")}</select></div>
+    <div class="stats" style="margin-top:.6rem"><div class="stat"><b>${s.read}</b>read</div><div class="stat"><b>${s.written}</b>ready to read</div><div class="stat"><b>${s.topics}</b>topics in all</div></div>
+    ${kbar(s)}<div class="klegend"><span><span style="color:var(--good)">■</span> read</span><span><span style="color:var(--accent);opacity:.5">■</span> ready to read</span><span>dashed: planned (no primer yet)</span><span>blue border: foundation</span></div>
+    <label class="row" style="margin-top:.6rem;gap:.4rem"><input type="checkbox" id="kall" ${kAll ? "checked" : ""} onchange="kAll=this.checked;renderKnowledge()"> Show topics outside this profile</label></div>`;
+  h += `<h2>Learn a little next</h2><div class="card">`;
+  if (K.next.length) h += `<ol class="knext">${K.next.map((t) => `<li>${kChip(t)}</li>`).join("")}</ol><div class="muted">Unread topics with a primer: foundations first, then intro.</div>`;
+  else h += `<p>You have read every topic in this profile that has a primer. ${s.topics - s.written} more are planned.</p>`;
+  h += `</div><h2>All fields</h2>`;
+  for (const d of K.domains) {
+    const discs = d.disciplines.map((x) => ({ ...x, topics: x.topics.filter((t) => kAll || t.selected) })).filter((x) => x.topics.length);
+    if (!discs.length) continue;
+    h += `<details class="card kdom" ${d.summary.written ? "open" : ""}><summary><span class="code">${esc(d.code)}</span><b>${esc(d.title)}</b>
+      <div><span class="muted">${d.summary.read} read · ${d.summary.written} ready · ${d.summary.topics} topics</span>${kbar(d.summary)}</div></summary>
+      <div class="body">${discs.map((x) => `<div class="kdisc"><div class="muted">${esc(x.title)}</div><div class="chips">${x.topics.map(kChip).join("")}</div></div>`).join("")}</div></details>`;
+  }
+  $("#main").innerHTML = h;
 }
 
 /* ---------- Quiz / review runner ---------- */
@@ -1153,6 +1223,7 @@ async function route() {
     if (name === "today") main.innerHTML = viewToday();
     else if (name === "path") main.innerHTML = viewPath();
     else if (name === "topics") main.innerHTML = viewTopics();
+    else if (name === "knowledge") await viewKnowledge();
     else if (name === "search") await viewSearch(decodeURIComponent(arg));
     else if (name.startsWith("library")) await viewLibrary();
     else if (name === "build") main.innerHTML = viewBuild();

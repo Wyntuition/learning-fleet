@@ -146,11 +146,22 @@ export function checkMap(map: MapDomain[], nodes: Node[], profiles: Profile[] = 
   return problems;
 }
 
-/** Counts for a set of map entries: total, written (has a node), and by level. */
-export function mapCounts(entries: MapEntry[]) {
+/** Ids of topic nodes that have a primer. A map topic is written only when its node is in this set. */
+export function writtenNodeIds(nodes: Node[]): Set<string> {
+  return new Set(nodes.filter((n) => n.primer_path).map((n) => n.id));
+}
+
+/** True when the topic links a node that has a primer. A linked node can still be planned. */
+export function isWritten(e: MapEntry, written: Set<string>): boolean {
+  return !!e.topic.node && written.has(e.topic.node);
+}
+
+/** Counts for a set of map entries: total, written (node with a primer), and by level. */
+export function mapCounts(entries: MapEntry[], written: Set<string>) {
   return {
     topics: entries.length,
-    written: entries.filter((e) => e.topic.node).length,
+    linked: entries.filter((e) => e.topic.node).length,
+    written: entries.filter((e) => isWritten(e, written)).length,
     foundations: entries.filter((e) => e.topic.foundation).length,
     intro: entries.filter((e) => e.topic.level === "intro").length,
     intermediate: entries.filter((e) => e.topic.level === "intermediate").length,

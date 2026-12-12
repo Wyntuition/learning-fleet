@@ -123,3 +123,4 @@ export function markCurrent(
   markTopic(state, node.id, status, nodes);
   return { state, node };
 }
+export * from "./knowledge";
