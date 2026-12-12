@@ -2,7 +2,7 @@
 
 `bun run learn coverage` (all topics) or `bun run learn coverage library/science/chemistry.md` (details). The web app shows the same under **Library health > Topic completeness**.
 
-A topic is **complete** when both checks pass.
+A topic is **complete** when both checks pass. To add or complete a topic step by step, see [`../add-content.md`](../add-content.md).
 
 ## 1. Shape (automatic)
 
