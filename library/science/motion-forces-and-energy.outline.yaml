@@ -1,0 +1,159 @@
+# Reference outline for motion-forces-and-energy.md: the key ideas a complete treatment needs.
+# Groups follow AP Physics 1 (units 1-8) and OpenStax University Physics volume 1.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: AP Physics 1 Course and Exam Description (College Board, revised 2024-25)
+    url: https://apcentral.collegeboard.org/courses/ap-physics-1/course
+  - title: OpenStax University Physics Volume 1 (Rice University, 2016), chapters 2-17
+    url: https://openstax.org/details/books/university-physics-volume-1
+ideas:
+  # Kinematics
+  - id: velocity-acceleration
+    group: Kinematics
+    idea: Position, velocity and acceleration describe motion; acceleration is change of velocity
+    terms: [velocity, acceleration]
+    diagram: graph
+  - id: vectors
+    group: Kinematics
+    idea: Velocity and force are vectors with size and direction
+    terms: [vector, direction]
+    level: intermediate
+  - id: free-fall
+    group: Kinematics
+    idea: Without air, all objects fall with the same acceleration (about 9.8 m/s²)
+    terms: [fall, 9.8]
+  - id: projectile
+    group: Kinematics
+    idea: Projectile motion splits into independent horizontal and vertical motion
+    terms: [projectile, horizontal]
+    level: intermediate
+  # Forces and Newton's laws
+  - id: first-law
+    group: Newton's laws
+    idea: Inertia, Newton's first law; no force is needed to keep moving
+    terms: [inertia]
+  - id: second-law
+    group: Newton's laws
+    idea: Net force equals mass times acceleration (F = ma)
+    terms: [force, mass, acceleration]
+  - id: third-law
+    group: Newton's laws
+    idea: Forces come in equal and opposite pairs acting on different objects
+    terms: [reaction]
+  - id: mass-weight
+    group: Newton's laws
+    idea: Mass is amount of matter; weight is the force of gravity on it
+    terms: [mass, weight]
+  - id: free-body
+    group: Newton's laws
+    idea: Free-body diagrams show every force on one object
+    terms: [free-body]
+    diagram: structure
+    level: intermediate
+  - id: friction
+    group: Forces
+    idea: Friction and drag oppose motion
+    terms: [friction, drag]
+  - id: fundamental-forces
+    group: Forces
+    idea: Four fundamental forces (gravity, electromagnetism, strong, weak)
+    terms: [gravity, electromagnet, strong, weak]
+    diagram: comparison
+  # Circular motion and gravitation
+  - id: circular-motion
+    group: Circular motion and gravity
+    idea: Motion in a circle needs a center-directed (centripetal) force
+    terms: [centripetal]
+    level: intermediate
+  - id: universal-gravitation
+    group: Circular motion and gravity
+    idea: Gravity between masses falls with the square of distance
+    terms: [gravit, square]
+  - id: orbits
+    group: Circular motion and gravity
+    idea: An orbit is falling while moving sideways fast enough to miss
+    terms: [orbit, falling]
+    diagram: process
+  - id: kepler
+    group: Circular motion and gravity
+    idea: Kepler's laws of planetary motion
+    terms: [kepler]
+    level: intermediate
+  - id: tides
+    group: Circular motion and gravity
+    idea: Tides come from the difference in the Moon's pull across Earth
+    terms: [tide, moon]
+  - id: cavendish
+    group: Circular motion and gravity
+    idea: Cavendish measured G and so weighed the Earth
+    terms: [cavendish]
+  # Energy
+  - id: kinetic-energy
+    group: Energy
+    idea: Kinetic energy is ½mv², growing with the square of speed
+    terms: [kinetic energy, square]
+  - id: potential-energy
+    group: Energy
+    idea: Potential energy is stored by position, such as height in gravity
+    terms: [potential energy]
+  - id: work-power
+    group: Energy
+    idea: Work is force times distance; power is the rate of work
+    terms: [work, power]
+  - id: energy-conservation
+    group: Energy
+    idea: Energy is conserved; it changes form but the total stays fixed
+    terms: [conservation, energy]
+    diagram: process
+  - id: energy-units
+    group: Energy
+    idea: Joules, watts and kilowatt-hours
+    terms: [joule, watt]
+  # Momentum
+  - id: momentum
+    group: Momentum
+    idea: Momentum (mass times velocity) is conserved in collisions
+    terms: [momentum, conserv]
+  - id: impulse
+    group: Momentum
+    idea: Impulse is force times time and equals change in momentum
+    terms: [impulse]
+    level: intermediate
+  - id: angular-momentum
+    group: Rotation
+    idea: Angular momentum is conserved (skaters spin faster pulling arms in)
+    terms: [angular momentum]
+  - id: torque
+    group: Rotation
+    idea: Torque is the turning effect of a force
+    terms: [torque]
+    level: intermediate
+  - id: noether
+    group: Symmetry
+    idea: Conservation laws follow from symmetries (Noether's theorem)
+    terms: [symmetr, noether]
+    level: advanced
+  # Oscillations and waves
+  - id: oscillation
+    group: Oscillations and waves
+    idea: Simple harmonic motion of springs and pendulums
+    terms: [pendulum, oscillat]
+    diagram: graph
+  - id: waves
+    group: Oscillations and waves
+    idea: Waves carry energy, not matter; wavelength, frequency and speed
+    terms: [wavelength, frequency]
+  - id: resonance
+    group: Oscillations and waves
+    idea: Resonance when driving at the natural frequency
+    terms: [resonan]
+    level: intermediate
+  # Limits
+  - id: newton-limits
+    group: Limits of Newton
+    idea: Newtonian mechanics fails at high speed, strong gravity and small scale
+    terms: [relativity, quantum]
+  - id: chaos
+    group: Limits of Newton
+    idea: "Chaos: deterministic systems can be unpredictable"
+    terms: [chaos]

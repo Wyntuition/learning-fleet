@@ -2,6 +2,7 @@ id: ai-foundations.inference-and-sampling
 title: "Inference: From Probabilities to Text"
 one_liner: Next-token prediction, temperature and sampling, context windows, the KV cache, and what makes generation fast or slow.
 tier: 2
+level: intro
 prerequisites:
   - ai-foundations.transformers-and-attention
 related:

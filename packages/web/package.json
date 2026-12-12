@@ -13,6 +13,7 @@
     "@learning-fleet/library-builder": "workspace:*",
     "@learning-fleet/substrate": "workspace:*",
     "@learning-fleet/viz": "workspace:*",
-    "marked": "^18.3.0"
+    "marked": "^18.3.0",
+    "mermaid": "^11"
   }
 }

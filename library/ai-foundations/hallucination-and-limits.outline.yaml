@@ -1,0 +1,92 @@
+# Reference outline for hallucination-and-limits.md: the key ideas a complete treatment needs.
+# Groups follow Chip Huyen, AI Engineering, chapters 2-4, and OpenAI's Why language models hallucinate (2025).
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "Kalai et al., Why Language Models Hallucinate (OpenAI, 2025)"
+    url: https://openai.com/index/why-language-models-hallucinate/
+ideas:
+  - id: definition
+    group: "Definition"
+    idea: "Hallucination: fluent, confident output that is false or unsupported"
+    terms: ["hallucination"]
+  - id: kinds
+    group: "Definition"
+    idea: "Unfaithful to the source versus untrue about the world"
+    terms: ["faithful", "source"]
+    diagram: comparison
+  - id: plausible
+    group: "Causes"
+    idea: "The training objective rewards plausible text, not truth"
+    terms: ["plausib"]
+  - id: singletons
+    group: "Causes"
+    idea: "Rare facts seen once are guessed (Good-Turing)"
+    terms: ["singleton"]
+  - id: benchmarks-guessing
+    group: "Causes"
+    idea: "Benchmarks that score accuracy only reward guessing"
+    terms: ["guess"]
+  - id: calibration
+    group: "Calibration"
+    idea: "Calibration: confidence matches accuracy"
+    terms: ["calibrat"]
+    diagram: graph
+  - id: post-training-calibration
+    group: "Calibration"
+    idea: "Post-training can hurt calibration"
+    terms: ["post-training", "calibrat"]
+  - id: reversal
+    group: "Other failures"
+    idea: "The reversal curse"
+    terms: ["reversal curse"]
+  - id: brittle-math
+    group: "Other failures"
+    idea: "Brittle math under surface changes"
+    terms: ["math"]
+  - id: sycophancy
+    group: "Other failures"
+    idea: "Sycophancy"
+    terms: ["sycophan"]
+  - id: cutoff
+    group: "Other failures"
+    idea: "Knowledge cutoffs"
+    terms: ["cutoff"]
+  - id: lost-middle
+    group: "Other failures"
+    idea: "Lost in the middle of long context"
+    terms: ["lost in the middle"]
+  - id: prompt-injection
+    group: "Other failures"
+    idea: "Prompt injection"
+    terms: ["prompt injection"]
+  - id: rag
+    group: "Mitigations"
+    idea: "Retrieval with citations"
+    terms: ["retriev", "citation"]
+  - id: abstention
+    group: "Mitigations"
+    idea: "Abstention: saying I don't know"
+    terms: ["abstain"]
+  - id: self-check
+    group: "Mitigations"
+    idea: "Self-checking and self-consistency"
+    terms: ["self-check"]
+  - id: tools
+    group: "Mitigations"
+    idea: "Tool use for facts and math"
+    terms: ["tool"]
+  - id: verification
+    group: "Mitigations"
+    idea: "External verification"
+    terms: ["verif"]
+  - id: inevitable
+    group: "Limits"
+    idea: "Is hallucination inevitable?"
+    terms: ["inevitab"]
+  - id: evaluation
+    group: "Measuring"
+    idea: "Measuring hallucination rates (TruthfulQA, SimpleQA)"
+    terms: ["simpleqa"]
+    level: intermediate

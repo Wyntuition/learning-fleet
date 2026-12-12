@@ -1,0 +1,86 @@
+# Reference outline for computer-use-and-browser-agents.md: the key ideas a complete treatment needs.
+# Groups follow OSWorld and WebArena benchmarks and vendor computer-use documentation.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "OSWorld: benchmarking multimodal agents on real computer tasks (2024)"
+    url: https://os-world.github.io/
+  - title: "WebArena: a realistic web environment for building autonomous agents (2023)"
+    url: https://webarena.dev/
+  - title: "Anthropic computer use tool documentation"
+    url: https://docs.claude.com/en/docs/agents-and-tools/tool-use/computer-use-tool
+ideas:
+  - id: definition
+    group: "Basics"
+    idea: "Computer use: an agent sees a screen and acts with mouse and keyboard"
+    terms: ["screen", "mouse"]
+  - id: vision-vs-dom
+    group: "Approaches"
+    idea: "Vision (screenshots) versus DOM (page structure)"
+    terms: ["vision", "dom"]
+    diagram: comparison
+  - id: vision-loop
+    group: "Approaches"
+    idea: "Screenshot, decide, click, repeat"
+    terms: ["screenshot"]
+    diagram: cycle
+  - id: accessibility-tree
+    group: "Approaches"
+    idea: "The accessibility tree as a compact page view"
+    terms: ["accessibility"]
+  - id: set-of-marks
+    group: "Approaches"
+    idea: "Set-of-Marks labels elements for the model"
+    terms: ["set of marks"]
+  - id: players
+    group: "Landscape"
+    idea: "Main systems: Anthropic computer use, OpenAI CUA, Project Mariner"
+    terms: ["cua"]
+  - id: automation-stack
+    group: "Infrastructure"
+    idea: "Playwright, Puppeteer and Selenium"
+    terms: ["playwright"]
+  - id: headless
+    group: "Infrastructure"
+    idea: "Headed versus headless browsers"
+    terms: ["headless"]
+  - id: cloud-browsers
+    group: "Infrastructure"
+    idea: "Cloud browser providers"
+    terms: ["cloud browser"]
+  - id: reliability
+    group: "Reliability"
+    idea: "Errors compound over many steps"
+    terms: ["compound"]
+  - id: mitigations
+    group: "Reliability"
+    idea: "Mitigations: verification, retries, smaller steps"
+    terms: ["retr"]
+  - id: benchmarks
+    group: "Reliability"
+    idea: "Benchmarks: OSWorld and WebArena"
+    terms: ["osworld", "webarena"]
+  - id: desktop
+    group: "Scope"
+    idea: "Desktop agents versus web-only agents"
+    terms: ["desktop"]
+  - id: injection
+    group: "Safety"
+    idea: "Prompt injection from web pages"
+    terms: ["injection"]
+  - id: sandbox
+    group: "Safety"
+    idea: "Run in a sandbox or VM"
+    terms: ["sandbox"]
+  - id: confirmation
+    group: "Safety"
+    idea: "Human confirmation for risky actions"
+    terms: ["confirm"]
+  - id: terms
+    group: "Legal"
+    idea: "Terms of service, bot detection and CAPTCHAs"
+    terms: ["terms of service", "captcha"]
+    level: intermediate
+  - id: api-first
+    group: "Design"
+    idea: "Prefer an API over the screen when one exists"
+    terms: ["api"]

@@ -1,0 +1,90 @@
+# Reference outline for post-training-and-alignment.md: the key ideas a complete treatment needs.
+# Groups follow Stanford CS224N (instruction tuning, RLHF) and Chip Huyen, AI Engineering, chapter 2.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Stanford CS224N: Natural Language Processing with Deep Learning, lecture topics"
+    url: https://web.stanford.edu/class/cs224n/
+  - title: "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "Ouyang et al., Training language models to follow instructions with human feedback (InstructGPT, 2022)"
+    url: https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html
+ideas:
+  - id: base-vs-assistant
+    group: "Starting point"
+    idea: "A base model continues text; it is not an assistant"
+    terms: ["base model"]
+  - id: sft
+    group: "SFT"
+    idea: "Supervised fine-tuning on demonstrations"
+    terms: ["supervised fine-tuning", "demonstration"]
+  - id: instruction-tuning
+    group: "SFT"
+    idea: "Instruction tuning generalizes to new tasks (FLAN)"
+    terms: ["flan"]
+  - id: lima
+    group: "SFT"
+    idea: "A little high-quality data goes far (LIMA)"
+    terms: ["lima"]
+  - id: rlhf
+    group: "RLHF"
+    idea: "RLHF: preference comparisons, reward model, reinforcement learning"
+    terms: ["rlhf", "reward model"]
+    diagram: process
+  - id: kl
+    group: "RLHF"
+    idea: "A KL penalty keeps the policy near the reference"
+    terms: ["kl"]
+  - id: ppo
+    group: "RLHF"
+    idea: "PPO optimizes the policy"
+    terms: ["ppo"]
+    level: intermediate
+  - id: instructgpt
+    group: "RLHF"
+    idea: "InstructGPT results"
+    terms: ["instructgpt"]
+  - id: dpo
+    group: "Alternatives"
+    idea: "Direct preference optimization skips the reward model"
+    terms: ["dpo"]
+  - id: constitutional
+    group: "Alternatives"
+    idea: "Constitutional AI and RLAIF use written principles"
+    terms: ["constitutional"]
+  - id: goodhart
+    group: "Failure modes"
+    idea: "Goodhart's law and reward hacking"
+    terms: ["goodhart", "reward hacking"]
+  - id: overoptimization
+    group: "Failure modes"
+    idea: "Reward model overoptimization"
+    terms: ["overoptimiz"]
+  - id: sycophancy
+    group: "Failure modes"
+    idea: "Sycophancy: telling users what they want to hear"
+    terms: ["sycophan"]
+  - id: refusal
+    group: "Trade-offs"
+    idea: "Refusals, over-refusal and helpfulness versus harmlessness"
+    terms: ["refus", "harmless"]
+  - id: alignment-tax
+    group: "Trade-offs"
+    idea: "The alignment tax"
+    terms: ["alignment tax"]
+  - id: system-prompt
+    group: "Steering"
+    idea: "System prompts"
+    terms: ["system prompt"]
+  - id: specs
+    group: "Steering"
+    idea: "Published model specs and constitutions"
+    terms: ["spec"]
+  - id: rlvr
+    group: "Steering"
+    idea: "Verifiable rewards for checkable tasks"
+    terms: ["verifiable"]
+  - id: chat-template
+    group: "Format"
+    idea: "Chat templates and roles"
+    terms: ["template"]
+    level: intermediate

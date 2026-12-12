@@ -1,0 +1,80 @@
+# Reference outline for model-selection-and-routing.md: the key ideas a complete treatment needs.
+# Groups follow Huyen's AI Engineering, chapters 4 and 10 (model selection, architecture).
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapters 4 and 10"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "RouteLLM: Learning to Route LLMs with Preference Data (2024)"
+    url: https://arxiv.org/abs/2406.18665
+ideas:
+  - id: landscape
+    group: "Landscape"
+    idea: "Frontier, mid-tier and small models; open versus closed weights"
+    terms: ["open"]
+  - id: axes
+    group: "Selection"
+    idea: "Selection axes: quality, latency, cost, context, privacy"
+    terms: ["latency", "cost"]
+  - id: heuristic
+    group: "Selection"
+    idea: "Start with the strongest model, then move down"
+    terms: ["cheap"]
+  - id: benchmarks
+    group: "Benchmarks"
+    idea: "Why public benchmarks mislead; test on your own task"
+    terms: ["benchmark"]
+  - id: pricing
+    group: "Cost"
+    idea: "Input and output token pricing"
+    terms: ["pricing"]
+  - id: caching-cost
+    group: "Cost"
+    idea: "Prompt caching changes cost"
+    terms: ["cach"]
+  - id: reasoning-cost
+    group: "Cost"
+    idea: "Reasoning tokens cost money and time"
+    terms: ["reasoning token"]
+  - id: tco
+    group: "Cost"
+    idea: "Total cost of ownership"
+    terms: ["total cost"]
+  - id: static-routing
+    group: "Routing"
+    idea: "Static routing by task"
+    terms: ["static"]
+  - id: classifier-routing
+    group: "Routing"
+    idea: "Dynamic routing with a classifier"
+    terms: ["classifier"]
+  - id: cascade
+    group: "Routing"
+    idea: "Cascades: try cheap, escalate on failure"
+    terms: ["cascade"]
+    diagram: process
+  - id: fallback
+    group: "Reliability"
+    idea: "Fallback chains across providers"
+    terms: ["fallback"]
+  - id: circuit-breaker
+    group: "Reliability"
+    idea: "Circuit breakers"
+    terms: ["circuit breaker"]
+  - id: rate-limits
+    group: "Reliability"
+    idea: "Rate limits and retries with backoff"
+    terms: ["rate limit"]
+  - id: local
+    group: "Deployment"
+    idea: "Local versus cloud models"
+    terms: ["local"]
+  - id: gateway
+    group: "Deployment"
+    idea: "An LLM gateway centralizes keys, routing and logs"
+    terms: ["gateway"]
+    level: intermediate
+  - id: migration
+    group: "Operations"
+    idea: "Re-evaluate when models change"
+    terms: ["migrat"]
+    level: intermediate

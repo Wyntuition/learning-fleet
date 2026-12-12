@@ -48,7 +48,10 @@ docs/
 │   ├── federation-and-agents.md          Federation use cases for humans and agents
 │   └── public-good.md                    What it would take to open the substrate
 ├── learner/                              The learning side
-│   └── learning-science.md               Evidence behind quiz, review scheduling, and mastery
+│   ├── learning-science.md               Evidence behind quiz, review scheduling, and mastery
+│   ├── bites-and-cards.md                Reading in bites, flash cards, writing a cards file
+│   ├── content-principles.md             How a primer teaches: principles, evidence, how each is checked
+│   └── topic-completeness.md             Shape check, reference outlines, areas and levels
 ├── visualization/                        The graphical layer
 │   └── bookshelf-spec.md                 Floor-to-ceiling library hall + heatmap
 ├── pilot/                                Executable plan

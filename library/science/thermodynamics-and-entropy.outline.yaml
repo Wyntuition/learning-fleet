@@ -1,0 +1,138 @@
+# Reference outline for thermodynamics-and-entropy.md: the key ideas a complete treatment needs.
+# Groups follow the thermodynamics unit of AP Physics 2 and OpenStax University Physics volume 2, chapters 1-4.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: AP Physics 2 Course and Exam Description, thermodynamics unit (College Board, revised 2024-25)
+    url: https://apcentral.collegeboard.org/courses/ap-physics-2/course
+  - title: OpenStax University Physics Volume 2 (Rice University, 2016), chapters 1-4
+    url: https://openstax.org/details/books/university-physics-volume-2
+ideas:
+  - id: temperature-heat
+    group: Temperature and heat
+    idea: Temperature measures average molecular energy; heat is energy in transit
+    terms: [temperature, heat]
+  - id: heat-capacity
+    group: Temperature and heat
+    idea: Heat capacity and specific heat
+    terms: [heat capacity]
+  - id: scales
+    group: Temperature and heat
+    idea: Celsius, Fahrenheit and Kelvin; absolute zero
+    terms: [kelvin, absolute zero]
+  - id: thermal-expansion
+    group: Temperature and heat
+    idea: Materials expand when heated
+    terms: [expan]
+    level: intermediate
+  - id: conduction
+    group: Heat transfer
+    idea: Heat moves by conduction, convection and radiation
+    terms: [conduction, convection, radiation]
+    diagram: comparison
+  - id: kinetic-theory
+    group: Kinetic theory
+    idea: Heat is molecular motion, not a fluid (caloric)
+    terms: [caloric, motion]
+  - id: rumford-joule
+    group: Kinetic theory
+    idea: Rumford and Joule showed work turns into heat
+    terms: [joule]
+  - id: gas-pressure
+    group: Kinetic theory
+    idea: Gas pressure is molecular collisions; ideal gas law
+    terms: [pressure, molecul]
+  - id: maxwell-distribution
+    group: Kinetic theory
+    idea: Molecular speeds follow a distribution (Maxwell-Boltzmann)
+    terms: [distribution]
+    level: intermediate
+    diagram: graph
+  - id: latent-heat
+    group: Phase changes
+    idea: Phase changes absorb latent heat at fixed temperature
+    terms: [latent heat]
+    diagram: graph
+  - id: zeroth-law
+    group: Laws
+    idea: "The zeroth law: thermal equilibrium defines temperature"
+    terms: [zeroth law, equilibrium]
+  - id: first-law
+    group: Laws
+    idea: "The first law: energy is conserved (heat plus work)"
+    terms: [first law, work]
+  - id: pv-diagram
+    group: Laws
+    idea: Pressure-volume diagrams and work done by a gas
+    terms: [pressure, volume, work]
+    level: intermediate
+    diagram: graph
+  - id: heat-engine
+    group: Second law
+    idea: Heat engines turn part of a heat flow into work
+    terms: [heat engine]
+    diagram: process
+  - id: second-law-statements
+    group: Second law
+    idea: Kelvin and Clausius statements of the second law
+    terms: [second law, clausius]
+  - id: carnot
+    group: Second law
+    idea: The Carnot limit on efficiency depends on hot and cold temperatures
+    terms: [carnot, efficiency]
+  - id: refrigerator
+    group: Second law
+    idea: Refrigerators and heat pumps move heat using work
+    terms: [refrigerator, heat pump]
+    diagram: cycle
+  - id: entropy-clausius
+    group: Entropy
+    idea: Entropy as heat divided by temperature
+    terms: [entropy, clausius]
+  - id: entropy-boltzmann
+    group: Entropy
+    idea: "Boltzmann: entropy counts microstates (S = k log W)"
+    terms: [boltzmann, microstate]
+  - id: entropy-increase
+    group: Entropy
+    idea: Entropy rises because disordered states vastly outnumber ordered ones
+    terms: [entropy, increase]
+  - id: maxwell-demon
+    group: Entropy
+    idea: Maxwell's demon and the energy cost of erasing information (Landauer)
+    terms: [demon, information]
+  - id: arrow-of-time
+    group: Arrow of time
+    idea: The second law gives time a direction; the past had low entropy
+    terms: [arrow of time]
+  - id: heat-death
+    group: Arrow of time
+    idea: The far future of the universe (heat death)
+    terms: [heat death]
+    level: intermediate
+  - id: free-energy
+    group: Free energy
+    idea: Free energy is the energy available to do work
+    terms: [free energy]
+  - id: life-entropy
+    group: Free energy
+    idea: Life keeps order by exporting entropy
+    terms: [life, entropy]
+  - id: earth-budget
+    group: Free energy
+    idea: Earth takes in few high-energy photons and sends out many low-energy ones
+    terms: [sun, photon]
+    diagram: process
+  - id: third-law
+    group: Third law
+    idea: "The third law: absolute zero cannot be reached"
+    terms: [third law]
+  - id: low-temperature
+    group: Third law
+    idea: Superconductivity and Bose-Einstein condensates near absolute zero
+    terms: [superconduct]
+    level: intermediate
+  - id: statistical-mechanics
+    group: Beyond
+    idea: "Statistical mechanics: partition function and ensembles"
+    terms: [partition function]
+    level: advanced

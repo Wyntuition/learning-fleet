@@ -1,0 +1,99 @@
+# Reference outline for safety-guardrails-and-governance.md: the key ideas a complete treatment needs.
+# Groups follow the OWASP Top 10 for LLM Applications 2025, NIST AI RMF and the EU AI Act.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "OWASP Top 10 for LLM Applications 2025"
+    url: https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
+  - title: "NIST AI Risk Management Framework (AI RMF 1.0) and Generative AI Profile"
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+  - title: "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)"
+    url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+ideas:
+  - id: owasp
+    group: "Threats"
+    idea: "The OWASP Top 10 for LLM applications"
+    terms: ["owasp"]
+  - id: defense-depth
+    group: "Architecture"
+    idea: "Defense in depth: input, model, output and action layers"
+    terms: ["defense in depth"]
+    diagram: hierarchy
+  - id: direct-injection
+    group: "Prompt injection"
+    idea: "Direct prompt injection (jailbreaks)"
+    terms: ["direct"]
+  - id: indirect-injection
+    group: "Prompt injection"
+    idea: "Indirect injection through retrieved content and tools"
+    terms: ["indirect"]
+  - id: injection-hard
+    group: "Prompt injection"
+    idea: "Why injection is not solved"
+    terms: ["unsolved"]
+  - id: injection-mitigations
+    group: "Prompt injection"
+    idea: "Mitigations: privilege separation, filtering, spotlighting"
+    terms: ["privilege"]
+  - id: output-guardrails
+    group: "Output"
+    idea: "Output guardrails: PII, toxicity, leaks"
+    terms: ["pii", "toxic"]
+  - id: guardrail-tools
+    group: "Output"
+    idea: "Guardrail tools and classifiers"
+    terms: ["llama guard"]
+  - id: false-positives
+    group: "Output"
+    idea: "False-positive cost of filters"
+    terms: ["false positive"]
+  - id: excessive-agency
+    group: "Actions"
+    idea: "Excessive agency: limit what agents can do"
+    terms: ["excessive agency"]
+  - id: permissions
+    group: "Actions"
+    idea: "Permission tiers and least privilege"
+    terms: ["permission"]
+  - id: blast-radius
+    group: "Actions"
+    idea: "Blast radius limits"
+    terms: ["blast radius"]
+  - id: approval
+    group: "Actions"
+    idea: "Approval workflows and dry runs"
+    terms: ["dry-run"]
+  - id: sandbox
+    group: "Actions"
+    idea: "Sandboxing"
+    terms: ["sandbox"]
+  - id: data-leak
+    group: "Data"
+    idea: "Sensitive data disclosure and system prompt leakage"
+    terms: ["leak"]
+  - id: nist
+    group: "Governance"
+    idea: "NIST AI RMF: govern, map, measure, manage"
+    terms: ["nist", "govern"]
+  - id: eu-ai-act
+    group: "Governance"
+    idea: "EU AI Act risk tiers"
+    terms: ["eu ai act"]
+    diagram: hierarchy
+  - id: iso
+    group: "Governance"
+    idea: "ISO/IEC 42001 management system"
+    terms: ["42001"]
+    level: intermediate
+  - id: hitl
+    group: "Human oversight"
+    idea: "Human-in-the-loop and escalation"
+    terms: ["escalat"]
+  - id: red-team
+    group: "Testing"
+    idea: "Red teaming"
+    terms: ["red team"]
+  - id: maestro
+    group: "Threat modeling"
+    idea: "Threat modeling for agents (MAESTRO)"
+    terms: ["maestro"]
+    level: intermediate

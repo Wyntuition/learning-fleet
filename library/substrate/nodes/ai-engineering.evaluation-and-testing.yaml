@@ -2,6 +2,7 @@ id: ai-engineering.evaluation-and-testing
 title: Evaluation and Testing
 one_liner: Eval taxonomy, judges, benchmarks, and regression gates.
 tier: 3
+level: intermediate
 prerequisites:
   - ai-engineering.agentic-harness-engineering
 related:

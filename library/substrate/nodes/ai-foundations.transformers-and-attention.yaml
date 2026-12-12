@@ -2,6 +2,7 @@ id: ai-foundations.transformers-and-attention
 title: "Transformers and Attention"
 one_liner: The architecture behind every frontier model — attention, layers, and the residual stream — and why it beat what came before.
 tier: 2
+level: intro
 prerequisites:
   - ai-foundations.neural-networks-and-learning
   - ai-foundations.tokens-and-embeddings

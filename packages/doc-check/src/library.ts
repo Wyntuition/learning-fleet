@@ -12,6 +12,9 @@ import { loadNodes } from "@learning-fleet/substrate";
 import { checkDoc, sisterTargets, todayIso, type DocCheck, type Finding, type ReviewState } from "./check";
 import { checkCitations, citationCachePath } from "./citations";
 import { isExternal, serializeDoc, splitFrontMatter } from "./parse";
+import { docBites } from "./bites";
+import { cardFilePath, parseCardFile } from "./cards";
+import { outlineFilePath, parseOutline } from "./coverage";
 
 export interface FileReport {
   path: string;
@@ -78,6 +81,20 @@ export async function checkLibrary(root: string, opts: CheckLibraryOptions = {})
       }
     }
     outgoing.set(abs, targets);
+  }
+
+  // Authored flash cards next to a primer must point at real bites.
+  for (const abs of files) {
+    const cardsAbs = cardFilePath(abs);
+    if (!existsSync(cardsAbs)) continue;
+    const { findings } = parseCardFile(readFileSync(cardsAbs, "utf8"), docBites(readFileSync(abs, "utf8")));
+    for (const f of findings) add(abs, { ...f, message: `${relative(dirname(abs), cardsAbs)}: ${f.message}` });
+  }
+  // A reference outline must be well formed (whether the primer covers it is `learn coverage`).
+  for (const abs of files) {
+    const outlineAbs = outlineFilePath(abs);
+    if (!existsSync(outlineAbs)) continue;
+    for (const f of parseOutline(readFileSync(outlineAbs, "utf8")).findings) add(abs, { ...f, message: `${relative(dirname(abs), outlineAbs)}: ${f.message}` });
   }
 
   const unreciprocated = new Map<string, string[]>();
