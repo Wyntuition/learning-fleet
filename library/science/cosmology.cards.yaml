@@ -27,7 +27,7 @@ cards:
   - id: main-sequence
     bite: Sorting the stars
     front: What is the main sequence?
-    back: The band where most stars sit on a brightness–colour plot: stars that fuse hydrogen in their cores. Mass sets their place.
+    back: The band where most stars sit on a brightness–colour plot, made of stars that fuse hydrogen in their cores. Mass sets their place.
   - id: massive-short
     bite: Sorting the stars
     front: Do massive stars live longer or shorter than small ones?
