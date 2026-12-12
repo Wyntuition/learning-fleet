@@ -2,7 +2,9 @@
 
 ## Reading in bites
 
-The web app splits each primer into **bites**, one cohesive idea each (usually one to three minutes), and shows one bite per screen (**Read in bites**; the default for **Read primer** on a phone). Tap **Next** or swipe left. On a desktop, the arrow keys also work.
+The web app splits each primer into **bites**, one cohesive idea each (usually one to three minutes), and shows one bite per screen. **Read** always opens bites; **Full page** in the reader shows the whole primer. Tap **Next** or swipe left. On a desktop, the arrow keys also work.
+
+**Listen** reads the bite aloud with the device's own voice, highlights each paragraph as it goes, and goes on to the next bite by itself (the bite counts as read; its cards wait for the next card review instead of a quick recall). Pause, and change the speed (0.8× to 2×), in the bar above Back and Next. The screen stays on while listening, because phones stop speech when the screen locks.
 
 How a primer splits (`packages/doc-check/src/bites.ts`):
 
