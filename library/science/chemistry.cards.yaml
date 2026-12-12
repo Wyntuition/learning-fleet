@@ -68,6 +68,27 @@ cards:
     front: What makes a covalent bond polar?
     back: Unequal pull on the shared electrons (different electronegativity). The electrons spend more time near the greedier atom, which becomes slightly negative.
 
+  - id: steady-temperature
+    bite: Solids, liquids, and gases
+    front: Why does the temperature of boiling water stay at 100 °C while you keep heating it?
+    back: The added heat goes into pulling the molecules apart (breaking the attractions between them), not into making them move faster.
+  - id: everest-boiling
+    bite: Solids, liquids, and gases
+    front: Why does water boil at only about 70 °C at the top of Mount Everest?
+    back: The boiling point depends on the pressure above the liquid, and the air pressure there is only about a third of that at sea level.
+  - id: boyle
+    bite: "Gases: pressure, volume, and temperature"
+    front: At constant temperature, what happens to a gas's pressure if you squeeze it into half the volume?
+    back: The pressure doubles. Pressure times volume stays the same (Boyle's law).
+  - id: gas-temperature
+    bite: "Gases: pressure, volume, and temperature"
+    front: In the kinetic molecular theory, what is the temperature of a gas?
+    back: A measure of the average energy of motion of its molecules. Heat it and they move faster, hit the walls harder, and the pressure rises.
+  - id: absolute-zero
+    bite: "Gases: pressure, volume, and temperature"
+    front: What is absolute zero, in degrees Celsius?
+    back: −273.15 °C, the temperature where Charles's law extrapolates to zero volume. It is 0 on the kelvin scale.
+
   - id: water-bent
     bite: Shape
     front: Why is water polar when carbon dioxide is not?
