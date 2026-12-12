@@ -82,7 +82,12 @@
   .doc.bite { min-height:50vh; }
   .doc.bite h3:first-child { margin-top:.3rem; }
   .bitebar { position:sticky; bottom:0; display:flex; gap:.6rem; padding:.6rem 0; background:var(--bg); z-index:4; }
-  .bitebar button { flex:1; min-height:48px; font-size:1rem; }
+  .bitebar { flex-wrap:wrap; }
+  .bitebar > button { flex:1; min-height:48px; font-size:1rem; }
+  .player { flex-basis:100%; display:flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.35rem .5rem; }
+  .player .grow { min-width:0; flex:1 1 auto !important; font-size:.82rem; }
+  .player button { flex:none; min-height:40px !important; min-width:4.2rem; }
+  .doc .speaking { background:var(--soft); box-shadow:0 0 0 .3rem var(--soft); border-radius:4px; }
   .fcard { max-width:40rem; margin-left:auto; margin-right:auto; }
   .fcard .face { font-size:1.15rem; line-height:1.5; margin:.6rem 0 1rem; }
   .fcard .back { background:var(--soft); border-radius:10px; padding:.8rem 1rem; margin:.6rem 0; white-space:pre-wrap; }
@@ -125,6 +130,16 @@
   .doc td code { white-space:nowrap; }
   .doc pre { overflow-wrap:normal; }
 
+  details.menu { position:relative; display:inline-block; }
+  details.menu > summary { list-style:none; cursor:pointer; padding:.4rem .8rem; border:1px solid var(--line); border-radius:7px; font-weight:700; line-height:1.2; }
+  details.menu > summary::-webkit-details-marker { display:none; }
+  details.menu .menulist { position:absolute; right:0; top:calc(100% + 4px); z-index:6; min-width:13rem; background:var(--card); border:1px solid var(--line);
+                           border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.25); padding:.3rem 0; }
+  details.menu .menulist > * { display:flex; align-items:center; gap:.5rem; padding:.6rem 1rem; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  details.menu .menulist > a:hover { background:var(--soft); }
+  details.menu .menulist select { min-height:36px !important; padding:.2rem .4rem; }
+  .docrow { flex-wrap:nowrap !important; align-items:flex-start; } .docrow .grow { flex:1 1 auto !important; } .docrow > .btn { flex:none !important; }
+  td.acts { white-space:nowrap; } td.acts .btn { margin-right:.3rem; }
   .eyebrow { color:var(--muted); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
   button.small, .btn.small { padding:.25rem .75rem; font-size:.85rem; }
   .btn.wide { display:block; text-align:center; padding:.7rem 1rem; font-size:1.02rem; }
@@ -133,6 +148,7 @@
   ol.plansteps li::before { content:counter(st); flex:none; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--soft); color:var(--accent);
                             display:grid; place-items:center; font-size:.8rem; font-weight:700; }
   ol.plansteps .grow { min-width:0; flex:1 1 auto !important; } ol.plansteps .btn { flex:none !important; }
+  .shorttime { margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--line); }
   ul.alt { list-style:none; padding:0; margin:.8rem 0 0; font-size:.9rem; }
   ul.alt li { padding:.45rem 0; border-top:1px solid var(--line); }
   ul.alt a { font-weight:600; }
@@ -158,6 +174,10 @@
     .row > .btn, .row > button, .row > select { flex:1 1 auto; text-align:center; }
     .stats { grid-template-columns:1fr 1fr; gap:.5rem; } .stat b { font-size:1.3rem; }
     .stats .card { margin:0; }
+    /* Six or more numbers (sign off, library health): three small tiles per row. */
+    .stats:has(> :nth-child(5)) { grid-template-columns:repeat(3,1fr); gap:.4rem; }
+    .stats:has(> :nth-child(5)) .stat { padding:.55rem .6rem; font-size:.78rem; line-height:1.25; color:var(--muted); }
+    .stats:has(> :nth-child(5)) .stat b { font-size:1.15rem; color:var(--ink); }
     /* Tables become stacked cards; each cell shows its column name. */
     .card > table, .card > table tbody, .card > table tr, .card > table td,
     #gl table, #gl tbody, #gl tr, #gl td { display:block; width:100%; }
@@ -190,7 +210,7 @@
     .bitehead .btn { padding:.25rem .7rem; font-size:.85rem; min-height:36px; }
     .split { gap:.6rem; }
     .panel { top:auto; }
-    .toast { left:1rem; right:1rem; bottom:calc(var(--tabs-h) + 1rem + env(safe-area-inset-bottom)); text-align:center; }
+    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:center; } /* clear of Back / Next and the player */
     .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
                  bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
     .bitebar { bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding:.5rem 0; }
@@ -269,8 +289,8 @@ const icon = (id) => `<svg class="ico" viewBox="0 0 24 24" width="24" height="24
 const TABS = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "Topics"], ["search", "Search"]];
 const isPhone = () => matchMedia("(max-width: 640px)").matches;
 const bitesHref = (path, at) => `#bites=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
-// Phones read primers in bites by default; desktop opens the full page.
-const readHref = (path) => (isPhone() ? bitesHref(path) : docHref(path));
+// "Read" always opens bites; the reader has a Full page link.
+const readHref = (path) => bitesHref(path);
 // Sign off and Build change the shared library, so only admins see them. The server checks too.
 const ADMIN_ONLY = new Set(["signoff", "build", "users"]);
 function navItems() {
@@ -307,15 +327,24 @@ async function setGoal() {
   const id = $("#goalSel").value; if (!id || id === O.goal?.id) return;
   await act(async () => { O = await api("/api/goal", { id }); toast("Goal set"); route(); });
 }
+/** One main action for a topic (the step that fits where the learner is), and the rest in a "⋯" menu. */
 function topicActions(t) {
-  const out = [];
-  if (t.primer_path) out.push(`<a class="btn" href="${readHref(t.primer_path)}">Read primer</a>`);
-  if (t.primer_path && !isPhone()) out.push(`<a class="btn" href="${bitesHref(t.primer_path)}">Read in bites</a>`);
-  if (t.lab_path) out.push(`<a class="btn" href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>`);
-  if (t.primer_path && t.status === "unread" && !t.pretested && t.has_questions) out.push(`<a class="btn" href="#quiz=${t.id}&mode=pretest">Pretest (guess first)</a>`);
-  if (t.primer_path) out.push(`<a class="btn primary" href="#quiz=${t.id}&mode=quiz">Self-check</a>`);
-  return out.join(" ");
+  if (!t.primer_path) return t.lab_path ? `<a class="btn" href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>` : "";
+  const read = ["read", "practiced"].includes(t.status);
+  const main = read ? `<a class="btn primary" href="#quiz=${t.id}&mode=quiz">Self-check</a>`
+    : `<a class="btn primary" href="${readHref(t.primer_path)}">${t.status === "reading" ? "Continue" : "Read"}</a>`;
+  const items = [];
+  if (read) items.push(`<a href="${readHref(t.primer_path)}">Read again</a>`);
+  if (!read && t.status === "unread" && !t.pretested && t.has_questions) items.push(`<a href="#quiz=${t.id}&mode=pretest">Guess first (pretest)</a>`);
+  if (!read) items.push(`<a href="#quiz=${t.id}&mode=quiz">Self-check now</a>`);
+  items.push(`<a href="${docHref(t.primer_path)}">Full page</a>`);
+  if (t.lab_path) items.push(`<a href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>`);
+  items.push(`<label>Mark as <select onchange="mark('${t.id}', this.value)"><option value="">${esc(t.status)}</option>${["unread", "reading", "read", "practiced"].filter((x) => x !== t.status).map((x) => `<option>${x}</option>`).join("")}</select></label>`);
+  return main + moreMenu(items);
 }
+const moreMenu = (items) => `<details class="menu"><summary aria-label="More actions">⋯</summary><div class="menulist">${items.join("")}</div></details>`;
+// Close any open "⋯" menu when tapping elsewhere.
+document.addEventListener("click", (e) => { for (const d of document.querySelectorAll("details.menu[open]")) if (!d.contains(e.target)) d.open = false; });
 function viewToday() {
   const s = O.summary, n = O.next;
   let h = "";
@@ -335,10 +364,7 @@ function viewToday() {
       <a class="btn primary" href="#cards">Start cards</a></div></div>`;
   }
   if (n) h += nextUpCard(n);
-  else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span></div>`;
-  h += `<div class="card"><b>Plan a session</b>
-    <div class="muted">How much time do you have? You get a short list to follow: reviews that are due, then what to read, then a self-check.</div>
-    <div class="seg" role="group" aria-label="Session length">${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m}, this)">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
+  else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
       <div class="muted">Test out of topics you know: 2 questions on each of the ${O.placement} topic${O.placement > 1 ? "s" : ""} you have not checked. Score 85% or more and that topic counts as read.</div></div>
@@ -365,6 +391,9 @@ function viewToday() {
   return h;
 }
 
+/** Time-boxed plan: due reviews first, then the sections that fit, then a self-check. */
+const shortOnTime = () => `<div class="shorttime"><div class="muted">Short on time? Get a plan that fits:</div>
+  <div class="seg" role="group" aria-label="Session length">${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m}, this)">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
 /** The next topic on the path, with one main action that fits where the learner is. */
 function nextUpCard(n) {
   const total = n.sections_total, done = n.sections_read;
@@ -381,9 +410,9 @@ function nextUpCard(n) {
   if (!allRead && !done && n.status === "unread" && !n.pretested && n.has_questions)
     more.push(`<a href="#quiz=${n.id}&mode=pretest">Guess first</a> <span class="muted">a quick pretest before you read; wrong guesses help you remember</span>`);
   if (!allRead && n.primer_path) more.push(`<a href="#quiz=${n.id}&mode=quiz">Self-check now</a> <span class="muted">if you already know this topic</span>`);
-  if (n.primer_path && !isPhone()) more.push(`<a href="${allRead ? docHref(n.primer_path) : bitesHref(n.primer_path)}">${allRead ? "Reread the primer" : "Read in bites"}</a>`);
+  if (allRead) more.push(`<a href="${readHref(n.primer_path)}">Read again</a> <span class="muted">before the self-check</span>`);
   if (n.lab_path) more.push(`<a href="#doc=${encodeURIComponent(n.lab_path)}">Open the lab</a>`);
-  return h + main + (more.length ? `<ul class="alt">${more.map((x) => `<li>${x}</li>`).join("")}</ul>` : "") + `</div>`;
+  return h + main + (more.length ? `<ul class="alt">${more.map((x) => `<li>${x}</li>`).join("")}</ul>` : "") + shortOnTime() + `</div>`;
 }
 async function planSession(minutes, btn) {
   if (btn) for (const b of btn.parentElement.children) b.classList.toggle("sel", b === btn);
@@ -405,17 +434,15 @@ async function planSession(minutes, btn) {
 function topicRow(t) {
   const when = t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
   return `<tr><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
-    <td data-label="Status"><span class="pill ${t.status === "read" || t.status === "practiced" ? "good" : ""}">${t.status}</span></td>
-    <td data-label="Mastery">${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
+    <td data-label="Progress">${t.status === "reading" ? `<span class="pill blue">reading</span> ` : ""}${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
     <td data-label="Last score">${t.last_score === null ? "" : pct(t.last_score)}</td><td data-label="Review">${when}</td>
-    <td class="row">${t.planned ? "" : topicActions(t)}
-      ${t.planned ? "" : `<select onchange="mark('${t.id}', this.value)"><option value="">Mark…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>`}</td></tr>`;
+    <td class="row acts">${t.planned ? "" : topicActions(t)}</td></tr>`;
 }
-const tableHead = `<tr><th>Topic</th><th>Status</th><th>Mastery</th><th>Last score</th><th>Review</th><th></th></tr>`;
+const tableHead = `<tr><th>Topic</th><th>Progress</th><th>Last score</th><th>Review</th><th></th></tr>`;
 async function mark(nodeId, status) { if (!status) return; await act(async () => { O = await api("/api/mark", { nodeId, status }); route(); }); }
 function viewPath() {
   if (!O.goal) return `<div class="card">No goal yet. ${goalPicker()}</div>`;
-  return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card" style="overflow:auto"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
+  return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
 }
 function viewTopics() {
   let h = "";
@@ -425,7 +452,7 @@ function viewTopics() {
     h += `<h2>${esc(d.title)}</h2>`;
     for (const tier of [1, 2, 3, 4]) {
       const row = ts.filter((t) => t.tier === tier);
-      if (row.length) h += `<div class="card" style="overflow:auto"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
+      if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
     }
   }
   return h;
@@ -511,18 +538,18 @@ async function viewDoc(path, at) {
   const fm = d.frontMatter, rv = d.review;
   const node = O.all.find((t) => t.primer_path === d.path);
   const errs = d.findings.filter((f) => f.severity === "error");
-  let h = `<div class="card"><div class="row"><div class="grow"><b>${esc(fm?.title ?? d.path)}</b>
-    <div class="muted docpath">${esc(d.path)}</div></div>
-    ${fm ? `<span class="pill">${fm.type}</span><span class="pill ${fm.status === "stable" ? "good" : ""}">${fm.status}</span>` : ""}
+  const menu = [];
+  if (node) menu.push(`<a href="#quiz=${node.id}&mode=quiz">Self-check</a>`,
+    `<label>Mark as <select onchange="mark('${node.id}', this.value)"><option value="">${esc(node.status)}</option>${["unread", "reading", "read", "practiced"].filter((x) => x !== node.status).map((x) => `<option>${x}</option>`).join("")}</select></label>`);
+  if (O.admin !== false) menu.push(`<a href="#signoff=${encodeURIComponent(d.path)}">Review &amp; sign off</a>`);
+  let h = `<div class="card"><div class="row docrow"><div class="grow"><b>${esc(fm?.title ?? d.path)}</b>
+    <div class="muted docpath">${esc(d.path)}${fm ? ` · ${esc(fm.type)} · ${esc(fm.status)}` : ""}</div></div>
+    ${node ? `<a class="btn" href="${bitesHref(d.path)}">Bites</a>` : ""}${menu.length ? moreMenu(menu) : ""}</div>
+    <div class="row" style="margin-top:.4rem;gap:.35rem">
     ${rv ? `<span class="pill ${rv.state === "verified" ? "good" : rv.state === "overdue" ? "bad" : "warn"}">${rv.state === "verified" ? "fact-checked " + rv.lastVerified : rv.state === "overdue" ? "re-check overdue" : "never fact-checked"}</span>` : ""}
     ${errs.length ? `<span class="pill bad">${errs.length} error(s)</span>` : ""}</div>
-    <div class="row" style="margin-top:.6rem">
-      ${node ? `<select onchange="mark('${node.id}', this.value)"><option value="">Mark ${esc(node.status)}…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>
-        <a class="btn" href="${bitesHref(d.path)}">Read in bites</a>
-        <a class="btn primary" href="#quiz=${node.id}&mode=quiz">Self-check</a>` : ""}
-      <a class="btn" href="#signoff=${encodeURIComponent(d.path)}">Review &amp; sign off</a></div>
     ${d.nodeId && d.sections.length ? `<div id="secProg" style="margin-top:.6rem"></div>` : ""}
-    <div class="muted" style="margin-top:.4rem">Select a passage to make a flash card from it, or to leave a note if you don't get it; notes show up as doc findings so the primer gets fixed.</div></div>
+    <div class="muted" style="margin-top:.5rem;font-size:.82rem">Tip: select text to make a flash card, or to flag a part you don't get.</div></div>
     <div id="docNotes"></div>
     <div class="doc">${d.html}</div>`;
   if (d.findings.length) h += `<details class="card f"><summary>${d.findings.length} check finding(s)</summary>${findingsHtml(d.findings)}</details>`;
@@ -557,7 +584,7 @@ function renderSecProg() {
   const done = D.sections.filter((s) => s.read).length, next = D.sections.find((s) => !s.read);
   const left = D.sections.filter((s) => !s.read).reduce((a, s) => a + s.minutes, 0);
   el.innerHTML = `<div class="row"><div class="grow">${bar(done, D.sections.length)}<span class="muted">${done}/${D.sections.length} sections read${left ? ` · about ${left} min left` : ""}</span></div>
-    ${next ? `<a class="btn" href="${docHref(D.path, next.slug)}">${done ? "Resume" : "Start"} at ${esc(next.title)}</a>` : `<span class="pill good">All read; time to self-check</span>`}</div>`;
+    ${next ? `<a class="btn" href="${docHref(D.path, next.slug)}">${done ? "Resume" : "Start"} at ${esc(next.title)}</a>` : (D.nodeId ? `<a class="btn primary" href="#quiz=${D.nodeId}&mode=quiz">All read: self-check</a>` : `<span class="pill good">All read</span>`)}</div>`;
 }
 async function toggleSection(s) {
   const r = await act(() => api("/api/section", { nodeId: D.nodeId, slug: s.slug, read: !s.read }));
@@ -702,6 +729,7 @@ function renderBite() {
   if (B.phase === "done") return renderBitesDone(m);
   const read = B.bites.filter((x) => x.read).length;
   const top = `<div class="bitehead"><div style="flex:1;min-width:0"><b>${esc(B.title)}</b><div class="muted">${B.i + 1} of ${n} · ${esc(b.section.title)}</div></div>
+    ${canListen ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${L.on ? "Stop" : `${SPEAKER} Listen`}</button>` : ""}
     <a class="btn" href="${docHref(B.path, b.section.slug)}">Full page</a></div>${bar(read, n)}`;
   if (B.phase === "cards") {
     const c = b.cards[B.ci];
@@ -713,7 +741,7 @@ function renderBite() {
     return;
   }
   m.innerHTML = `${top}<div class="doc bite" style="margin-top:.6rem">${b.html}</div>
-    <div class="bitebar"><button onclick="biteBack()" ${B.i === 0 ? "disabled" : ""}>← Back</button>
+    <div class="bitebar">${L.on ? playerBar() : ""}<button onclick="biteBack()" ${B.i === 0 ? "disabled" : ""}>← Back</button>
     <button class="primary" onclick="biteNext()">${B.i + 1 === n ? "Finish" : "Next →"}</button></div>${selMenu(true)}`;
   for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
     const h = a.getAttribute("href");
@@ -726,6 +754,7 @@ function renderBite() {
   drawDiagrams($(".doc.bite"));
   history.replaceState(null, "", bitesHref(B.path, b.id));
   scrollTo(0, 0);
+  if (L.on) speakBite(0);
 }
 const gradeButtons = (fn) => `<div class="grades">
   <button class="again" onclick="${fn}('again')">Again<small>missed it</small></button>
@@ -751,8 +780,8 @@ async function biteNext() {
     b.read = true;
     B.added += r.added;
     if (r.section_done) toast(`Section read: ${b.section.title}`);
-    // Fresh cards: recall them right away, once.
-    if (b.cards.length) { B.phase = "cards"; B.ci = 0; B.show = false; return renderBite(); }
+    // Fresh cards: recall them right away, once. While listening, they wait for the next card review instead.
+    if (b.cards.length && !L.on) { B.phase = "cards"; B.ci = 0; B.show = false; return renderBite(); }
   }
   nextBite();
 }
@@ -768,12 +797,92 @@ async function recallBite(grade) {
   if (++B.ci >= B.bites[B.i].cards.length) nextBite(); else renderBite();
 }
 function renderBitesDone(m) {
+  listen(false);
   const left = B.bites.filter((b) => !b.read);
   history.replaceState(null, "", bitesHref(B.path));
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">${left.length ? "End of the primer" : "All bites read"}</h2>
     <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is tomorrow.` : ""}</p>
     <div class="row">${left.length ? `<a class="btn" href="${bitesHref(B.path, left[0].id)}">Go to the first unread bite</a>` : ""}
     <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
+}
+
+/* ---------- Listen: read bites aloud with the device's own voice ---------- */
+const canListen = "speechSynthesis" in window;
+const SPEAKER = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
+const RATES = [1, 1.25, 1.5, 1.75, 2, 0.8];
+const L = { on: false, paused: false, idx: 0, blocks: [], token: 0, rate: Number(localStorage.getItem("listen:rate")) || 1, lock: null };
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  return vs.find((v) => /natural|neural|premium|enhanced/i.test(v.name)) ?? vs.find((v) => /google/i.test(v.name) && /en-US/i.test(v.lang))
+    ?? vs.find((v) => v.default) ?? vs[0] ?? null;
+}
+if (canListen) speechSynthesis.getVoices(); // starts loading the voice list early
+const playerBar = () => `<div class="player" role="group" aria-label="Listening">
+  <button onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶ Play" : "❚❚ Pause"}</button>
+  <span class="muted grow">${L.paused ? "Paused" : "Reading aloud"} · next bite plays by itself</span>
+  <button onclick="listenRate()" aria-label="Speed">${L.rate}×</button></div>`;
+function renderPlayer() { const p = $(".player"); if (p) p.outerHTML = playerBar(); }
+/** What to say for one block of a bite. Tables are read row by row with their column names. */
+function speechText(el) {
+  if (el.tagName === "TR") return [...el.children].map((td) => (td.dataset.label && td !== el.firstElementChild ? `${td.dataset.label}: ` : "") + td.textContent.trim()).join(". ");
+  return el.textContent.replace(/(✓ read|mark read)$/, "").trim();
+}
+function speakBite(from) {
+  const doc = $(".doc.bite"); if (!doc) return;
+  const all = [...doc.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,tbody tr,dt,dd")]
+    .filter((el) => !el.closest(".diagram,pre") && !el.querySelector("p,li,blockquote"));
+  L.blocks = all.filter((el) => speechText(el));
+  speakFrom(from);
+}
+function speakFrom(i) {
+  const token = ++L.token;
+  speechSynthesis.cancel();
+  for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
+  L.idx = i;
+  if (L.paused) return;
+  const el = L.blocks[i];
+  if (!el) { // end of this bite: go on to the next one
+    setTimeout(() => { if (token === L.token && L.on && B && B.phase === "read") biteNext(); }, 600);
+    return;
+  }
+  el.classList.add("speaking");
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  const u = new SpeechSynthesisUtterance(speechText(el));
+  const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+  u.rate = L.rate;
+  u.onend = () => { if (token === L.token) speakFrom(i + 1); };
+  u.onerror = (e) => { if (token === L.token && e.error !== "interrupted" && e.error !== "canceled") { toast("Could not read aloud: " + e.error); listen(false); } };
+  speechSynthesis.speak(u);
+}
+async function listen(on) {
+  if (!canListen) return;
+  if (on === L.on) return;
+  L.on = on; L.paused = false; L.token++;
+  speechSynthesis.cancel();
+  for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
+  if (on) {
+    try { L.lock = await navigator.wakeLock?.request("screen"); } catch {} // the phone stops speech when the screen locks
+    if (B && B.phase === "read") renderBite();
+  } else {
+    L.lock?.release?.(); L.lock = null;
+    if (B && B.phase === "read" && $(".doc.bite")) renderBiteChrome();
+  }
+}
+/** Update the head and the bottom bar without re-rendering (and re-scrolling) the bite. */
+function renderBiteChrome() {
+  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = L.on ? "Stop" : `${SPEAKER} Listen`; btn.setAttribute("aria-pressed", L.on); }
+  const p = $(".player"); if (p && !L.on) p.remove();
+}
+function listenToggle() {
+  L.paused = !L.paused;
+  if (L.paused) { L.token++; speechSynthesis.cancel(); } else speakFrom(L.idx);
+  renderPlayer();
+}
+function listenRate() {
+  L.rate = RATES[(RATES.indexOf(L.rate) + 1) % RATES.length];
+  localStorage.setItem("listen:rate", L.rate);
+  renderPlayer();
+  if (L.on && !L.paused) speakFrom(L.idx); // restart the current paragraph at the new speed
 }
 
 /* ---------- Flash card review ---------- */
@@ -1236,6 +1345,7 @@ async function route() {
     if (!O) await refresh();
     renderNav(name === "doc" ? "library" : name === "bites" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     setTitle(name.split("-")[0]);
+    if (name !== "bites") listen(false);
     document.onmouseup = null;
     document.onselectionchange = null;
     main.className = "";
