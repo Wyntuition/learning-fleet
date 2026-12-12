@@ -12,4 +12,7 @@
 
 **Principles:** `docs/learner/content-principles.md` lists 14 rules for how a primer teaches, the research behind each, and how each is checked.
 
-**Chemistry today:** shape passes. 34 of 36 intro ideas are covered; states of matter and gas laws are missing. 13 of 17 needed diagrams are missing. Filling these is a separate step for you to approve.
+**Chemistry today:** complete at intro level: 36 of 36 ideas and 17 of 17 diagrams. States of matter and gas laws were added.
+
+**All 28 topics now have an outline.** Science and How Models Work are intro; AI Engineering is intermediate. 556 of 570 required ideas are covered; 14 are missing (listed by `learn coverage --all`). The larger gaps are diagrams (26 of 102 present) and cards (502 of 977 bites have one). Filling those is a separate step for you to approve.
+

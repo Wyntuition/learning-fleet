@@ -24,6 +24,9 @@
 
 - [x] 5.1 `library/science/chemistry.outline.yaml` from AP Chemistry units 1–9 and OpenStax Chemistry 2e. Verify: `learn check` clean; owner reviews.
 - [x] 5.2 `docs/learner/content-principles.md` and `docs/learner/topic-completeness.md`.
+- [x] 5.3 Fill the chemistry gaps: states of matter, gas laws, 13 diagrams. Verify: `learn coverage` says chemistry is complete; Playwright at 390px draws all 12 diagrams with no parse errors.
+- [x] 5.4 Outlines for the other 27 topics, from named curricula and books (AP Physics, OpenStax, Understanding Science, CS224N, CS336, Huyen, OWASP, NIST and others). Verify: `learn check` clean; `learn coverage --all` lists 0 topics without an outline; owner reviews the idea lists.
+- [x] 5.5 Set `level` on every topic node: Science and How Models Work intro, AI Engineering intermediate. Verify: `bun run typecheck`.
 
 ## 6. Wrap up
 
