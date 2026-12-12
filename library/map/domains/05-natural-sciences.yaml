@@ -96,7 +96,7 @@ disciplines:
     id: statistics
     title: Statistics
     topics:
-      - { id: statistics.probability-and-chance, title: Probability and chance, level: intro, foundation: true }
+      - { id: statistics.probability-and-chance, title: Probability and chance, level: intro, foundation: true, node: thinking.probability-and-chance }
       - { id: statistics.describing-data, title: Describing data, level: intro }
       - { id: statistics.statistical-inference, title: Statistical inference (tests and intervals), level: intermediate }
       - { id: statistics.regression, title: Regression and modelling, level: intermediate }
