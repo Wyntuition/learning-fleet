@@ -1,0 +1,261 @@
+# Reference outline for chemistry.md: the key ideas a complete treatment needs.
+# Groups follow the nine units of AP Chemistry; levels say how deep each idea is.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# `bun run learn coverage library/science/chemistry.md` reports what is missing.
+sources:
+  - title: AP Chemistry Course and Exam Description, units 1-9 (College Board, effective fall 2024)
+    url: https://apcentral.collegeboard.org/courses/ap-chemistry/course
+  - title: OpenStax Chemistry 2e (Rice University, 2019), chapter list
+    url: https://openstax.org/books/chemistry-2e/pages/preface
+ideas:
+  # Unit 1: Atomic structure and properties
+  - id: atom-parts
+    group: Atomic structure
+    idea: An atom is a small dense nucleus of protons and neutrons with electrons around it
+    terms: [nucleus, proton, neutron, electron]
+    diagram: structure
+  - id: atomic-number
+    group: Atomic structure
+    idea: The number of protons (atomic number) defines the element
+    terms: [atomic number]
+  - id: isotopes
+    group: Atomic structure
+    idea: Isotopes of an element differ in neutrons, not in chemistry
+    terms: [isotope, neutron]
+  - id: atoms-evidence
+    group: Atomic structure
+    idea: How we know atoms are real (Dalton, Brownian motion, imaging)
+    terms: [dalton, brown]
+  - id: electron-shells
+    group: Atomic structure
+    idea: Electrons fill shells and subshells in order (Pauli exclusion)
+    terms: [shell, subshell, pauli]
+    diagram: structure
+  - id: electron-configuration
+    group: Atomic structure
+    idea: Electron configurations and orbital notation (1s2 2s2 2p6 ...)
+    terms: [configuration, orbital]
+    level: intermediate
+  - id: spectra
+    group: Atomic structure
+    idea: Atoms absorb and emit light at fixed energies; spectra reveal electron levels
+    terms: [spectr, emit]
+    level: intermediate
+  - id: periodic-table-history
+    group: Periodic table
+    idea: Mendeleev's table and its confirmed predictions
+    terms: [mendeleev, gallium]
+  - id: periodic-table-reading
+    group: Periodic table
+    idea: Rows, columns (groups) and families such as alkali metals, halogens and noble gases
+    terms: [alkali, halogen, noble gas]
+    diagram: hierarchy
+  - id: periodic-trends
+    group: Periodic table
+    idea: Atom size and how tightly electrons are held change across a row and down a column
+    terms: [across a row, down a column]
+    diagram: comparison
+  - id: ionization-energy
+    group: Periodic table
+    idea: Ionization energy and electron affinity as measured trends
+    terms: [ionization energy]
+    level: intermediate
+
+  # Unit 2: Compound structure and properties
+  - id: bond-types
+    group: Bonding
+    idea: Ionic, covalent and metallic bonds and the materials they make
+    terms: [ionic, covalent, metallic]
+    diagram: comparison
+  - id: ionic-lattice
+    group: Bonding
+    idea: Ionic compounds are lattices, not molecules
+    terms: [lattice, sodium chloride]
+    diagram: structure
+  - id: electronegativity
+    group: Bonding
+    idea: Electronegativity decides where a bond falls between covalent and ionic; bond polarity
+    terms: [electronegativity, polar]
+  - id: lewis-structures
+    group: Bonding
+    idea: Drawing Lewis structures (dots for valence electrons, the octet rule)
+    terms: [lewis structure, octet]
+    diagram: structure
+    level: intermediate
+  - id: vsepr
+    group: Bonding
+    idea: Electron pairs repel, which sets molecular shape (VSEPR)
+    terms: [electron pairs, repel, tetrahedr]
+    diagram: structure
+  - id: hybridization
+    group: Bonding
+    idea: Orbital hybridization and sigma and pi bonds
+    terms: [hybrid, sigma]
+    level: advanced
+
+  # Unit 3: Properties of substances and mixtures
+  - id: intermolecular-forces
+    group: Substances and mixtures
+    idea: Forces between molecules (dispersion, dipole, hydrogen bonds) set boiling points and states
+    terms: [dispersion, hydrogen bond, boil]
+    diagram: comparison
+  - id: water-anomalies
+    group: Substances and mixtures
+    idea: Hydrogen bonding makes water unusual (ice floats, high heat capacity, solvent)
+    terms: [ice, heat capacity, solvent]
+  - id: like-dissolves-like
+    group: Substances and mixtures
+    idea: Like dissolves like; soap and micelles
+    terms: [like dissolves like, micelle]
+    diagram: structure
+  - id: states-of-matter
+    group: Substances and mixtures
+    idea: Solids, liquids and gases as particles in motion; phase changes
+    terms: [solid, liquid, gas, phase]
+    diagram: comparison
+  - id: gas-laws
+    group: Substances and mixtures
+    idea: Gas pressure, volume and temperature are linked (ideal gas law, kinetic molecular theory)
+    terms: [pressure, volume, ideal gas]
+    diagram: graph
+  - id: solutions-concentration
+    group: Substances and mixtures
+    idea: Solutions and concentration (molarity)
+    terms: [solution, concentration, molar]
+    level: intermediate
+  - id: separation
+    group: Substances and mixtures
+    idea: Separating mixtures (distillation, chromatography)
+    terms: [distillation, chromatograph]
+    level: intermediate
+
+  # Unit 4: Chemical reactions
+  - id: conservation-of-mass
+    group: Reactions
+    idea: Atoms are rearranged, never created or destroyed (Lavoisier)
+    terms: [conservation of mass, lavoisier]
+  - id: equations
+    group: Reactions
+    idea: Chemical equations are balanced atom counts
+    terms: [equation, balanc]
+    diagram: process
+  - id: mole
+    group: Reactions
+    idea: The mole counts atoms by weighing
+    terms: [mole, avogadro]
+  - id: stoichiometry
+    group: Reactions
+    idea: Using balanced equations and moles to compute amounts (stoichiometry, limiting reactant)
+    terms: [limiting]
+    level: intermediate
+  - id: reaction-types
+    group: Reactions
+    idea: Common reaction types (precipitation, acid-base, redox, combustion)
+    terms: [precipitat, combustion]
+    level: intermediate
+
+  # Unit 5: Kinetics
+  - id: activation-energy
+    group: Kinetics
+    idea: Reactions need enough energy to cross a barrier (activation energy)
+    terms: [activation energy, barrier]
+    diagram: graph
+  - id: rate-factors
+    group: Kinetics
+    idea: Temperature, concentration, surface area and catalysts change the rate
+    terms: [temperature, concentration, surface area, catalyst]
+  - id: catalysts
+    group: Kinetics
+    idea: Catalysts and enzymes lower the barrier without being used up
+    terms: [catalyst, enzyme]
+  - id: rate-laws
+    group: Kinetics
+    idea: Rate laws, reaction order and mechanisms
+    terms: [rate law]
+    level: advanced
+
+  # Unit 6: Thermochemistry
+  - id: exo-endo
+    group: Energy
+    idea: Breaking bonds costs energy and forming bonds releases it; exothermic and endothermic
+    terms: [exothermic, endothermic]
+    diagram: graph
+  - id: enthalpy-calorimetry
+    group: Energy
+    idea: Measuring reaction heat (enthalpy, calorimetry, Hess's law)
+    terms: [enthalpy, calorimet]
+    level: intermediate
+
+  # Unit 7: Equilibrium
+  - id: equilibrium
+    group: Equilibrium
+    idea: Reversible reactions reach equilibrium, where forward and reverse rates are equal
+    terms: [equilibrium, forward, reverse]
+  - id: le-chatelier
+    group: Equilibrium
+    idea: Changing amounts, temperature or pressure shifts an equilibrium (Le Chatelier)
+    terms: [equilibrium, shift]
+    diagram: cause-effect
+  - id: equilibrium-constant
+    group: Equilibrium
+    idea: The equilibrium constant K and reaction quotient Q
+    terms: [equilibrium constant]
+    level: advanced
+
+  # Unit 8: Acids and bases
+  - id: acid-base-definitions
+    group: Acids and bases
+    idea: Acids donate protons and bases accept them; neutralization
+    terms: [acid, base, proton, neutraliz]
+  - id: ph-scale
+    group: Acids and bases
+    idea: The pH scale is logarithmic
+    terms: [ph, logarithm]
+    diagram: comparison
+  - id: strong-weak
+    group: Acids and bases
+    idea: Strong versus weak acids is not concentrated versus dilute
+    terms: [strong, weak, concentrat]
+  - id: buffers
+    group: Acids and bases
+    idea: Buffers resist pH change
+    terms: [buffer]
+  - id: titration
+    group: Acids and bases
+    idea: Titration curves and Ka
+    terms: [titration]
+    level: advanced
+
+  # Unit 9: Thermodynamics and electrochemistry
+  - id: entropy-free-energy
+    group: Thermodynamics and electrochemistry
+    idea: Entropy and Gibbs free energy decide whether a reaction can go on its own
+    terms: [entropy, gibbs]
+  - id: redox
+    group: Thermodynamics and electrochemistry
+    idea: Oxidation is losing electrons and reduction is gaining them
+    terms: [oxidation, reduction, electrons]
+  - id: batteries
+    group: Thermodynamics and electrochemistry
+    idea: Batteries separate the halves of a redox reaction so electrons flow through a wire
+    terms: [battery, wire]
+    diagram: structure
+  - id: electrolysis
+    group: Thermodynamics and electrochemistry
+    idea: Electrochemical cells, cell potential and electrolysis
+    terms: [electrolysis]
+    level: advanced
+
+  # Beyond AP: chemistry of carbon and life (OpenStax ch. 20)
+  - id: carbon-bonding
+    group: Carbon and life
+    idea: Carbon forms four bonds and chains, the basis of organic chemistry
+    terms: [carbon, four bonds, organic]
+  - id: functional-groups
+    group: Carbon and life
+    idea: Functional groups, shape and handedness give molecules their character; polymers
+    terms: [functional group, polymer]
+  - id: nuclear-vs-chemical
+    group: Carbon and life
+    idea: Chemistry changes electrons, not nuclei; nuclear change is a different process
+    terms: [nucleus, nuclear]

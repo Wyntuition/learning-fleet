@@ -57,10 +57,17 @@ function escapeRe(s: string): string {
 
 /** First bite that puts the term in bold (plurals allowed), else the first that names it. */
 export function biteForTerm(term: string, bites: Bite[]): Bite | null {
-  const t = escapeRe(term.toLowerCase());
-  const bold = new RegExp(`\\*\\*${t}(?:e?s)?\\*\\*`, "i");
-  const named = new RegExp(`\\b${t}(?:e?s)?\\b`, "i");
-  return bites.find((b) => bold.test(b.text)) ?? bites.find((b) => named.test(b.text)) ?? null;
+  const find = (x: string) => {
+    const t = escapeRe(x.toLowerCase());
+    const bold = new RegExp(`\\*\\*${t}(?:e?s)?\\*\\*`, "i");
+    const named = new RegExp(`\\b${t}(?:e?s)?\\b`, "i");
+    return bites.find((b) => bold.test(b.text)) ?? bites.find((b) => named.test(b.text)) ?? null;
+  };
+  // "Acid / base" → "Acid"; "Metallic bond" → "Metallic" in bold, as in a table of bond types.
+  const first = term.split(/\s*\/\s*/)[0];
+  const word = first.split(/\s+/)[0];
+  const boldWord = new RegExp(`\\*\\*${escapeRe(word)}\\*\\*`, "i");
+  return find(term) ?? (first !== term ? find(first) : null) ?? (word !== first ? (bites.find((b) => boldWord.test(b.text)) ?? null) : null);
 }
 
 const STOP = new Set(

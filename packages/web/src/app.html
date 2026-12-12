@@ -89,6 +89,8 @@
   .grades button small { color:var(--muted); font-size:.75rem; }
   .grades .again { border-color:var(--bad); color:var(--bad); } .grades .good { border-color:var(--good); color:var(--good); }
   .grades .easy { border-color:var(--accent); color:var(--accent); }
+  .diagram { text-align:center; margin:1rem 0; overflow-x:auto; }
+  .diagram svg { max-width:100%; height:auto; }
   .linkbtn { background:none; border:0; color:var(--muted); text-decoration:underline; padding:.3rem 0; min-height:0 !important; font-size:.85rem; }
   .notepanel { position:fixed; right:1rem; bottom:1rem; width:min(26rem, 90vw); z-index:9; box-shadow:0 6px 24px rgba(0,0,0,.25); }
   .quote { border-left:3px solid var(--warn); padding-left:.6rem; color:var(--muted); font-style:italic; margin:.3rem 0; }
@@ -153,6 +155,8 @@
     .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
                  bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
     .bitebar { bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding:.5rem 0; }
+    /* A wide diagram keeps a readable size and scrolls sideways inside its box. */
+    .diagram { text-align:left; } .diagram svg { max-width:none !important; }
     #confuse.above { bottom:calc(var(--tabs-h) + 5rem + env(safe-area-inset-bottom)); }
     .doc.bite { min-height:55vh; }
     .fcard .face { font-size:1.1rem; }
@@ -469,6 +473,7 @@ async function viewDoc(path, at) {
   }
   renderDocNotes();
   wireConfusion();
+  drawDiagrams($(".doc"));
   const target = at && document.getElementById(at);
   if (target) target.scrollIntoView(); else scrollTo(0, 0);
 }
@@ -570,6 +575,33 @@ function findingsHtml(fs) {
   return fs.map((f) => `<div class="finding"><span class="${f.severity === "error" ? "err" : "muted"}">${f.severity}</span> <code>${esc(f.rule)}</code> ${esc(f.message)}${f.line ? ` <span class="muted">[line ${f.line}]</span>` : ""}</div>`).join("");
 }
 
+/* ---------- Diagrams ---------- */
+let mermaidReady = null;
+/** Draw ```mermaid blocks inside el. The library loads only when a page has a diagram. */
+async function drawDiagrams(el) {
+  const blocks = [...el.querySelectorAll("pre > code.language-mermaid")];
+  if (!blocks.length) return;
+  mermaidReady ??= new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "/vendor/mermaid.min.js"; s.onload = ok; s.onerror = fail; document.head.append(s);
+  }).then(() => mermaid.initialize({ startOnLoad: false, securityLevel: "strict",
+    theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" }));
+  try { await mermaidReady; } catch { return; } // offline: the diagram stays as text
+  const nodes = blocks.map((code) => {
+    const div = document.createElement("div");
+    div.className = "mermaid diagram";
+    div.textContent = code.textContent;
+    code.parentElement.replaceWith(div);
+    return div;
+  });
+  try { await mermaid.run({ nodes }); } catch (e) { console.warn("diagram", e); }
+  // On a phone, keep a wide diagram at a readable size (at least 70% of natural) and let its box scroll sideways.
+  if (isPhone()) for (const svg of el.querySelectorAll(".diagram svg")) {
+    const w = svg.viewBox?.baseVal?.width;
+    if (w && w * 0.7 > svg.parentElement.clientWidth) svg.style.width = `${Math.round(w * 0.7)}px`;
+  }
+}
+
 /* ---------- Bite reader ---------- */
 let B = null; // primer being read in bites
 async function viewBites(path, at) {
@@ -604,6 +636,7 @@ function renderBite() {
   $("#confuse").classList.add("above"); // keep clear of Back / Next
   wireConfusion(() => ({ section: b.section.title, bite: b.id }));
   wireSwipe($(".doc.bite"));
+  drawDiagrams($(".doc.bite"));
   history.replaceState(null, "", bitesHref(B.path, b.id));
   scrollTo(0, 0);
 }
@@ -781,6 +814,7 @@ async function viewSignoff(path) {
   S.st = sLoad();
   $("#main").className = "wide";
   $("#main").innerHTML = `<div class="split"><div><div class="doc">${d.html}</div></div><div class="panel" id="sPanel"></div></div>`;
+  drawDiagrams($(".doc"));
   for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
     const href = a.getAttribute("href");
     if (href.startsWith("#doc=")) continue;
@@ -925,6 +959,7 @@ async function viewLibrary() {
         <a href="${docHref(n.path, n.section ? slugOf(n.section) : "")}">${esc(n.path.replace(/^library\//, ""))}${n.section ? " § " + esc(n.section) : ""}</a>:
         ${n.quote ? `<span class="quote">${esc(n.quote.slice(0, 120))}</span> ` : ""}${esc(n.note)} <button onclick="resolveNote('${n.id}')">Resolved</button></div>`).join("")}</div>`;
   }
+  h += await coverageHtml();
   h += `<div class="card" style="overflow:auto"><table><tr><th>Doc</th><th>Type</th><th>Status</th><th>Fact check</th><th>Errors</th><th>Warnings</th><th></th></tr>`;
   for (const f of r.files) {
     const e = f.findings.filter((x) => x.severity === "error"), w = f.findings.length - e.length;
@@ -935,6 +970,39 @@ async function viewLibrary() {
     if (f.findings.length) h += `<tr><td colspan="7"><details class="f"><summary class="muted">${f.findings.length} finding(s)</summary>${findingsHtml(f.findings)}</details></td></tr>`;
   }
   $("#main").innerHTML = h + `</table></div>`;
+}
+
+/** Is each topic complete? Shape (bites, cards, glossary, questions) and its reference outline. */
+async function coverageHtml() {
+  const { topics } = await api("/api/coverage");
+  const LV = ["intro", "intermediate", "advanced"];
+  const frac = (x) => (x.total ? `${x.covered}/${x.total}` : "–");
+  const done = topics.filter((t) => t.coverage.complete).length, noOutline = topics.filter((t) => !t.coverage.outline).length;
+  let h = `<div class="card"><b>Topic completeness</b> <span class="muted">${done} complete · ${topics.length - done - noOutline} with gaps · ${noOutline} without a reference outline</span>
+    <p class="muted" style="margin:.3rem 0 0">Shape: every bite has a card, every glossary term is taught, questions touch every section. Outline: the key ideas from a syllabus or textbook, each found in a bite, with the diagram it needs.</p></div>`;
+  h += `<div class="card" style="overflow:auto"><table><tr><th>Topic</th><th>State</th><th>Shape</th><th>Outline</th><th>Diagrams</th></tr>`;
+  const order = (t) => (t.coverage.complete ? 2 : t.coverage.outline ? 0 : 1);
+  for (const t of [...topics].sort((a, b) => order(a) - order(b))) {
+    const c = t.coverage, o = c.outline;
+    const state = c.complete ? `<span class="pill good">complete</span>` : o ? `<span class="pill warn">gaps</span>` : `<span class="pill">no outline</span>`;
+    const shape = `${c.bitesWithCards}/${c.bites} bites with cards${c.glossary.missing.length ? ` · ${c.glossary.missing.length} glossary terms untaught` : ""}`;
+    const outline = o ? `${frac(o.required)} ${esc(o.target)} ideas` + LV.filter((l) => l !== o.target && o.byLevel[l].total).map((l) => ` · ${l} ${frac(o.byLevel[l])}`).join("") : "";
+    h += `<tr><td data-label="Topic"><a href="${docHref(t.path)}">${esc(t.title)}</a></td><td data-label="State">${state}</td>
+      <td data-label="Shape" class="muted">${shape}</td><td data-label="Outline">${outline}</td><td data-label="Diagrams">${o ? frac({ covered: o.diagrams.present, total: o.diagrams.expected }) : c.diagrams || ""}</td></tr>`;
+    if (!o) continue;
+    const req = (r) => LV.indexOf(r.idea.level) <= LV.indexOf(o.target);
+    const missing = o.ideas.filter((r) => !r.bite && req(r)), diag = o.ideas.filter((r) => r.bite && r.diagramMissing && req(r));
+    const deeper = o.ideas.filter((r) => !r.bite && !req(r));
+    if (!missing.length && !diag.length && !deeper.length && !c.bitesWithoutCards.length) continue;
+    h += `<tr><td colspan="5"><details class="f"><summary class="muted">What's missing</summary>
+      ${missing.map((r) => `<div class="finding"><span class="err">missing</span> ${esc(r.idea.idea)} <span class="muted">(${esc(r.idea.group ?? "")})</span></div>`).join("")}
+      ${diag.map((r) => `<div class="finding"><span class="muted">diagram</span> ${esc(r.idea.diagram)} for “${esc(r.idea.idea)}” in <a href="${bitesHref(t.path, r.bite.id)}">${esc(r.bite.title)}</a></div>`).join("")}
+      ${c.bitesWithoutCards.map((b) => `<div class="finding"><span class="muted">no card</span> <a href="${bitesHref(t.path, b.id)}">${esc(b.title)}</a></div>`).join("")}
+      ${deeper.length ? `<div class="finding"><span class="muted">to go deeper</span> ${deeper.length} ${deeper.length > 1 ? "ideas" : "idea"} above ${esc(o.target)}: ${deeper.map((r) => esc(r.idea.idea)).join("; ")}</div>` : ""}
+      <div class="muted" style="margin-top:.3rem">Outline sources: ${o.sources.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title))).join("; ")}</div>
+      </details></td></tr>`;
+  }
+  return h + `</table></div>`;
 }
 
 /* ---------- Search + glossary ---------- */

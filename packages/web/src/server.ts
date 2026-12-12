@@ -32,6 +32,7 @@ import {
   signoffQueue,
   slugify,
   splitFrontMatter,
+  libraryCoverage,
   todayIso,
   type SelfCheckQuestion,
 } from "@learning-fleet/doc-check";
@@ -118,6 +119,7 @@ const LEARNERS_DIR = join(root, "learners");
 const users = new UserStore(LEARNERS_DIR);
 const PAGE = join(import.meta.dir, "app.html");
 const PUBLIC_DIR = join(import.meta.dir, "public");
+const MERMAID = Bun.resolveSync("mermaid/dist/mermaid.min.js", import.meta.dir);
 const STATIC: Record<string, string> = {
   "/manifest.webmanifest": "application/manifest+json",
   "/sw.js": "text/javascript; charset=utf-8",
@@ -583,6 +585,10 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     throw new HttpError(404, "Not found");
   }
 
+  if (p === "/vendor/mermaid.min.js") {
+    // Diagrams in primers (```mermaid blocks) are drawn in the browser; served from our own dependency, no CDN.
+    return new Response(Bun.file(MERMAID), { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=604800" } });
+  }
   if (p === "/" ) {
     return html(readFileSync(PAGE, "utf8"));
   }
@@ -730,6 +736,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     saveState(state, root);
     return Response.json(n);
   }
+  if (p === "/api/coverage") return Response.json({ topics: libraryCoverage(root) });
   if (p === "/api/search") {
     return Response.json({ hits: searchLibrary(root, url.searchParams.get("q") ?? "", 60) });
   }

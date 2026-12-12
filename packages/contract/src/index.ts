@@ -15,7 +15,10 @@ export const NodeSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   one_liner: z.string().optional(),
+  /** Subject area within the discipline (the discipline names its four tiers). Not a difficulty. */
   tier: z.number().int().min(1).max(4),
+  /** Deepest level the primer aims to teach; ideas up to it are required by the completeness check. */
+  level: z.enum(["intro", "intermediate", "advanced"]).default("intro"),
   prerequisites: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
   /** Absent while the topic is planned but its primer is not written yet. */
