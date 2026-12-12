@@ -29,7 +29,7 @@ disciplines:
     title: Psychology
     topics:
       - { id: psychology.brain-and-mind, title: The brain and mind, level: intro, foundation: true, node: science.brain-and-mind }
-      - { id: psychology.thinking-biases, title: How we think (heuristics and biases), level: intro, foundation: true }
+      - { id: psychology.thinking-biases, title: How we think (heuristics and biases), level: intro, foundation: true, node: thinking.thinking-biases }
       - { id: psychology.development, title: Developmental psychology, level: intermediate }
       - { id: psychology.social-psychology, title: Social psychology, level: intermediate }
       - { id: psychology.personality-and-motivation, title: "Personality, emotion and motivation", level: intermediate }

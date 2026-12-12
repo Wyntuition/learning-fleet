@@ -1,0 +1,83 @@
+# Reference outline for thinking-biases.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Psychology 2e chapter 7 (Thinking and Intelligence), the
+# cognition unit of AP Psychology (unit 2, 2024), and Kahneman, Thinking, Fast and Slow (2011).
+sources:
+  - title: OpenStax Psychology 2e (Rice University, 2020), chapter 7 Thinking and Intelligence
+    url: https://openstax.org/books/psychology-2e/pages/7-introduction
+  - title: AP Psychology Course and Exam Description, unit 2 Cognition (College Board, effective fall 2024)
+    url: https://apcentral.collegeboard.org/courses/ap-psychology/course
+  - title: Kahneman, D. Thinking, Fast and Slow (Farrar, Straus and Giroux, 2011)
+ideas:
+  - id: two-systems
+    group: Two modes
+    idea: Fast, automatic thinking and slow, effortful thinking (System 1 and System 2)
+    terms: [system 1, system 2]
+    diagram: comparison
+  - id: heuristic
+    group: Heuristics
+    idea: Heuristics are mental shortcuts that are usually useful
+    terms: [heuristic, shortcut]
+  - id: availability
+    group: Heuristics
+    idea: Availability - judging frequency by how easily examples come to mind
+    terms: [availability]
+  - id: representativeness
+    group: Heuristics
+    idea: Representativeness - judging by resemblance and ignoring base rates (Linda problem)
+    terms: [representativeness, linda]
+  - id: anchoring
+    group: Heuristics
+    idea: Anchoring - estimates are pulled toward a starting number
+    terms: [anchor]
+  - id: confirmation
+    group: Biases
+    idea: Confirmation bias - seeking and favouring evidence that fits what we believe
+    terms: [confirmation bias]
+  - id: motivated
+    group: Biases
+    idea: Motivated reasoning - reasoning toward the conclusion we want
+    terms: [motivated reasoning]
+  - id: framing
+    group: Choices
+    idea: Framing - the same choice described differently gets different answers
+    terms: [framing]
+  - id: loss-aversion
+    group: Choices
+    idea: Loss aversion - losses hurt about twice as much as equal gains please
+    terms: [loss aversion, prospect theory]
+    diagram: graph
+  - id: sunk-cost
+    group: Choices
+    idea: The sunk cost fallacy
+    terms: [sunk cost]
+  - id: status-quo
+    group: Choices
+    idea: Status quo bias and the power of defaults
+    terms: [default, status quo]
+  - id: overconfidence
+    group: Biases
+    idea: Overconfidence and the planning fallacy
+    terms: [overconfiden, planning fallacy]
+  - id: hindsight
+    group: Biases
+    idea: Hindsight bias - "I knew it all along"
+    terms: [hindsight]
+  - id: replication
+    group: Evidence
+    idea: Some famous findings did not replicate (priming, ego depletion)
+    terms: [replicat, priming]
+  - id: debiasing
+    group: What helps
+    idea: Ways to reduce bias - consider the opposite, base rates, checklists, outside view
+    terms: [consider the opposite, outside view, checklist]
+    diagram: process
+  - id: ecological
+    group: Heuristics
+    idea: Heuristics can be smart in the right environment (fast and frugal)
+    terms: [fast and frugal]
+    level: intermediate
+  - id: bias-blind-spot
+    group: Biases
+    idea: The bias blind spot - we see bias in others more than in ourselves
+    terms: [blind spot]
+    level: intermediate
