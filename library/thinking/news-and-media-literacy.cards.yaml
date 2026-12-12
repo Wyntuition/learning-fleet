@@ -1,0 +1,123 @@
+# Flash cards for news-and-media-literacy.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: reporter-editor
+    bite: "From event to story"
+    front: "What do a reporter and an editor each do?"
+    back: "The reporter gathers facts from sources, documents and interviews. The editor decides what is covered, checks the story and asks for more evidence."
+  - id: corrections
+    bite: "From event to story"
+    front: "What marks a trustworthy news outlet, given that all outlets make mistakes?"
+    back: "It has standards, names its sources where it can, and publishes a correction when it gets something wrong."
+  - id: kinds-of-content
+    bite: "Kinds of content"
+    front: "Name four kinds of content on a news site."
+    back: "News report, analysis, opinion, and sponsored content (advertising made to look like news)."
+  - id: sponsored-study
+    bite: "Kinds of content"
+    front: "In the 2016 Stanford study, what share of middle-school students took a sponsored advert for a real news story?"
+    back: "Over 80%."
+  - id: who-pays
+    bite: "Who pays for the news?"
+    front: "Why does online advertising reward clickbait?"
+    back: "Advertising pays by attention, so more clicks and time on the page mean more money, which rewards headlines that provoke curiosity or anger."
+  - id: newsworthiness
+    bite: "What makes news"
+    front: "Which events are most newsworthy?"
+    back: "Events that are new, sudden, dramatic, close to the audience, or involve famous people (Galtung and Ruge 1965)."
+  - id: negative-picture
+    bite: "What makes news"
+    front: "How did the share of people in extreme poverty change from 1990 to 2019?"
+    back: "It fell from about 38% to under 10%, a trend the daily news rarely shows."
+  - id: three-questions
+    bite: "Three questions"
+    front: "What are the three questions fact-checkers ask about information?"
+    back: "Who is behind it? What is the evidence? What do other sources say?"
+  - id: lateral-reading
+    bite: "Read laterally"
+    front: "What is lateral reading?"
+    back: "Leaving an unfamiliar page at once and searching in new tabs for what independent sources say about it."
+  - id: lateral-why
+    bite: "Read laterally"
+    front: "Why is reading a page closely a weak way to judge it?"
+    back: "A slick design, an official name and an About page cost little to fake. What others say about the source is much harder to fake."
+  - id: sift
+    bite: "SIFT: a four-step habit"
+    front: "What does SIFT stand for?"
+    back: "Stop, Investigate the source, Find better coverage, Trace claims to the original."
+  - id: trace-coffee
+    bite: "SIFT: a four-step habit"
+    front: "A post says \"coffee drinkers live 10 years longer\". What did tracing it to the study show?"
+    back: "The study found about a 10% lower risk over the study period, not 10 more years, and it could not show cause."
+  - id: numbers
+    bite: "Numbers in the news"
+    front: "Name four questions to ask about a statistic in a headline."
+    back: "What is the base? Is it a count or a rate? Compared with what? Where did the number come from?"
+  - id: count-or-rate
+    bite: "Numbers in the news"
+    front: "Why can more crimes in a city still mean no rise in crime?"
+    back: "If the city grows, the count can rise while the rate per person stays the same."
+  - id: false-caption
+    bite: "Images and video"
+    front: "What is the most common trick with images?"
+    back: "A real image with a false caption, such as an old flood photo shared as today's flood."
+  - id: reverse-image
+    bite: "Images and video"
+    front: "What does a reverse image search do?"
+    back: "It finds where else an image has appeared online, often with its original date and place."
+  - id: mis-dis
+    bite: "Three kinds of false content"
+    front: "What is the difference between misinformation, disinformation and malinformation?"
+    back: "Misinformation is false and shared without intent to harm. Disinformation is false and spread on purpose to deceive. Malinformation is true but shared to cause harm."
+  - id: spread-study
+    bite: "How falsehood spreads"
+    front: "What did Vosoughi, Roy and Aral (2018) find about false news on Twitter?"
+    back: "It spread further, faster and more widely than true news, and was 70% more likely to be retweeted. Bots spread true and false news at similar rates."
+  - id: superspreaders
+    bite: "How falsehood spreads"
+    front: "Who shares most false news, according to Grinberg et al. (2019)?"
+    back: "A small number of heavy users. Most people share little false news."
+  - id: feed-algorithm
+    bite: "How your feed is chosen"
+    front: "How does a social media algorithm usually rank posts?"
+    back: "By how likely you are to engage (like, comment, share or keep watching), because engagement time is sold to advertisers."
+  - id: moral-emotion
+    bite: "How your feed is chosen"
+    front: "How much did each moral-emotional word raise sharing in Brady et al. (2017)?"
+    back: "By about 20%."
+  - id: bubble-chamber
+    bite: "Bubbles and echo chambers"
+    front: "What is the difference between a filter bubble and an echo chamber?"
+    back: "A filter bubble is the idea that algorithms show you only views you agree with. An echo chamber is a group where people mainly hear views like their own."
+  - id: bubble-evidence
+    bite: "Bubbles and echo chambers"
+    front: "What does the evidence say about filter bubbles?"
+    back: "Most people's news diets are more varied than the image suggests. Strong echo chambers affect a minority, often by their own choice."
+  - id: prebunking
+    bite: "What helps"
+    front: "What is prebunking?"
+    back: "Warning people in advance about the tricks used to mislead, such as fake experts and false dilemmas. It works like a vaccine."
+  - id: accuracy-prompt
+    bite: "What helps"
+    front: "Why do accuracy prompts reduce sharing of false news?"
+    back: "Many people share false news not because they believe it, but because they were not thinking about truth at that moment."
+  - id: calibrated-trust
+    bite: "Trust, but calibrated"
+    front: "Why is blanket cynicism (\"all media lie\") a problem?"
+    back: "It leaves you unable to find out what is true, which is what many disinformation campaigns aim for. The goal is calibrated trust."
+  - id: press-freedom
+    bite: "Press freedom"
+    front: "Why does press freedom matter even though a free press makes errors?"
+    back: "A free press allows errors to be exposed by others. Where the press is controlled, no one may correct the official story."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name three kinds of evidence behind media literacy research."
+    back: "Studies of how experts check sources, large-scale data on how posts spread, and experiments (field experiments on feeds and randomised intervention trials)."
+  - id: misconception-young
+    bite: "VII. Common Misconceptions"
+    front: "Are young people who grew up online good at judging online sources?"
+    back: "No. Large studies found most students, and many adults, are easily fooled by sponsored content and fake sites."
+  - id: open-ai
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about media literacy."
+    back: "How AI-generated content will change trust in media, and whether media literacy lessons have effects that last for years."

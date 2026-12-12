@@ -50,7 +50,7 @@ disciplines:
     id: journalism
     title: Journalism and reporting
     topics:
-      - { id: journalism.news-and-media-literacy, title: News and media literacy, level: intro, foundation: true }
+      - { id: journalism.news-and-media-literacy, title: News and media literacy, level: intro, foundation: true, node: thinking.news-and-media-literacy }
       - { id: journalism.reporting-and-interviewing, title: Reporting and interviewing, level: intermediate }
       - { id: journalism.data-journalism, title: Data journalism, level: advanced }
   - code: "0322"

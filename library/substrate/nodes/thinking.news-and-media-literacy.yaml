@@ -1,0 +1,12 @@
+id: thinking.news-and-media-literacy
+title: News and Media Literacy
+one_liner: "How news is made, how to check a claim or a source in a few minutes, how platforms and algorithms shape what you see, and how misinformation spreads."
+tier: 3
+level: intro
+prerequisites:
+  - thinking.critical-thinking
+related:
+  - thinking.thinking-biases
+  - thinking.reading-charts-and-data
+primer_path: library/thinking/news-and-media-literacy.md
+discipline: thinking
