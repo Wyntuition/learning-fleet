@@ -1,0 +1,85 @@
+# Reference outline for reading-charts-and-data.md: the key ideas a complete treatment needs.
+# Groups follow the GAISE II report (American Statistical Association, 2016) levels A-B
+# and OpenStax Introductory Statistics 2e chapters 1-2 and 12.
+sources:
+  - title: GAISE II - Guidelines for Assessment and Instruction in Statistics Education (ASA, 2016)
+    url: https://www.amstat.org/education/guidelines-for-assessment-and-instruction-in-statistics-education-(gaise)-reports
+  - title: OpenStax Introductory Statistics 2e (Rice University, 2023), chapters 1-2 and 12
+    url: https://openstax.org/books/introductory-statistics-2e/pages/preface
+ideas:
+  - id: read-steps
+    group: Reading
+    idea: A routine for reading any chart - title, axes, units, source, then the pattern
+    terms: [title, axes, source]
+    diagram: process
+  - id: data-types
+    group: Data
+    idea: Categorical and numerical data
+    terms: [categorical, numerical]
+  - id: chart-types
+    group: Charts
+    idea: Which chart for which job - bar, line, pie, histogram, scatter plot
+    terms: [bar chart, line chart, pie chart, scatter plot]
+    diagram: comparison
+  - id: truncated-axis
+    group: Tricks
+    idea: A y-axis that does not start at zero exaggerates differences in bar charts
+    terms: [zero, truncat]
+    diagram: graph
+  - id: time-window
+    group: Tricks
+    idea: The chosen time window can change the story (cherry-picking)
+    terms: [cherry-pick, time window]
+  - id: distribution
+    group: Distributions
+    idea: A histogram shows a distribution - centre, spread, shape, skew
+    terms: [histogram, skew]
+    diagram: graph
+  - id: outliers
+    group: Distributions
+    idea: Outliers can be errors or the most interesting points
+    terms: [outlier]
+  - id: correlation
+    group: Relationships
+    idea: Correlation measures how two variables move together
+    terms: [correlation, positive, negative]
+  - id: causation
+    group: Relationships
+    idea: Correlation is not causation - confounders and reverse cause
+    terms: [causation, confounder, reverse]
+    diagram: cause-effect
+  - id: samples
+    group: Samples
+    idea: A sample stands for a population only if it is chosen well
+    terms: [sample, population, random sample]
+  - id: sampling-bias
+    group: Samples
+    idea: Sampling bias - who is missing from the data
+    terms: [sampling bias, survivorship]
+  - id: margin-of-error
+    group: Samples
+    idea: Polls have a margin of error
+    terms: [margin of error]
+  - id: maps
+    group: Charts
+    idea: Maps can mislead - land area versus people; use rates
+    terms: [map, land area]
+  - id: tables
+    group: Charts
+    idea: Read tables by rows and columns; check totals and units
+    terms: [table, column, row]
+  - id: log-charts
+    group: Tricks
+    idea: Log-scale charts show rates of growth
+    terms: [log scale]
+    level: intermediate
+  - id: simpsons
+    group: Relationships
+    idea: Simpson's paradox - a trend reverses when groups are combined
+    terms: [simpson]
+    level: intermediate
+  - id: regression-line
+    group: Relationships
+    idea: A regression line summarises a trend
+    terms: [regression line]
+    level: advanced

@@ -1,0 +1,110 @@
+# Flash cards for reading-charts-and-data.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: routine
+    bite: "Read the frame before the picture"
+    front: "What is the five-step routine for reading a chart?"
+    back: "Title, axes and units, source, pattern, then ask \"compared with what, and what is missing?\""
+
+  - id: data-kinds
+    bite: "Two kinds of data"
+    front: "What is the difference between categorical and numerical data?"
+    back: "Categorical data put things in groups (blood type). Numerical data are measured amounts (height)."
+
+  - id: chart-jobs
+    bite: "Which chart for which job"
+    front: "Which chart is best for change over time, and which for the relation between two variables?"
+    back: "A line chart for change over time; a scatter plot for two numerical variables."
+  - id: bar-vs-pie
+    bite: "Which chart for which job"
+    front: "Why does a bar chart usually beat a pie chart for comparison?"
+    back: "People judge positions along a common scale more accurately than angles or areas (Cleveland and McGill, 1984)."
+
+  - id: tables
+    bite: "Tables"
+    front: "What should you check first when reading a table?"
+    back: "The title, column and row labels, units, whether parts add to totals, and whether numbers are counts, percentages or rates."
+
+  - id: maps
+    bite: "Maps"
+    front: "Why can a map coloured by county mislead about an election?"
+    back: "Large, thinly populated areas catch the eye. Land area is not people."
+
+  - id: truncated
+    bite: "The axis that does not start at zero"
+    front: "Why must bar charts start at zero?"
+    back: "Bar length stands for the amount. A truncated axis makes small differences look huge."
+
+  - id: cherry
+    bite: "Cherry-picked time windows"
+    front: "What is cherry-picking in a line chart?"
+    back: "Choosing a start and end that suit a story. Look at a longer time window."
+
+  - id: log-chart
+    bite: "Log-scale charts"
+    front: "What does steady percentage growth look like on a log-scale chart?"
+    back: "A straight line."
+
+  - id: distribution
+    bite: "Histograms and shape"
+    front: "What four things should you look at in a distribution?"
+    back: "Centre, spread, shape (symmetric or skewed), and unusual values."
+
+  - id: outliers
+    bite: "Outliers"
+    front: "Should you delete outliers?"
+    back: "Not just because they are odd. Some are errors, some are the most important points. Find out why they are there."
+
+  - id: correlation
+    bite: "Correlation"
+    front: "What does a correlation coefficient near +1, −1 and 0 mean?"
+    back: "Near +1 or −1, the dots lie close to a straight line (rising or falling). Near 0, no straight-line relation."
+
+  - id: three-reasons
+    bite: "Correlation is not causation"
+    front: "Name three reasons two things can correlate without one causing the other."
+    back: "A confounder causes both; reverse cause; chance."
+
+  - id: simpson
+    bite: "When combining groups reverses a trend"
+    front: "What did the 1973 Berkeley admissions data show?"
+    back: "Simpson's paradox. Women were admitted at a lower rate overall, but at equal or higher rates in most departments, because they applied to more selective ones."
+
+  - id: extrapolate
+    bite: "Trend lines"
+    front: "What is the risk with a regression line?"
+    back: "Extending it far beyond the range of the data."
+
+  - id: random-sample
+    bite: "Samples and populations"
+    front: "Does a poll of a big country need a much bigger sample than a poll of a town?"
+    back: "No. A random sample of 1,000 gives about the same accuracy for both."
+
+  - id: literary-digest
+    bite: "Who is missing?"
+    front: "Why did the 1936 Literary Digest poll fail?"
+    back: "Sampling bias. Its huge sample came largely from car owners and telephone users, who were richer than average, and few replied."
+  - id: wald
+    bite: "Who is missing?"
+    front: "What is survivorship bias? Give Wald's example."
+    back: "Looking only at survivors. Bombers hit near the engines did not return, so those places needed armour."
+
+  - id: margin
+    bite: "Margin of error"
+    front: "What is the margin of error for a random sample of 1,000, and what does it not cover?"
+    back: "About ±3 percentage points. It does not cover bias, wording, or people changing their minds."
+
+  - id: cleveland
+    bite: "VII. How We Know"
+    front: "What did Cleveland and McGill (1984) measure?"
+    back: "How accurately people read positions, lengths, angles and areas in charts."
+
+  - id: big-sample-myth
+    bite: "VIII. Common Misconceptions"
+    front: "Is a bigger sample always better?"
+    back: "No. A huge biased sample is worse than a small random one."
+
+  - id: response-rates
+    bite: "IX. Open Questions"
+    front: "Why are polls getting harder?"
+    back: "Fewer people answer, and it is debated how well weighting fixes the bias."
