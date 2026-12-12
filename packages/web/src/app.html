@@ -125,6 +125,20 @@
   .doc td code { white-space:nowrap; }
   .doc pre { overflow-wrap:normal; }
 
+  .eyebrow { color:var(--muted); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+  button.small, .btn.small { padding:.25rem .75rem; font-size:.85rem; }
+  .btn.wide { display:block; text-align:center; padding:.7rem 1rem; font-size:1.02rem; }
+  ol.plansteps { padding:0; margin:.8rem 0 .4rem; list-style:none; counter-reset:st; }
+  ol.plansteps li { counter-increment:st; padding:.55rem 0; border-top:1px solid var(--line); flex-wrap:nowrap; }
+  ol.plansteps li::before { content:counter(st); flex:none; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--soft); color:var(--accent);
+                            display:grid; place-items:center; font-size:.8rem; font-weight:700; }
+  ol.plansteps .grow { min-width:0; flex:1 1 auto !important; } ol.plansteps .btn { flex:none !important; }
+  ul.alt { list-style:none; padding:0; margin:.8rem 0 0; font-size:.9rem; }
+  ul.alt li { padding:.45rem 0; border-top:1px solid var(--line); }
+  ul.alt a { font-weight:600; }
+  .seg { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-top:.6rem; }
+  .seg button { white-space:nowrap; padding-left:.2rem; padding-right:.2rem; }
+  .seg button.sel { background:var(--soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
   /* ---------- Phone ---------- */
   #tabs, #more { display:none; }
   header { padding-top:calc(.6rem + env(safe-area-inset-top)); padding-left:max(1.2rem, env(safe-area-inset-left)); padding-right:max(1.2rem, env(safe-area-inset-right)); }
@@ -171,9 +185,8 @@
     .docpath { display:none; }
     .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); }
     .fullphone { width:100%; min-height:48px; }
-    .planbtns { display:grid !important; grid-template-columns:repeat(4,1fr); gap:.5rem; }
-    .planbtns > .grow { grid-column:1 / -1; }
-    .planbtns > button { white-space:nowrap; padding-left:.2rem; padding-right:.2rem; }
+    .goalcard .row { flex-wrap:nowrap; align-items:flex-start; } .goalcard .grow { flex:1 1 auto; }
+    .goalcard .row > button { flex:none; }
     .bitehead .btn { padding:.25rem .7rem; font-size:.85rem; min-height:36px; }
     .split { gap:.6rem; }
     .panel { top:auto; }
@@ -307,7 +320,10 @@ function viewToday() {
   const s = O.summary, n = O.next;
   let h = "";
   if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>`;
-  h += `<div class="card"><div class="muted">Your goal</div>${goalPicker()}</div>`;
+  h += `<div class="card goalcard"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>${esc(O.goal.title)}</b>
+      <div class="muted">${s.read} of ${s.total} topics read</div></div>
+      <button class="small" onclick="$('#goalChange').hidden=!$('#goalChange').hidden">Change</button></div>
+    <div id="goalChange" hidden style="margin-top:.6rem"><div class="muted">Pick a new goal. Your progress on each topic is kept.</div>${goalPicker()}</div></div>`;
   if (O.due.length) {
     h += `<div class="card"><div class="row"><div class="grow"><b>${O.due.length} review${O.due.length > 1 ? "s" : ""} due</b>
       <div class="muted">${O.due.map((d) => esc(d.title) + (d.overdue_days ? ` (${d.overdue_days}d late)` : "")).join(" · ")}</div></div>
@@ -318,12 +334,15 @@ function viewToday() {
       <div class="muted">Flash cards from what you read. About ${Math.max(1, Math.round(O.cards_due * 8 / 60))} min.</div></div>
       <a class="btn primary" href="#cards">Start cards</a></div></div>`;
   }
-  h += `<div class="card"><div class="row planbtns"><div class="grow"><b>Plan a session</b><div class="muted">Due reviews first, then the next sections to read, then a self-check.</div></div>
-    ${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m})">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
+  if (n) h += nextUpCard(n);
+  else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span></div>`;
+  h += `<div class="card"><b>Plan a session</b>
+    <div class="muted">How much time do you have? You get a short list to follow: reviews that are due, then what to read, then a self-check.</div>
+    <div class="seg" role="group" aria-label="Session length">${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m}, this)">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
-      <div class="muted">A placement test asks 2 questions on each of the ${O.placement} unchecked topic(s) on this path. Pass one (≥85%) and it is marked read and scheduled for review, so you can skip it.</div></div>
-      <a class="btn" href="#placement">Take placement test</a></div></div>`;
+      <div class="muted">Test out of topics you know: 2 questions on each of the ${O.placement} topic${O.placement > 1 ? "s" : ""} you have not checked. Score 85% or more and that topic counts as read.</div></div>
+      <a class="btn" href="#placement">Test out</a></div></div>`;
   }
   for (const c of O.changed) {
     h += `<div class="card"><span class="pill warn">Edited since you learned it</span> <b>${esc(c.title)}</b>:
@@ -334,13 +353,6 @@ function viewToday() {
       ${O.trouble.map((t) => `<li>${esc(t.prompt)} <span class="muted">(${esc(t.title)}, missed ${t.misses}/${t.attempts})</span>${rereadLink(t.section)}</li>`).join("")}</ul></div>`;
   }
   if (O.notes_open) h += `<div class="card"><a href="#library">${O.notes_open} open confusion note(s)</a> <span class="muted">are listed under Library health.</span></div>`;
-  if (n) {
-    const prog = n.sections_total ? ` · ${n.sections_read}/${n.sections_total} sections read` : "";
-    h += `<div class="card"><div class="muted">Next up${prog}</div><h2 style="margin:.1rem 0">${esc(n.title)}</h2>
-      <p class="muted">${esc(n.one_liner || "")}</p>
-      ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}
-      ${n.planned ? `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p>` : `<div class="row">${topicActions(n)}</div>`}</div>`;
-  } else h += `<div class="card"><b>Goal complete.</b></div>`;
   h += `<h2>Progress</h2><div class="stats">
     <div class="card stat"><b>${s.read}/${s.total}</b>read${bar(s.read, s.total)}</div>
     <div class="card stat"><b>${s.understood}/${s.total}</b>understood (≥85% on self-check)${bar(s.understood, s.total)}</div>
@@ -353,17 +365,40 @@ function viewToday() {
   return h;
 }
 
-async function planSession(minutes) {
+/** The next topic on the path, with one main action that fits where the learner is. */
+function nextUpCard(n) {
+  const total = n.sections_total, done = n.sections_read;
+  let h = `<div class="card nextup"><div class="eyebrow">Next topic</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+    ${n.one_liner ? `<p class="muted" style="margin:.2rem 0 .7rem">${esc(n.one_liner)}</p>` : ""}
+    ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}`;
+  if (n.planned) return h + `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p></div>`;
+  if (total) h += `<div style="margin:.4rem 0 .8rem">${bar(done, total)}<div class="muted" style="margin-top:.25rem">${done} of ${total} sections read</div></div>`;
+  const allRead = total ? done >= total : ["read", "practiced"].includes(n.status);
+  const main = !n.primer_path ? ""
+    : allRead ? `<a class="btn primary wide" href="#quiz=${n.id}&mode=quiz">Self-check: see what stuck</a>`
+    : `<a class="btn primary wide" href="${readHref(n.primer_path)}">${done ? "Continue reading" : "Start reading"}</a>`;
+  const more = [];
+  if (!allRead && !done && n.status === "unread" && !n.pretested && n.has_questions)
+    more.push(`<a href="#quiz=${n.id}&mode=pretest">Guess first</a> <span class="muted">a quick pretest before you read; wrong guesses help you remember</span>`);
+  if (!allRead && n.primer_path) more.push(`<a href="#quiz=${n.id}&mode=quiz">Self-check now</a> <span class="muted">if you already know this topic</span>`);
+  if (n.primer_path && !isPhone()) more.push(`<a href="${allRead ? docHref(n.primer_path) : bitesHref(n.primer_path)}">${allRead ? "Reread the primer" : "Read in bites"}</a>`);
+  if (n.lab_path) more.push(`<a href="#doc=${encodeURIComponent(n.lab_path)}">Open the lab</a>`);
+  return h + main + (more.length ? `<ul class="alt">${more.map((x) => `<li>${x}</li>`).join("")}</ul>` : "") + `</div>`;
+}
+async function planSession(minutes, btn) {
+  if (btn) for (const b of btn.parentElement.children) b.classList.toggle("sel", b === btn);
   const p = await act(() => api(`/api/session?minutes=${minutes}`));
   if (!p) return;
   if (!p.steps.length) { $("#plan").innerHTML = `<p class="muted">Nothing to plan: no reviews due and no next primer.</p>`; return; }
+  const secs = (xs) => xs.length <= 2 ? xs.map((x) => esc(x.title)).join(", ") : `${esc(xs[0].title)} and ${xs.length - 1} more sections`;
   const step = (s) => {
-    if (s.kind === "review") return `<b>${s.minutes} min</b> · Review ${esc(s.title)} (${s.questions} questions) <a class="btn" href="#review">Start</a>`;
-    if (s.kind === "quiz") return `<b>${s.minutes} min</b> · Self-check ${esc(s.title)} (${s.questions} questions) <a class="btn primary" href="#quiz=${s.nodeId}&mode=quiz">Start</a>`;
-    return `<b>${s.minutes} min</b> · ${s.resume ? "Resume" : "Read"} ${esc(s.title)}: ${s.sections.map((x) => esc(x.title)).join(", ")}
-      <a class="btn" href="${docHref(p.path, s.sections[0].slug)}">${s.resume ? "Resume" : "Open"}</a>`;
+    const [what, detail, href, label] =
+      s.kind === "review" ? [`Review ${esc(s.title)}`, `${s.questions} questions`, "#review", "Start"]
+      : s.kind === "quiz" ? [`Self-check ${esc(s.title)}`, `${s.questions} questions`, `#quiz=${s.nodeId}&mode=quiz`, "Start"]
+      : [`${s.resume ? "Continue" : "Read"} ${esc(s.title)}`, secs(s.sections), docHref(p.path, s.sections[0].slug), s.resume ? "Continue" : "Start"];
+    return `<div class="grow"><b>${what}</b><div class="muted">${s.minutes} min · ${detail}</div></div><a class="btn" href="${href}">${label}</a>`;
   };
-  $("#plan").innerHTML = `<ol class="steps">${p.steps.map((s) => `<li>${step(s)}</li>`).join("")}</ol><div class="muted">About ${p.planned} of ${p.minutes} min planned. Tick sections off in the reader as you go.</div>`;
+  $("#plan").innerHTML = `<ol class="plansteps">${p.steps.map((s) => `<li class="row">${step(s)}</li>`).join("")}</ol><div class="muted">About ${p.planned} of ${p.minutes} min. Tick sections off in the reader as you go.</div>`;
 }
 
 /* ---------- Path / topics ---------- */
