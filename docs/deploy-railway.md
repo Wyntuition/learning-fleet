@@ -64,6 +64,16 @@ scripts/deploy.sh docker             # run the production image locally
 
 Each command also has a `bun run` alias (`deploy`, `deploy:logs`, `docker`, ...). See [scripts/README.md](../scripts/README.md).
 
+## PR previews
+
+Each pull request can run in its own Railway environment, `pr-<N>`, at `https://learning-fleet-pr-<N>.up.railway.app`.
+
+- It is a copy of production's settings, so you sign in as `admin` with the production `LEARNING_FLEET_PASSWORD`.
+- It has **no volume**: it starts with no progress, and its data is lost on each deploy. Production data is never touched.
+- Google sign-in does not work there (the Google client only allows the production URL).
+- **Automatic:** `.github/workflows/preview.yml` deploys the PR on each push and deletes the environment when the PR closes. It needs the repo secret `RAILWAY_API_TOKEN` (Railway > Account Settings > Tokens). Without the secret it does nothing.
+- **By hand:** `scripts/preview.sh up 6` (deploy PR 6's latest commit), `scripts/preview.sh down 6`, `scripts/preview.sh list`. Set `RAILWAY_API_TOKEN` first.
+
 ## Put it on your phone (PWA)
 
 The app is a Progressive Web App: once added to the home screen it opens full screen, with its own icon, like an installed app.

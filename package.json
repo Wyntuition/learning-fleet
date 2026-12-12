@@ -11,6 +11,8 @@
     "test": "bun test",
     "typecheck": "bun run --filter '*' typecheck",
     "deploy": "scripts/deploy.sh up",
+    "preview": "scripts/preview.sh up",
+    "preview:down": "scripts/preview.sh down",
     "deploy:setup": "scripts/deploy.sh setup",
     "deploy:logs": "scripts/deploy.sh logs",
     "docker": "scripts/deploy.sh docker",
