@@ -7,11 +7,32 @@ On your phone, open the URL and add it to your home screen. It then opens full s
 
 | Way | When | What runs |
 |---|---|---|
-| **CI/CD** | You merge to `main` | GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, tests and a Docker build. Railway's GitHub integration builds `main` and deploys it. |
+| **Agent, after merge** | An agent merges a PR into `main` | The agent deploys `main` through the Railway API. See [Deploy after a merge (agents)](#deploy-after-a-merge-agents). This is the way in use now: the service has no GitHub trigger, so a push to `main` does not deploy by itself. |
+| **CI/CD** (not set up) | You merge to `main` | GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, tests and a Docker build. Railway would build and deploy `main` only after the Railway GitHub app has access to the repo and the service has a deploy trigger. |
 | **Local** | Any time, without CI | `scripts/deploy.sh up` runs typecheck and tests, then `railway up` uploads this folder. Railway builds it with the same `Dockerfile` and `railway.json`. |
 | **Local, no Railway** | To try the production image | `scripts/deploy.sh docker` builds the image and runs it on http://localhost:8788 with `./learners` as the volume. |
 
-This is the same model as the stocks repo: Dockerfile builder, `railway.json` in the repo, a health check path, and Railway deploys `main`.
+This is the same model as the stocks repo: Dockerfile builder, `railway.json` in the repo and a health check path.
+
+## Deploy after a merge (agents)
+
+Rule: when an agent merges a PR into `main`, it deploys `main` to production right after, then checks that the deploy is healthy. No extra approval is needed for this deploy. Any other production change still needs the owner's go-ahead.
+
+From a cloud session, the Railway token is added by the network proxy, so `Authorization` can hold any dummy value:
+
+```bash
+SHA=$(git rev-parse origin/main)   # after git fetch origin main
+curl -s https://backboard.railway.com/graphql/v2 -H "Content-Type: application/json" -H "Authorization: Bearer dummy" \
+  -d '{"query":"mutation { serviceInstanceDeployV2(serviceId: \"5f5706e7-ebb9-41ff-bdf9-35e802db66cb\", environmentId: \"47b8098f-dc97-4634-913c-0278a77e674a\", commitSha: \"'$SHA'\") }"}'
+# returns a deployment id; poll until SUCCESS (or FAILED / CRASHED):
+curl -s https://backboard.railway.com/graphql/v2 -H "Content-Type: application/json" -H "Authorization: Bearer dummy" \
+  -d '{"query":"{ deployment(id: \"<id>\") { status } }"}'
+curl -s -o /dev/null -w '%{http_code}\n' https://learning-fleet-production.up.railway.app/healthz   # expect 200
+```
+
+From a computer with the Railway CLI signed in: check out `main`, then `scripts/deploy.sh up`.
+
+If the deploy fails, report it and redeploy the previous commit of `main` the same way.
 
 ## One-time setup
 
