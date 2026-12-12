@@ -1,0 +1,127 @@
+# Flash cards for disease-and-immunity.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: germ-theory
+    bite: Germ theory
+    front: What does germ theory say, and what idea did it replace?
+    back: Many diseases are caused by microbes that enter the body and multiply. It replaced "miasma", the idea that bad air causes disease.
+  - id: koch
+    bite: Germ theory
+    front: What are Koch's postulates, in short?
+    back: Find the germ in every case; grow it pure; give it to a healthy animal and get the disease; find the same germ again.
+
+  - id: pathogen-kinds
+    bite: Kinds of germ
+    front: Name the five main kinds of pathogen.
+    back: Bacteria, viruses, fungi, parasites and prions.
+
+  - id: routes
+    bite: Routes of transmission
+    front: Name the main routes of transmission.
+    back: Air, touch, water and food, blood and body fluids, and vectors (such as mosquitoes).
+
+  - id: r0
+    bite: "How fast it spreads: R0"
+    front: What is R0, and what happens when it is above or below 1?
+    back: The average number of people one case infects when nobody is immune. Above 1, cases grow; below 1, the outbreak dies out.
+  - id: herd
+    bite: "How fast it spreads: R0"
+    front: What is the rough herd immunity threshold for a disease with R0?
+    back: About 1 − 1/R0. For measles (R0 12–18) that is over 90%.
+
+  - id: epidemic-words
+    bite: Endemic, epidemic, pandemic
+    front: What is the difference between endemic, epidemic and pandemic?
+    back: Endemic is a steady level in a region; epidemic is a sudden rise in one region; pandemic is an epidemic across many countries and continents.
+
+  - id: barriers
+    bite: The first barrier
+    front: Name three parts of the body's first barrier.
+    back: Skin, mucus with sweeping hairs, and stomach acid (also enzymes in tears and saliva, and friendly bacteria).
+
+  - id: inflammation
+    bite: "Innate immunity: the fast response"
+    front: What causes the redness, heat and swelling around a cut?
+    back: Inflammation. Vessels widen and leak, bringing fluid and white cells to the site.
+
+  - id: b-t-cells
+    bite: "Adaptive immunity: the targeted response"
+    front: What do B cells and killer T cells do?
+    back: B cells make antibodies that stick to one germ. Killer T cells destroy body cells infected with a virus.
+  - id: clonal
+    bite: "Adaptive immunity: the targeted response"
+    front: What is clonal selection?
+    back: The few B or T cells that happen to fit a germ multiply into a large army.
+
+  - id: antigen
+    bite: "Antigens: what the immune system sees"
+    front: What is an antigen?
+    back: A molecule that the adaptive immune system can recognise, usually a piece of a protein or sugar on a germ.
+
+  - id: memory
+    bite: Immune memory
+    front: Why do most people get chickenpox only once?
+    back: Memory cells stay after the first infection, so the second response is fast and strong and stops the germ.
+
+  - id: snow
+    bite: Clean water and clean hands
+    front: What did John Snow find in 1854?
+    back: Cholera deaths in Soho clustered around the Broad Street water pump. Cholera spreads by water.
+  - id: semmelweis
+    bite: Clean water and clean hands
+    front: What did Semmelweis show in 1847?
+    back: When doctors washed their hands in chlorinated lime, deaths from fever after childbirth fell sharply.
+
+  - id: vaccine-how
+    bite: Vaccines
+    front: How does a vaccine work?
+    back: It gives the immune system a harmless form of a germ's antigen, so the body makes memory cells without getting the disease.
+  - id: jenner
+    bite: Vaccines
+    front: What did Jenner do in 1796?
+    back: He gave a boy material from a cowpox sore, then exposed him to smallpox. The boy did not fall ill.
+
+  - id: smallpox
+    bite: "Smallpox: a disease removed"
+    front: When was smallpox declared eradicated, and why was it possible?
+    back: In 1980. It spread only between people and a vaccine protected against it.
+
+  - id: antibiotic-how
+    bite: Antibiotics
+    front: Why can antibiotics kill bacteria without harming our cells?
+    back: They attack parts that bacteria have and our cells lack, such as the cell wall or bacterial ribosomes.
+
+  - id: resistance
+    bite: Resistance
+    front: How does antibiotic resistance evolve?
+    back: The antibiotic kills most bacteria, and those with a resistance mutation survive and multiply.
+
+  - id: antiviral
+    bite: Antivirals
+    front: How do antiviral drugs work, and what did they do for HIV?
+    back: They block a step in the virus's life cycle. Since 1996, drug combinations let people with HIV live a near-normal life span.
+
+  - id: allergy-auto
+    bite: Allergies and autoimmune disease
+    front: What is the difference between an allergy and an autoimmune disease?
+    back: An allergy is a strong response to something harmless (pollen). An autoimmune disease is an attack on the body's own tissue (type 1 diabetes).
+
+  - id: non-infectious
+    bite: Not all disease is infection
+    front: Give three kinds of non-infectious disease.
+    back: Genetic (cystic fibrosis), chronic (most heart disease), deficiency (scurvy). Injuries too.
+
+  - id: polio-trial
+    bite: VII. How We Know
+    front: How large was the 1954 Salk polio vaccine trial?
+    back: About 1.8 million children.
+
+  - id: vaccines-autism
+    bite: VIII. Common Misconceptions
+    front: Do vaccines cause autism?
+    back: No. Studies of millions of children find no link, and the 1998 paper that claimed one was retracted.
+
+  - id: new-antibiotics
+    bite: IX. Open Questions
+    front: What is the problem with new antibiotics?
+    back: Few new classes have been found since the 1980s, and how to find and pay for them is unsolved.
