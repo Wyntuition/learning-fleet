@@ -1,0 +1,98 @@
+# Reference outline for pretraining-and-scaling.md: the key ideas a complete treatment needs.
+# Groups follow Stanford CS336 (data, scaling laws) and Chip Huyen, AI Engineering, chapter 2.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Stanford CS336: Language Modeling from Scratch, lecture topics"
+    url: https://cs336.stanford.edu
+  - title: "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+ideas:
+  - id: next-token
+    group: "Objective"
+    idea: "Pretraining predicts the next token"
+    terms: ["next token"]
+  - id: self-supervised
+    group: "Objective"
+    idea: "Self-supervised: no human labels needed"
+    terms: ["label"]
+  - id: loss
+    group: "Objective"
+    idea: "Cross-entropy loss and perplexity"
+    terms: ["loss", "perplexit"]
+    level: intermediate
+  - id: compression
+    group: "Why it works"
+    idea: "Prediction is compression; good prediction needs a model of the world"
+    terms: ["compression"]
+  - id: common-crawl
+    group: "Data"
+    idea: "Web data from Common Crawl"
+    terms: ["common crawl"]
+  - id: data-mix
+    group: "Data"
+    idea: "The data mix: web, code, books, papers"
+    terms: ["mix", "code"]
+  - id: pipeline
+    group: "Data"
+    idea: "Filtering and cleaning pipeline"
+    terms: ["pipeline", "filter"]
+    diagram: process
+  - id: dedup
+    group: "Data"
+    idea: "Deduplication"
+    terms: ["dedup"]
+  - id: quality
+    group: "Data"
+    idea: "Data quality beats raw volume (FineWeb, phi)"
+    terms: ["quality", "fineweb"]
+  - id: contamination
+    group: "Data"
+    idea: "Benchmark contamination"
+    terms: ["contaminat"]
+    level: intermediate
+  - id: flops
+    group: "Compute"
+    idea: "Training compute counted in FLOPs (about 6 × parameters × tokens)"
+    terms: ["flop"]
+  - id: cost
+    group: "Compute"
+    idea: "GPU-hours and training cost"
+    terms: ["gpu"]
+  - id: scaling-laws
+    group: "Scaling"
+    idea: "Loss falls as a power law in compute, data and parameters"
+    terms: ["scaling law", "power law"]
+    diagram: graph
+  - id: kaplan
+    group: "Scaling"
+    idea: "Kaplan et al. 2020"
+    terms: ["kaplan"]
+  - id: chinchilla
+    group: "Scaling"
+    idea: "Chinchilla: about 20 tokens per parameter"
+    terms: ["chinchilla"]
+  - id: overtraining
+    group: "Scaling"
+    idea: "Overtraining small models for cheaper inference"
+    terms: ["overtrain", "inference"]
+  - id: emergence
+    group: "Scaling"
+    idea: "Emergent abilities and the mirage critique"
+    terms: ["emergent", "mirage"]
+  - id: data-wall
+    group: "Data limits"
+    idea: "Running out of human text"
+    terms: ["data wall"]
+  - id: synthetic
+    group: "Data limits"
+    idea: "Synthetic data and model collapse"
+    terms: ["synthetic", "collapse"]
+  - id: base-model
+    group: "Result"
+    idea: "What a base model is like"
+    terms: ["base model"]
+  - id: parallelism
+    group: "Systems"
+    idea: "Data, tensor and pipeline parallelism across GPUs"
+    terms: ["parallelism"]
+    level: advanced

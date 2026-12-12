@@ -1,0 +1,93 @@
+# Reference outline for tokens-and-embeddings.md: the key ideas a complete treatment needs.
+# Groups follow Stanford CS224N (word vectors) and CS336 (tokenization), and Jurafsky and Martin chapters 2 and 6.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Stanford CS224N: Natural Language Processing with Deep Learning, lecture topics"
+    url: https://web.stanford.edu/class/cs224n/
+  - title: "Stanford CS336: Language Modeling from Scratch, lecture topics"
+    url: https://cs336.stanford.edu
+  - title: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft"
+    url: https://web.stanford.edu/~jurafsky/slp3/
+ideas:
+  - id: numbers
+    group: "Tokenization"
+    idea: "Models work on numbers, so text must be mapped to ids"
+    terms: ["number", "id"]
+  - id: granularity
+    group: "Tokenization"
+    idea: "Character, word and subword tokenization trade-offs"
+    terms: ["character", "subword"]
+    diagram: comparison
+  - id: bpe
+    group: "Tokenization"
+    idea: "Byte-pair encoding merges frequent pairs into a vocabulary"
+    terms: ["byte-pair", "merge"]
+    diagram: process
+  - id: byte-level
+    group: "Tokenization"
+    idea: "Byte-level BPE can encode any text"
+    terms: ["byte-level"]
+  - id: vocabulary-size
+    group: "Tokenization"
+    idea: "Vocabulary sizes and their trade-off"
+    terms: ["vocabular"]
+  - id: tokenizer-alternatives
+    group: "Tokenization"
+    idea: "WordPiece, Unigram and SentencePiece"
+    terms: ["sentencepiece"]
+    level: intermediate
+  - id: spelling
+    group: "Effects"
+    idea: "Tokenization explains trouble with spelling and counting letters"
+    terms: ["spell", "letter"]
+  - id: arithmetic
+    group: "Effects"
+    idea: "Tokenization of numbers affects arithmetic"
+    terms: ["digit"]
+  - id: language-cost
+    group: "Effects"
+    idea: "Some languages need more tokens per sentence"
+    terms: ["language", "token"]
+  - id: glitch
+    group: "Effects"
+    idea: "Glitch tokens (SolidGoldMagikarp)"
+    terms: ["glitch"]
+  - id: embedding-table
+    group: "Embeddings"
+    idea: "An embedding is a learned vector looked up per token"
+    terms: ["embedding", "vector"]
+    diagram: structure
+  - id: distributional
+    group: "Embeddings"
+    idea: "The distributional hypothesis: meaning from context (Firth)"
+    terms: ["firth"]
+  - id: word2vec
+    group: "Embeddings"
+    idea: "word2vec learns vectors by predicting neighbors"
+    terms: ["word2vec"]
+  - id: analogy
+    group: "Embeddings"
+    idea: "Vector arithmetic analogies (king − man + woman)"
+    terms: ["king", "queen"]
+    diagram: concept-map
+  - id: cosine
+    group: "Embeddings"
+    idea: "Cosine similarity measures closeness of vectors"
+    terms: ["cosine"]
+  - id: embedding-bias
+    group: "Embeddings"
+    idea: "Embeddings absorb social biases in text"
+    terms: ["bias"]
+  - id: contextual
+    group: "Embeddings"
+    idea: "Contextual embeddings change with the sentence"
+    terms: ["contextual"]
+  - id: sentence-embeddings
+    group: "Embeddings"
+    idea: "Sentence embeddings for search are trained differently"
+    terms: ["sentence embedding"]
+  - id: glove
+    group: "Embeddings"
+    idea: "GloVe and count-based methods"
+    terms: ["glove"]
+    level: intermediate

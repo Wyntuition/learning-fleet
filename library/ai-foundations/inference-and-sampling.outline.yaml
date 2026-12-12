@@ -1,0 +1,104 @@
+# Reference outline for inference-and-sampling.md: the key ideas a complete treatment needs.
+# Groups follow Stanford CS336 (inference) and Chip Huyen, AI Engineering, chapters 2 and 9.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Stanford CS336: Language Modeling from Scratch, lecture topics"
+    url: https://cs336.stanford.edu
+  - title: "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+ideas:
+  - id: logits
+    group: "Output"
+    idea: "The model outputs a score per vocabulary token"
+    terms: ["logit"]
+  - id: softmax
+    group: "Output"
+    idea: "Softmax turns scores into probabilities"
+    terms: ["softmax"]
+  - id: autoregressive
+    group: "Generation"
+    idea: "Generation is an autoregressive loop"
+    terms: ["loop"]
+    diagram: cycle
+  - id: greedy
+    group: "Decoding"
+    idea: "Greedy decoding"
+    terms: ["greedy"]
+  - id: temperature
+    group: "Decoding"
+    idea: "Temperature sharpens or flattens the distribution"
+    terms: ["temperature"]
+    diagram: graph
+  - id: top-k
+    group: "Decoding"
+    idea: "Top-k sampling"
+    terms: ["top-k"]
+  - id: top-p
+    group: "Decoding"
+    idea: "Top-p (nucleus) sampling"
+    terms: ["nucleus"]
+  - id: beam
+    group: "Decoding"
+    idea: "Beam search"
+    terms: ["beam"]
+    level: intermediate
+  - id: structured
+    group: "Decoding"
+    idea: "Constrained decoding for structured output"
+    terms: ["constrain"]
+  - id: degeneration
+    group: "Decoding"
+    idea: "Greedy text degenerates into repetition"
+    terms: ["repet"]
+  - id: nondeterminism
+    group: "Determinism"
+    idea: "Temperature 0 is not deterministic (floating point, batching)"
+    terms: ["floating", "batch"]
+  - id: context-window
+    group: "Context"
+    idea: "The context window is working memory"
+    terms: ["context window"]
+  - id: long-context
+    group: "Context"
+    idea: "Long context is expensive and quality drops"
+    terms: ["long context"]
+  - id: kv-cache
+    group: "Serving"
+    idea: "The KV cache stores keys and values of past tokens"
+    terms: ["kv cache"]
+    diagram: structure
+  - id: prefill-decode
+    group: "Serving"
+    idea: "Prefill is compute-bound; decode is memory-bound"
+    terms: ["prefill", "decode"]
+    diagram: comparison
+  - id: batching
+    group: "Serving"
+    idea: "Continuous batching"
+    terms: ["batching"]
+  - id: output-cost
+    group: "Serving"
+    idea: "Output tokens cost more than input tokens"
+    terms: ["output token"]
+  - id: latency
+    group: "Serving"
+    idea: "Time to first token and tokens per second"
+    terms: ["first token"]
+  - id: prompt-caching
+    group: "Serving"
+    idea: "Prompt caching reuses an exact prefix"
+    terms: ["prompt caching", "prefix"]
+  - id: speculative
+    group: "Speed"
+    idea: "Speculative decoding: a draft model guesses, the big model checks"
+    terms: ["speculative"]
+    diagram: process
+  - id: quantization
+    group: "Speed"
+    idea: "Quantization uses fewer bits per weight"
+    terms: ["quantiz"]
+  - id: paged-attention
+    group: "Speed"
+    idea: "PagedAttention and vLLM manage KV memory"
+    terms: ["paged"]
+    level: advanced
