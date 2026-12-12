@@ -1,0 +1,91 @@
+# Reference outline for how-language-works.md: the key ideas a complete treatment needs.
+# Groups follow the chapters of Fromkin, Rodman and Hyams, An Introduction to Language
+# (11th ed., 2018), and the Linguistic Society of America's "Fields of Linguistics".
+sources:
+  - title: Fromkin, V., Rodman, R., and Hyams, N. An Introduction to Language, 11th edition (Cengage, 2018)
+  - title: Linguistic Society of America, Fields of Linguistics
+    url: https://www.linguisticsociety.org/resource/fields-linguistics
+ideas:
+  - id: design-features
+    group: What language is
+    idea: Human language is creative, arbitrary and can talk about things not present
+    terms: [arbitrary, infinite]
+  - id: levels
+    group: Structure
+    idea: Language has levels - sounds, words, sentences, meaning, use
+    terms: [phonology, morphology, syntax, semantics, pragmatics]
+    diagram: hierarchy
+  - id: phonemes
+    group: Sounds
+    idea: Each language uses a set of distinct sounds (phonemes)
+    terms: [phoneme]
+  - id: morphemes
+    group: Words
+    idea: Words are built from morphemes, the smallest units of meaning
+    terms: [morpheme]
+    diagram: structure
+  - id: syntax-rules
+    group: Sentences
+    idea: Syntax - rules for putting words into sentences; word order differs by language
+    terms: [syntax, word order]
+    diagram: comparison
+  - id: grammar-descriptive
+    group: Sentences
+    idea: Linguists describe grammar as people use it; they do not prescribe it
+    terms: [descriptive, prescriptive]
+  - id: meaning
+    group: Meaning
+    idea: Meaning of words and sentences; ambiguity
+    terms: [semantics, ambigu]
+  - id: pragmatics
+    group: Meaning
+    idea: Meaning in context - implied meaning and speech acts
+    terms: [pragmatics, context, implied]
+  - id: acquisition
+    group: Learning
+    idea: Children learn language in a regular order without being taught
+    terms: [babbl, two-word]
+    diagram: timeline
+  - id: critical-period
+    group: Learning
+    idea: Learning is easiest early in life (critical or sensitive period)
+    terms: [critical period]
+  - id: sign-languages
+    group: Variety
+    idea: Sign languages are full languages
+    terms: [sign language]
+  - id: number-of-languages
+    group: Variety
+    idea: About 7,000 languages; many are endangered
+    terms: [7,000, endangered]
+  - id: families
+    group: Change
+    idea: Languages form families with a common ancestor (Indo-European)
+    terms: [language family, indo-european]
+    diagram: hierarchy
+  - id: change
+    group: Change
+    idea: All languages change over time in sounds, words and grammar
+    terms: [change, old english]
+  - id: dialects
+    group: Variety
+    idea: Dialects and accents; no dialect is linguistically worse
+    terms: [dialect, accent]
+  - id: writing
+    group: Writing
+    idea: Writing is a recent invention that records speech
+    terms: [writing, alphabet]
+  - id: relativity
+    group: Language and thought
+    idea: Language shapes thought in small ways (linguistic relativity), not strong determinism
+    terms: [linguistic relativity, sapir]
+  - id: universals
+    group: Variety
+    idea: Language universals and the debate about an innate capacity
+    terms: [universal, innate]
+    level: intermediate
+  - id: historical-reconstruction
+    group: Change
+    idea: The comparative method reconstructs lost languages
+    terms: [comparative method]
+    level: advanced

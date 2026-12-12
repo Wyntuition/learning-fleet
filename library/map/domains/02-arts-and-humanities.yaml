@@ -97,7 +97,7 @@ disciplines:
     title: Literature and linguistics
     topics:
       - { id: literature-and-linguistics.great-books, title: Great books and why they last, level: intro, foundation: true }
-      - { id: literature-and-linguistics.how-language-works, title: How language works, level: intro, foundation: true }
+      - { id: literature-and-linguistics.how-language-works, title: How language works, level: intro, foundation: true, node: thinking.how-language-works }
       - { id: literature-and-linguistics.reading-poetry-and-fiction, title: Reading poetry and fiction, level: intermediate }
       - { id: literature-and-linguistics.world-literature, title: World literature, level: intermediate }
       - { id: literature-and-linguistics.linguistics, title: "Linguistics (sounds, grammar, meaning)", level: intermediate }
