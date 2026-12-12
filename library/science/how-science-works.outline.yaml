@@ -1,0 +1,145 @@
+# Reference outline for how-science-works.md: the key ideas a complete treatment needs.
+# Groups follow the Understanding Science site (UC Berkeley) and the NGSS science and engineering practices.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: Understanding Science 101 and the Science Flowchart (UC Museum of Paleontology, Berkeley)
+    url: https://undsci.berkeley.edu/
+  - title: Next Generation Science Standards, science and engineering practices and crosscutting concepts
+    url: https://www.nextgenscience.org/
+ideas:
+  - id: what-science-is
+    group: Nature of science
+    idea: Science explains the natural world with testable ideas and evidence
+    terms: [evidence, natural]
+  - id: theory-law
+    group: Nature of science
+    idea: Hypothesis, theory and law mean different things
+    terms: [hypothesis, theory, law]
+  - id: tentative
+    group: Nature of science
+    idea: Scientific knowledge is reliable but open to revision
+    terms: [revis]
+  - id: process
+    group: Nature of science
+    idea: The real process of science is not a fixed linear method
+    terms: [method]
+    diagram: cycle
+  - id: models
+    group: Models
+    idea: Models are useful simplifications
+    terms: [model, simplif]
+  - id: scale
+    group: Models
+    idea: Scale, proportion and orders of magnitude
+    terms: [scale]
+  - id: measurement-uncertainty
+    group: Measurement
+    idea: Every measurement has uncertainty
+    terms: [measurement, uncertainty]
+  - id: error-types
+    group: Measurement
+    idea: Random and systematic error
+    terms: [random, systematic]
+  - id: precision-accuracy
+    group: Measurement
+    idea: Precision is not accuracy
+    terms: [precision, accuracy]
+    diagram: comparison
+  - id: units
+    group: Measurement
+    idea: SI units as shared agreements
+    terms: [unit, si]
+  - id: prediction
+    group: Testing ideas
+    idea: Ideas are tested by predictions that could fail
+    terms: [predict]
+  - id: falsifiability
+    group: Testing ideas
+    idea: Falsifiability (Popper)
+    terms: [falsifiab, popper]
+  - id: controlled-experiment
+    group: Testing ideas
+    idea: Controlled experiments change one variable
+    terms: [controlled]
+  - id: blinding
+    group: Testing ideas
+    idea: Randomization, blinding and placebos
+    terms: [random, blind, placebo]
+  - id: observational
+    group: Testing ideas
+    idea: Observational sciences test ideas without experiments
+    terms: [observation]
+  - id: correlation
+    group: Cause and effect
+    idea: Correlation does not prove causation
+    terms: [correlation, causation]
+  - id: confounding
+    group: Cause and effect
+    idea: Confounding variables
+    terms: [confound]
+    diagram: cause-effect
+  - id: bradford-hill
+    group: Cause and effect
+    idea: Criteria for inferring cause (Bradford Hill)
+    terms: [hill]
+    level: intermediate
+  - id: evidence-hierarchy
+    group: Cause and effect
+    idea: Hierarchy of evidence, from anecdote to meta-analysis
+    terms: [meta-analys, anecdot]
+    diagram: hierarchy
+  - id: sampling
+    group: Statistics
+    idea: Samples, sample size and variation
+    terms: [sample, variation]
+  - id: regression-mean
+    group: Statistics
+    idea: Regression to the mean
+    terms: [regression to the mean]
+  - id: base-rates
+    group: Statistics
+    idea: Base rates and false positives
+    terms: [base rate]
+  - id: p-values
+    group: Statistics
+    idea: p-values and statistical significance
+    terms: [p-value, significan]
+  - id: effect-size
+    group: Statistics
+    idea: Effect size and confidence intervals
+    terms: [effect size, confidence interval]
+    level: intermediate
+  - id: bayes
+    group: Statistics
+    idea: Bayesian updating of belief with evidence
+    terms: [bayes]
+  - id: peer-review
+    group: Social process
+    idea: Peer review and its limits
+    terms: [peer review]
+  - id: replication
+    group: Social process
+    idea: Replication and the replication crisis
+    terms: [replicat]
+  - id: consensus
+    group: Social process
+    idea: Scientific consensus
+    terms: [consensus]
+  - id: bias
+    group: Social process
+    idea: "Bias: confirmation bias, publication bias"
+    terms: [bias, publication]
+  - id: p-hacking
+    group: Social process
+    idea: p-hacking and preregistration
+    terms: [p-hacking, preregist]
+    level: intermediate
+  - id: reading-science
+    group: Reading science
+    idea: How to read a science claim in the news
+    terms: [news, claim]
+  - id: paradigm
+    group: Philosophy
+    idea: Paradigm shifts (Kuhn)
+    terms: [kuhn, paradigm]
+    level: advanced
