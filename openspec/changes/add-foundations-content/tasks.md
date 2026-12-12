@@ -5,9 +5,9 @@
 - [ ] 0.2 Owner says if the history primers can be written now
 
 ## 1. Science (9 primers)
-- [ ] 1.1 Primers, outlines and cards for brain-and-mind, cells-and-molecules, genetics-and-evolution, ecology, climate, earth-systems, cosmology, human-body
-- [ ] 1.2 New node `science.disease-and-immunity`, its primer, outline and cards; map `node:` link
-- [ ] 1.3 Science README lists all primers; `primer_path` on all 9 nodes
+- [x] 1.1 Primers, outlines and cards for brain-and-mind, cells-and-molecules, genetics-and-evolution, ecology, climate, earth-systems, cosmology, human-body
+- [x] 1.2 New node `science.disease-and-immunity`, its primer, outline and cards; map `node:` link
+- [x] 1.3 Science README lists all primers; `primer_path` on all 9 nodes
 - [ ] 1.4 Checks pass; PR merged and deployed
 
 ## 2. Thinking, Numbers and Learning (11 primers)
