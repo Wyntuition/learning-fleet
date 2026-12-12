@@ -1,0 +1,111 @@
+code: "05"
+id: natural-sciences
+title: Natural sciences, mathematics and statistics
+description: How nature works, from atoms to the cosmos and from cells to ecosystems, and the mathematics used to describe it.
+disciplines:
+  - code: "0511"
+    id: biology
+    title: Biology
+    topics:
+      - { id: biology.cells-and-molecules, title: Cells and the molecules of life, level: intro, foundation: true, node: science.cells-and-molecules }
+      - { id: biology.genetics-and-evolution, title: Genetics and evolution, level: intro, foundation: true, node: science.genetics-and-evolution }
+      - { id: biology.diversity-of-life, title: "The diversity of life (microbes, plants, animals)", level: intro }
+      - { id: biology.physiology, title: Animal and plant physiology, level: intermediate }
+      - { id: biology.molecular-genetics, title: Molecular genetics and gene expression, level: intermediate }
+      - { id: biology.microbiology, title: Microbiology, level: intermediate }
+      - { id: biology.neuroscience, title: Neuroscience, level: advanced }
+      - { id: biology.developmental-biology, title: Developmental biology, level: advanced }
+      - { id: biology.synthetic-biology, title: Genomics and synthetic biology, level: advanced }
+  - code: "0512"
+    id: biochemistry
+    title: Biochemistry
+    topics:
+      - { id: biochemistry.metabolism, title: Metabolism and energy in cells, level: intermediate }
+      - { id: biochemistry.proteins-and-enzymes, title: Proteins and enzymes, level: intermediate }
+      - { id: biochemistry.structural-biology, title: Structural biology, level: advanced }
+  - code: "0521"
+    id: environmental-sciences
+    title: Environmental sciences
+    topics:
+      - { id: environmental-sciences.ecology, title: Ecology and ecosystems, level: intro, foundation: true, node: science.ecology }
+      - { id: environmental-sciences.climate, title: Climate science, level: intro, foundation: true, node: science.climate }
+      - { id: environmental-sciences.pollution-and-resources, title: "Pollution, resources and sustainability", level: intermediate }
+      - { id: environmental-sciences.energy-systems, title: Energy systems and transitions, level: intermediate }
+      - { id: environmental-sciences.climate-modelling, title: Climate modelling, level: advanced }
+  - code: "0522"
+    id: natural-environments
+    title: Natural environments and wildlife
+    topics:
+      - { id: natural-environments.biodiversity, title: Biodiversity and conservation, level: intro }
+      - { id: natural-environments.wildlife-management, title: Wildlife and protected areas, level: intermediate }
+  - code: "0531"
+    id: chemistry
+    title: Chemistry
+    topics:
+      - { id: chemistry.atoms-bonds-and-reactions, title: "Atoms, bonds and reactions", level: intro, foundation: true, node: science.chemistry }
+      - { id: chemistry.organic-chemistry, title: Organic chemistry, level: intermediate }
+      - { id: chemistry.physical-chemistry, title: "Physical chemistry (kinetics, equilibrium)", level: intermediate }
+      - { id: chemistry.analytical-chemistry, title: Analytical chemistry, level: intermediate }
+      - { id: chemistry.inorganic-chemistry, title: Inorganic chemistry, level: advanced }
+      - { id: chemistry.materials-chemistry, title: Materials and polymers, level: advanced }
+  - code: "0532"
+    id: earth-sciences
+    title: Earth sciences
+    topics:
+      - { id: earth-sciences.earth-systems, title: "Earth systems (rock, water and air)", level: intro, foundation: true, node: science.earth-systems }
+      - { id: earth-sciences.world-geography, title: "World geography (lands, climates, peoples)", level: intro, foundation: true }
+      - { id: earth-sciences.geology, title: Geology and plate tectonics, level: intermediate }
+      - { id: earth-sciences.oceans-and-atmosphere, title: "Oceans, weather and atmosphere", level: intermediate }
+      - { id: earth-sciences.physical-geography, title: Physical geography and maps, level: intermediate }
+      - { id: earth-sciences.planetary-science, title: Planetary science, level: advanced }
+  - code: "0533"
+    id: physics
+    title: Physics
+    topics:
+      - { id: physics.motion-forces-and-energy, title: "Motion, forces and energy", level: intro, foundation: true, node: science.motion-forces-and-energy }
+      - { id: physics.electromagnetism-and-light, title: Electromagnetism and light, level: intro, node: science.electromagnetism-and-light }
+      - { id: physics.thermodynamics-and-entropy, title: Thermodynamics and entropy, level: intro, node: science.thermodynamics-and-entropy }
+      - { id: physics.quantum-physics, title: The quantum world, level: intro, node: science.quantum-physics }
+      - { id: physics.relativity, title: "Relativity (space, time and gravity)", level: intro, node: science.relativity }
+      - { id: physics.cosmology, title: "Stars, galaxies and the universe", level: intro, foundation: true, node: science.cosmology }
+      - { id: physics.waves-and-optics, title: "Waves, sound and optics", level: intermediate }
+      - { id: physics.classical-mechanics, title: Classical mechanics (with calculus), level: intermediate }
+      - { id: physics.electrodynamics, title: Electrodynamics, level: advanced }
+      - { id: physics.quantum-mechanics, title: Quantum mechanics (formal), level: advanced }
+      - { id: physics.statistical-mechanics, title: Statistical mechanics, level: advanced }
+      - { id: physics.particle-physics, title: Particle physics and the Standard Model, level: advanced }
+      - { id: physics.condensed-matter, title: Condensed matter physics, level: advanced }
+      - { id: physics.astrophysics, title: Astrophysics, level: advanced }
+  - code: "0541"
+    id: mathematics
+    title: Mathematics
+    topics:
+      - { id: mathematics.numbers-and-algebra, title: Numbers and algebra, level: intro, foundation: true }
+      - { id: mathematics.geometry-and-trigonometry, title: Geometry and trigonometry, level: intro }
+      - { id: mathematics.functions-and-graphs, title: Functions and graphs, level: intro }
+      - { id: mathematics.calculus, title: Calculus (change and accumulation), level: intermediate }
+      - { id: mathematics.linear-algebra, title: Linear algebra, level: intermediate }
+      - { id: mathematics.discrete-math, title: Discrete mathematics and proof, level: intermediate }
+      - { id: mathematics.differential-equations, title: Differential equations, level: advanced }
+      - { id: mathematics.real-analysis, title: Real analysis, level: advanced }
+      - { id: mathematics.abstract-algebra, title: Abstract algebra, level: advanced }
+      - { id: mathematics.topology, title: Topology, level: advanced }
+      - { id: mathematics.number-theory, title: Number theory, level: advanced }
+      - { id: mathematics.optimisation, title: Optimisation, level: advanced }
+  - code: "0542"
+    id: statistics
+    title: Statistics
+    topics:
+      - { id: statistics.probability-and-chance, title: Probability and chance, level: intro, foundation: true }
+      - { id: statistics.describing-data, title: Describing data, level: intro }
+      - { id: statistics.statistical-inference, title: Statistical inference (tests and intervals), level: intermediate }
+      - { id: statistics.regression, title: Regression and modelling, level: intermediate }
+      - { id: statistics.experimental-design, title: Experimental design and causality, level: intermediate }
+      - { id: statistics.bayesian-statistics, title: Bayesian statistics, level: advanced }
+      - { id: statistics.probability-theory, title: Probability theory, level: advanced }
+  - code: "0588"
+    id: interdisciplinary-science
+    title: Inter-disciplinary programmes involving natural sciences, mathematics and statistics
+    topics:
+      - { id: interdisciplinary-science.how-science-works, title: How science works, level: intro, foundation: true, node: science.how-science-works }
+      - { id: interdisciplinary-science.complex-systems, title: Complex systems and networks, level: advanced }

@@ -38,6 +38,58 @@ export const DisciplineSchema = z.object({
 });
 export type Discipline = z.infer<typeof DisciplineSchema>;
 
+/** Topic level: how far into a subject the topic sits. Shared by nodes and the knowledge map. */
+export const LevelSchema = z.enum(["intro", "intermediate", "advanced"]);
+export type Level = z.infer<typeof LevelSchema>;
+
+/** One topic on the knowledge map. Planned until it links a written topic node. */
+export const MapTopicSchema = z.strictObject({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  level: LevelSchema,
+  /** Part of the small core set that a "foundations" profile selects. Intro topics only. */
+  foundation: z.boolean().default(false),
+  /** Id of the topic node with the primer. Absent while the topic is planned. */
+  node: z.string().min(1).optional(),
+});
+export type MapTopic = z.infer<typeof MapTopicSchema>;
+
+/** A discipline on the map: an ISCED-F 2013 detailed field, or an augmented one. */
+export const MapDisciplineSchema = z.strictObject({
+  /** ISCED-F code (4 digits). An augmented discipline carries its 3-digit narrow-field parent. */
+  code: z.string().regex(/^\d{3,4}$/),
+  augmented: z.boolean().default(false),
+  id: z.string().min(1),
+  title: z.string().min(1),
+  topics: z.array(MapTopicSchema).min(1),
+});
+export type MapDiscipline = z.infer<typeof MapDisciplineSchema>;
+
+/** A domain on the map: an ISCED-F 2013 broad field. */
+export const MapDomainSchema = z.strictObject({
+  code: z.string().regex(/^\d{2}$/),
+  id: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().optional(),
+  disciplines: z.array(MapDisciplineSchema).min(1),
+});
+export type MapDomain = z.infer<typeof MapDomainSchema>;
+
+/** How deep a profile goes in a domain or discipline. "foundations" = only foundation topics. */
+export const DepthSchema = z.enum(["none", "foundations", "intro", "intermediate", "advanced"]);
+export type Depth = z.infer<typeof DepthSchema>;
+
+/** A learning profile: picks a depth per domain and discipline. Discipline beats domain beats default. */
+export const ProfileSchema = z.strictObject({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().optional(),
+  default: DepthSchema,
+  domains: z.record(z.string(), DepthSchema).default({}),
+  disciplines: z.record(z.string(), DepthSchema).default({}),
+});
+export type Profile = z.infer<typeof ProfileSchema>;
+
 export const GoalSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),

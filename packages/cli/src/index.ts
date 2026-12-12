@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import {
   DocStatusSchema,
@@ -48,8 +49,20 @@ import {
   troubleQuestions,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
-import { loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
+import {
+  checkMap,
+  loadGoals,
+  loadMap,
+  loadNodes,
+  loadProfiles,
+  mapCounts,
+  mapEntries,
+  repoRoot,
+  selectTopics,
+  type MapEntry,
+} from "@learning-fleet/substrate";
 import { writeMap } from "@learning-fleet/viz";
+import { MAP_PAGE, renderMapPage } from "./map-page";
 import { interleave, questionsFor, recordSession, runSession } from "./quiz";
 
 const LEARNER = process.env.LEARNER_ID ?? "default";
@@ -78,6 +91,7 @@ Knowledge docs:
   bun run learn -- schema [primer|lab|decision|design-note|index]
   bun run learn -- check [path...] [--errors] [--strict] [--online] [--citations] [--json]
   bun run learn -- coverage [primer...] [--all] [--json]   is each topic complete? (shape + reference outline)
+  bun run learn -- map [--profile ID] [--json] [--html [PATH]]   map of all knowledge; --html writes the review page
   bun run learn -- verify <path> --scope <facts|sources|full> [--by NAME] [--notes TEXT] [--status STATUS]
 
 Library Builder (v1.1+):
@@ -94,7 +108,7 @@ function flag(args: string[], name: string): string | undefined {
   return i >= 0 ? args[i + 1] : undefined;
 }
 
-const VALUE_FLAGS = new Set(["--limit", "--minutes", "--per-topic", "--max-topics", "--max", "--note", "--section", "--quote", "--by", "--notes", "--status", "--scope", "--url", "--stale-days"]);
+const VALUE_FLAGS = new Set(["--limit", "--minutes", "--per-topic", "--max-topics", "--max", "--note", "--section", "--quote", "--by", "--notes", "--status", "--scope", "--url", "--stale-days", "--profile", "--html"]);
 
 /** Arguments after the subcommand, minus flags and their values. */
 function positional(args: string[], from = 1): string[] {
@@ -157,6 +171,35 @@ function printNext() {
   }
   const due = dueTopics(state, nodes);
   if (due.length > 0) console.log(`\nReviews due: ${due.length}. Run: bun run learn -- review`);
+}
+
+function mapEntryJson(e: MapEntry) {
+  return { domain: e.domain.id, discipline: e.discipline.id, ...e.topic, planned: !e.topic.node };
+}
+
+/** Without a profile: one line per domain. With a profile: every selected topic. */
+function printMap(entries: MapEntry[], heading: string | null, profileIds: string[], problems: string[]) {
+  const c = mapCounts(entries);
+  console.log(heading ?? "Map of knowledge (ISCED-F 2013 fields)");
+  console.log(`${c.topics} topics: ${c.written} written, ${c.topics - c.written} planned · ${c.foundations} foundations · intro ${c.intro}, intermediate ${c.intermediate}, advanced ${c.advanced}\n`);
+  const domains = [...new Set(entries.map((e) => e.domain))];
+  for (const domain of domains) {
+    const inDomain = entries.filter((e) => e.domain === domain);
+    const d = mapCounts(inDomain);
+    const disciplines = new Set(inDomain.map((e) => e.discipline.id)).size;
+    console.log(`${domain.code} ${domain.title}  (${disciplines} disciplines, ${d.topics} topics, ${d.written} written)`);
+    if (!heading) continue;
+    for (const discipline of [...new Set(inDomain.map((e) => e.discipline))]) {
+      console.log(`   ${discipline.title}`);
+      for (const { topic } of inDomain.filter((e) => e.discipline === discipline)) {
+        const mark = topic.node ? "✓" : "·";
+        console.log(`     ${mark} ${topic.title}  [${topic.level}${topic.foundation ? ", foundation" : ""}]`);
+      }
+    }
+  }
+  if (!heading) console.log(`\nPick a depth: --profile ${profileIds.join(" | ")}`);
+  else console.log("\n✓ written · planned");
+  for (const p of problems) console.log(`problem: ${p}`);
 }
 
 async function main() {
@@ -549,6 +592,29 @@ async function main() {
     if (args.includes("--json")) console.log(JSON.stringify(rows, null, 2));
     else printCoverage(rows, paths.length > 0 || args.includes("--all"));
     process.exit(0);
+  }
+
+  if (cmd === "map") {
+    const root = repoRoot();
+    const map = loadMap(root);
+    const profiles = loadProfiles(root);
+    const problems = checkMap(map, loadNodes(root), profiles);
+    const profileId = flag(args, "--profile");
+    const profile = profileId ? profiles.find((p) => p.id === profileId) : undefined;
+    if (profileId && !profile) {
+      console.error(`Unknown profile: ${profileId}. Profiles: ${profiles.map((p) => p.id).join(", ")}`);
+      process.exit(1);
+    }
+    if (args.includes("--html")) {
+      const given = flag(args, "--html");
+      const out = resolve(given && !given.startsWith("--") ? given : join(root, MAP_PAGE));
+      writeFileSync(out, renderMapPage(map, profiles));
+      console.log(`Wrote ${relative(process.cwd(), out)}`);
+    }
+    const entries = profile ? selectTopics(map, profile) : mapEntries(map);
+    if (args.includes("--json")) console.log(JSON.stringify({ profile: profile?.id ?? null, topics: entries.map(mapEntryJson), problems }, null, 2));
+    else printMap(entries, profile ? `${profile.title}: ${profile.description ?? ""}` : null, profiles.map((p) => p.id), problems);
+    process.exit(problems.length ? 1 : 0);
   }
 
   if (cmd === "verify") {

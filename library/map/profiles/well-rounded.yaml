@@ -1,0 +1,14 @@
+id: well-rounded
+title: Well rounded
+description: Every intro topic in every field, plus intermediate depth in the core academic subjects.
+default: intro
+disciplines:
+  mathematics: intermediate
+  statistics: intermediate
+  physics: intermediate
+  biology: intermediate
+  history-and-archaeology: intermediate
+  philosophy-and-ethics: intermediate
+  economics: intermediate
+  psychology: intermediate
+  literature-and-linguistics: intermediate

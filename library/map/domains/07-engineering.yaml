@@ -1,0 +1,87 @@
+code: "07"
+id: engineering
+title: Engineering, manufacturing and construction
+description: How things are designed, built and made, from circuits and machines to buildings and food.
+disciplines:
+  - code: "0711"
+    id: chemical-engineering
+    title: Chemical engineering and processes
+    topics:
+      - { id: chemical-engineering.process-basics, title: Chemical processes and plants, level: intermediate }
+      - { id: chemical-engineering.transport-phenomena, title: Transport phenomena, level: advanced }
+  - code: "0712"
+    id: environmental-technology
+    title: Environmental protection technology
+    topics:
+      - { id: environmental-technology.water-and-waste-treatment, title: Water and waste treatment, level: intermediate }
+      - { id: environmental-technology.clean-technology, title: Clean technology and carbon capture, level: advanced }
+  - code: "0713"
+    id: electricity-and-energy
+    title: Electricity and energy
+    topics:
+      - { id: electricity-and-energy.how-electricity-reaches-you, title: How electricity is made and reaches you, level: intro, foundation: true }
+      - { id: electricity-and-energy.power-systems, title: Power systems and grids, level: intermediate }
+      - { id: electricity-and-energy.renewable-energy, title: Renewable energy and storage, level: intermediate }
+  - code: "0714"
+    id: electronics-and-automation
+    title: Electronics and automation
+    topics:
+      - { id: electronics-and-automation.circuits, title: Electric circuits, level: intro }
+      - { id: electronics-and-automation.digital-electronics, title: Digital electronics and chips, level: intermediate }
+      - { id: electronics-and-automation.control-systems, title: Control systems, level: advanced }
+      - { id: electronics-and-automation.robotics, title: Robotics, level: advanced }
+      - { id: electronics-and-automation.signal-processing, title: Signal processing, level: advanced }
+  - code: "0715"
+    id: mechanical-engineering
+    title: Mechanics and metal trades
+    topics:
+      - { id: mechanical-engineering.how-machines-work, title: How machines work, level: intro, foundation: true }
+      - { id: mechanical-engineering.statics-and-strength, title: Statics and strength of materials, level: intermediate }
+      - { id: mechanical-engineering.thermofluids, title: Fluids and heat engines, level: intermediate }
+      - { id: mechanical-engineering.machine-design, title: Machine design and manufacturing, level: advanced }
+  - code: "0716"
+    id: vehicles
+    title: Motor vehicles, ships and aircraft
+    topics:
+      - { id: vehicles.how-vehicles-work, title: "How cars, ships and planes work", level: intro }
+      - { id: vehicles.aerospace, title: Aerospace engineering, level: advanced }
+  - code: "0721"
+    id: food-processing
+    title: Food processing
+    topics:
+      - { id: food-processing.food-science, title: Food science and safety, level: intermediate }
+  - code: "0722"
+    id: materials
+    title: Materials (glass, paper, plastic and wood)
+    topics:
+      - { id: materials.materials-science, title: Materials science, level: intermediate }
+  - code: "0723"
+    id: textiles
+    title: Textiles (clothes, footwear and leather)
+    topics:
+      - { id: textiles.textile-technology, title: Textile technology, level: intermediate }
+  - code: "0724"
+    id: mining
+    title: Mining and extraction
+    topics:
+      - { id: mining.mining-and-resources, title: Mining and mineral resources, level: intermediate }
+  - code: "0731"
+    id: architecture-and-planning
+    title: Architecture and town planning
+    topics:
+      - { id: architecture-and-planning.how-buildings-and-cities-are-designed, title: How buildings and cities are designed, level: intro }
+      - { id: architecture-and-planning.history-of-architecture, title: History of architecture, level: intermediate }
+      - { id: architecture-and-planning.urban-planning, title: Urban planning, level: intermediate }
+  - code: "0732"
+    id: civil-engineering
+    title: Building and civil engineering
+    topics:
+      - { id: civil-engineering.structures, title: How structures stand up, level: intro }
+      - { id: civil-engineering.infrastructure, title: "Roads, bridges, water and infrastructure", level: intermediate }
+      - { id: civil-engineering.structural-analysis, title: Structural analysis, level: advanced }
+  - code: "0788"
+    id: engineering-design
+    title: Inter-disciplinary programmes involving engineering, manufacturing and construction
+    topics:
+      - { id: engineering-design.engineering-design-process, title: The engineering design process, level: intro }
+      - { id: engineering-design.systems-engineering, title: Systems engineering, level: advanced }
