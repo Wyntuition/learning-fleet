@@ -8,4 +8,5 @@ prerequisites:
   - science.electromagnetism-and-light
 related:
   - science.ecology
+primer_path: library/science/climate.md
 discipline: science

@@ -1,0 +1,92 @@
+# Reference outline for climate.md: the key ideas a complete treatment needs.
+# Groups follow the NGSS Earth and Human Activity strand (HS-ESS2-4, HS-ESS3-5) and
+# the IPCC AR6 Working Group I Summary for Policymakers (2021).
+sources:
+  - title: IPCC AR6 Working Group I, Climate Change 2021 - The Physical Science Basis, Summary for Policymakers
+    url: https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/
+  - title: Next Generation Science Standards, HS-ESS3 Earth and Human Activity (2013)
+    url: https://www.nextgenscience.org/topic-arrangement/hshuman-sustainability
+ideas:
+  - id: energy-balance
+    group: Energy
+    idea: Earth's temperature is set by the balance of sunlight in and heat out
+    terms: [energy balance, infrared]
+    diagram: process
+  - id: greenhouse
+    group: Energy
+    idea: Greenhouse gases absorb outgoing infrared and warm the surface
+    terms: [greenhouse effect, carbon dioxide, water vapour]
+  - id: greenhouse-history
+    group: Energy
+    idea: The greenhouse effect was known in the 1800s (Foote, Tyndall, Arrhenius)
+    terms: [tyndall, arrhenius]
+  - id: carbon-cycle
+    group: Carbon
+    idea: The carbon cycle moves carbon between air, ocean, land and rock
+    terms: [carbon cycle, ocean]
+    diagram: cycle
+  - id: co2-rise
+    group: Carbon
+    idea: CO2 rose from about 280 ppm to over 420 ppm, from burning fossil fuels
+    terms: [280, ppm, fossil fuel]
+    diagram: graph
+  - id: keeling
+    group: Evidence
+    idea: The Keeling curve measures CO2 directly since 1958
+    terms: [keeling]
+  - id: warming-observed
+    group: Evidence
+    idea: Earth has warmed about 1.1 to 1.3 C since the late 1800s
+    terms: [warmed, thermometer]
+  - id: attribution
+    group: Evidence
+    idea: The warming is caused by humans; fingerprints rule out the Sun and natural cycles
+    terms: [fingerprint, stratosphere]
+  - id: past-climate
+    group: Evidence
+    idea: Ice cores and other records show past climates and ice ages
+    terms: [ice core, ice age]
+  - id: feedbacks
+    group: Feedbacks
+    idea: Feedbacks amplify or damp warming (water vapour, ice-albedo, clouds)
+    terms: [feedback, albedo]
+    diagram: cause-effect
+  - id: sensitivity
+    group: Feedbacks
+    idea: Climate sensitivity - warming per doubling of CO2 is about 3 C
+    terms: [climate sensitivity, doubling]
+  - id: models
+    group: Prediction
+    idea: Climate models are physics-based and have predicted warming well
+    terms: [climate model]
+  - id: impacts
+    group: Impacts
+    idea: Effects - heat extremes, sea level rise, ice loss, ocean acidification
+    terms: [sea level, acidification, heatwave]
+  - id: weather-vs-climate
+    group: Basics
+    idea: Weather is not climate; trends need decades
+    terms: [weather, climate, decade]
+  - id: scenarios
+    group: Prediction
+    idea: Future warming depends on future emissions; net zero stops warming
+    terms: [net zero, scenario]
+  - id: mitigation
+    group: Responses
+    idea: Mitigation cuts emissions; adaptation copes with change
+    terms: [mitigation, adaptation]
+    diagram: comparison
+  - id: other-gases
+    group: Carbon
+    idea: Methane and other gases also warm
+    terms: [methane]
+  - id: tipping-points
+    group: Feedbacks
+    idea: Tipping points could cause large, hard-to-reverse changes
+    terms: [tipping point]
+    level: intermediate
+  - id: radiative-forcing
+    group: Energy
+    idea: Radiative forcing in watts per square metre
+    terms: [radiative forcing]
+    level: advanced
