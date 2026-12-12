@@ -84,7 +84,10 @@ Profiles and goals are different. A **goal** (`library/goals/`) names target top
 bun run learn map                          # one line per domain, with counts
 bun run learn map --profile foundations    # every topic the profile selects; ✓ = written
 bun run learn map --profile ai-builder --json
+bun run learn map --html                   # rebuild knowledge-map.html after you change the map
 ```
+
+[`knowledge-map.html`](knowledge-map.html) draws the whole map: bars per domain, chips per topic, profile buttons and search. Download it and open it in a browser (GitHub shows only its source). A test fails when it is out of date with `library/map/`.
 
 `bun test` runs `checkMap`, which fails when:
 - an id is used two times,

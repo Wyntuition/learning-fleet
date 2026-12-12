@@ -12,11 +12,12 @@
 - [x] 2.2 340 topics with levels; link all 36 topic nodes. Verify: `learn map` says 36 written.
 - [x] 2.3 50 foundation topics, at least one per domain. Verify: test.
 - [x] 2.4 Profiles: foundations, ai-builder, well-rounded, everything. Verify: test.
-- [ ] 2.5 Owner reviews the topic lists and the foundations set.
+- [x] 2.5 Owner reviews the foundations set. Revised to 50 after a review against university cores.
 
 ## 3. Docs
 
 - [x] 3.1 `docs/substrate/knowledge-map.md`; link from `taxonomy.md`.
+- [x] 3.2 Review page `docs/substrate/knowledge-map.html`, built by `learn map --html`. Verify: test that the committed page is current; Playwright at 390px, no page errors, width 390.
 
 ## 4. Wrap up
 

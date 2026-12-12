@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import {
   DocStatusSchema,
@@ -61,6 +62,7 @@ import {
   type MapEntry,
 } from "@learning-fleet/substrate";
 import { writeMap } from "@learning-fleet/viz";
+import { MAP_PAGE, renderMapPage } from "./map-page";
 import { interleave, questionsFor, recordSession, runSession } from "./quiz";
 
 const LEARNER = process.env.LEARNER_ID ?? "default";
@@ -89,7 +91,7 @@ Knowledge docs:
   bun run learn -- schema [primer|lab|decision|design-note|index]
   bun run learn -- check [path...] [--errors] [--strict] [--online] [--citations] [--json]
   bun run learn -- coverage [primer...] [--all] [--json]   is each topic complete? (shape + reference outline)
-  bun run learn -- map [--profile ID] [--json]       map of all knowledge: domains, disciplines, topics by level
+  bun run learn -- map [--profile ID] [--json] [--html [PATH]]   map of all knowledge; --html writes the review page
   bun run learn -- verify <path> --scope <facts|sources|full> [--by NAME] [--notes TEXT] [--status STATUS]
 
 Library Builder (v1.1+):
@@ -106,7 +108,7 @@ function flag(args: string[], name: string): string | undefined {
   return i >= 0 ? args[i + 1] : undefined;
 }
 
-const VALUE_FLAGS = new Set(["--limit", "--minutes", "--per-topic", "--max-topics", "--max", "--note", "--section", "--quote", "--by", "--notes", "--status", "--scope", "--url", "--stale-days", "--profile"]);
+const VALUE_FLAGS = new Set(["--limit", "--minutes", "--per-topic", "--max-topics", "--max", "--note", "--section", "--quote", "--by", "--notes", "--status", "--scope", "--url", "--stale-days", "--profile", "--html"]);
 
 /** Arguments after the subcommand, minus flags and their values. */
 function positional(args: string[], from = 1): string[] {
@@ -602,6 +604,12 @@ async function main() {
     if (profileId && !profile) {
       console.error(`Unknown profile: ${profileId}. Profiles: ${profiles.map((p) => p.id).join(", ")}`);
       process.exit(1);
+    }
+    if (args.includes("--html")) {
+      const given = flag(args, "--html");
+      const out = resolve(given && !given.startsWith("--") ? given : join(root, MAP_PAGE));
+      writeFileSync(out, renderMapPage(map, profiles));
+      console.log(`Wrote ${relative(process.cwd(), out)}`);
     }
     const entries = profile ? selectTopics(map, profile) : mapEntries(map);
     if (args.includes("--json")) console.log(JSON.stringify({ profile: profile?.id ?? null, topics: entries.map(mapEntryJson), problems }, null, 2));
