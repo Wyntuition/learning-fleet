@@ -2,6 +2,7 @@ id: ai-foundations.pretraining-and-scaling
 title: "Pretraining and Scaling Laws"
 one_liner: Predicting the next token on trillions of words, the data behind it, and the scaling laws that made bigger reliably better.
 tier: 3
+level: intro
 prerequisites:
   - ai-foundations.transformers-and-attention
 related:

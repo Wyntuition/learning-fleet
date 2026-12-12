@@ -1,0 +1,99 @@
+# Reference outline for interpretability.md: the key ideas a complete treatment needs.
+# Groups follow the Transformer Circuits thread and Neel Nanda's mechanistic interpretability glossary.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Transformer Circuits Thread (Anthropic interpretability research)"
+    url: https://transformer-circuits.pub/
+  - title: "Neel Nanda, A Comprehensive Mechanistic Interpretability Explainer and Glossary"
+    url: https://www.neelnanda.io/mechanistic-interpretability/glossary
+ideas:
+  - id: black-box
+    group: "Problem"
+    idea: "Why models are black boxes"
+    terms: ["black box"]
+  - id: behavioral-mechanistic
+    group: "Approaches"
+    idea: "Behavioral versus mechanistic interpretability"
+    terms: ["mechanistic"]
+    diagram: comparison
+  - id: attribution-methods
+    group: "Approaches"
+    idea: "Input attribution and saliency methods"
+    terms: ["saliency"]
+    level: intermediate
+  - id: probing
+    group: "Probing"
+    idea: "Linear probes read information from activations"
+    terms: ["probe", "activation"]
+  - id: probe-cautions
+    group: "Probing"
+    idea: "Probes show information is present, not that it is used"
+    terms: ["caution"]
+  - id: world-models
+    group: "Probing"
+    idea: "Othello-GPT and world models"
+    terms: ["othello"]
+  - id: linear-representation
+    group: "Representations"
+    idea: "The linear representation hypothesis"
+    terms: ["linear representation"]
+  - id: features
+    group: "Representations"
+    idea: "Features as directions"
+    terms: ["feature", "direction"]
+  - id: polysemantic
+    group: "Representations"
+    idea: "Polysemantic neurons"
+    terms: ["polysemantic"]
+  - id: superposition
+    group: "Representations"
+    idea: "Superposition: more features than neurons"
+    terms: ["superposition"]
+    diagram: structure
+  - id: sae
+    group: "Dictionary learning"
+    idea: "Sparse autoencoders find features"
+    terms: ["sparse autoencoder"]
+    diagram: process
+  - id: golden-gate
+    group: "Dictionary learning"
+    idea: "Scaling SAEs and the Golden Gate Bridge feature"
+    terms: ["golden gate"]
+  - id: circuits
+    group: "Circuits"
+    idea: "Circuits: features connected by weights"
+    terms: ["circuit"]
+    diagram: concept-map
+  - id: induction-heads
+    group: "Circuits"
+    idea: "Induction heads and in-context learning"
+    terms: ["induction head"]
+  - id: ioi
+    group: "Circuits"
+    idea: "The indirect object identification circuit"
+    terms: ["indirect object"]
+  - id: patching
+    group: "Interventions"
+    idea: "Activation patching tests causal roles"
+    terms: ["patching"]
+  - id: steering
+    group: "Interventions"
+    idea: "Steering vectors change behavior"
+    terms: ["steering"]
+  - id: attribution-graphs
+    group: "Tracing"
+    idea: "Attribution graphs trace one computation"
+    terms: ["attribution graph"]
+    diagram: concept-map
+  - id: safety
+    group: "Uses"
+    idea: "Interpretability for safety audits and debugging"
+    terms: ["audit"]
+  - id: dark-matter
+    group: "Limits"
+    idea: "Dark matter: much of the computation is not yet explained"
+    terms: ["dark matter"]
+  - id: illusions
+    group: "Limits"
+    idea: "Interpretability illusions can mislead"
+    terms: ["illusion"]

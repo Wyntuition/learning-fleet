@@ -1,0 +1,128 @@
+# Reference outline for neural-networks-and-learning.md: the key ideas a complete treatment needs.
+# Groups follow Prince, Understanding Deep Learning, chapters 2-9, and Goodfellow et al., Deep Learning, part I-II.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Simon J.D. Prince, Understanding Deep Learning (MIT Press, 2023)"
+    url: https://udlbook.github.io/udlbook/
+  - title: "Goodfellow, Bengio and Courville, Deep Learning (MIT Press, 2016)"
+    url: https://www.deeplearningbook.org/
+ideas:
+  - id: neuron
+    group: "Networks"
+    idea: "An artificial neuron takes a weighted sum plus a bias and applies a nonlinearity"
+    terms: ["weight", "bias"]
+    diagram: structure
+  - id: layers
+    group: "Networks"
+    idea: "Layers of neurons stack into a network; hidden layers"
+    terms: ["layer", "hidden"]
+    diagram: structure
+  - id: activation
+    group: "Networks"
+    idea: "Nonlinear activation functions (ReLU) let networks bend"
+    terms: ["relu"]
+  - id: parameters
+    group: "Networks"
+    idea: "Parameters are the adjustable numbers learned in training"
+    terms: ["parameter"]
+  - id: loss
+    group: "Training"
+    idea: "A loss function measures how wrong the outputs are"
+    terms: ["loss function"]
+  - id: cross-entropy
+    group: "Training"
+    idea: "Cross-entropy loss for classification"
+    terms: ["cross-entropy"]
+    level: intermediate
+  - id: landscape
+    group: "Training"
+    idea: "The loss landscape over parameter space"
+    terms: ["landscape"]
+    diagram: graph
+  - id: gradient-descent
+    group: "Training"
+    idea: "Gradient descent steps downhill on the loss"
+    terms: ["gradient descent"]
+    diagram: process
+  - id: learning-rate
+    group: "Training"
+    idea: "The learning rate sets the step size"
+    terms: ["learning rate"]
+  - id: backprop
+    group: "Training"
+    idea: "Backpropagation computes all gradients with the chain rule"
+    terms: ["backpropagation"]
+    diagram: process
+  - id: vanishing
+    group: "Training"
+    idea: "Vanishing and exploding gradients"
+    terms: ["vanishing"]
+  - id: sgd
+    group: "Training"
+    idea: "Stochastic gradient descent on mini-batches"
+    terms: ["mini-batch", "stochastic"]
+  - id: optimizers
+    group: "Training"
+    idea: "Momentum and Adam optimizers"
+    terms: ["adam"]
+    level: intermediate
+  - id: overfitting
+    group: "Generalization"
+    idea: "Overfitting versus generalization"
+    terms: ["overfit", "generaliz"]
+  - id: splits
+    group: "Generalization"
+    idea: "Training, validation and test sets"
+    terms: ["validation", "test set"]
+  - id: curves
+    group: "Generalization"
+    idea: "Training and validation loss curves show overfitting"
+    terms: ["curve"]
+    diagram: graph
+  - id: regularization
+    group: "Generalization"
+    idea: "Regularization: weight decay, dropout, early stopping"
+    terms: ["dropout", "regulariz"]
+    level: intermediate
+  - id: bias-variance
+    group: "Generalization"
+    idea: "The classical bias-variance trade-off"
+    terms: ["bias-variance"]
+    level: intermediate
+  - id: universal-approximation
+    group: "Depth"
+    idea: "The universal approximation theorem and what it does not say"
+    terms: ["universal approximation"]
+  - id: depth
+    group: "Depth"
+    idea: "Depth reuses features and builds hierarchies"
+    terms: ["depth", "hierarch"]
+  - id: double-descent
+    group: "Overparameterization"
+    idea: "Double descent in huge networks"
+    terms: ["double descent"]
+    diagram: graph
+  - id: initialization
+    group: "Training"
+    idea: "Weight initialization matters"
+    terms: ["initializ"]
+    level: intermediate
+  - id: normalization
+    group: "Training"
+    idea: "Batch and layer normalization"
+    terms: ["normaliz"]
+    level: intermediate
+  - id: convolution
+    group: "Architectures"
+    idea: "Convolutional networks share weights across an image"
+    terms: ["convolution"]
+    level: intermediate
+  - id: perceptron
+    group: "History"
+    idea: "The perceptron (Rosenblatt) and Minsky and Papert's critique"
+    terms: ["perceptron", "minsky"]
+    diagram: timeline
+  - id: alexnet
+    group: "History"
+    idea: "GPUs and AlexNet (2012) started the deep learning boom"
+    terms: ["alexnet", "gpu"]

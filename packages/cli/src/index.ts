@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import {
   DocStatusSchema,
   DocTypeSchema,
@@ -15,6 +15,8 @@ import {
   searchLibrary,
   todayIso,
   type LibraryReport,
+  libraryCoverage,
+  type TopicCoverageRow,
 } from "@learning-fleet/doc-check";
 import {
   addNote,
@@ -75,6 +77,7 @@ Knowledge docs:
   bun run learn -- glossary [term] [--deep]
   bun run learn -- schema [primer|lab|decision|design-note|index]
   bun run learn -- check [path...] [--errors] [--strict] [--online] [--citations] [--json]
+  bun run learn -- coverage [primer...] [--all] [--json]   is each topic complete? (shape + reference outline)
   bun run learn -- verify <path> --scope <facts|sources|full> [--by NAME] [--notes TEXT] [--status STATUS]
 
 Library Builder (v1.1+):
@@ -539,6 +542,15 @@ async function main() {
     process.exit(failed ? 1 : 0);
   }
 
+  if (cmd === "coverage") {
+    const paths = args.slice(1).filter((a) => !a.startsWith("--"));
+    const root = repoRoot();
+    const rows = libraryCoverage(root, paths.length ? paths.map((p) => relative(root, resolve(p))) : undefined);
+    if (args.includes("--json")) console.log(JSON.stringify(rows, null, 2));
+    else printCoverage(rows, paths.length > 0 || args.includes("--all"));
+    process.exit(0);
+  }
+
   if (cmd === "verify") {
     const path = args[1];
     const scope = flag(args, "--scope");
@@ -585,3 +597,28 @@ main().catch((err) => {
   console.error(err instanceof Error ? err.message : err);
   process.exit(1);
 });
+
+function printCoverage(rows: TopicCoverageRow[], detail: boolean): void {
+  const pct = (a: number, b: number) => (b ? `${a}/${b}` : "-");
+  for (const { nodeId, title, path, coverage: c } of rows) {
+    const o = c.outline;
+    const state = c.complete ? "complete" : !o ? "no outline" : "gaps";
+    console.log(`${state.padEnd(11)} ${nodeId}  ${title}`);
+    if (!detail) continue;
+    console.log(`  ${path}`);
+    console.log(`  shape    ${c.bites} bites, ${c.bitesWithCards} with cards · glossary ${pct(c.glossary.inBites, c.glossary.total)} in bites · questions touch ${pct(c.questions.covered, c.questions.sections)} sections · ${c.diagrams} diagrams`);
+    for (const b of c.bitesWithoutCards) console.log(`    no card: ${b.title} (${b.id})`);
+    for (const t of c.glossary.missing) console.log(`    glossary term not taught in any bite: ${t}`);
+    if (!o) { console.log(`  outline  none yet: write ${path.replace(/\.md$/, ".outline.yaml")}`); continue; }
+    for (const f of o.findings) console.log(`    ${f.severity} ${f.rule} ${f.message}`);
+    const lv = (l: "intro" | "intermediate" | "advanced") => `${l} ${pct(o.byLevel[l].covered, o.byLevel[l].total)}`;
+    console.log(`  outline  target ${o.target}: ${pct(o.required.covered, o.required.total)} required ideas covered · ${lv("intro")} · ${lv("intermediate")} · ${lv("advanced")} · diagrams ${pct(o.diagrams.present, o.diagrams.expected)}`);
+    const required = (l: string) => ["intro", "intermediate", "advanced"].indexOf(l) <= ["intro", "intermediate", "advanced"].indexOf(o.target);
+    for (const r of o.ideas.filter((x) => !x.bite && required(x.idea.level))) console.log(`    missing  [${r.idea.group ?? ""}] ${r.idea.idea}`);
+    for (const r of o.ideas.filter((x) => x.bite && x.diagramMissing && required(x.idea.level))) console.log(`    diagram  ${r.idea.diagram} for "${r.idea.idea}" in ${r.bite!.title}`);
+    const deeper = o.ideas.filter((x) => !x.bite && !required(x.idea.level));
+    if (deeper.length) console.log(`  to go deeper (${deeper.length} ideas above ${o.target}): ${deeper.map((x) => x.idea.id).join(", ")}`);
+  }
+  const done = rows.filter((r) => r.coverage.complete).length;
+  console.log(`\n${rows.length} topics · ${done} complete · ${rows.filter((r) => r.coverage.outline && !r.coverage.complete).length} with gaps · ${rows.filter((r) => !r.coverage.outline).length} without an outline`);
+}

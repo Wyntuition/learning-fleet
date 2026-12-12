@@ -1,0 +1,102 @@
+# Reference outline for agentic-memory-systems.md: the key ideas a complete treatment needs.
+# Groups follow the CoALA memory taxonomy and Anthropic's context engineering guidance.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Sumers et al., Cognitive Architectures for Language Agents (CoALA, 2023)"
+    url: https://arxiv.org/abs/2309.02427
+  - title: "Anthropic, Effective context engineering for AI agents (2025)"
+    url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  - title: "Packer et al., MemGPT: Towards LLMs as Operating Systems (2023)"
+    url: https://arxiv.org/abs/2310.08560
+ideas:
+  - id: context-not-memory
+    group: "Basics"
+    idea: "The context window is not memory; it resets each call"
+    terms: ["context window"]
+  - id: context-rot
+    group: "Basics"
+    idea: "Context rot: quality falls as context grows"
+    terms: ["context rot"]
+  - id: working
+    group: "Taxonomy"
+    idea: "Working memory (in context)"
+    terms: ["working memory"]
+    diagram: hierarchy
+  - id: episodic
+    group: "Taxonomy"
+    idea: "Episodic memory: what happened"
+    terms: ["episodic"]
+  - id: semantic
+    group: "Taxonomy"
+    idea: "Semantic memory: facts"
+    terms: ["semantic memory"]
+  - id: procedural
+    group: "Taxonomy"
+    idea: "Procedural memory: how to do things"
+    terms: ["procedural"]
+  - id: tiers
+    group: "Architecture"
+    idea: "Tiered memory: hot context, warm store, cold archive"
+    terms: ["tier"]
+    diagram: hierarchy
+  - id: memgpt
+    group: "Architecture"
+    idea: "Paging memory in and out (MemGPT, Letta)"
+    terms: ["memgpt"]
+  - id: write-policy
+    group: "Operations"
+    idea: "What to write: extraction and summarization"
+    terms: ["extract", "summar"]
+  - id: retrieval
+    group: "Operations"
+    idea: "Memory retrieval by similarity, recency and importance"
+    terms: ["recency"]
+  - id: forgetting
+    group: "Operations"
+    idea: "Forgetting, decay and conflict resolution"
+    terms: ["forget", "conflict"]
+    level: intermediate
+  - id: knowledge-graph
+    group: "Structures"
+    idea: "Knowledge graphs for entities and relations"
+    terms: ["knowledge graph"]
+    diagram: concept-map
+  - id: vector-store
+    group: "Structures"
+    idea: "Vector stores for similarity search"
+    terms: ["vector"]
+  - id: graph-rag
+    group: "Structures"
+    idea: "Graph-RAG hybrid"
+    terms: ["graph-rag"]
+    level: intermediate
+  - id: local-storage
+    group: "Storage"
+    idea: "Local-first storage (SQLite, DuckDB)"
+    terms: ["sqlite"]
+  - id: products
+    group: "Landscape"
+    idea: "Memory products: Mem0, Zep, Letta"
+    terms: ["mem0", "zep"]
+  - id: compaction
+    group: "Context patterns"
+    idea: "Compaction and summarizing history"
+    terms: ["compaction"]
+  - id: tool-result-clearing
+    group: "Context patterns"
+    idea: "Clearing old tool results"
+    terms: ["tool result"]
+  - id: note-taking
+    group: "Context patterns"
+    idea: "Structured note files the agent keeps"
+    terms: ["note"]
+  - id: evaluation
+    group: "Evaluation"
+    idea: "Evaluating memory (LoCoMo, LongMemEval)"
+    terms: ["longmemeval"]
+    level: intermediate
+  - id: privacy
+    group: "Risks"
+    idea: "Privacy and memory poisoning"
+    terms: ["privacy", "poison"]
+    level: intermediate

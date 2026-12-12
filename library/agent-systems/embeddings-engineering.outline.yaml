@@ -1,0 +1,87 @@
+# Reference outline for embeddings-engineering.md: the key ideas a complete treatment needs.
+# Groups follow Huyen's AI Engineering, chapter 6, the MTEB benchmark, and vector index literature.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapter 6"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "MTEB: Massive Text Embedding Benchmark leaderboard"
+    url: https://huggingface.co/spaces/mteb/leaderboard
+  - title: "Malkov and Yashunin, HNSW: Efficient and robust approximate nearest neighbor search (2016)"
+    url: https://arxiv.org/abs/1603.09320
+ideas:
+  - id: what
+    group: "Basics"
+    idea: "An embedding maps text to a vector where close means similar"
+    terms: ["vector", "similar"]
+  - id: encoders
+    group: "Models"
+    idea: "Encoder models and contrastive training"
+    terms: ["encoder", "contrastive"]
+  - id: llm-embeddings
+    group: "Models"
+    idea: "LLM-based (decoder) embedding models"
+    terms: ["decoder"]
+  - id: landscape
+    group: "Models"
+    idea: "Choosing a model; the MTEB leaderboard"
+    terms: ["mteb"]
+  - id: dimensions
+    group: "Models"
+    idea: "Dimensions and Matryoshka truncation"
+    terms: ["matryoshka"]
+  - id: quantization
+    group: "Compression"
+    idea: "Binary and int8 quantization of embeddings"
+    terms: ["binary", "quantiz"]
+  - id: cosine
+    group: "Similarity"
+    idea: "Cosine similarity"
+    terms: ["cosine"]
+  - id: dot-euclid
+    group: "Similarity"
+    idea: "Dot product and Euclidean distance; normalization"
+    terms: ["euclidean", "normaliz"]
+    diagram: comparison
+  - id: ann
+    group: "Indexing"
+    idea: "Approximate nearest neighbor search"
+    terms: ["nearest neighbor"]
+  - id: hnsw
+    group: "Indexing"
+    idea: "HNSW graph index"
+    terms: ["hnsw"]
+    diagram: structure
+  - id: ivf-pq
+    group: "Indexing"
+    idea: "IVF and product quantization"
+    terms: ["ivf", "product quantization"]
+  - id: flat
+    group: "Indexing"
+    idea: "Flat (exact) index for small sets"
+    terms: ["flat"]
+  - id: asymmetric
+    group: "Content"
+    idea: "Asymmetric query versus document embeddings"
+    terms: ["asymmetric"]
+  - id: instructions
+    group: "Content"
+    idea: "Instruction-prefixed embeddings"
+    terms: ["instruction"]
+  - id: multimodal
+    group: "Content"
+    idea: "Code and multimodal embeddings"
+    terms: ["multimodal"]
+  - id: evaluation
+    group: "Evaluation"
+    idea: "Evaluate on your own data: recall@k"
+    terms: ["recall"]
+  - id: fine-tune
+    group: "Adaptation"
+    idea: "Fine-tuning embeddings for a domain"
+    terms: ["fine-tun"]
+    level: intermediate
+  - id: drift
+    group: "Operations"
+    idea: "Re-embedding when the model changes"
+    terms: ["re-embed"]
+    level: intermediate
