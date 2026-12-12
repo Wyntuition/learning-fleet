@@ -21,7 +21,7 @@ disciplines:
     title: Personal skills and development
     topics:
       - { id: personal-skills.how-to-learn, title: "How to learn (memory, practice, spacing)", level: intro, foundation: true }
-      - { id: personal-skills.critical-thinking, title: Critical thinking and reasoning, level: intro, foundation: true }
+      - { id: personal-skills.critical-thinking, title: Critical thinking and reasoning, level: intro, foundation: true, node: thinking.critical-thinking }
       - { id: personal-skills.communication-and-listening, title: Communication and listening, level: intro }
       - { id: personal-skills.habits-and-focus, title: "Habits, focus and self-management", level: intro }
       - { id: personal-skills.decision-making, title: Decision making under uncertainty, level: intermediate }
