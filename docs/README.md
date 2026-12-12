@@ -19,6 +19,7 @@ This `docs/` tree extends those with the **substrate**, **visualization**, and *
 ```
 docs/
 ├── principles.md                         Cross-cutting project values
+├── add-content.md                        Playbook: add a discipline, topic or content, with checks
 ├── architecture/
 │   ├── overview.md                       Three pillars, two modules, one contract
 │   ├── llm-seams.md                      Every LLM seam in the system, with verdicts

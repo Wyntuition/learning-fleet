@@ -81,6 +81,8 @@ Library-wide: each substrate node's `primer_path`/`lab_path` exists, has the rig
 
 ## Adding A Discipline
 
+For the full step list (new discipline, new topic, or new content in a topic) with self-checks and a final checklist, see [`../add-content.md`](../add-content.md).
+
 1. `library/substrate/disciplines/<id>.yaml` — title, `library_dir`, and names for tiers 1–4.
 2. `library/substrate/nodes/<id>.<topic>.yaml` — one per topic with `discipline: <id>`, tier, and prerequisites. Omit `primer_path` for planned topics.
 3. `library/<dir>/README.md` (`type: index`) and primers with `node:` set in front matter.
