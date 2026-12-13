@@ -11,7 +11,7 @@ reviews: []
 
 How do you know anything at all? Is the mind just the brain? Do you have free will? Is there a God? What makes life meaningful, and what makes a society fair? These are philosophy's big questions. Children ask them naturally; most adults stop asking because they seem unanswerable. Philosophy keeps asking, carefully. It does not always reach final answers, but it clarifies what the options are, what each one commits you to, and which arguments are strong or weak. This primer introduces what philosophy is and its main questions about knowledge, reality and mind, freedom, God, meaning and justice.
 
-Sister primers: [Ethics: How to Act Well](ethics.md), [Critical Thinking and Reasoning](../thinking/critical-thinking.md), [World Religions](world-religions.md)
+Sister primers: [Ethics: How to Act Well](ethics.md), [Critical Thinking and Reasoning](../thinking/critical-thinking.md), [World Religions](world-religions.md), [Great Books and Why They Last](great-books.md)
 
 ---
 

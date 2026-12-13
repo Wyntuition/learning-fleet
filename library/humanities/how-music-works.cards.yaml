@@ -1,0 +1,103 @@
+# Flash cards for how-music-works.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: pitch
+    bite: "Sound is vibration"
+    front: "What is frequency, and what does it decide?"
+    back: "The number of vibrations per second, in hertz; it decides pitch, so faster vibration gives a higher note."
+  - id: a440
+    bite: "Sound is vibration"
+    front: "What is the standard tuning frequency for the A above middle C?"
+    back: "440 Hz."
+  - id: timbre
+    bite: "Timbre and overtones"
+    front: "Why do a flute and a violin sound different on the same note?"
+    back: "Timbre: each produces a different mix of overtones, whole-number multiples of the main frequency."
+  - id: decibels
+    bite: "Loudness"
+    front: "What does a 10 dB increase mean?"
+    back: "Ten times more sound energy, heard as roughly twice as loud."
+  - id: hearing
+    bite: "Loudness"
+    front: "Above about what level can long exposure damage hearing?"
+    back: "About 85 dB."
+  - id: tempo-metre
+    bite: "Beat, tempo and metre"
+    front: "What is the difference between tempo and metre?"
+    back: "Tempo is how fast the beats come (bpm); metre is how beats are grouped into repeating patterns."
+  - id: waltz
+    bite: "Beat, tempo and metre"
+    front: "Which metre feels like a waltz?"
+    back: "3/4: ONE two three."
+  - id: syncopation
+    bite: "Rhythm and syncopation"
+    front: "What is syncopation?"
+    back: "Accents placed where you do not expect them, between beats or on weak beats."
+  - id: octave
+    bite: "Scales and the octave"
+    front: "What is an octave?"
+    back: "The distance between two notes where one has twice the frequency of the other."
+  - id: major-scale
+    bite: "Scales and the octave"
+    front: "What is the step pattern of the major scale?"
+    back: "W W H W W W H (W = whole step, H = half step or semitone)."
+  - id: motif
+    bite: "Melody"
+    front: "What is a motif? Give an example."
+    back: "A short musical idea that is repeated and changed, such as the four-note opening of Beethoven's Fifth Symphony."
+  - id: consonance
+    bite: "Harmony and chords"
+    front: "What do the most consonant intervals have in common?"
+    back: "Their frequencies are in simple ratios, such as 2:1 (octave) and 3:2 (perfect fifth)."
+  - id: chord
+    bite: "Harmony and chords"
+    front: "What is a chord, and what is a triad?"
+    back: "Three or more notes played together; a triad is a note plus the notes a third and a fifth above it."
+  - id: tonic
+    bite: "Keys and chord progressions"
+    front: "What is the tonic of a key?"
+    back: "The home note; ending on it feels like coming home."
+  - id: progression
+    bite: "Keys and chord progressions"
+    front: "Which three chords are the backbone of countless songs?"
+    back: "I, IV and V, the chords built on the first, fourth and fifth notes of the scale."
+  - id: form
+    bite: "Musical form"
+    front: "What is the basic principle of musical form?"
+    back: "Repetition with contrast."
+  - id: instruments
+    bite: "Instruments"
+    front: "What are the five Hornbostel–Sachs groups of instruments?"
+    back: "Idiophones, membranophones, chordophones, aerophones and electrophones."
+  - id: oldest
+    bite: "Instruments"
+    front: "What are the oldest known instruments?"
+    back: "Flutes of bird bone and mammoth ivory from caves in Germany, about 40,000 years old."
+  - id: raga
+    bite: "Music around the world"
+    front: "What are a raga and a tala?"
+    back: "A raga is a framework of notes, phrases and mood for improvisation; a tala is a repeating rhythmic cycle."
+  - id: polyrhythm
+    bite: "Music around the world"
+    front: "What is polyrhythm?"
+    back: "Several different rhythms played at the same time, such as three against two."
+  - id: expectation
+    bite: "Why music moves us"
+    front: "How does expectation make music pleasurable?"
+    back: "The brain predicts what comes next; meeting, delaying or breaking predictions creates tension and pleasure, with dopamine release."
+  - id: universal
+    bite: "Why music moves us"
+    front: "What did Mehr and colleagues (2019) find in 315 societies?"
+    back: "Music in every one, and songs for the same purpose, such as lullabies, share recognisable features."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name three fields that study how music works."
+    back: "Acoustics, music theory, ethnomusicology, neuroscience and psychology, and archaeology (any three)."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Do minor keys sound sad to everyone?"
+    back: "No. The link between minor and sad is partly learned and varies between cultures."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question about music."
+    back: "For example: why did music evolve, for bonding, courtship, calming babies, or as a by-product?"

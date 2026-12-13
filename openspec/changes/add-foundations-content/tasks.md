@@ -26,8 +26,8 @@
 - [ ] 4.3 Checks pass; PR merged and deployed
 
 ## 5. Ideas, Arts and Belief (6 primers)
-- [ ] 5.1 Discipline file `humanities.yaml`, shelf README
-- [ ] 5.2 6 nodes, outlines, primers, cards; map `node:` links
+- [x] 5.1 Discipline file `humanities.yaml`, shelf README
+- [x] 5.2 6 nodes, outlines, primers, cards; map `node:` links
 - [ ] 5.3 Checks pass; PR merged and deployed
 
 ## 6. World History (6 primers, only if the owner says yes)

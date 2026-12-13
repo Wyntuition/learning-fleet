@@ -11,7 +11,7 @@ reviews: []
 
 About three quarters of the world's people identify with a religion. Religions shape how billions of people understand life and death, right and wrong, family, food, festivals and the calendar. They have inspired great art, charity and moral reform, and have also been drawn into conflict. You cannot understand history, politics or most of the world's cultures without some knowledge of them. This primer introduces how scholars study religion, the major traditions and their core teachings, and how religion is changing in the world today. It describes what traditions teach and practise; it does not judge whether their beliefs are true.
 
-Sister primers: [The Big Questions of Philosophy](big-questions.md), [Ethics: How to Act Well](ethics.md), [How Societies Work](../society/how-societies-work.md)
+Sister primers: [The Big Questions of Philosophy](big-questions.md), [Ethics: How to Act Well](ethics.md), [How Societies Work](../society/how-societies-work.md), [A Short History of Art](history-of-art.md)
 
 ---
 

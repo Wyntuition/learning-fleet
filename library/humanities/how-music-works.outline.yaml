@@ -1,0 +1,65 @@
+# Reference outline for how-music-works.md: the key ideas a complete treatment needs.
+# Groups follow Schmidt-Jones, Understanding Basic Music Theory (OpenStax CNX, 2007),
+# and Levitin, This Is Your Brain on Music (2006).
+sources:
+  - title: Schmidt-Jones, C. Understanding Basic Music Theory (OpenStax CNX, 2007)
+    url: https://open.umn.edu/opentextbooks/textbooks/understanding-basic-music-theory
+  - title: Levitin, D. J. This Is Your Brain on Music (Dutton, 2006)
+ideas:
+  - id: vibration
+    group: Sound
+    idea: Sound is vibration; frequency decides pitch
+    terms: [vibration, frequency, pitch]
+  - id: timbre
+    group: Sound
+    idea: Timbre comes from the mix of overtones
+    terms: [timbre, overtone]
+    diagram: graph
+  - id: loudness
+    group: Sound
+    idea: Loudness, decibels and hearing damage
+    terms: [decibel, hearing loss]
+  - id: metre
+    group: Rhythm
+    idea: Beat, tempo and metre
+    terms: [tempo, metre]
+    diagram: comparison
+  - id: syncopation
+    group: Rhythm
+    idea: Rhythm and syncopation
+    terms: [syncopation]
+  - id: scales
+    group: Melody and harmony
+    idea: The octave, semitones and scales
+    terms: [octave, semitone]
+    diagram: process
+  - id: melody
+    group: Melody and harmony
+    idea: Melody, contour and motif
+    terms: [melody, motif]
+  - id: harmony
+    group: Melody and harmony
+    idea: Harmony, chords, consonance and dissonance
+    terms: [triad, consonance, dissonance]
+    diagram: comparison
+  - id: keys
+    group: Melody and harmony
+    idea: Keys, the tonic and chord progressions
+    terms: [tonic, progression]
+  - id: form
+    group: Form, instruments and the world
+    idea: Musical form - repetition and contrast
+    terms: [chorus, sonata]
+  - id: instruments
+    group: Form, instruments and the world
+    idea: How instruments make sound; the oldest instruments
+    terms: [hornbostel, orchestra]
+    diagram: hierarchy
+  - id: world
+    group: Form, instruments and the world
+    idea: Musical systems around the world
+    terms: [raga, polyrhythm]
+  - id: mind
+    group: Music and the mind
+    idea: Music is universal and moves us through expectation
+    terms: [expectation, dopamine]
