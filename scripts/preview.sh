@@ -12,7 +12,7 @@
 #
 # Time limit: a preview is deleted once its last deploy is older than PREVIEW_TTL_HOURS.
 # `up` prunes old previews of other PRs first, and .github/workflows/preview-prune.yml runs
-# `prune` every hour (GitHub repo variable PREVIEW_TTL_HOURS changes the limit there).
+# `prune` once a day (GitHub repo variable PREVIEW_TTL_HOURS changes the limit there).
 #
 # Needs: curl, python3, and a Railway account or workspace token in RAILWAY_API_TOKEN
 # (Railway > Account Settings > Tokens). To find the PR's commit it uses `gh` if present,

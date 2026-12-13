@@ -1,6 +1,6 @@
 name: Prune old PR previews
 
-# Deletes PR preview environments (pr-<N>) with no deploy for PREVIEW_TTL_HOURS (default 24).
+# Runs once a day. Deletes PR preview environments (pr-<N>) with no deploy for PREVIEW_TTL_HOURS (default 24).
 # Change the limit with the repo variable PREVIEW_TTL_HOURS (Settings > Secrets and variables > Actions > Variables).
 # Needs the repo secret RAILWAY_API_TOKEN. Without it, the job does nothing.
 on:
