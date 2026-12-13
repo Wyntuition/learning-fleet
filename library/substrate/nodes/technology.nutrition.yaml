@@ -1,0 +1,10 @@
+id: technology.nutrition
+title: Food and Nutrition
+one_liner: "Energy and nutrients, a healthy diet, processed food, weight, and how to read nutrition claims."
+tier: 4
+level: intro
+prerequisites:
+  - science.human-body
+related:
+  - technology.how-food-is-grown
+discipline: technology

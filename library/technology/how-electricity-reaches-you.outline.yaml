@@ -1,0 +1,75 @@
+# Reference outline for how-electricity-reaches-you.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax College Physics 2e (chapters 20-23), the US EIA's
+# "Electricity Explained", and Ember's Global Electricity Review 2024.
+sources:
+  - title: OpenStax College Physics 2e (Rice University, 2022), chapters 20-23
+    url: https://openstax.org/books/college-physics-2e/pages/20-introduction-to-electric-current-resistance-and-ohms-law
+  - title: US Energy Information Administration, Electricity Explained
+    url: https://www.eia.gov/energyexplained/electricity/
+  - title: Ember, Global Electricity Review 2024
+    url: https://ember-energy.org/latest-insights/global-electricity-review-2024/
+ideas:
+  - id: basics
+    group: What electricity is
+    idea: Current, voltage and resistance - charge flowing, pushed by voltage, slowed by resistance
+    terms: [current, voltage, resistance]
+  - id: power-energy
+    group: What electricity is
+    idea: Power in watts and energy in kilowatt-hours
+    terms: [watt, kilowatt-hour]
+  - id: generator
+    group: Making electricity
+    idea: Generators turn motion into electricity by electromagnetic induction
+    terms: [generator, induction]
+  - id: turbines
+    group: Making electricity
+    idea: Most power stations spin turbines with steam, water or wind; thermal plants waste much heat
+    terms: [turbine, efficiency]
+  - id: solar
+    group: Making electricity
+    idea: Solar panels make electricity directly from light
+    terms: [solar]
+  - id: mix
+    group: Making electricity
+    idea: The world electricity mix - fossil fuels, hydro, nuclear, wind, solar
+    terms: [electricity mix]
+    diagram: graph
+  - id: capacity-factor
+    group: Making electricity
+    idea: Capacity factor - how much a plant really produces compared with its maximum
+    terms: [capacity factor]
+    level: intermediate
+  - id: grid
+    group: The grid
+    idea: The grid carries power at high voltage, then transformers step it down
+    terms: [transmission, transformer, distribution]
+    diagram: process
+  - id: ac
+    group: The grid
+    idea: Alternating current makes voltage easy to change
+    terms: [alternating current]
+  - id: balancing
+    group: The grid
+    idea: Supply must match demand every second; grid frequency shows the balance
+    terms: [frequency, balanc]
+  - id: storage
+    group: The grid
+    idea: Storage - pumped hydro and batteries - helps match variable wind and solar
+    terms: [storage, batter]
+  - id: blackout
+    group: The grid
+    idea: Blackouts happen when the grid loses balance
+    terms: [blackout]
+  - id: home-circuits
+    group: Electricity at home
+    idea: Home circuits, fuses and circuit breakers
+    terms: [circuit breaker, fuse]
+  - id: safety
+    group: Electricity at home
+    idea: Earthing and the dangers of shock
+    terms: [earth, shock]
+  - id: bill
+    group: Electricity at home
+    idea: Reading your bill and what uses the most energy
+    terms: [bill]
+    diagram: comparison

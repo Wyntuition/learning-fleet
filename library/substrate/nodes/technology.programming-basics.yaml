@@ -1,0 +1,11 @@
+id: technology.programming-basics
+title: Programming Basics
+one_liner: "What programs are, variables, conditions, loops, functions and data, debugging, and how software is built."
+tier: 2
+level: intro
+prerequisites:
+  - technology.how-computers-work
+related:
+  - thinking.numbers-and-algebra
+  - technology.what-ai-is
+discipline: technology

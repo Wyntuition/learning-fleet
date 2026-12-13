@@ -1,0 +1,10 @@
+id: technology.how-machines-work
+title: How Machines Work
+one_liner: "Forces, simple machines, engines and motors, efficiency, and how everyday machines turn energy into useful work."
+tier: 1
+level: intro
+prerequisites:
+  - science.motion-forces-and-energy
+related:
+  - technology.how-electricity-reaches-you
+discipline: technology

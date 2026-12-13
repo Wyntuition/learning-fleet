@@ -18,7 +18,7 @@ disciplines:
     title: Hotel, restaurants and catering
     topics:
       - { id: hospitality.cooking-basics, title: Cooking basics, level: intro }
-      - { id: hospitality.nutrition, title: Food and nutrition, level: intro, foundation: true }
+      - { id: hospitality.nutrition, title: Food and nutrition, level: intro, foundation: true, node: technology.nutrition }
       - { id: hospitality.culinary-arts, title: Culinary arts, level: intermediate }
       - { id: hospitality.hospitality-management, title: Hospitality management, level: advanced }
   - code: "1014"

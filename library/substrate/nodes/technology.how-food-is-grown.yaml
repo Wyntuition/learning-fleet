@@ -1,0 +1,11 @@
+id: technology.how-food-is-grown
+title: How Food Is Grown
+one_liner: "Soil, crops and livestock, the Green Revolution, fertiliser, water, food systems, and farming's effects on the environment."
+tier: 4
+level: intro
+prerequisites:
+  - science.ecology
+related:
+  - technology.nutrition
+  - science.climate
+discipline: technology
