@@ -7,7 +7,7 @@
 #   scripts/preview.sh up <PR>     create the preview if needed, then deploy the PR's latest commit
 #   scripts/preview.sh down <PR>   delete the preview environment
 #   scripts/preview.sh list        list preview environments, their age and when they expire
-#   scripts/preview.sh prune       delete previews with no deploy for PREVIEW_TTL_HOURS (default 72)
+#   scripts/preview.sh prune       delete previews with no deploy for PREVIEW_TTL_HOURS (default 24)
 #                                  add --dry-run to only show what it would delete
 #
 # Time limit: a preview is deleted once its last deploy is older than PREVIEW_TTL_HOURS.
@@ -28,7 +28,7 @@ API=https://backboard.railway.com/graphql/v2
 
 cmd="${1:-help}"
 pr="${2:-}"
-TTL_HOURS="${PREVIEW_TTL_HOURS:-72}"
+TTL_HOURS="${PREVIEW_TTL_HOURS:-24}"
 
 # gql QUERY [VARS_JSON] -> prints the JSON "data", exits on GraphQL errors.
 gql() {
