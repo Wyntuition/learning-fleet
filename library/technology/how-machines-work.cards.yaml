@@ -1,0 +1,91 @@
+# Flash cards for how-machines-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: work
+    bite: "Work and energy"
+    front: "What is work in physics?"
+    back: "Force times the distance moved in the direction of the force."
+  - id: perpetual
+    bite: "Work and energy"
+    front: "Why has no perpetual motion machine ever worked?"
+    back: "It would break conservation of energy; no machine gives out more energy than it takes in."
+  - id: power
+    bite: "Power"
+    front: "About how much power can a fit cyclist produce for an hour, compared with a small car engine?"
+    back: "About 100–200 watts, versus about 75,000 watts."
+  - id: friction
+    bite: "Friction"
+    front: "How do brakes stop a car?"
+    back: "They create friction that turns the car's kinetic energy into heat."
+  - id: efficiency-car
+    bite: "Efficiency"
+    front: "What share of a petrol car's fuel energy moves the car?"
+    back: "About 16–25%; most is lost as heat."
+  - id: simple-machines
+    bite: "The six simple machines"
+    front: "Name the six simple machines."
+    back: "Lever, wheel and axle, pulley, inclined plane, wedge and screw."
+  - id: screw
+    bite: "The six simple machines"
+    front: "What is a screw, as a simple machine?"
+    back: "An inclined plane wrapped around a rod."
+  - id: mechanical-advantage
+    bite: "Trading force for distance"
+    front: "What does mechanical advantage trade?"
+    back: "Force for distance. Less force, moved farther; the work stays the same."
+  - id: gears
+    bite: "Gears and torque"
+    front: "A 10-tooth gear drives a 40-tooth gear. What happens to speed and torque?"
+    back: "The large gear turns four times more slowly with four times the torque."
+  - id: hydraulics
+    bite: "Hydraulics"
+    front: "How does a hydraulic jack multiply force?"
+    back: "Pressure spreads equally in the liquid, so a large piston gets force in proportion to its larger area, but moves less."
+  - id: heat-engine
+    bite: "Heat engines"
+    front: "What did Watt add to the steam engine?"
+    back: "A separate condenser, so the cylinder did not have to be cooled and reheated each stroke."
+  - id: four-stroke
+    bite: "The four-stroke engine"
+    front: "What are the four strokes?"
+    back: "Intake, compression, power and exhaust."
+  - id: diesel
+    bite: "The four-stroke engine"
+    front: "How does a diesel engine ignite its fuel?"
+    back: "It compresses air so strongly that it gets hot enough to ignite the fuel without a spark."
+  - id: motor
+    bite: "Electric motors"
+    front: "About what share of the world's electricity do electric motors use?"
+    back: "About 45%."
+  - id: regen
+    bite: "Regenerative braking"
+    front: "What does regenerative braking do?"
+    back: "Runs the motor as a generator when slowing, charging the battery instead of wasting energy as heat."
+  - id: fridge
+    bite: "Moving heat: refrigerators and heat pumps"
+    front: "How does a refrigerator move heat out?"
+    back: "Refrigerant evaporates inside, absorbing heat, then is compressed and gives off heat through coils at the back."
+  - id: carnot
+    bite: "The limit on heat engines"
+    front: "What is the Carnot limit for an engine between 800 K and 300 K?"
+    back: "1 − 300/800 = 62.5%."
+  - id: feedback
+    bite: "Feedback"
+    front: "In a thermostat, what are the sensor, controller and actuator?"
+    back: "Sensor measures temperature, controller compares it with the setting, actuator switches the heating."
+  - id: governor
+    bite: "Feedback"
+    front: "How did Watt's centrifugal governor work?"
+    back: "Spinning balls swung out as the engine sped up, partly closing the steam valve to slow it."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Why are real-world efficiencies often lower than laboratory figures?"
+    back: "Loads, temperatures and maintenance vary in real use."
+  - id: misconception-lever
+    bite: "VI. Common Misconceptions"
+    front: "Does a lever or pulley give you extra energy?"
+    back: "No. It trades force for distance; the work is the same or more."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name two open questions about machines."
+    back: "How fast transport and heating can electrify, and what will power ships, aircraft and heavy trucks."
