@@ -10,7 +10,7 @@ reviews: []
 
 Earth's temperature depends on a simple balance: energy comes in from the Sun, and energy goes back out to space as heat. Change either side and the temperature changes. Since about 1850, people have added carbon dioxide and other gases that slow the heat going out. The planet has warmed, and it will keep warming until those emissions stop. This primer shows the physics, the evidence, what happens next, and what is still uncertain.
 
-Sister primers: [Earth Systems: Rock, Water, and Air](earth-systems.md), [Ecology and Ecosystems](ecology.md), [Electromagnetism and Light](electromagnetism-and-light.md)
+Sister primers: [Earth Systems: Rock, Water, and Air](earth-systems.md), [Ecology and Ecosystems](ecology.md), [Electromagnetism and Light](electromagnetism-and-light.md), [World Geography](../society/world-geography.md)
 
 ---
 

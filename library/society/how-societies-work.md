@@ -11,7 +11,7 @@ reviews: []
 
 Each of us feels like an individual making free choices. Yet the language you speak, the food you find normal, the job you are likely to have, how long you will live and even whom you are likely to marry depend strongly on the society you were born into and your place within it. Sociology is the study of these patterns: how groups, rules and institutions shape people, and how people in turn shape them. This primer explains the sociological way of seeing, culture and norms, groups and institutions, inequality and mobility, and how societies change.
 
-Sister primers: [How Government Works](how-government-works.md), [How Organisations Work](how-organisations-work.md), [How We Think: Heuristics and Biases](../thinking/thinking-biases.md)
+Sister primers: [How Government Works](how-government-works.md), [How Organisations Work](how-organisations-work.md), [How We Think: Heuristics and Biases](../thinking/thinking-biases.md), [How Law Works](how-law-works.md), [World Geography](world-geography.md)
 
 ---
 

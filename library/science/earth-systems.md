@@ -10,7 +10,7 @@ reviews: []
 
 Earth looks solid and still, but it is always moving. Continents drift, mountains rise and wear down, water circles from sea to sky to land, and winds carry heat from the tropics to the poles. These changes are linked. Heat from inside the planet moves the rock, and heat from the Sun moves the water and air. This primer shows the parts of the Earth system, how they move, and how we know.
 
-Sister primers: [Climate Science](climate.md), [Ecology and Ecosystems](ecology.md), [Atoms, Bonds, and Reactions](chemistry.md)
+Sister primers: [Climate Science](climate.md), [Ecology and Ecosystems](ecology.md), [Atoms, Bonds, and Reactions](chemistry.md), [World Geography](../society/world-geography.md)
 
 ---
 

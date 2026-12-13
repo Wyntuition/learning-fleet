@@ -16,8 +16,8 @@
 - [ ] 2.3 Checks pass; PR merged and deployed
 
 ## 3. Economy, Society and Law (8 primers)
-- [ ] 3.1 Discipline file `society.yaml`, shelf README
-- [ ] 3.2 8 nodes, outlines, primers, cards; map `node:` links
+- [x] 3.1 Discipline file `society.yaml`, shelf README
+- [x] 3.2 8 nodes, outlines, primers, cards; map `node:` links
 - [ ] 3.3 Checks pass; PR merged and deployed
 
 ## 4. Technology and Everyday Life (7 primers)

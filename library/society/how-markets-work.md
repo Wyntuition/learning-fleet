@@ -11,7 +11,7 @@ reviews: []
 
 Every day, millions of people make and buy things without anyone in charge. Bread appears in shops, coffee beans travel from Ethiopia to your cup, and phones are built from parts made in a dozen countries. No central planner decides how much bread to bake. Markets coordinate this through prices: signals that tell buyers what things cost and tell sellers what people want. Economics explains how this works, why it often works well, and where it fails. This primer covers choice and cost, supply and demand, what prices do, trade, competition, and the main kinds of market failure.
 
-Sister primers: [Personal Finance](personal-finance.md), [The Whole Economy](macroeconomics-basics.md), [Reading Charts and Data](../thinking/reading-charts-and-data.md)
+Sister primers: [Personal Finance](personal-finance.md), [The Whole Economy](macroeconomics-basics.md), [Reading Charts and Data](../thinking/reading-charts-and-data.md), [How Organisations Work](how-organisations-work.md)
 
 ---
 
