@@ -8,3 +8,4 @@ prerequisites:
 related:
   - electrician.troubleshooting
 discipline: electrician
+primer_path: library/electrician/tools-and-testing.md

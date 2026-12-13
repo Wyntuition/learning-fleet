@@ -8,3 +8,4 @@ prerequisites:
 related:
   - electrical-engineering.power-systems
 discipline: electrical-engineering
+primer_path: library/electrical-engineering/ac-circuits.md

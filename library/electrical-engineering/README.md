@@ -24,7 +24,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 1 | [DC Circuits](dc-circuits.md) | intro | Charge, current, voltage and resistance; Ohm's law, power, series and parallel circuits, Kirchhoff's laws, and how to analyse a circuit. |
-| 2 | AC Circuits *(planned)* | intermediate | Sine waves, capacitors and inductors, impedance and phasors, resonance, and real, reactive and apparent power. |
+| 2 | [AC Circuits](ac-circuits.md) | intermediate | Sine waves, capacitors and inductors, impedance and phasors, resonance, and real, reactive and apparent power. |
 
 ### Tier 2 · Electronics
 

@@ -1,0 +1,99 @@
+# Flash cards for tools-and-testing.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: strippers
+    bite: "Pliers, strippers and drivers"
+    front: "Why use wire strippers with gauge-sized notches instead of a knife?"
+    back: "They cut the insulation without nicking the copper. A nick makes a weak, hot spot."
+  - id: insulated
+    bite: "Pliers, strippers and drivers"
+    front: "Are plastic-dipped tool handles insulation?"
+    back: "No. Only tools tested and rated to 1,000 V AC (ASTM F1505) are insulated tools."
+  - id: fish
+    bite: "Fish tape and conduit benders"
+    front: "What are a fish tape and a conduit bender used for?"
+    back: "A fish tape pulls wires through conduit or walls. A conduit bender bends metal conduit around corners and obstacles."
+  - id: bends
+    bite: "Fish tape and conduit benders"
+    front: "What is the limit on total bends between pull points in conduit?"
+    back: "360°."
+  - id: torque
+    bite: "Torque tools"
+    front: "Why do loose connections start fires?"
+    back: "A loose contact has high resistance, so current makes heat. Heating and cooling loosen it further."
+  - id: torque-code
+    bite: "Torque tools"
+    front: "Since the 2017 NEC, what must you use where a torque value is given?"
+    back: "A calibrated torque tool."
+  - id: power-tools
+    bite: "Drills, saws and hole saws"
+    front: "Why deburr cut conduit?"
+    back: "So the sharp edge cannot cut wire insulation as wires are pulled in."
+  - id: dmm
+    bite: "The multimeter"
+    front: "Why must resistance and continuity be measured only on dead circuits?"
+    back: "The meter sends its own small current; outside voltage gives false readings and can damage the meter."
+  - id: amps-jack
+    bite: "The multimeter"
+    front: "What happens if you measure voltage with the red lead in the amps jack?"
+    back: "The low resistance makes a short circuit through the meter."
+  - id: clamp
+    bite: "Clamp meters"
+    front: "How many conductors do you clamp to measure current, and why?"
+    back: "One. Clamping hot and neutral together makes their fields cancel, so you read about zero."
+  - id: pen
+    bite: "Quick testers"
+    front: "Why does a silent non-contact tester not prove a wire is dead?"
+    back: "It can miss voltage in shielded cable or conduit, with a weak battery, or on DC."
+  - id: two-pole
+    bite: "Quick testers"
+    front: "Why is a two-pole tester a real voltage test?"
+    back: "Its probes touch the conductors and show the voltage between them."
+  - id: receptacle
+    bite: "Receptacle testers"
+    front: "Name a fault that a plug-in receptacle tester cannot detect."
+    back: "A bootleg ground (neutral jumpered to ground), which shows as correct."
+  - id: ghost
+    bite: "Ghost voltage"
+    front: "What is ghost voltage, and how do you check for it?"
+    back: "Induced voltage on a dead wire that a high-impedance meter reads. LoZ mode drains it to near zero."
+  - id: rms
+    bite: "True-RMS meters"
+    front: "Why use a true-RMS meter on modern loads?"
+    back: "LED drivers, computers and drives draw distorted currents; an average-responding meter can read up to about 40% low."
+  - id: cat
+    bite: "Meter categories"
+    front: "Which meter category covers panels and feeders, and which covers the service entrance?"
+    back: "CAT III for panels and feeders; CAT IV for the service entrance and utility side."
+  - id: outlet
+    bite: "Testing an outlet"
+    front: "What are the normal readings at a US 120 V outlet?"
+    back: "Hot–neutral about 120 V, hot–ground about 120 V, neutral–ground near 0 V."
+  - id: reversed
+    bite: "Testing an outlet"
+    front: "What does 120 V from neutral to ground mean?"
+    back: "Hot and neutral are reversed."
+  - id: megger
+    bite: "Insulation resistance testing"
+    front: "What is the one-megohm rule?"
+    back: "At least 1 MΩ per 1,000 V of operating voltage, and never less than 1 MΩ."
+  - id: megger-safety
+    bite: "Insulation resistance testing"
+    front: "What must you do after an insulation test?"
+    back: "Discharge the cable, because it holds a charge like a capacitor."
+  - id: care
+    bite: "Care and calibration"
+    front: "Why replace a meter fuse only with the exact type specified?"
+    back: "A wrong fuse can let the meter explode on a high-energy fault."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "Which standard defines meter categories and spike tests?"
+    back: "IEC 61010-1."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Is tighter always better for a connection?"
+    back: "No. Over-tightening cracks lugs and crushes conductors. Use the specified torque."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question about tools and testing."
+    back: "How to train for and test high-voltage DC in solar and battery systems."

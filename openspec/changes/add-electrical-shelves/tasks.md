@@ -2,7 +2,7 @@
 
 ## 0. Plan
 - [x] 0.1 Owner chooses which country's code (US, 2026-12-13)
-- [ ] 0.2 Owner approves the shelves and the 24 topics
+- [x] 0.2 Owner approves the shelves and the 24 topics (2026-12-13)
 
 ## 1. Shelves and first primers (this PR)
 - [x] 1.1 Discipline files `electrical-engineering.yaml`, `electrician.yaml`
@@ -13,7 +13,7 @@
 - [x] 1.6 Sister links both ways; checks pass
 
 ## 2. Next batches (one PR each, 3 primers)
-- [ ] 2.1 AC Circuits, Tools/Meters/Testing, How the Electrical Code Works
+- [x] 2.1 AC Circuits, Tools/Meters/Testing, How the Electrical Code Works
 - [ ] 2.2 Wires/Cables/Conduit, Grounding and Bonding, Breakers/Fuses/GFCI/AFCI
 - [ ] 2.3 Wiring a House, Load Calculations, Becoming an Electrician
 - [ ] 2.4 Diodes and Transistors, Digital Electronics, Motors/Generators/Transformers

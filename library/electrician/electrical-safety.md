@@ -13,7 +13,7 @@ Electricity cannot be seen, heard or smelled until something goes wrong. It kill
 
 This primer teaches. It does not train or qualify you to work on electrical equipment. Examples follow US rules (OSHA, NFPA 70E and the National Electrical Code). Other countries have their own rules, and the physics is the same everywhere.
 
-Sister primers: [DC Circuits](../electrical-engineering/dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md)
+Sister primers: [DC Circuits](../electrical-engineering/dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [AC Circuits](../electrical-engineering/ac-circuits.md), [Tools, Meters and Testing](tools-and-testing.md), [How the Electrical Code Works](electrical-code.md)
 
 ---
 

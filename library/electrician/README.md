@@ -24,13 +24,13 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 1 | [Electrical Safety](electrical-safety.md) | intro | How electricity injures people, shock and arc flash, safe work practices, lockout/tagout, and protective equipment. |
-| 2 | Tools, Meters and Testing *(planned)* | intro | Hand and power tools of the trade, the multimeter, testing for voltage safely, meter categories, and insulation testing. |
+| 2 | [Tools, Meters and Testing](tools-and-testing.md) | intro | Hand and power tools of the trade, the multimeter, testing for voltage safely, meter categories, and insulation testing. |
 
 ### Tier 2 · Code, Wires and Protection
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 3 | How the Electrical Code Works *(planned)* | intro | What the NEC is, how it is organized and adopted, how to look things up, and how permits and inspections work. |
+| 3 | [How the Electrical Code Works](electrical-code.md) | intro | What the NEC is, how it is organized and adopted, how to look things up, and how permits and inspections work. |
 | 4 | Wires, Cables and Conduit *(planned)* | intermediate | Conductor materials and insulation, ampacity, wire sizes, voltage drop, cable types, conduit and boxes. |
 | 5 | Grounding and Bonding *(planned)* | intermediate | Why equipment is grounded and bonded, the grounding electrode system, and how a fault clears. |
 | 6 | Breakers, Fuses, GFCI and AFCI *(planned)* | intermediate | Overloads and short circuits, breakers and fuses, ground-fault and arc-fault protection, and coordination. |
