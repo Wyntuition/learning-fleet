@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { MapDomain, Node, Profile } from "@learning-fleet/contract";
-import { checkMap, loadMap, loadNodes, loadProfiles, mapCounts, mapEntries, repoRoot, selectTopics } from "./index";
+import { checkMap, writtenNodeIds, loadMap, loadNodes, loadProfiles, mapCounts, mapEntries, repoRoot, selectTopics } from "./index";
 
 const root = repoRoot();
 
@@ -15,8 +15,9 @@ describe("knowledge map", () => {
 
   test("has all 11 ISCED-F broad fields and links every written topic", () => {
     expect(map.map((d) => d.code)).toEqual(["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]);
-    const counts = mapCounts(mapEntries(map));
-    expect(counts.written).toBe(nodes.length);
+    const counts = mapCounts(mapEntries(map), writtenNodeIds(nodes));
+    expect(counts.linked).toBe(nodes.length);
+    expect(counts.written).toBe(nodes.filter((n) => n.primer_path).length);
     expect(counts.topics).toBeGreaterThan(300);
   });
 

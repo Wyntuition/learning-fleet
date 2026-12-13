@@ -56,6 +56,7 @@ import {
   loadNodes,
   loadProfiles,
   mapCounts,
+  writtenNodeIds,
   mapEntries,
   repoRoot,
   selectTopics,
@@ -173,26 +174,26 @@ function printNext() {
   if (due.length > 0) console.log(`\nReviews due: ${due.length}. Run: bun run learn -- review`);
 }
 
-function mapEntryJson(e: MapEntry) {
-  return { domain: e.domain.id, discipline: e.discipline.id, ...e.topic, planned: !e.topic.node };
+function mapEntryJson(e: MapEntry, written: Set<string>) {
+  return { domain: e.domain.id, discipline: e.discipline.id, ...e.topic, planned: !(e.topic.node && written.has(e.topic.node)) };
 }
 
 /** Without a profile: one line per domain. With a profile: every selected topic. */
-function printMap(entries: MapEntry[], heading: string | null, profileIds: string[], problems: string[]) {
-  const c = mapCounts(entries);
+function printMap(entries: MapEntry[], written: Set<string>, heading: string | null, profileIds: string[], problems: string[]) {
+  const c = mapCounts(entries, written);
   console.log(heading ?? "Map of knowledge (ISCED-F 2013 fields)");
   console.log(`${c.topics} topics: ${c.written} written, ${c.topics - c.written} planned · ${c.foundations} foundations · intro ${c.intro}, intermediate ${c.intermediate}, advanced ${c.advanced}\n`);
   const domains = [...new Set(entries.map((e) => e.domain))];
   for (const domain of domains) {
     const inDomain = entries.filter((e) => e.domain === domain);
-    const d = mapCounts(inDomain);
+    const d = mapCounts(inDomain, written);
     const disciplines = new Set(inDomain.map((e) => e.discipline.id)).size;
     console.log(`${domain.code} ${domain.title}  (${disciplines} disciplines, ${d.topics} topics, ${d.written} written)`);
     if (!heading) continue;
     for (const discipline of [...new Set(inDomain.map((e) => e.discipline))]) {
       console.log(`   ${discipline.title}`);
       for (const { topic } of inDomain.filter((e) => e.discipline === discipline)) {
-        const mark = topic.node ? "✓" : "·";
+        const mark = topic.node && written.has(topic.node) ? "✓" : "·";
         console.log(`     ${mark} ${topic.title}  [${topic.level}${topic.foundation ? ", foundation" : ""}]`);
       }
     }
@@ -598,7 +599,9 @@ async function main() {
     const root = repoRoot();
     const map = loadMap(root);
     const profiles = loadProfiles(root);
-    const problems = checkMap(map, loadNodes(root), profiles);
+    const nodes = loadNodes(root);
+    const written = writtenNodeIds(nodes);
+    const problems = checkMap(map, nodes, profiles);
     const profileId = flag(args, "--profile");
     const profile = profileId ? profiles.find((p) => p.id === profileId) : undefined;
     if (profileId && !profile) {
@@ -608,12 +611,12 @@ async function main() {
     if (args.includes("--html")) {
       const given = flag(args, "--html");
       const out = resolve(given && !given.startsWith("--") ? given : join(root, MAP_PAGE));
-      writeFileSync(out, renderMapPage(map, profiles));
+      writeFileSync(out, renderMapPage(map, profiles, nodes));
       console.log(`Wrote ${relative(process.cwd(), out)}`);
     }
     const entries = profile ? selectTopics(map, profile) : mapEntries(map);
-    if (args.includes("--json")) console.log(JSON.stringify({ profile: profile?.id ?? null, topics: entries.map(mapEntryJson), problems }, null, 2));
-    else printMap(entries, profile ? `${profile.title}: ${profile.description ?? ""}` : null, profiles.map((p) => p.id), problems);
+    if (args.includes("--json")) console.log(JSON.stringify({ profile: profile?.id ?? null, topics: entries.map((e) => mapEntryJson(e, written)), problems }, null, 2));
+    else printMap(entries, written, profile ? `${profile.title}: ${profile.description ?? ""}` : null, profiles.map((p) => p.id), problems);
     process.exit(problems.length ? 1 : 0);
   }
 
