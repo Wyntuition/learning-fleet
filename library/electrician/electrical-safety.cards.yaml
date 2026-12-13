@@ -1,0 +1,115 @@
+# Flash cards for electrical-safety.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: current-harms
+    bite: "Shock: current through the body"
+    front: "In a shock, what does the harm: voltage or current?"
+    back: "Current through the body. Voltage matters because it drives the current."
+  - id: let-go
+    bite: "Shock: current through the body"
+    front: "What is the let-go range, and why is it dangerous?"
+    back: "About 6–30 mA. The hand muscles clamp, so many people cannot release the wire and the current keeps flowing."
+  - id: wet-skin
+    bite: "Body resistance and voltage"
+    front: "About how much current does 120 V drive through wet skin (about 1,000 Ω)?"
+    back: "About 120 mA, enough to stop breathing and make the heart fibrillate."
+  - id: arc-flash
+    bite: "Arc flash and arc blast"
+    front: "What is the difference between an arc flash and an arc blast?"
+    back: "The flash is intense heat and light from an arc. The blast is the pressure wave and flying molten metal as the copper vaporizes."
+  - id: falls
+    bite: "Burns and falls"
+    front: "Why is a small shock on a ladder dangerous?"
+    back: "It makes people jerk, and the fall can be what kills."
+  - id: stats
+    bite: "Who gets hurt"
+    front: "Which US industry has the most electrical deaths?"
+    back: "Construction: 907 of 2,070 deaths from 2011 to 2024, about 44%."
+  - id: standards
+    bite: "OSHA and NFPA 70E"
+    front: "What do OSHA, NFPA 70E and the NEC each cover?"
+    back: "OSHA rules are law. NFPA 70E says how to work safely to meet them. The NEC covers how systems are installed."
+  - id: qualified
+    bite: "Qualified persons"
+    front: "What is a qualified person?"
+    back: "Someone with the skills and training to recognize and avoid the hazards of that particular equipment and task."
+  - id: boundaries
+    bite: "Approach boundaries"
+    front: "What is the restricted approach boundary for 480 V?"
+    back: "1 ft 0 in. Only qualified persons with shock protection may cross it."
+  - id: arc-boundary
+    bite: "Approach boundaries"
+    front: "What does the arc flash boundary mark?"
+    back: "The distance at which an arc could cause a second-degree burn (1.2 cal/cm²)."
+  - id: hierarchy
+    bite: "Risk assessment and the hierarchy of controls"
+    front: "What is first and what is last in the hierarchy of controls?"
+    back: "Elimination (turn it off) is first. PPE is last."
+  - id: eswc
+    bite: "The electrically safe work condition"
+    front: "When is energized work allowed?"
+    back: "Only when turning the power off would create a greater hazard, or the task cannot be done with the power off."
+  - id: loto
+    bite: "Lockout/tagout"
+    front: "What is the key rule of lockout/tagout?"
+    back: "One person, one lock, one key. Each worker locks each source and removes only their own lock."
+  - id: live-dead-live
+    bite: "Live-dead-live testing"
+    front: "What are the three steps of live-dead-live testing?"
+    back: "Test the tester on a known live source, test the circuit, then test the tester on the live source again."
+  - id: backfeed
+    bite: "Stored energy and backfeed"
+    front: "Give two ways a circuit can be live with the main breaker off."
+    back: "Backfeed from a generator, solar inverter or second feed, and stored energy in capacitors."
+  - id: gloves
+    bite: "Insulating gloves and tools"
+    front: "What do Class 00 and Class 0 rubber gloves protect against?"
+    back: "Class 00 up to 500 V AC; Class 0 up to 1,000 V AC. Wear leather protectors over them."
+  - id: ppe-cat
+    bite: "Arc-rated clothing and PPE categories"
+    front: "What is the minimum arc rating of PPE categories 1 to 4?"
+    back: "4, 8, 25 and 40 cal/cm²."
+  - id: cat
+    bite: "Meter ratings"
+    front: "Which meter category covers a building's panels, and which covers the service entrance?"
+    back: "CAT III for panels and feeders; CAT IV for the service entrance and utility meter."
+  - id: gfci
+    bite: "Ground-fault protection (GFCI)"
+    front: "How does a GFCI work, and at what current does it trip?"
+    back: "It compares current out on the hot with current back on the neutral, and trips if about 5 mA is missing."
+  - id: breaker
+    bite: "Overcurrent protection and grounding"
+    front: "Why does a breaker not protect a person from shock?"
+    back: "It trips at many amps to protect the wire. A lethal current is only tens of milliamps."
+  - id: grounding
+    bite: "Overcurrent protection and grounding"
+    front: "What does equipment grounding do in a fault?"
+    back: "It gives fault current a low-resistance path back to the source, so the breaker trips at once and the metal case does not stay live."
+  - id: afci
+    bite: "Arc-fault protection (AFCI)"
+    front: "What is the main job of an AFCI, compared with a GFCI?"
+    back: "An AFCI mainly prevents fires from arcing. A GFCI mainly prevents shock."
+  - id: habits
+    bite: "Habits on the job"
+    front: "What clearance does OSHA require from overhead lines up to 50 kV?"
+    back: "At least 10 ft."
+  - id: one-hand
+    bite: "Habits on the job"
+    front: "Why keep one hand away when you work near live parts?"
+    back: "So current is less likely to take a path across your chest."
+  - id: victim
+    bite: "Helping a shock victim"
+    front: "What is the first thing to do when someone is being shocked?"
+    back: "Do not touch them. Cut the power at the breaker, switch or plug."
+  - id: how-know
+    bite: "VIII. How We Know"
+    front: "Whose experiments are shock thresholds still based on?"
+    back: "Charles Dalziel's experiments in the 1940s–1960s."
+  - id: misconception-120
+    bite: "IX. Common Misconceptions"
+    front: "Why is 'it's only 120 volts' wrong?"
+    back: "With wet skin, 120 V can drive more than 100 mA through the body, which can stop the heart."
+  - id: open-questions
+    bite: "X. Open Questions"
+    front: "Name two open questions in electrical safety."
+    back: "Better arc flash prediction, and how to train workers for battery, solar and EV charger hazards."

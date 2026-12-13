@@ -1,0 +1,10 @@
+id: electrical-engineering.signals-and-systems
+title: Signals and Systems
+one_liner: "Signals in time and frequency, sampling, the Fourier transform, filters and linear systems."
+tier: 3
+level: advanced
+prerequisites:
+  - electrical-engineering.ac-circuits
+related:
+  - electrical-engineering.control-systems
+discipline: electrical-engineering

@@ -1,0 +1,10 @@
+id: electrician.tools-and-testing
+title: Tools, Meters and Testing
+one_liner: "Hand and power tools of the trade, the multimeter, testing for voltage safely, meter categories, and insulation testing."
+tier: 1
+level: intro
+prerequisites:
+  - electrician.electrical-safety
+related:
+  - electrician.troubleshooting
+discipline: electrician

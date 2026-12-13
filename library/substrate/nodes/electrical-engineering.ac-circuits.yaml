@@ -1,0 +1,10 @@
+id: electrical-engineering.ac-circuits
+title: AC Circuits
+one_liner: "Sine waves, capacitors and inductors, impedance and phasors, resonance, and real, reactive and apparent power."
+tier: 1
+level: intermediate
+prerequisites:
+  - electrical-engineering.dc-circuits
+related:
+  - electrical-engineering.power-systems
+discipline: electrical-engineering
