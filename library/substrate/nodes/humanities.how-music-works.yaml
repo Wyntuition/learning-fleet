@@ -1,0 +1,9 @@
+id: humanities.how-music-works
+title: How Music Works
+one_liner: "Sound, rhythm, melody, harmony and form, how instruments and voices work, and why music moves us."
+tier: 4
+level: intro
+prerequisites: []
+related:
+  - humanities.history-of-art
+discipline: humanities

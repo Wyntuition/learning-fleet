@@ -1,0 +1,10 @@
+id: humanities.ethics
+title: "Ethics: How to Act Well"
+one_liner: "The main moral theories, consequences, duties, virtues and care, and how to reason about hard moral questions."
+tier: 1
+level: intro
+prerequisites:
+  - humanities.big-questions
+related:
+  - society.how-law-works
+discipline: humanities
