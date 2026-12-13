@@ -31,11 +31,11 @@
 - [ ] 5.3 Checks pass; PR merged and deployed
 
 ## 6. World History (6 primers, only if the owner says yes)
-- [ ] 6.1 Discipline file `history.yaml`, shelf README; outlines use the history reading plan
-- [ ] 6.2 6 nodes, outlines, primers, cards; map `node:` links
+- [x] 6.1 Discipline file `history.yaml`, shelf README; outlines use the history reading plan
+- [x] 6.2 6 nodes, outlines, primers, cards; map `node:` links
 - [ ] 6.3 Checks pass; PR merged and deployed
 
 ## 7. Finish
-- [ ] 7.1 Goal `learn-the-foundations` with all 50 foundation nodes
-- [ ] 7.2 `learn map --profile foundations` shows 50 of 50 written; map review page rebuilt
+- [x] 7.1 Goal `learn-the-foundations` with all 50 foundation nodes
+- [x] 7.2 `learn map --profile foundations` shows 50 of 50 written; map review page rebuilt
 - [ ] 7.3 Archive this change
