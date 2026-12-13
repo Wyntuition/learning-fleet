@@ -1,0 +1,67 @@
+# Reference outline for great-books.md: the key ideas a complete treatment needs.
+# Groups follow Abrams and Harpham, A Glossary of Literary Terms, 11th ed. (2015),
+# and Puchner, ed., The Norton Anthology of World Literature, 4th ed. (2018).
+sources:
+  - title: Abrams, M. H., and Harpham, G. G. A Glossary of Literary Terms, 11th ed. (Cengage, 2015)
+  - title: Puchner, M., ed. The Norton Anthology of World Literature, 4th ed. (W. W. Norton, 2018)
+  - title: Calvino, I. Why Read the Classics? (1991)
+ideas:
+  - id: classic
+    group: What literature is for
+    idea: What makes a classic last
+    terms: [classic]
+  - id: why-read
+    group: What literature is for
+    idea: Why read literature - pleasure, record, language and the empathy evidence
+    terms: [empathy]
+  - id: forms
+    group: Forms and tools
+    idea: The main forms - poetry, drama, fiction, nonfiction - and genres
+    terms: [genre, poetry, drama]
+    diagram: comparison
+  - id: elements
+    group: Forms and tools
+    idea: Elements of a story - plot, character, setting, point of view, theme
+    terms: [plot, point of view, theme]
+    diagram: process
+  - id: figurative
+    group: Forms and tools
+    idea: Figurative language - metaphor, simile, symbol and irony
+    terms: [metaphor, irony]
+  - id: close-reading
+    group: How to read closely
+    idea: Close reading and annotation
+    terms: [close reading, annotate]
+  - id: context
+    group: How to read closely
+    idea: Reading in historical context
+    terms: [historical context]
+  - id: interpretation
+    group: How to read closely
+    idea: Making and testing an interpretation with evidence
+    terms: [interpretation, evidence]
+  - id: epics
+    group: World classics
+    idea: Oral tradition and the first epics (Gilgamesh, Homer, Indian epics)
+    terms: [oral tradition, epic, gilgamesh]
+    diagram: timeline
+  - id: drama
+    group: World classics
+    idea: Tragedy and the great dramatic traditions
+    terms: [tragedy, catharsis]
+  - id: novel
+    group: World classics
+    idea: The rise of the novel
+    terms: [novel, literacy]
+  - id: modern
+    group: World classics
+    idea: Modernism and world literature after empire
+    terms: [modernism, magical realism]
+  - id: canon
+    group: Who decides
+    idea: The canon and how it changes
+    terms: [canon]
+  - id: reading-life
+    group: Who decides
+    idea: Building a reading life - choosing, translations and rereading
+    terms: [reread, translation]

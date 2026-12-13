@@ -1,0 +1,91 @@
+# Flash cards for great-books.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: calvino-classic
+    bite: "What makes a book last"
+    front: "How did Italo Calvino describe a classic?"
+    back: "A book that has never finished saying what it has to say."
+  - id: lasting-qualities
+    bite: "What makes a book last"
+    front: "What do lasting books usually combine?"
+    back: "A strong story or world, skilful language, real and complex people, and open questions without easy answers."
+  - id: empathy-evidence
+    bite: "Why read literature?"
+    front: "What does the evidence say about fiction and empathy?"
+    back: "A short-term boost reported in 2013 was hard to repeat; across many studies, lifetime reading has a small link with social understanding."
+  - id: genre
+    bite: "The main forms"
+    front: "What is a genre?"
+    back: "A category of writing with shared features, such as the sonnet, the detective story or the comedy."
+  - id: forms
+    bite: "The main forms"
+    front: "What are the four broad forms of literature?"
+    back: "Poetry, drama, prose fiction and literary nonfiction."
+  - id: elements
+    bite: "Elements of a story"
+    front: "Name five basic elements of a story."
+    back: "Plot, character, setting, point of view and theme."
+  - id: freytag
+    bite: "Elements of a story"
+    front: "What are the five stages of Freytag's plot shape?"
+    back: "Exposition, rising action, climax, falling action, resolution."
+  - id: metaphor-simile
+    bite: "Figurative language"
+    front: "What is the difference between a metaphor and a simile?"
+    back: "A metaphor describes one thing as if it were another; a simile makes the comparison openly with \"like\" or \"as\"."
+  - id: dramatic-irony
+    bite: "Figurative language"
+    front: "What is dramatic irony?"
+    back: "When the audience knows something the characters do not."
+  - id: close-reading
+    bite: "Reading slowly"
+    front: "What is close reading, and how do you do it?"
+    back: "Careful attention to a short passage's words; read it more than once and annotate words, images, patterns and shifts in tone."
+  - id: context
+    bite: "Reading in context"
+    front: "How should a good reader use historical context?"
+    back: "Use it to understand a text better, without reducing the text to its context."
+  - id: interpretation
+    bite: "Making and testing an interpretation"
+    front: "What makes an interpretation strong?"
+    back: "Specific evidence from the text, explaining more of the text than rivals, and not ignoring details that do not fit."
+  - id: oral-epic
+    bite: "The first stories"
+    front: "What is an epic, and how did the first ones survive before writing?"
+    back: "A long narrative poem about heroes; passed on by oral tradition, using repetition, set phrases and rhythm."
+  - id: gilgamesh
+    bite: "The first stories"
+    front: "Which epic is among the oldest known, and what does it explore?"
+    back: "The Epic of Gilgamesh, from Mesopotamia: friendship, death and the search for immortality."
+  - id: tragedy
+    bite: "Drama on the stage"
+    front: "According to Aristotle, what does tragedy do to the audience?"
+    back: "It arouses pity and fear and brings a kind of release, called catharsis."
+  - id: first-novel
+    bite: "The rise of the novel"
+    front: "Which works are often called the first novel and the first modern European novel?"
+    back: "The Tale of Genji (Japan, c. 1010) and Cervantes' Don Quixote (1605 and 1615)."
+  - id: modernism
+    bite: "Modern and world literature"
+    front: "What did modernist writers experiment with?"
+    back: "Stream of consciousness, fragmented plots and strange, dreamlike situations."
+  - id: canon
+    bite: "The canon"
+    front: "What is the canon, and why did it widen from the 1970s?"
+    back: "The works treated as most important in a tradition; critics argued it left out women, people of colour and non-European writers."
+  - id: reading-life
+    bite: "Building a reading life"
+    front: "Why do readers often find a different book when they reread a classic?"
+    back: "Because they themselves have changed."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name three ways scholars study literature."
+    back: "Close study of texts, literary history, and reception (how readers responded over time); also the psychology of reading."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Does a text have one correct meaning?"
+    back: "No. It can support several interpretations, but each must be backed by evidence from the text."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question about great books."
+    back: "For example: is literary greatness a real property of a text, or only shared judgement?"
