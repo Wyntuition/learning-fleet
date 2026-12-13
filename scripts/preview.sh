@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PR preview environments on Railway. Each PR gets its own Railway environment "pr-<N>",
+# PR preview environments on Railway. Create one only when the repo owner asks for it. Each PR gets its own Railway environment "pr-<N>",
 # copied from production (same variables, so the same admin password), with its own URL
 # https://learning-fleet-pr-<N>.up.railway.app and NO production volume: preview data is
 # thrown away on each deploy and when the preview is removed.

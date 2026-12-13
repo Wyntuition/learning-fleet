@@ -127,7 +127,7 @@
   /* Cells wrap at spaces only: "anywhere" above would cut "Random" into "Rand/om" in a narrow column. */
   .doc th, .doc td { overflow-wrap:normal; word-break:normal; }
   .doc th { white-space:nowrap; }
-  .doc td code { white-space:nowrap; }
+  .doc td code, .doc td a { overflow-wrap:anywhere; } /* long identifiers and URLs may break; words never do */
   .doc pre { overflow-wrap:normal; }
 
   details.menu { position:relative; display:inline-block; }
@@ -215,17 +215,17 @@
     .card > table td.row { display:flex; padding-top:.4rem; }
     /* Status, mastery, score and review sit on one wrapped line, not four. */
     .card > table td[data-label]:not(:first-child) { display:inline-block; width:auto; margin:.1rem .9rem .1rem 0; }
-    /* Primer tables with 3+ columns become one card per row: the first cell is the title, the others are labelled. */
-    .doc table.stack, .doc table.stack tbody, .doc table.stack tr, .doc table.stack td { display:block; width:100%; }
-    .doc table.stack { overflow:visible; font-size:.95rem; }
-    .doc table.stack thead { display:none; }
-    .doc table.stack tr { padding:.7rem 0; border-bottom:1px solid var(--line); }
-    .doc table.stack tr:last-child { border-bottom:0; }
-    .doc table.stack td { border:0; padding:.1rem 0; }
-    .doc table.stack td:first-child { font-weight:600; font-size:1.02rem; padding-bottom:.25rem; }
-    .doc table.stack td[data-label]:not(:first-child)::before { content:attr(data-label); display:block; color:var(--muted);
-            font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-top:.35rem; }
-    .doc table.stack td:empty { display:none; }
+    /* Primer tables stay tables: smaller text and tighter cells so columns fit, wrapping at spaces only.
+       A table that still can't fit scrolls sideways inside its own box. */
+    .doc table { font-size:.82rem; line-height:1.45; margin-left:-1rem; margin-right:-1rem; width:calc(100% + 2rem); max-width:none;
+                 padding:0 1rem; -webkit-overflow-scrolling:touch; }
+    /* When a wide table scrolls, a fade at the right edge shows there is more. */
+    .doc table.scrolls { mask-image:linear-gradient(to right, #000 85%, transparent); -webkit-mask-image:linear-gradient(to right, #000 85%, transparent); }
+    .doc table.scrolls.at-end { mask-image:none; -webkit-mask-image:none; }
+    .doc th, .doc td { padding:.45rem .3rem; }
+    .doc th:first-child, .doc td:first-child { padding-left:0; }
+    .doc th { white-space:normal; font-size:.7rem; letter-spacing:.02em; }
+    .doc td:first-child { font-weight:600; }
     .docpath { display:none; }
     .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); }
     .fullphone { width:100%; min-height:48px; }
@@ -646,7 +646,7 @@ async function viewDoc(path, at) {
   }
   renderDocNotes();
   wireConfusion();
-  prepTables($(".doc"));
+  markWideTables($(".doc"));
   drawDiagrams($(".doc"));
   const target = at && document.getElementById(at);
   if (target) target.scrollIntoView(); else scrollTo(0, 0);
@@ -750,13 +750,12 @@ function findingsHtml(fs) {
 }
 
 /* ---------- Primer tables ---------- */
-/** Label each cell with its column name. On a phone, a table with 3+ columns is then shown as one card per row. */
-function prepTables(el) {
+/** Mark tables that are wider than the screen, so they show a fade until scrolled to the end. */
+function markWideTables(el) {
   for (const t of el.querySelectorAll("table")) {
-    const heads = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
-    if (heads.length < 3) continue;
-    t.classList.add("stack");
-    for (const tr of t.querySelectorAll("tbody tr")) [...tr.children].forEach((td, i) => heads[i] && td.setAttribute("data-label", heads[i]));
+    const update = () => t.classList.toggle("at-end", t.scrollLeft + t.clientWidth >= t.scrollWidth - 4);
+    t.classList.toggle("scrolls", t.scrollWidth > t.clientWidth + 1);
+    t.onscroll = update; update();
   }
 }
 
@@ -822,7 +821,7 @@ function renderBite() {
   $("#confuse").classList.add("above"); // keep clear of Back / Next
   wireConfusion(() => ({ section: b.section.title, bite: b.id }));
   wireSwipe($(".doc.bite"));
-  prepTables($(".doc.bite"));
+  markWideTables($(".doc.bite"));
   drawDiagrams($(".doc.bite"));
   history.replaceState(null, "", bitesHref(B.path, b.id));
   scrollTo(0, 0);
@@ -1082,7 +1081,7 @@ async function viewSignoff(path) {
   S.st = sLoad();
   $("#main").className = "wide";
   $("#main").innerHTML = `<div class="split"><div><div class="doc">${d.html}</div></div><div class="panel" id="sPanel"></div></div>`;
-  prepTables($(".doc"));
+  markWideTables($(".doc"));
   drawDiagrams($(".doc"));
   for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
     const href = a.getAttribute("href");
