@@ -1,0 +1,12 @@
+id: thinking
+title: Thinking, Numbers and Learning
+description: >-
+  The basic tools for every other shelf: clear writing, how language works,
+  everyday numbers, algebra, chance and data, sound reasoning, judging news,
+  and how to learn and teach. Assumes no more than school maths.
+library_dir: library/thinking
+tiers:
+  1: Words and Writing
+  2: Numbers and Data
+  3: Reasoning
+  4: Learning and Teaching

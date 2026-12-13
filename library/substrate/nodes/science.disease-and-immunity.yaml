@@ -1,0 +1,12 @@
+id: science.disease-and-immunity
+title: Disease, Infection, and Immunity
+one_liner: Germs, how infections spread, how the immune system fights back, and how vaccines and antibiotics work.
+tier: 3
+level: intro
+prerequisites:
+  - science.cells-and-molecules
+related:
+  - science.human-body
+  - science.genetics-and-evolution
+primer_path: library/science/disease-and-immunity.md
+discipline: science

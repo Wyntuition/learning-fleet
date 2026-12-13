@@ -1,0 +1,86 @@
+# Reference outline for how-law-works.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Business Law I Essentials (chapters 1-4), Bingham, The Rule
+# of Law (2010), and the UN Universal Declaration of Human Rights (1948).
+sources:
+  - title: OpenStax Business Law I Essentials (Rice University, 2019)
+    url: https://openstax.org/books/business-law-i-essentials/pages/1-introduction
+  - title: Bingham, T. The Rule of Law (Allen Lane, 2010)
+  - title: World Justice Project Rule of Law Index 2024
+    url: https://worldjusticeproject.org/rule-of-law-index/
+ideas:
+  - id: what-law-is
+    group: What law is
+    idea: Law is a system of rules made and enforced by the state; it differs from morality
+    terms: [law, moral]
+  - id: sources
+    group: What law is
+    idea: Sources of law - constitutions, statutes, case law and precedent
+    terms: [statute, precedent]
+  - id: legal-traditions
+    group: What law is
+    idea: Common law and civil law traditions
+    terms: [common law, civil law]
+    diagram: comparison
+  - id: criminal-civil
+    group: Kinds of law
+    idea: Criminal law versus private (civil) law
+    terms: [criminal law, private law]
+    diagram: comparison
+  - id: burden-of-proof
+    group: Kinds of law
+    idea: Burden of proof - beyond reasonable doubt versus balance of probabilities
+    terms: [beyond reasonable doubt, balance of probabilities]
+  - id: contract-tort
+    group: Kinds of law
+    idea: Contracts, torts and property make up much of private law
+    terms: [contract, tort, negligence]
+  - id: public-law
+    group: Kinds of law
+    idea: Public law - constitutional and administrative law govern the state
+    terms: [public law, administrative]
+  - id: courts
+    group: Courts and trials
+    idea: Court hierarchy and appeals
+    terms: [appeal, supreme court]
+    diagram: hierarchy
+  - id: adversarial
+    group: Courts and trials
+    idea: Adversarial versus inquisitorial trials; the role of judges and juries
+    terms: [adversarial, inquisitorial, jury]
+  - id: presumption
+    group: Courts and trials
+    idea: Presumption of innocence and due process
+    terms: [presumption of innocence, due process]
+  - id: plea-settlement
+    group: Courts and trials
+    idea: Most cases end without a trial - plea bargains and settlements
+    terms: [plea, settle]
+  - id: sentencing
+    group: Courts and trials
+    idea: Aims of punishment - retribution, deterrence, incapacitation, rehabilitation
+    terms: [deterrence, rehabilitation]
+  - id: rights
+    group: Rights and the rule of law
+    idea: Human rights and the Universal Declaration of Human Rights (1948)
+    terms: [human rights, universal declaration]
+  - id: rule-of-law
+    group: Rights and the rule of law
+    idea: The rule of law - everyone, including government, is subject to clear, public law
+    terms: [rule of law]
+  - id: judicial-review
+    group: Rights and the rule of law
+    idea: Judicial review - courts checking government action against law
+    terms: [judicial review]
+  - id: international-law
+    group: Rights and the rule of law
+    idea: International law rests on treaties and custom, with weak enforcement
+    terms: [international law, treaty]
+  - id: access
+    group: Rights and the rule of law
+    idea: Access to justice - legal aid and the cost of law
+    terms: [legal aid]
+  - id: interpretation
+    group: What law is
+    idea: Statutory interpretation - literal and purposive readings
+    terms: [interpret]
+    level: intermediate

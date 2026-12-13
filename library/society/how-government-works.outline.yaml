@@ -1,0 +1,79 @@
+# Reference outline for how-government-works.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Introduction to Political Science (2022) and the AP Comparative
+# Government and Politics Course and Exam Description (units 1-3).
+sources:
+  - title: OpenStax Introduction to Political Science (Rice University, 2022)
+    url: https://openstax.org/books/introduction-political-science/pages/1-introduction
+  - title: AP Comparative Government and Politics Course and Exam Description (College Board, 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-comparative-government-and-politics/course
+  - title: V-Dem Institute, Democracy Report 2024
+    url: https://www.v-dem.net/publications/democracy-reports/
+ideas:
+  - id: state
+    group: The state
+    idea: A state has territory, people, sovereignty and a monopoly on legitimate force (Weber)
+    terms: [state, sovereignty]
+  - id: why-government
+    group: The state
+    idea: Why government exists - order, rights, public goods; the social contract (Hobbes, Locke)
+    terms: [social contract, hobbes]
+  - id: legitimacy
+    group: The state
+    idea: Legitimacy - why people accept the right of government to rule
+    terms: [legitimacy]
+  - id: regimes
+    group: Kinds of government
+    idea: Democracies and authoritarian regimes differ in who holds power and how it is checked
+    terms: [democracy, authoritarian]
+    diagram: comparison
+  - id: liberal-democracy
+    group: Kinds of government
+    idea: Liberal democracy needs free and fair elections plus rights and the rule of law
+    terms: [free and fair, rights]
+  - id: constitution
+    group: Kinds of government
+    idea: A constitution sets the rules of government and limits its power
+    terms: [constitution]
+  - id: separation-of-powers
+    group: Branches and checks
+    idea: Legislature, executive and judiciary; separation of powers and checks and balances
+    terms: [legislature, executive, judiciary, checks and balances]
+    diagram: structure
+  - id: presidential-parliamentary
+    group: Branches and checks
+    idea: Presidential versus parliamentary systems
+    terms: [presidential, parliamentary]
+  - id: federal-unitary
+    group: Branches and checks
+    idea: Federal versus unitary states - how power is shared between levels
+    terms: [federal, unitary]
+  - id: how-law-made
+    group: Branches and checks
+    idea: How a bill becomes law
+    terms: [bill]
+    diagram: process
+  - id: electoral-systems
+    group: Elections and participation
+    idea: First-past-the-post versus proportional representation
+    terms: [first-past-the-post, proportional representation]
+  - id: parties
+    group: Elections and participation
+    idea: Political parties organise choices and government
+    terms: [political part]
+  - id: civil-society
+    group: Elections and participation
+    idea: Interest groups, civil society and a free press shape policy between elections
+    terms: [interest group, civil society]
+  - id: what-governments-do
+    group: What governments do
+    idea: Governments tax, spend, regulate and provide services; the welfare state
+    terms: [tax, welfare state, regulat]
+  - id: backsliding
+    group: What governments do
+    idea: Democratic backsliding - how democracies erode from within
+    terms: [backsliding]
+  - id: duverger
+    group: Elections and participation
+    idea: Duverger's law - plurality voting tends to produce two-party systems
+    terms: [duverger]
+    level: intermediate

@@ -1,0 +1,80 @@
+# Reference outline for ancient-world.md: the key ideas a complete treatment needs.
+# Groups follow the reading plan (library/history/reading-plan.md) key ideas, with
+# OpenStax World History Vol. 1 (2023) middle chapters and Beard, SPQR (2015).
+sources:
+  - title: OpenStax World History, Volume 1 (Rice University, 2023)
+    url: https://openstax.org/books/world-history-volume-1/pages/3-section-summary
+  - title: Beard, M. SPQR (2015); Morris and Powell, The Greeks (2010)
+  - title: Scheidel, W., ed. Rome and China (2009)
+ideas:
+  - id: big-picture
+    group: Age of empires and ideas
+    idea: An age of new ideas in several regions (the Axial Age, a debated label)
+    terms: [axial age]
+    diagram: timeline
+  - id: why-empires
+    group: Age of empires and ideas
+    idea: Iron, coinage, roads and officials made large empires possible
+    terms: [iron, coinage]
+  - id: persia
+    group: Persia and Greece
+    idea: The Achaemenid Persian Empire - satraps, roads and tolerance
+    terms: [achaemenid, satrap]
+    diagram: hierarchy
+  - id: greek-cities
+    group: Persia and Greece
+    idea: Greek city-states and Athenian democracy, and who it excluded
+    terms: [polis, democracy]
+  - id: greek-thought
+    group: Persia and Greece
+    idea: Greek philosophy, history and science (Socrates, Plato, Aristotle)
+    terms: [socrates, aristotle]
+  - id: hellenistic
+    group: Persia and Greece
+    idea: Alexander's conquests and the Hellenistic world
+    terms: [alexander, hellenistic]
+  - id: republic
+    group: Rome
+    idea: The Roman Republic and its expansion
+    terms: [republic, senate]
+  - id: empire
+    group: Rome
+    idea: Augustus, the Pax Romana, Roman law and Latin
+    terms: [augustus, pax romana]
+  - id: christianity
+    group: Rome
+    idea: Christianity spreads and becomes the empire's religion
+    terms: [christianity, constantine]
+  - id: fall
+    group: Rome
+    idea: The end of the Western Empire and the debate over why; Byzantium lasts
+    terms: [transformation, byzantine]
+  - id: maurya
+    group: India and China
+    idea: The Maurya Empire and Ashoka's Buddhist rule
+    terms: [maurya, ashoka]
+  - id: gupta
+    group: India and China
+    idea: The Gupta period; Indian mathematics, decimal system and zero
+    terms: [gupta, zero]
+  - id: qin
+    group: India and China
+    idea: The Qin unification of China and Legalism
+    terms: [qin, legalism]
+  - id: han
+    group: India and China
+    idea: The Han dynasty, Confucian government and paper
+    terms: [han, paper]
+  - id: compare
+    group: India and China
+    idea: Comparing Rome and Han China
+    terms: [compare, rome, han]
+    diagram: comparison
+  - id: connections
+    group: Connections
+    idea: Silk Roads and Indian Ocean trade carried goods, religions and diseases
+    terms: [silk roads, monsoon]
+  - id: beyond
+    group: Connections
+    idea: States beyond Eurasia's empires - Aksum, Kush, the Maya, Teotihuacan
+    terms: [aksum, maya]

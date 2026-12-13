@@ -1,0 +1,88 @@
+# Reference outline for world-geography.md: the key ideas a complete treatment needs.
+# Groups follow Geography for Life: National Geography Standards, 2nd ed. (2012),
+# the AP Human Geography Course and Exam Description (2019), and the open textbook
+# World Regional Geography (University of Minnesota Libraries, 2016).
+sources:
+  - title: Geography for Life - National Geography Standards, 2nd ed. (National Council for Geographic Education, 2012)
+    url: https://ncge.org/teacher-resources/national-geography-standards/
+  - title: AP Human Geography Course and Exam Description (College Board, 2019)
+    url: https://apcentral.collegeboard.org/courses/ap-human-geography/course
+  - title: World Regional Geography - People, Places and Globalization (University of Minnesota Libraries Publishing, 2016)
+    url: https://open.lib.umn.edu/worldgeography/
+ideas:
+  - id: continents-oceans
+    group: The world map
+    idea: Seven continents and five oceans; oceans cover most of Earth
+    terms: [continent, ocean]
+    diagram: comparison
+  - id: lat-long
+    group: The world map
+    idea: Latitude and longitude locate any place
+    terms: [latitude, longitude, equator]
+  - id: projections
+    group: The world map
+    idea: Every flat map distorts; the Mercator projection enlarges high latitudes
+    terms: [projection, mercator]
+  - id: plates
+    group: The world map
+    idea: Plate tectonics shapes mountains, coasts and hazards
+    terms: [plate]
+  - id: regions
+    group: The world map
+    idea: Geographers divide the world into regions by shared features
+    terms: [region]
+  - id: climate-zones
+    group: Climates and biomes
+    idea: Climate zones (Köppen) - tropical, dry, temperate, continental, polar
+    terms: [climate zone, köppen]
+  - id: climate-controls
+    group: Climates and biomes
+    idea: Latitude, ocean currents, altitude and mountains control climate
+    terms: [ocean current, altitude, rain shadow]
+    diagram: process
+  - id: biomes
+    group: Climates and biomes
+    idea: Biomes - large communities of life shaped by climate
+    terms: [biome]
+  - id: population-distribution
+    group: Where people live
+    idea: People are unevenly spread; population density varies hugely
+    terms: [population density]
+    diagram: graph
+  - id: rivers
+    group: Where people live
+    idea: Rivers, coasts and fertile land drew settlement and early civilisations
+    terms: [river]
+  - id: cities
+    group: Where people live
+    idea: Urbanisation and megacities
+    terms: [urbanisation, megacit]
+  - id: population-change
+    group: Where people live
+    idea: Population growth differs by region with fertility and age
+    terms: [fertility]
+  - id: migration
+    group: Where people live
+    idea: Migration driven by push and pull factors
+    terms: [migration, push, pull]
+  - id: languages-religions
+    group: Where people live
+    idea: Languages and religions have distinct world patterns
+    terms: [language, religion]
+  - id: resources
+    group: Connections
+    idea: Natural resources are unevenly distributed
+    terms: [natural resource]
+  - id: water
+    group: Connections
+    idea: Water stress affects billions
+    terms: [water stress]
+  - id: chokepoints
+    group: Connections
+    idea: Trade routes and chokepoints link the world (Hormuz, Suez, Malacca)
+    terms: [chokepoint, globalisation]
+  - id: gis
+    group: The world map
+    idea: GIS and satellite data layer information about places
+    terms: [geographic information system]
+    level: intermediate

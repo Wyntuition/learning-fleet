@@ -1,0 +1,103 @@
+# Flash cards for medieval-world.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: dark-ages
+    bite: "Not a dark age"
+    front: "Why do historians no longer call the Middle Ages the Dark Ages?"
+    back: "Learning, invention and trade grew in much of the world, and even Western Europe built universities, cathedrals and new laws."
+  - id: monasteries
+    bite: "After Rome in the West"
+    front: "How did Roman learning survive in Western Europe after Rome?"
+    back: "Through the Church, especially monasteries, which copied Latin books and ran schools."
+  - id: charlemagne
+    bite: "After Rome in the West"
+    front: "What happened in 800?"
+    back: "The Frankish king Charlemagne was crowned emperor by the pope in Rome."
+  - id: byzantium
+    bite: "The Byzantine Empire"
+    front: "What did Justinian do that shaped later European law?"
+    back: "He collected Roman law into a code."
+  - id: schism
+    bite: "The Byzantine Empire"
+    front: "What happened in 1054 and in 1453?"
+    back: "1054: the Catholic and Orthodox churches split. 1453: Constantinople fell to the Ottoman Turks."
+  - id: feudalism
+    bite: "Lords, peasants and the Church"
+    front: "What is feudalism, and why is the word debated?"
+    back: "Land given in return for military service and loyalty; the word makes very different local systems look the same."
+  - id: crusades
+    bite: "The Crusades"
+    front: "When were the Crusades, and what did the First Crusade do?"
+    back: "1095 to 1291; the First Crusade captured Jerusalem in 1099."
+  - id: islam
+    bite: "The rise of Islam"
+    front: "How far did the caliphate reach within about a century of Muhammad?"
+    back: "From Spain and North Africa to Central Asia and the Indus valley."
+  - id: conversion
+    bite: "The rise of Islam"
+    front: "Were conquered peoples forced to convert to Islam?"
+    back: "Mostly not; Christians and Jews kept their faith and paid a tax, and most people converted slowly over centuries."
+  - id: learning
+    bite: "Centres of learning"
+    front: "Which words come from al-Khwarizmi?"
+    back: "Algebra, from his book's title, and algorithm, from his name."
+  - id: song-inventions
+    bite: "Tang and Song China"
+    front: "Name four inventions of Tang and Song China."
+    back: "Printing (woodblock and movable type), paper money, the magnetic compass and gunpowder."
+  - id: exams
+    bite: "Tang and Song China"
+    front: "How were Chinese officials chosen under the Song?"
+    back: "By civil service examinations on the Confucian classics."
+  - id: mongols
+    bite: "The Mongol Empire"
+    front: "What was the Pax Mongolica?"
+    back: "The Mongol peace: after conquest, the Mongols protected trade routes and travellers across Eurasia."
+  - id: angkor
+    bite: "Across Asia"
+    front: "What is Angkor Wat?"
+    back: "A temple built by the Khmer Empire in the 1100s, the largest religious monument in the world."
+  - id: shogun
+    bite: "Across Asia"
+    front: "Who governed Japan from 1192?"
+    back: "A military ruler, the shogun, in the emperor's name, supported by samurai."
+  - id: mali
+    bite: "African kingdoms"
+    front: "Why was Mansa Musa's 1324 pilgrimage famous?"
+    back: "He carried so much gold that he lowered its price in Cairo for years."
+  - id: swahili
+    bite: "African kingdoms"
+    front: "What did the Swahili city-states trade?"
+    back: "Gold, ivory and slaves across the Indian Ocean, for cloth and Chinese porcelain."
+  - id: aztec
+    bite: "The Americas"
+    front: "When was Tenochtitlan founded, and how large did it grow?"
+    back: "1325; perhaps 200,000 people by 1500."
+  - id: inca
+    bite: "The Americas"
+    front: "How did the Inca keep records without writing as we know it?"
+    back: "With knotted cords called khipu."
+  - id: trade
+    bite: "Networks of trade"
+    front: "Who was Ibn Battuta?"
+    back: "A Moroccan traveller who journeyed for almost 30 years from West Africa to China."
+  - id: black-death
+    bite: "The Black Death"
+    front: "What caused the Black Death, and how many Europeans died?"
+    back: "Plague, from the bacterium Yersinia pestis; one-third to one-half of Europe's people."
+  - id: black-death-effects
+    bite: "The Black Death"
+    front: "How did the Black Death change work in Western Europe?"
+    back: "Workers were scarce, so wages rose and serfdom declined."
+  - id: how-we-know
+    bite: "VII. How We Know"
+    front: "How did science confirm the cause of the Black Death?"
+    back: "Ancient DNA from plague victims showed Yersinia pestis."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Did medieval people think the Earth was flat?"
+    back: "No. Educated people knew it was round, as ancient Greek scholars had shown."
+  - id: open-question
+    bite: "IX. Open Questions"
+    front: "Name one open question about the medieval world."
+    back: "For example: why did Song China's growth not lead to an industrial revolution?"

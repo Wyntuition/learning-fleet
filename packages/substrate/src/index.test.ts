@@ -7,9 +7,9 @@ describe("substrate", () => {
     const nodes = loadNodes(root);
     const disciplines = loadDisciplines(root);
     expect(nodes.filter((n) => n.discipline === "ai-engineering").length).toBe(12);
-    expect(nodes.filter((n) => n.discipline === "science").length).toBe(15);
+    expect(nodes.filter((n) => n.discipline === "science").length).toBe(16);
     expect(nodes.filter((n) => n.discipline === "ai-foundations").length).toBe(9);
-    expect(loadGoals(root).length).toBe(5);
+    expect(loadGoals(root).length).toBe(6);
     const ids = new Set(disciplines.map((d) => d.id));
     expect(nodes.every((n) => ids.has(n.discipline))).toBe(true);
   });
@@ -27,7 +27,7 @@ describe("substrate", () => {
     const goal = loadGoals(repoRoot()).find((g) => g.id === "understand-the-world")!;
     const ids = buildPath(nodes, goal.target_node_ids).map((n) => n.id);
     expect(ids[0]).toBe("science.how-science-works");
-    expect(ids.length).toBe(15);
+    expect(ids.length).toBe(16);
   });
 
   test("buildPath respects prerequisites", () => {

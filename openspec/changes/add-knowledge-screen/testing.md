@@ -2,8 +2,8 @@
 
 ## Manual walk (5 minutes, on a phone)
 
-1. Open More > Knowledge. The profile is Foundations: 0 read, 3 ready to read, 50 in all.
-2. "Learn a little next" lists How science works, Atoms bonds and reactions, and Motion forces and energy. Tap one: it opens in bites.
+1. Open More > Knowledge. The profile is Foundations: 0 read, 50 ready to read, 50 in all.
+2. "Learn a little next" lists 5 unread foundation topics. Tap one: it opens in bites.
 3. Mark it read (or finish it). Back on Knowledge, it is gone from the list and "read" is 1.
 4. Pick "AI builder". AI and software topics appear; reload the page: AI builder is still chosen.
 5. Turn on "Show topics outside this profile": other topics show faded.

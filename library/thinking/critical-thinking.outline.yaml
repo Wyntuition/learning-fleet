@@ -1,0 +1,83 @@
+# Reference outline for critical-thinking.md: the key ideas a complete treatment needs.
+# Groups follow the APA Delphi Report on critical thinking (Facione, 1990) and
+# OpenStax Introduction to Philosophy (2022), chapter 5 Logic and Reasoning.
+sources:
+  - title: Facione, P. A. Critical Thinking - A Statement of Expert Consensus (The Delphi Report, American Philosophical Association, 1990)
+    url: https://eric.ed.gov/?id=ED315423
+  - title: OpenStax Introduction to Philosophy (Rice University, 2022), chapter 5 Logic and Reasoning
+    url: https://openstax.org/books/introduction-philosophy/pages/5-introduction
+ideas:
+  - id: what-it-is
+    group: Basics
+    idea: Critical thinking is careful judgement about what to believe and do
+    terms: [critical thinking, judgement]
+  - id: argument
+    group: Arguments
+    idea: An argument gives premises as reasons for a conclusion
+    terms: [premise, conclusion, argument]
+    diagram: hierarchy
+  - id: hidden-premise
+    group: Arguments
+    idea: Find hidden assumptions
+    terms: [assumption, hidden]
+  - id: deduction
+    group: Kinds of reasoning
+    idea: Deduction - valid and sound arguments
+    terms: [deduct, valid, sound]
+  - id: induction
+    group: Kinds of reasoning
+    idea: Induction - generalising from cases; strong but never certain
+    terms: [induct, generalis]
+  - id: abduction
+    group: Kinds of reasoning
+    idea: Inference to the best explanation
+    terms: [best explanation]
+    diagram: comparison
+  - id: evidence
+    group: Evidence
+    idea: Weigh evidence by quality - sources, anecdotes, studies
+    terms: [evidence, anecdote, source]
+  - id: burden
+    group: Evidence
+    idea: Burden of proof; extraordinary claims need extraordinary evidence
+    terms: [burden of proof, extraordinary]
+  - id: occam
+    group: Evidence
+    idea: Occam's razor - prefer the simpler explanation that fits
+    terms: [occam]
+  - id: fallacies
+    group: Fallacies
+    idea: Common fallacies - ad hominem, straw man, false dilemma, slippery slope
+    terms: [ad hominem, straw man, false dilemma, slippery slope]
+    diagram: comparison
+  - id: authority
+    group: Fallacies
+    idea: Appeal to authority and when expert opinion is good evidence
+    terms: [authority, expert]
+  - id: circular
+    group: Fallacies
+    idea: Circular reasoning and begging the question
+    terms: [circular]
+  - id: charity
+    group: Dispositions
+    idea: The principle of charity - argue with the strongest version (steelman)
+    terms: [charity, steelman]
+  - id: calibration
+    group: Dispositions
+    idea: Hold beliefs with confidence matched to evidence; update when evidence changes
+    terms: [confidence, update]
+  - id: questions
+    group: Practice
+    idea: Questions to ask of any claim
+    terms: [question, claim]
+    diagram: process
+  - id: definitions
+    group: Arguments
+    idea: Unclear or shifting definitions (equivocation)
+    terms: [equivocation]
+    level: intermediate
+  - id: formal-logic
+    group: Kinds of reasoning
+    idea: Formal logic - modus ponens and affirming the consequent
+    terms: [modus ponens, affirming the consequent]
+    level: intermediate

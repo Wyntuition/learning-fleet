@@ -1,0 +1,73 @@
+# Reference outline for programming-basics.md: the key ideas a complete treatment needs.
+# Groups follow the AP Computer Science Principles Course and Exam Description
+# (big idea 3, Algorithms and Programming) and OpenStax Introduction to Python
+# Programming (2024).
+sources:
+  - title: AP Computer Science Principles Course and Exam Description (College Board, 2020), big idea 3
+    url: https://apcentral.collegeboard.org/courses/ap-computer-science-principles/course
+  - title: OpenStax Introduction to Python Programming (Rice University, 2024)
+    url: https://openstax.org/books/introduction-python-programming/pages/1-introduction
+ideas:
+  - id: program-algorithm
+    group: What programming is
+    idea: A program is precise instructions; an algorithm is a step-by-step method
+    terms: [program, algorithm]
+  - id: languages
+    group: What programming is
+    idea: Programming languages, compilers and interpreters
+    terms: [programming language, compiler, interpreter]
+  - id: variables
+    group: Building blocks
+    idea: Variables store values of different data types
+    terms: [variable, data type]
+  - id: conditionals
+    group: Building blocks
+    idea: Conditionals choose between paths
+    terms: [conditional, boolean]
+    diagram: process
+  - id: loops
+    group: Building blocks
+    idea: Loops repeat steps
+    terms: [loop, iteration]
+  - id: functions
+    group: Building blocks
+    idea: Functions name and reuse steps, with parameters and return values
+    terms: [function, parameter, return]
+  - id: data-structures
+    group: Building blocks
+    idea: Lists and dictionaries hold collections of data
+    terms: [list, dictionary]
+  - id: decomposition
+    group: Thinking like a programmer
+    idea: Decomposition - break problems into smaller parts
+    terms: [decomposition]
+  - id: search
+    group: Thinking like a programmer
+    idea: Linear and binary search show that algorithms differ in efficiency
+    terms: [linear search, binary search]
+    diagram: comparison
+  - id: big-o
+    group: Thinking like a programmer
+    idea: Big O notation describes how work grows with input size
+    terms: [big o]
+    level: intermediate
+  - id: bugs
+    group: When things go wrong
+    idea: Bugs and debugging; reading error messages
+    terms: [bug, debug, error message]
+  - id: testing
+    group: When things go wrong
+    idea: Testing checks that code does what it should, including edge cases
+    terms: [test, edge case]
+  - id: libraries
+    group: How software is built
+    idea: Libraries and APIs let programmers reuse others' work
+    terms: [librar, api]
+  - id: version-control
+    group: How software is built
+    idea: Version control and code review let teams work together safely
+    terms: [version control, code review]
+  - id: ai-assist
+    group: How software is built
+    idea: AI coding assistants write code that still needs checking
+    terms: [assistant]

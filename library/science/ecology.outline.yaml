@@ -1,0 +1,91 @@
+# Reference outline for ecology.md: the key ideas a complete treatment needs.
+# Groups follow AP Environmental Science units 1-3 and OpenStax Biology 2e
+# chapters 44-47 (ecology and the biosphere, populations, ecosystems, conservation).
+sources:
+  - title: AP Environmental Science Course and Exam Description, units 1-3 (College Board, effective fall 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-environmental-science/course
+  - title: OpenStax Biology 2e (Rice University, 2018), chapters 44-47
+    url: https://openstax.org/books/biology-2e/pages/preface
+ideas:
+  - id: levels
+    group: Basics
+    idea: Levels of ecology - organism, population, community, ecosystem, biosphere
+    terms: [population, community, ecosystem]
+    diagram: hierarchy
+  - id: biomes
+    group: Basics
+    idea: Biomes are set mostly by temperature and rainfall
+    terms: [biome, rainfall]
+    diagram: comparison
+  - id: food-chain
+    group: Energy
+    idea: Producers, consumers and decomposers form food chains and webs
+    terms: [producer, consumer, decomposer, food web]
+    diagram: concept-map
+  - id: ten-percent
+    group: Energy
+    idea: Only about 10% of energy passes from one trophic level to the next
+    terms: [trophic level, 10%]
+    diagram: hierarchy
+  - id: nutrient-cycles
+    group: Matter
+    idea: Matter cycles - carbon and nitrogen cycles
+    terms: [nitrogen cycle, nitrogen-fixing]
+    diagram: cycle
+  - id: population-growth
+    group: Populations
+    idea: Exponential growth and carrying capacity (logistic growth)
+    terms: [exponential, carrying capacity]
+    diagram: graph
+  - id: predator-prey
+    group: Interactions
+    idea: Predator and prey populations rise and fall together
+    terms: [predator, prey]
+  - id: interactions
+    group: Interactions
+    idea: Competition, mutualism and parasitism
+    terms: [competition, mutualism, parasitism]
+    diagram: comparison
+  - id: niche
+    group: Interactions
+    idea: A niche is a species' role; two species cannot share one niche for long
+    terms: [niche]
+  - id: keystone
+    group: Communities
+    idea: Keystone species have large effects (wolves in Yellowstone, sea otters)
+    terms: [keystone]
+  - id: succession
+    group: Communities
+    idea: Ecological succession after a disturbance
+    terms: [succession]
+    diagram: process
+  - id: biodiversity
+    group: Biodiversity
+    idea: Biodiversity - genes, species and ecosystems; most species are not yet named
+    terms: [biodiversity]
+  - id: ecosystem-services
+    group: Biodiversity
+    idea: Ecosystems give services - pollination, clean water, soil
+    terms: [ecosystem services, pollinat]
+  - id: threats
+    group: Threats
+    idea: Main threats - habitat loss, overuse, invasive species, pollution, climate change
+    terms: [habitat loss, invasive]
+  - id: extinction
+    group: Threats
+    idea: Extinction rates are far above the background rate
+    terms: [extinction, background rate]
+  - id: conservation
+    group: Responses
+    idea: Conservation - protected areas, restoration, sustainable use
+    terms: [conservation, protected area]
+  - id: island-biogeography
+    group: Biodiversity
+    idea: Larger and closer islands hold more species
+    terms: [island]
+    level: intermediate
+  - id: r-k
+    group: Populations
+    idea: r- and K-selected life histories
+    terms: [r-selected]
+    level: advanced

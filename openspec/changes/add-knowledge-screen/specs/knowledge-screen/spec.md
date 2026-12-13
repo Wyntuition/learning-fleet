@@ -30,7 +30,7 @@ The Today screen SHALL show how many topics of the chosen profile the learner ha
 
 #### Scenario: Today line
 - **WHEN** the learner opens Today with the foundations profile
-- **THEN** it shows "Foundations: N read of 3 written, 50 in all" and links to Knowledge
+- **THEN** it shows "Foundations: N read of M written, 50 in all" and links to Knowledge
 
 ### Requirement: Works on phones
 The Knowledge screen SHALL work at 390px wide with touch: no sideways page scroll, and tap targets at least 44px.

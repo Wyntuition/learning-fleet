@@ -1,0 +1,106 @@
+# Flash cards for everyday-numbers.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: million-billion
+    bite: "Thousand, million, billion"
+    front: "How long is a million seconds, and a billion seconds?"
+    back: "About 11.5 days, and about 32 years. A billion is a thousand millions."
+
+  - id: sci-notation
+    bite: "Powers of ten"
+    front: "Write 150,000,000 km in scientific notation."
+    back: "1.5 × 10⁸ km."
+
+  - id: fdp
+    bite: "Fractions, decimals and percentages"
+    front: "Write 1/4 as a decimal and a percent."
+    back: "0.25 and 25%."
+  - id: frequencies
+    bite: "Fractions, decimals and percentages"
+    front: "Which do people usually understand better for risks, \"20%\" or \"1 in 5\"?"
+    back: "The \"1 in 5\" form (natural frequencies)."
+
+  - id: ten-percent-trick
+    bite: "Finding a percent of a number"
+    front: "What is a quick way to find 30% of $80 in your head?"
+    back: "10% is $8 (move the decimal point), so 30% is 3 × $8 = $24."
+
+  - id: down-up
+    bite: "Percentage change"
+    front: "A price falls 50%. What percent rise gets it back?"
+    back: "100%. The base is now half as big."
+
+  - id: points
+    bite: "Points versus percent"
+    front: "A rate goes from 4% to 5%. Describe the change two ways."
+    back: "Up 1 percentage point, or up 25%."
+
+  - id: rule-70
+    bite: "Compound growth"
+    front: "What is the rule of 70?"
+    back: "Doubling time ≈ 70 ÷ growth rate in percent. At 7% a year, about 10 years."
+
+  - id: unit-price
+    bite: "Ratios and rates"
+    front: "What does a unit price let you do?"
+    back: "Compare prices fairly, per gram, litre or item, across pack sizes."
+
+  - id: map-scale
+    bite: "Proportion and scale"
+    front: "On a 1:50,000 map, how far is 4 cm?"
+    back: "2 km (1 cm = 500 m)."
+
+  - id: per-capita
+    bite: "Per person, not total"
+    front: "Why compare countries per person rather than by totals?"
+    back: "Bigger groups have more of almost everything. Dividing by population gives a fair rate."
+
+  - id: false-precision
+    bite: "Rounding"
+    front: "What is false precision?"
+    back: "Giving more digits than the data support, such as \"37.4826%\" from a survey with a 3-point margin of error."
+
+  - id: fermi
+    bite: "Fermi estimation"
+    front: "What is Fermi estimation?"
+    back: "Estimating a hard number by breaking it into parts you can guess and multiplying them."
+
+  - id: sanity
+    bite: "Is the answer the right size?"
+    front: "What quick check catches many wrong numbers in the news?"
+    back: "Divide to a per-person figure and see if it is the right order of magnitude."
+
+  - id: mars-orbiter
+    bite: "Keep track of units"
+    front: "Why was the Mars Climate Orbiter lost in 1999?"
+    back: "One team used pound-force seconds and another expected newton seconds, a unit mix-up."
+
+  - id: mean-median
+    bite: "Mean, median and mode"
+    front: "Why is the median often better than the mean for income?"
+    back: "A few very high incomes pull the mean up. The median is the middle value."
+
+  - id: relative-absolute
+    bite: "Relative and absolute risk"
+    front: "A risk rises 50% from 2 in 1,000. What is the new absolute risk?"
+    back: "3 in 1,000 - an absolute rise of 1 in 1,000."
+
+  - id: log-scale
+    bite: "Logarithmic scales"
+    front: "How much more does a magnitude 7 earthquake shake than a magnitude 6?"
+    back: "About 10 times more (and it releases about 32 times more energy)."
+
+  - id: frequency-formats
+    bite: "VIII. How We Know"
+    front: "What did Gigerenzer and Hoffrage (1995) find?"
+    back: "People solve probability problems much better with natural frequencies than with percentages."
+
+  - id: decimals-myth
+    bite: "IX. Common Misconceptions"
+    front: "Does a number with more decimal places mean it is more accurate?"
+    back: "No. Digits beyond the real precision are false precision."
+
+  - id: risk-communication
+    bite: "X. Open Questions"
+    front: "What is an open question in communicating numbers?"
+    back: "How to present risks so people understand them without fear or false comfort."

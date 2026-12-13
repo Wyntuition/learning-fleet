@@ -1,0 +1,95 @@
+# Flash cards for how-electricity-reaches-you.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: water-picture
+    bite: "Current, voltage and resistance"
+    front: "In the water-pipe picture, what are voltage, current and resistance?"
+    back: "Voltage is the pressure, current is the flow rate, and resistance is a narrow section of pipe."
+  - id: ohm
+    bite: "Current, voltage and resistance"
+    front: "What is Ohm's law?"
+    back: "Current equals voltage divided by resistance."
+  - id: power-energy
+    bite: "Power and energy"
+    front: "What is the difference between power and energy?"
+    back: "Power is how fast energy is used (watts). Energy is power times time (kilowatt-hours)."
+  - id: kettle
+    bite: "Power and energy"
+    front: "How long does a 3 kW kettle take to use 1 kWh?"
+    back: "20 minutes."
+  - id: induction
+    bite: "Generators"
+    front: "What did Faraday discover in 1831?"
+    back: "Moving a magnet near a coil of wire makes a current flow - electromagnetic induction."
+  - id: turbine
+    bite: "Turbines and waste heat"
+    front: "How efficient are coal and combined-cycle gas power stations?"
+    back: "Coal about 33–40%; combined-cycle gas about 60%. The rest is lost as heat."
+  - id: solar
+    bite: "Solar power"
+    front: "How much did the cost of large-scale solar electricity fall from 2010 to 2023?"
+    back: "About 90%."
+  - id: mix
+    bite: "The world's electricity mix"
+    front: "What share of world electricity came from fossil fuels in 2023, and what was the largest source?"
+    back: "About 61%; coal was the largest single source (about 35%)."
+  - id: capacity-factor
+    bite: "Capacity factor"
+    front: "What were US capacity factors for nuclear, wind and solar in 2023?"
+    back: "Nuclear about 93%, wind about 34%, solar about 23%."
+  - id: high-voltage
+    bite: "From power station to plug"
+    front: "Why is electricity transmitted at high voltage?"
+    back: "Higher voltage means lower current for the same power, and heat losses depend on the square of the current."
+  - id: losses
+    bite: "From power station to plug"
+    front: "About how much electricity is lost between power station and customer in the US?"
+    back: "About 5%."
+  - id: ac
+    bite: "Alternating current"
+    front: "Why did AC win over DC for the grid?"
+    back: "Transformers work only with AC, making it easy to change voltage."
+  - id: frequency
+    bite: "Balancing supply and demand"
+    front: "What does a drop in grid frequency mean?"
+    back: "Demand is greater than supply."
+  - id: storage
+    bite: "Storage"
+    front: "What is pumped hydro storage?"
+    back: "Pumping water uphill when power is cheap and releasing it through turbines when needed."
+  - id: blackout
+    bite: "Blackouts"
+    front: "How do large blackouts spread?"
+    back: "One line trips, its load shifts to others, they overload and trip, and generators disconnect."
+  - id: fuse
+    bite: "Circuits, fuses and breakers"
+    front: "What do fuses and circuit breakers mainly protect?"
+    back: "The wiring, from overheating and fire."
+  - id: shock
+    bite: "Shock and earthing"
+    front: "About how much current through the chest can stop the heart's normal rhythm?"
+    back: "About 100 milliamps."
+  - id: rcd
+    bite: "Shock and earthing"
+    front: "How does an RCD protect people?"
+    back: "It cuts power if current going out and coming back differ by a few milliamps, meaning some is leaking."
+  - id: cost-estimate
+    bite: "Reading your bill"
+    front: "How do you estimate what a device costs to run?"
+    back: "Multiply its power in kilowatts by hours of use, then by the price per kWh."
+  - id: heat-pump
+    bite: "Reading your bill"
+    front: "Why can a heat pump beat an electric heater?"
+    back: "It moves heat instead of making it, giving three or more units of heat per unit of electricity."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Name two sources of evidence about electricity systems."
+    back: "The tested laws of physics, metering statistics, grid monitoring and blackout investigations."
+  - id: misconception-safety
+    bite: "VI. Common Misconceptions"
+    front: "What actually harms the body in a shock, voltage or current?"
+    back: "Current through the body; voltage matters because it drives current."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name two open questions about electricity."
+    back: "How to store energy cheaply for days or seasons, and how fast new transmission lines can be built."

@@ -1,0 +1,12 @@
+id: humanities
+title: Ideas, Arts and Belief
+description: >-
+  The questions and creations that give human life meaning: the big
+  questions of philosophy, how to act well, the world's religions, the
+  books that last, and how art and music work and have changed.
+library_dir: library/humanities
+tiers:
+  1: Philosophy
+  2: Belief
+  3: Literature
+  4: Art and Music

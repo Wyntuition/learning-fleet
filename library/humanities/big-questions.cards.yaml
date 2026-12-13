@@ -1,0 +1,99 @@
+# Flash cards for big-questions.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: branches
+    bite: "Asking basic questions carefully"
+    front: "What do metaphysics, epistemology and logic study?"
+    back: "What exists; what knowledge is and how we get it; what makes reasoning good."
+  - id: sciences
+    bite: "Asking basic questions carefully"
+    front: "What was physics called until the 1800s?"
+    back: "Natural philosophy."
+  - id: socratic
+    bite: "The Socratic method"
+    front: "What is the Socratic method?"
+    back: "Testing beliefs by questioning, to find contradictions and see whether a belief survives examination."
+  - id: unexamined
+    bite: "The Socratic method"
+    front: "What did Socrates say at his trial about life?"
+    back: "The unexamined life is not worth living."
+  - id: traditions
+    bite: "Many traditions"
+    front: "What did Confucius teach that a good society rests on?"
+    back: "Virtuous relationships, ritual and learning."
+  - id: experience-machine
+    bite: "Thought experiments"
+    front: "What does the experience machine thought experiment suggest?"
+    back: "We value more than pleasant experiences; we want to really do things and be in touch with the world."
+  - id: gettier
+    bite: "What is knowledge?"
+    front: "What did Gettier's cases show?"
+    back: "A justified true belief can be true by luck, so it is not enough for knowledge."
+  - id: descartes
+    bite: "Can we be certain of anything?"
+    front: "What could Descartes not doubt?"
+    back: "That he was doubting, and so thinking, and so existed - \"I think, therefore I am.\""
+  - id: rationalism-empiricism
+    bite: "Reason or experience?"
+    front: "What is the difference between rationalism and empiricism?"
+    back: "Rationalism - some knowledge comes from reason alone. Empiricism - knowledge of the world comes from experience."
+  - id: kant
+    bite: "Reason or experience?"
+    front: "How did Kant combine rationalism and empiricism?"
+    back: "Experience gives the content of knowledge; the mind gives structures such as space, time and cause."
+  - id: induction
+    bite: "The problem of induction"
+    front: "Why is induction hard to justify?"
+    back: "We cannot prove the future resembles the past, and appealing to its past success is circular."
+  - id: popper
+    bite: "What makes science scientific?"
+    front: "What is Popper's test of a scientific theory?"
+    back: "Falsifiability - it must make risky predictions that could be shown false."
+  - id: cave
+    bite: "Appearance and reality"
+    front: "What does Plato's cave represent?"
+    back: "People who take shadows for reality; true reality, Plato thought, is grasped by reason."
+  - id: mind-body
+    bite: "The mind-body problem"
+    front: "What problem does each of dualism and physicalism face?"
+    back: "Dualism - how a non-physical mind moves a body. Physicalism - how physical processes produce felt experience."
+  - id: hard-problem
+    bite: "The hard problem"
+    front: "What is the hard problem of consciousness?"
+    back: "Explaining why brain processes are accompanied by felt experience, why seeing red feels like something."
+  - id: identity
+    bite: "Personal identity"
+    front: "What did Locke say personal identity depends on?"
+    back: "Memory and psychological continuity, not the same body."
+  - id: free-will
+    bite: "Free will"
+    front: "What are the three main positions on free will and determinism?"
+    back: "Hard determinism (no free will), libertarianism (free will, so not determined), compatibilism (both fit together)."
+  - id: god
+    bite: "Does God exist?"
+    front: "What is the problem of evil?"
+    back: "If God is all-powerful, all-knowing and perfectly good, why is there so much suffering?"
+  - id: design
+    bite: "Does God exist?"
+    front: "What weakened the design argument for many people?"
+    back: "Darwin's theory of evolution by natural selection, a natural explanation for complexity."
+  - id: existentialism
+    bite: "The meaning of life"
+    front: "What does \"existence precedes essence\" mean?"
+    back: "There is no given human nature or meaning; we create meaning through our choices."
+  - id: veil
+    bite: "What makes a society just?"
+    front: "What did Rawls think people behind the veil of ignorance would choose?"
+    back: "Equal basic liberties, and inequalities only if they benefit the least advantaged."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "What does progress in philosophy often look like?"
+    back: "Clearer options and better arguments, not always final answers."
+  - id: misconception-opinion
+    bite: "VI. Common Misconceptions"
+    front: "Is philosophy just personal opinion?"
+    back: "No. It is careful argument; some positions are much better supported than others."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name two open questions in philosophy."
+    back: "How the brain produces experience (and whether machines could), and what freedom moral responsibility needs."

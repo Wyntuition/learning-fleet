@@ -1,0 +1,82 @@
+# Reference outline for news-and-media-literacy.md: the key ideas a complete treatment needs.
+# Groups follow the Stanford History Education Group Civic Online Reasoning curriculum
+# and UNESCO's Media and Information Literacy curriculum (2021 edition).
+sources:
+  - title: Civic Online Reasoning curriculum (Stanford History Education Group / Digital Inquiry Group, 2019-2023)
+    url: https://cor.inquirygroup.org/
+  - title: UNESCO Media and Information Literate Citizens - Think Critically, Click Wisely (2021)
+    url: https://unesdoc.unesco.org/ark:/48223/pf0000377068
+ideas:
+  - id: how-news-made
+    group: How news works
+    idea: How news is made - reporting, sources, editors, corrections
+    terms: [reporter, editor, correction]
+    diagram: process
+  - id: news-vs-opinion
+    group: How news works
+    idea: News, opinion, analysis and sponsored content are different
+    terms: [opinion, sponsored]
+    diagram: comparison
+  - id: business-model
+    group: How news works
+    idea: Media business models shape coverage (advertising, clicks, subscriptions)
+    terms: [advertis, click]
+  - id: newsworthiness
+    group: How news works
+    idea: News favours the new, dramatic and negative, which skews our picture
+    terms: [newsworth, negative]
+  - id: three-questions
+    group: Checking
+    idea: Three questions - who is behind it, what is the evidence, what do other sources say
+    terms: [who is behind, evidence, other sources]
+  - id: lateral-reading
+    group: Checking
+    idea: Lateral reading - leave the page to check the source
+    terms: [lateral reading]
+    diagram: process
+  - id: sift
+    group: Checking
+    idea: SIFT - stop, investigate the source, find better coverage, trace claims
+    terms: [sift, trace]
+  - id: images
+    group: Checking
+    idea: Check images and video - reverse image search, context, deepfakes
+    terms: [reverse image search, deepfake]
+  - id: mis-dis
+    group: Misinformation
+    idea: Misinformation, disinformation and malinformation
+    terms: [misinformation, disinformation]
+  - id: spread
+    group: Misinformation
+    idea: False news spreads faster than true news online
+    terms: [spread, false news]
+  - id: algorithms
+    group: Platforms
+    idea: Algorithms rank what you see by engagement
+    terms: [algorithm, engagement]
+  - id: filter-bubbles
+    group: Platforms
+    idea: Filter bubbles and echo chambers, and how strong the evidence is
+    terms: [filter bubble, echo chamber]
+  - id: statistics-in-news
+    group: Checking
+    idea: Numbers in the news - check the base, the source and the comparison
+    terms: [statistic, compar]
+  - id: prebunking
+    group: Responses
+    idea: Prebunking and accuracy prompts reduce sharing of false news
+    terms: [prebunk, accuracy]
+  - id: trust
+    group: Responses
+    idea: Calibrated trust - neither believe everything nor trust nothing
+    terms: [trust, cynic]
+  - id: press-freedom
+    group: How news works
+    idea: Press freedom and its role in democracy
+    terms: [press freedom]
+    level: intermediate
+  - id: ai-content
+    group: Platforms
+    idea: AI-generated text and images at scale
+    terms: [generat]
+    level: intermediate

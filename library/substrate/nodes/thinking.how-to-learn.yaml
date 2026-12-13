@@ -1,0 +1,12 @@
+id: thinking.how-to-learn
+title: How to Learn
+one_liner: "How memory works and the study methods that help it last: retrieval, spacing, interleaving and sleep."
+tier: 4
+level: intro
+prerequisites:
+  - thinking.thinking-biases
+related:
+  - thinking.how-to-teach-and-explain
+  - science.brain-and-mind
+primer_path: library/thinking/how-to-learn.md
+discipline: thinking

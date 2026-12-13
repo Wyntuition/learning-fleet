@@ -1,0 +1,111 @@
+# Flash cards for how-markets-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: opportunity-cost
+    bite: "Scarcity and opportunity cost"
+    front: "What is the opportunity cost of going to university?"
+    back: "The fees plus the wages you could have earned in those years: the best alternative you give up."
+  - id: incentives-fine
+    bite: "Incentives"
+    front: "What happened when Israeli day-care centres fined parents for late pick-ups?"
+    back: "Late pick-ups increased. Parents treated the fine as a price for extra care (Gneezy and Rustichini 2000)."
+  - id: marginal
+    bite: "Thinking at the margin"
+    front: "How does marginal thinking solve the diamond-water paradox?"
+    back: "Price depends on the value of one more unit. Water is plentiful, so one more litre is worth little; diamonds are rare."
+  - id: demand
+    bite: "Demand"
+    front: "What does the law of demand say?"
+    back: "When the price rises, people buy less, other things being equal."
+  - id: demand-factors
+    bite: "Demand"
+    front: "Besides price, name three things that affect demand."
+    back: "Income, tastes, prices of related goods, and expectations."
+  - id: supply
+    bite: "Supply"
+    front: "What does the law of supply say?"
+    back: "When the price rises, sellers offer more."
+  - id: equilibrium
+    bite: "Equilibrium"
+    front: "What is the equilibrium price?"
+    back: "The price at which the amount buyers want equals the amount sellers offer."
+  - id: shortage-surplus
+    bite: "Equilibrium"
+    front: "What happens when the price is below equilibrium, and when it is above?"
+    back: "Below, there is a shortage and prices rise. Above, there is a surplus and prices fall."
+  - id: shift
+    bite: "Shifts and movements"
+    front: "What is the difference between a movement along a demand curve and a shift of it?"
+    back: "A movement is caused by the good's own price. A shift is caused by anything else, such as income or tastes."
+  - id: shift-example
+    bite: "Shifts and movements"
+    front: "Milk becomes cheaper. What happens in the ice cream market?"
+    back: "Supply shifts out, so the price falls and more ice cream is sold."
+  - id: elasticity
+    bite: "Elasticity"
+    front: "What is elasticity of demand, with one inelastic example?"
+    back: "How strongly quantity responds to price. Insulin, salt and short-run petrol are inelastic."
+  - id: cigarette-elasticity
+    bite: "Elasticity"
+    front: "By about how much does a 10% rise in cigarette prices reduce smoking?"
+    back: "About 4%."
+  - id: consumer-surplus
+    bite: "Gains from trade"
+    front: "You would pay $5 for a sandwich and pay $3. What is your consumer surplus?"
+    back: "$2."
+  - id: hayek
+    bite: "Prices as signals"
+    front: "In Hayek's tin example, what does a rise in the price of tin do?"
+    back: "It tells every user to use less and every supplier to produce more, without anyone needing to know why."
+  - id: profit-loss
+    bite: "Profit and loss"
+    front: "What do profit and loss tell firms?"
+    back: "Profit says people value what you make more than the resources used, so grow. Loss says shrink, so resources move elsewhere."
+  - id: price-ceiling
+    bite: "Price controls"
+    front: "What did San Francisco's 1994 rent control expansion do to rental supply?"
+    back: "Landlords converted buildings to other uses, cutting rental supply by about 15% and raising rents for others."
+  - id: price-floor
+    bite: "Price controls"
+    front: "What is a price floor, and what can it cause?"
+    back: "A legal minimum price, such as a minimum wage. If set above equilibrium, it can cause a surplus."
+  - id: pin-factory
+    bite: "Division of labour"
+    front: "In Smith's pin factory, how many pins did ten specialised workers make per day?"
+    back: "About 48,000, compared with perhaps 20 for one worker alone."
+  - id: comparative-advantage
+    bite: "Comparative advantage"
+    front: "What decides who should make what in trade?"
+    back: "Comparative advantage, the lowest opportunity cost, not who is best at making it."
+  - id: trade-losers
+    bite: "Comparative advantage"
+    front: "Does trade help everyone?"
+    back: "It raises total output, but workers in industries facing new competition can lose jobs, often concentrated in particular towns."
+  - id: monopoly
+    bite: "Competition and monopoly"
+    front: "What can a monopoly do that a firm in a competitive market cannot?"
+    back: "Raise prices above cost and sell less, because buyers have nowhere else to go."
+  - id: externality
+    bite: "Externalities"
+    front: "What is an externality, and what is the standard fix for a harmful one?"
+    back: "A cost or benefit that falls on people outside a trade. Make the polluter pay, for example with a carbon tax (Pigou)."
+  - id: public-good
+    bite: "Public goods"
+    front: "Why do markets provide too little of public goods?"
+    back: "People can benefit without paying (the free rider problem), so each lets others pay."
+  - id: lemons
+    bite: "When one side knows more"
+    front: "Why can a used-car market shrink when buyers cannot tell good cars from bad?"
+    back: "Buyers offer only an average price, so owners of good cars refuse to sell, and quality falls further."
+  - id: vernon-smith
+    bite: "VII. How We Know"
+    front: "What did Vernon Smith's classroom market experiments show?"
+    back: "Prices quickly converge to the supply and demand equilibrium, even with few traders."
+  - id: misconception-trade
+    bite: "VIII. Common Misconceptions"
+    front: "Is trade a contest in which one side's gain is the other's loss?"
+    back: "No. Voluntary trade usually benefits both sides, though some groups can lose."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name two open questions about markets."
+    back: "How high minimum wages can go before cutting jobs, and how competition law should treat large tech platforms."

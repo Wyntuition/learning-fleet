@@ -1,0 +1,140 @@
+# Flash cards for genetics-and-evolution.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: gene-allele
+    bite: Genes and alleles
+    front: What is the difference between a gene and an allele?
+    back: A gene is a stretch of DNA with instructions for one product. An allele is one version of that gene.
+  - id: two-copies
+    bite: Genes and alleles
+    front: Why do you have two copies of almost every gene?
+    back: You have two sets of chromosomes, one from each parent.
+
+  - id: mendel-ratio
+    bite: Mendel's peas
+    front: What ratio did Mendel find in the second generation of his purple × white pea crosses?
+    back: About 3 purple to 1 white (for example 705 to 224).
+  - id: no-blending
+    bite: Mendel's peas
+    front: What did Mendel's results show about how traits pass on?
+    back: Traits do not blend. They pass on as separate units (genes), one from each parent, chosen at random.
+
+  - id: genotype-phenotype
+    bite: Dominant and recessive
+    front: What is the difference between genotype and phenotype?
+    back: Genotype is the alleles you carry (such as Pp). Phenotype is the trait you can see (such as purple flowers).
+  - id: carriers
+    bite: Dominant and recessive
+    front: How can two parents without cystic fibrosis have a child with it?
+    back: Each parent carries one hidden recessive copy. A child who gets both recessive copies shows the condition.
+
+  - id: punnett
+    bite: Predicting the odds
+    front: Two Pp parents. What does a Punnett square predict?
+    back: PP, Pp, Pp, pp. Three in four show the dominant trait; one in four shows the recessive trait.
+
+  - id: polygenic
+    bite: Most traits are not simple
+    front: What controls traits such as height?
+    back: Many genes, each with a small effect, together with the environment (such as diet).
+
+  - id: mutation-random
+    bite: Mutations
+    front: Do mutations happen because a living thing needs them?
+    back: No. Mutations are random with respect to need. The environment then decides which ones help.
+  - id: mutation-effects
+    bite: Mutations
+    front: What effect do most mutations have?
+    back: Most have no effect. Of the rest, most are harmful and a few are helpful.
+
+  - id: shuffling
+    bite: "Shuffling: sexual reproduction"
+    front: What does sexual reproduction add to variation?
+    back: New combinations of alleles. Chromosomes swap pieces and sort at random, so each child gets a new mix.
+
+  - id: selection-three
+    bite: How natural selection works
+    front: What three facts make natural selection happen?
+    back: Variation, inheritance, and different success in survival and reproduction.
+  - id: peppered-moth
+    bite: How natural selection works
+    front: Why did dark peppered moths become common near Manchester in the 1800s?
+    back: Smoke darkened tree bark, so birds found the pale moths more easily. Dark moths survived and bred more.
+
+  - id: adaptation
+    bite: Adaptation
+    front: Why can adaptations not plan for the future?
+    back: Selection can only keep what worked for the parents. It cannot look ahead.
+
+  - id: fitness
+    bite: Fitness
+    front: What does "fitness" mean in biology?
+    back: How many offspring an individual leaves, compared with others. It does not mean strength.
+
+  - id: drift
+    bite: Genetic drift
+    front: What is genetic drift, and when is it strong?
+    back: Random change in allele frequencies. It is strong in small populations, such as founder groups.
+
+  - id: flow-sexual
+    bite: Gene flow and sexual selection
+    front: What do gene flow and sexual selection do?
+    back: Gene flow moves alleles between populations and makes them more alike. Sexual selection favours traits that win mates, such as the peacock's tail.
+
+  - id: speciation
+    bite: How new species form
+    front: What is the key step when one species splits into two?
+    back: Isolation. Once the groups stop breeding together, they change in different ways until they can no longer interbreed.
+
+  - id: chimp-ancestor
+    bite: The tree of life
+    front: Did humans evolve from chimpanzees?
+    back: No. Humans and chimpanzees share a common ancestor that lived about 6–7 million years ago.
+
+  - id: fossil-order
+    bite: Fossils
+    front: What fossil did Shubin's team predict and find in 375-million-year-old rocks?
+    back: Tiktaalik, a fish with a neck and fins with wrist bones, a transitional form between fish and land animals.
+
+  - id: homology
+    bite: Shared bodies and shared DNA
+    front: Why do a human arm, a bat wing and a whale flipper have the same bones?
+    back: They are homologous structures, inherited from a common ancestor.
+  - id: dna-trees
+    bite: Shared bodies and shared DNA
+    front: How does DNA test common ancestry?
+    back: Species that split recently should have more similar DNA. Trees built from DNA match trees from anatomy and fossils.
+
+  - id: resistance
+    bite: Evolution we can watch
+    front: Give two examples of evolution observed in real time.
+    back: Antibiotic resistance in bacteria; deeper beaks in Galápagos finches after the 1977 drought (also Lenski's E. coli).
+
+  - id: deep-time
+    bite: Deep time
+    front: How old is Earth, and how old is the oldest clear evidence of life?
+    back: Earth is about 4.5 billion years old. Clear signs of life are about 3.5 billion years old.
+
+  - id: genome
+    bite: The human genome
+    front: About how many protein-coding genes do humans have?
+    back: About 20,000, which make up only 1–2% of our DNA.
+
+  - id: epigenetics
+    bite: Epigenetics
+    front: What are epigenetic marks?
+    back: Chemical tags on DNA that switch genes on or off without changing the sequence.
+
+  - id: populations-evolve
+    bite: VIII. Common Misconceptions
+    front: Do individuals evolve during their lives?
+    back: No. Populations evolve, as some variants leave more young than others.
+  - id: dominant-common
+    bite: VIII. Common Misconceptions
+    front: Are dominant alleles always the most common ones?
+    back: No. Dominance is about which allele shows. Polydactyly is dominant and rare.
+
+  - id: missing-heritability
+    bite: IX. Open Questions
+    front: What is "missing heritability"?
+    back: Twin studies say many traits are strongly heritable, but the gene variants found so far explain less than expected.

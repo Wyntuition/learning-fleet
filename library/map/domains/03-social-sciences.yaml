@@ -7,8 +7,8 @@ disciplines:
     id: economics
     title: Economics
     topics:
-      - { id: economics.how-markets-work, title: "How markets work (supply, demand, prices)", level: intro, foundation: true }
-      - { id: economics.macroeconomics-basics, title: "The whole economy (growth, inflation, jobs)", level: intro, foundation: true }
+      - { id: economics.how-markets-work, title: "How markets work (supply, demand, prices)", level: intro, foundation: true, node: society.how-markets-work }
+      - { id: economics.macroeconomics-basics, title: "The whole economy (growth, inflation, jobs)", level: intro, foundation: true, node: society.macroeconomics-basics }
       - { id: economics.microeconomics, title: Microeconomics, level: intermediate }
       - { id: economics.macroeconomics, title: Macroeconomics and monetary policy, level: intermediate }
       - { id: economics.behavioural-economics, title: Behavioural economics, level: intermediate }
@@ -19,7 +19,7 @@ disciplines:
     id: political-science
     title: Political sciences and civics
     topics:
-      - { id: political-science.how-government-works, title: How government works, level: intro, foundation: true }
+      - { id: political-science.how-government-works, title: How government works, level: intro, foundation: true, node: society.how-government-works }
       - { id: political-science.political-systems, title: Comparative political systems, level: intermediate }
       - { id: political-science.international-relations, title: International relations, level: intermediate }
       - { id: political-science.public-policy, title: Public policy, level: intermediate }
@@ -29,7 +29,7 @@ disciplines:
     title: Psychology
     topics:
       - { id: psychology.brain-and-mind, title: The brain and mind, level: intro, foundation: true, node: science.brain-and-mind }
-      - { id: psychology.thinking-biases, title: How we think (heuristics and biases), level: intro, foundation: true }
+      - { id: psychology.thinking-biases, title: How we think (heuristics and biases), level: intro, foundation: true, node: thinking.thinking-biases }
       - { id: psychology.development, title: Developmental psychology, level: intermediate }
       - { id: psychology.social-psychology, title: Social psychology, level: intermediate }
       - { id: psychology.personality-and-motivation, title: "Personality, emotion and motivation", level: intermediate }
@@ -40,7 +40,7 @@ disciplines:
     id: sociology-and-cultural-studies
     title: Sociology and cultural studies
     topics:
-      - { id: sociology-and-cultural-studies.how-societies-work, title: How societies work, level: intro, foundation: true }
+      - { id: sociology-and-cultural-studies.how-societies-work, title: How societies work, level: intro, foundation: true, node: society.how-societies-work }
       - { id: sociology-and-cultural-studies.anthropology, title: Anthropology and human cultures, level: intro }
       - { id: sociology-and-cultural-studies.demography, title: Population and demography, level: intermediate }
       - { id: sociology-and-cultural-studies.inequality, title: "Class, inequality and mobility", level: intermediate }
@@ -50,7 +50,7 @@ disciplines:
     id: journalism
     title: Journalism and reporting
     topics:
-      - { id: journalism.news-and-media-literacy, title: News and media literacy, level: intro, foundation: true }
+      - { id: journalism.news-and-media-literacy, title: News and media literacy, level: intro, foundation: true, node: thinking.news-and-media-literacy }
       - { id: journalism.reporting-and-interviewing, title: Reporting and interviewing, level: intermediate }
       - { id: journalism.data-journalism, title: Data journalism, level: advanced }
   - code: "0322"

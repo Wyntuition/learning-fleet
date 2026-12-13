@@ -1,0 +1,88 @@
+# Reference outline for macroeconomics-basics.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Principles of Macroeconomics 3e and the AP Macroeconomics
+# Course and Exam Description (units 2-6).
+sources:
+  - title: OpenStax Principles of Macroeconomics 3e (Rice University, 2022)
+    url: https://openstax.org/books/principles-macroeconomics-3e/pages/1-introduction
+  - title: AP Macroeconomics Course and Exam Description (College Board, 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-macroeconomics/course
+  - title: Bank of England, Money creation in the modern economy (Quarterly Bulletin 2014 Q1)
+    url: https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy
+ideas:
+  - id: gdp
+    group: Measuring the economy
+    idea: GDP measures the value of all final goods and services produced in a year
+    terms: [gdp]
+  - id: gdp-limits
+    group: Measuring the economy
+    idea: GDP per person, and what GDP leaves out (unpaid work, wellbeing, environment)
+    terms: [per person]
+  - id: growth
+    group: Measuring the economy
+    idea: Economic growth comes mainly from rising productivity; small rates compound
+    terms: [growth, productivity]
+    diagram: graph
+  - id: inflation
+    group: Prices
+    idea: Inflation is the rise in the general price level, measured by a consumer price index
+    terms: [inflation, consumer price index]
+  - id: inflation-causes
+    group: Prices
+    idea: Inflation comes from demand exceeding supply, rising costs, and too much money
+    terms: [demand-pull, cost-push]
+  - id: hyperinflation
+    group: Prices
+    idea: Hyperinflation destroys money's value (Germany 1923, Zimbabwe 2008)
+    terms: [hyperinflation]
+  - id: unemployment
+    group: Jobs
+    idea: The unemployment rate counts people looking for work who have none
+    terms: [unemployment rate]
+  - id: unemployment-kinds
+    group: Jobs
+    idea: Frictional, structural and cyclical unemployment
+    terms: [frictional, structural, cyclical]
+  - id: business-cycle
+    group: Jobs
+    idea: Economies move through booms and recessions (the business cycle)
+    terms: [business cycle, recession]
+    diagram: process
+  - id: money
+    group: Money and banks
+    idea: Money is a medium of exchange, unit of account and store of value
+    terms: [money, medium of exchange]
+  - id: bank-money
+    group: Money and banks
+    idea: Most money is bank deposits, created when banks lend
+    terms: [deposit, lend]
+  - id: central-bank
+    group: Money and banks
+    idea: Central banks set interest rates to keep inflation near a target
+    terms: [central bank, interest rate, inflation target]
+  - id: fiscal-policy
+    group: Government and the economy
+    idea: Fiscal policy - government spending and taxes; deficits and debt
+    terms: [fiscal policy, deficit, debt]
+    diagram: comparison
+  - id: stabilisers
+    group: Government and the economy
+    idea: Automatic stabilisers and stimulus in recessions
+    terms: [automatic stabiliser, stimulus]
+  - id: exchange-rate
+    group: The world economy
+    idea: Exchange rates and the trade balance link economies
+    terms: [exchange rate, trade balance]
+  - id: why-rich
+    group: The world economy
+    idea: Long-run differences in income come from productivity, capital, technology and institutions
+    terms: [institutions, capital]
+  - id: multiplier
+    group: Government and the economy
+    idea: The spending multiplier - one person's spending is another's income
+    terms: [multiplier]
+    level: intermediate
+  - id: qe
+    group: Money and banks
+    idea: Quantitative easing - central banks buying bonds when rates are near zero
+    terms: [quantitative easing]
+    level: intermediate

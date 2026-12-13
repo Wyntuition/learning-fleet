@@ -1,0 +1,106 @@
+# Flash cards for thinking-biases.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: systems
+    bite: "Fast and slow"
+    front: "What are System 1 and System 2?"
+    back: "System 1 is fast, automatic thinking. System 2 is slow, effortful thinking that can check, but often just accepts System 1's answer."
+  - id: bat-ball
+    bite: "Fast and slow"
+    front: "A bat and ball cost $1.10; the bat costs $1.00 more. How much is the ball?"
+    back: "5 cents. The fast answer of 10 cents is wrong."
+
+  - id: heuristic
+    bite: "Shortcuts that usually work"
+    front: "What is a heuristic?"
+    back: "A mental shortcut that gives a quick, usually good-enough answer."
+
+  - id: availability
+    bite: "Availability"
+    front: "What is the availability heuristic? Give an example of its cost."
+    back: "Judging likelihood by how easily examples come to mind. After 9/11, many drove instead of flying, and road deaths rose."
+
+  - id: linda
+    bite: "Representativeness"
+    front: "What does the Linda problem show?"
+    back: "People judge by resemblance, and rate a more detailed story (bank teller and feminist) as more likely, which is impossible."
+
+  - id: anchoring
+    bite: "Anchoring"
+    front: "What did the wheel-of-fortune experiment show?"
+    back: "Anchoring. An irrelevant number (10 or 65) pulled people's estimates of African UN members toward it."
+
+  - id: confirmation
+    bite: "Confirmation bias"
+    front: "What did Wason's 2-4-6 task show?"
+    back: "Confirmation bias. People tested only sets that fit their guess and rarely tried to prove it wrong."
+
+  - id: motivated
+    bite: "Motivated reasoning"
+    front: "What happened when both sides of the death-penalty debate read the same mixed evidence?"
+    back: "Each side rated the study that agreed with it as better and became more sure of its view."
+
+  - id: planning-fallacy
+    bite: "Overconfidence and the planning fallacy"
+    front: "What is the planning fallacy?"
+    back: "Underestimating how long our own tasks will take, even after similar tasks ran late."
+
+  - id: hindsight
+    bite: "Hindsight"
+    front: "Why does hindsight bias harm how we judge decisions?"
+    back: "It makes us judge decisions by outcomes, not by what was known at the time."
+
+  - id: blind-spot
+    bite: "The bias blind spot"
+    front: "What is the bias blind spot?"
+    back: "Seeing bias in others more than in ourselves."
+
+  - id: framing
+    bite: "Framing"
+    front: "What does the disease problem show about framing?"
+    back: "With \"lives saved\" people choose the sure option; with \"deaths\" they choose the gamble - though the numbers are the same."
+
+  - id: loss-aversion
+    bite: "Loss aversion"
+    front: "About how much more do losses weigh than equal gains?"
+    back: "About twice as much, though the ratio varies."
+
+  - id: sunk-cost
+    bite: "Sunk costs"
+    front: "What is the sunk cost fallacy?"
+    back: "Continuing because of what you already spent, when only future costs and benefits should count."
+
+  - id: defaults
+    bite: "Defaults and the status quo"
+    front: "How much did opt-out organ donation raise consent rates in Johnson and Goldstein's study?"
+    back: "Over 85% with opt-out, versus under 30% with opt-in."
+
+  - id: replication
+    bite: "Not every famous finding replicated"
+    front: "Which famous effects failed to replicate, and which held up?"
+    back: "Behavioural priming and ego depletion failed. Anchoring, framing and the Linda problem held up."
+
+  - id: fast-frugal
+    bite: "Heuristics can be smart"
+    front: "What do fast and frugal heuristics show?"
+    back: "Simple rules can beat complex analysis when information is limited and the future is uncertain."
+
+  - id: debias
+    bite: "Practical ways to reduce bias"
+    front: "Name three practical ways to reduce bias."
+    back: "Take the outside view, consider the opposite, use checklists (also independent views first and keeping score)."
+
+  - id: many-labs
+    bite: "VII. How We Know"
+    front: "What are the Many Labs projects?"
+    back: "Large projects that tested which findings hold across many labs and countries."
+
+  - id: gut
+    bite: "VIII. Common Misconceptions"
+    front: "When is expert intuition reliable?"
+    back: "In settings with regular patterns and fast feedback, such as chess or firefighting."
+
+  - id: culture
+    bite: "IX. Open Questions"
+    front: "Why is culture an open question in bias research?"
+    back: "Most studies used Western university students, so how general the findings are is not settled."

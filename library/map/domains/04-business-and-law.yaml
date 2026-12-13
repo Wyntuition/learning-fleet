@@ -15,7 +15,7 @@ disciplines:
     id: finance
     title: Finance, banking and insurance
     topics:
-      - { id: finance.personal-finance, title: "Personal finance (saving, debt, investing)", level: intro, foundation: true }
+      - { id: finance.personal-finance, title: "Personal finance (saving, debt, investing)", level: intro, foundation: true, node: society.personal-finance }
       - { id: finance.how-money-and-banks-work, title: How money and banks work, level: intro }
       - { id: finance.corporate-finance, title: Corporate finance and valuation, level: intermediate }
       - { id: finance.investing-and-markets, title: Investing and financial markets, level: intermediate }
@@ -25,7 +25,7 @@ disciplines:
     id: management
     title: Management and administration
     topics:
-      - { id: management.how-organisations-work, title: How organisations work, level: intro, foundation: true }
+      - { id: management.how-organisations-work, title: How organisations work, level: intro, foundation: true, node: society.how-organisations-work }
       - { id: management.strategy, title: Business strategy, level: intermediate }
       - { id: management.operations, title: Operations and supply chains, level: intermediate }
       - { id: management.people-management, title: Managing people and teams, level: intermediate }
@@ -61,7 +61,7 @@ disciplines:
     id: law
     title: Law
     topics:
-      - { id: law.how-law-works, title: "How law works (rules, courts, rights)", level: intro, foundation: true }
+      - { id: law.how-law-works, title: "How law works (rules, courts, rights)", level: intro, foundation: true, node: society.how-law-works }
       - { id: law.contracts, title: Contracts, level: intermediate }
       - { id: law.constitutional-law, title: Constitutional law and rights, level: intermediate }
       - { id: law.criminal-law, title: Criminal law, level: intermediate }

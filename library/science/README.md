@@ -38,19 +38,20 @@ Start the path with `bun run learn -- goal set understand-the-world`. Each prime
 
 | # | Primer | What it covers |
 |---|--------|----------------|
-| 8 | Cells and the Molecules of Life *(planned)* | Cells, DNA, proteins, metabolism. |
-| 9 | Genetics and Evolution *(planned)* | Inheritance, mutation, natural selection. |
-| 10 | Ecology and Ecosystems *(planned)* | Energy flow, nutrient cycles, populations, biodiversity. |
-| 11 | The Human Body and Health *(planned)* | Organ systems, immunity, disease, evidence in medicine. |
-| 12 | The Brain and Mind *(planned)* | Neurons, perception, memory, and the limits of neuroscience. |
+| 8 | [Cells and the Molecules of Life](cells-and-molecules.md) | Cells, the molecules of life, membranes, DNA to protein, energy, and cell division. |
+| 9 | [Genetics and Evolution](genetics-and-evolution.md) | Mendel, alleles, mutation, natural selection, drift, new species, and the evidence. |
+| 10 | [Ecology and Ecosystems](ecology.md) | Food webs, the 10% rule, nutrient cycles, populations, keystone species, biodiversity and its threats. |
+| 11 | [The Human Body and Health](human-body.md) | Organ systems, homeostasis, circulation, breathing, digestion, and how medicine tests what works. |
+| 12 | [Disease, Infection, and Immunity](disease-and-immunity.md) | Germs, how infections spread, innate and adaptive immunity, vaccines, antibiotics and resistance. |
+| 13 | [The Brain and Mind](brain-and-mind.md) | Neurons and synapses, brain areas, perception, memory, sleep, emotion, and the hard problem. |
 
 ### Tier 4 · Earth and Cosmos
 
 | # | Primer | What it covers |
 |---|--------|----------------|
-| 13 | Earth Systems: Rock, Water, and Air *(planned)* | Plate tectonics, the rock and water cycles, oceans, atmosphere. |
-| 14 | Climate Science *(planned)* | Greenhouse effect, carbon cycle, feedbacks, evidence for change. |
-| 15 | Stars, Galaxies, and the Universe *(planned)* | Stellar life cycles, galaxies, the Big Bang, dark matter and dark energy. |
+| 14 | [Earth Systems: Rock, Water, and Air](earth-systems.md) | Earth's layers, plate tectonics, the rock and water cycles, the atmosphere, and natural hazards. |
+| 15 | [Climate Science](climate.md) | The energy balance, greenhouse effect, carbon cycle, evidence, feedbacks, impacts and choices. |
+| 16 | [Stars, Galaxies, and the Universe](cosmology.md) | How stars shine and die, where elements come from, galaxies, the Big Bang, dark matter and dark energy. |
 
 ---
 
@@ -62,7 +63,7 @@ The `understand-the-world` goal orders topics so every primer comes after its pr
 How Science Works → Motion, Forces, and Energy → Electromagnetism and Light
   → Thermodynamics → Relativity → Quantum World → Chemistry → Cosmology
   → Cells → Earth Systems → Genetics and Evolution → Human Body
-  → Climate → Ecology → Brain and Mind
+  → Disease and Immunity → Climate → Ecology → Brain and Mind
 ```
 
 ---

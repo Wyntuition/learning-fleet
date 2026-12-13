@@ -1,0 +1,13 @@
+id: thinking.thinking-biases
+title: "How We Think: Heuristics and Biases"
+one_liner: "The mental shortcuts that make thinking fast, the predictable errors they cause, which findings have held up, and what helps."
+tier: 3
+level: intro
+prerequisites:
+  - thinking.critical-thinking
+related:
+  - thinking.probability-and-chance
+  - science.brain-and-mind
+  - thinking.news-and-media-literacy
+primer_path: library/thinking/thinking-biases.md
+discipline: thinking

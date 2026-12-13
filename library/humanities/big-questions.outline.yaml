@@ -1,0 +1,81 @@
+# Reference outline for big-questions.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Introduction to Philosophy (2022) and Nagel, What Does It
+# All Mean? (1987), with entries from the Stanford Encyclopedia of Philosophy.
+sources:
+  - title: OpenStax Introduction to Philosophy (Rice University, 2022)
+    url: https://openstax.org/books/introduction-philosophy/pages/1-introduction
+  - title: Nagel, T. What Does It All Mean? A Very Short Introduction to Philosophy (Oxford University Press, 1987)
+  - title: Stanford Encyclopedia of Philosophy
+    url: https://plato.stanford.edu/
+ideas:
+  - id: what-philosophy-is
+    group: What philosophy is
+    idea: Philosophy asks basic questions by careful argument; its main branches
+    terms: [metaphysics, epistemology, logic]
+    diagram: comparison
+  - id: socratic
+    group: What philosophy is
+    idea: The Socratic method - questioning to test beliefs
+    terms: [socrat]
+  - id: traditions
+    group: What philosophy is
+    idea: Philosophy grew in several traditions - Greek, Indian, Chinese and others
+    terms: [confucius, tradition]
+  - id: thought-experiment
+    group: What philosophy is
+    idea: Thought experiments test ideas against imagined cases
+    terms: [thought experiment]
+  - id: knowledge
+    group: Knowledge
+    idea: Knowledge as justified true belief, and Gettier's challenge
+    terms: [justified true belief, gettier]
+  - id: scepticism
+    group: Knowledge
+    idea: Scepticism and Descartes' "I think, therefore I am"
+    terms: [scepticism, descartes]
+  - id: rationalism-empiricism
+    group: Knowledge
+    idea: Rationalism and empiricism - reason versus experience as the source of knowledge
+    terms: [rationalism, empiricism]
+  - id: induction
+    group: Knowledge
+    idea: Hume's problem of induction
+    terms: [problem of induction, hume]
+  - id: reality
+    group: Reality and mind
+    idea: What is real - appearance and reality (Plato's cave)
+    terms: [plato, cave]
+  - id: mind-body
+    group: Reality and mind
+    idea: The mind-body problem - dualism and physicalism
+    terms: [dualism, physicalism]
+  - id: consciousness
+    group: Reality and mind
+    idea: The hard problem of consciousness
+    terms: [hard problem, consciousness]
+  - id: identity
+    group: Reality and mind
+    idea: Personal identity - what makes you the same person over time
+    terms: [personal identity]
+  - id: free-will
+    group: Freedom, God and meaning
+    idea: Free will, determinism and compatibilism
+    terms: [free will, determinism, compatibilism]
+    diagram: process
+  - id: god
+    group: Freedom, God and meaning
+    idea: Arguments about God - cosmological, design, and the problem of evil
+    terms: [cosmological, design, problem of evil]
+  - id: meaning
+    group: Freedom, God and meaning
+    idea: The meaning of life - existentialism and other answers
+    terms: [meaning, existentialism]
+  - id: justice
+    group: Freedom, God and meaning
+    idea: What makes a society just - Rawls's veil of ignorance
+    terms: [justice, veil of ignorance]
+  - id: philosophy-of-science
+    group: Knowledge
+    idea: Falsifiability and the demarcation of science (Popper)
+    terms: [falsifiab]
+    level: intermediate

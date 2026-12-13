@@ -1,0 +1,77 @@
+# Reference outline for ethics.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Introduction to Philosophy (2022), chapters 9-10, and
+# Rachels and Rachels, The Elements of Moral Philosophy, 9th ed. (2019).
+sources:
+  - title: OpenStax Introduction to Philosophy (Rice University, 2022), chapters 9-10
+    url: https://openstax.org/books/introduction-philosophy/pages/9-introduction
+  - title: Rachels, J., and Rachels, S. The Elements of Moral Philosophy, 9th ed. (McGraw-Hill, 2019)
+  - title: Stanford Encyclopedia of Philosophy
+    url: https://plato.stanford.edu/
+ideas:
+  - id: what-ethics-is
+    group: What ethics is
+    idea: Descriptive, normative and meta-ethics
+    terms: [normative, meta-ethics]
+  - id: relativism
+    group: What ethics is
+    idea: Cultural relativism and its problems
+    terms: [relativism]
+  - id: euthyphro
+    group: What ethics is
+    idea: Religion and morality - the Euthyphro question
+    terms: [euthyphro, divine command]
+  - id: golden-rule
+    group: What ethics is
+    idea: The golden rule appears across many traditions
+    terms: [golden rule]
+  - id: utilitarianism
+    group: Major theories
+    idea: Consequentialism and utilitarianism - maximise wellbeing (Bentham, Mill)
+    terms: [consequentialism, utilitarianism]
+    diagram: comparison
+  - id: deontology
+    group: Major theories
+    idea: Deontology - duties and the categorical imperative (Kant)
+    terms: [deontology, categorical imperative]
+  - id: virtue
+    group: Major theories
+    idea: Virtue ethics - character and the golden mean (Aristotle)
+    terms: [virtue, golden mean]
+  - id: care
+    group: Major theories
+    idea: Care ethics - relationships and responsibility
+    terms: [care ethics]
+  - id: rights
+    group: Major theories
+    idea: Rights and contracts as limits on what may be done to people
+    terms: [rights, contractualism]
+  - id: trolley
+    group: Reasoning about hard cases
+    idea: The trolley problem tests theories against intuitions
+    terms: [trolley]
+    diagram: process
+  - id: double-effect
+    group: Reasoning about hard cases
+    idea: The doctrine of double effect - intended versus foreseen harm
+    terms: [double effect]
+    level: intermediate
+  - id: intuitions
+    group: Reasoning about hard cases
+    idea: Moral intuitions are fast and emotional; reasoning often follows (Haidt)
+    terms: [intuition]
+  - id: reflective-equilibrium
+    group: Reasoning about hard cases
+    idea: Reflective equilibrium - adjust principles and judgements until they fit
+    terms: [reflective equilibrium]
+  - id: poverty
+    group: Applied ethics
+    idea: Duties to distant strangers - Singer's drowning child
+    terms: [drowning child]
+  - id: animals
+    group: Applied ethics
+    idea: The moral status of animals
+    terms: [animal, moral status]
+  - id: moral-progress
+    group: Applied ethics
+    idea: Moral progress and the expanding moral circle
+    terms: [moral circle]

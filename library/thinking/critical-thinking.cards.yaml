@@ -1,0 +1,102 @@
+# Flash cards for critical-thinking.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: definition
+    bite: "Careful judgement"
+    front: "What is critical thinking, according to the 1990 Delphi Report?"
+    back: "Purposeful, self-regulating judgement about what to believe or do - skills plus attitudes such as open-mindedness."
+
+  - id: two-questions
+    bite: "Premises and conclusions"
+    front: "What two questions judge an argument?"
+    back: "Are the premises true? If they were, would they support the conclusion?"
+
+  - id: assumptions
+    bite: "Hidden assumptions"
+    front: "What question helps find hidden assumptions?"
+    back: "What else would have to be true for this to follow?"
+
+  - id: valid-sound
+    bite: "Deduction: if the premises are true, the conclusion must be"
+    front: "What is the difference between valid and sound?"
+    back: "Valid - the conclusion must be true if the premises are. Sound - valid, and the premises are in fact true."
+
+  - id: affirming
+    bite: "Formal patterns"
+    front: "Why is \"If it rains the street is wet; the street is wet; so it rained\" invalid?"
+    back: "It affirms the consequent. Other causes could wet the street."
+
+  - id: induction
+    bite: "Induction: from cases to a general rule"
+    front: "Can induction give certainty?"
+    back: "No. It can be strong, but a new case can overturn it (black swans in 1697)."
+
+  - id: best-explanation
+    bite: "Inference to the best explanation"
+    front: "What makes an explanation the \"best\"?"
+    back: "It fits all the facts, is simple, fits with other knowledge, and makes checkable predictions."
+
+  - id: anecdote
+    bite: "Not all evidence is equal"
+    front: "Why is an anecdote weak evidence?"
+    back: "One case cannot show a pattern, though it is vivid and memorable."
+
+  - id: burden
+    bite: "Burden of proof"
+    front: "Who has the burden of proof?"
+    back: "The person who makes the claim. The bar rises with how extraordinary the claim is."
+
+  - id: occam
+    bite: "Occam's razor"
+    front: "What does Occam's razor say, and what does it not say?"
+    back: "Prefer the simpler explanation when two fit equally well. It does not say the simpler one is always true."
+
+  - id: fallacy-names
+    bite: "Errors that look like reasons"
+    front: "What do ad hominem and straw man fallacies do?"
+    back: "Ad hominem attacks the person, not the argument. Straw man attacks a weaker version of the other view."
+
+  - id: experts
+    bite: "Appeal to authority"
+    front: "When is trusting an expert reasonable?"
+    back: "When they are expert in that field, most experts agree, and expertise can settle the question."
+
+  - id: circular
+    bite: "Circular reasoning"
+    front: "What is circular reasoning?"
+    back: "Assuming the conclusion in a premise, such as \"the book is true because it says so\"."
+
+  - id: equivocation
+    bite: "Shifting meanings"
+    front: "What is equivocation? Give an example."
+    back: "Using a word in two senses, such as \"theory\" as a guess and as a well-tested scientific explanation."
+
+  - id: charity
+    bite: "Argue with the strongest version"
+    front: "What is the principle of charity (steelmanning)?"
+    back: "Take an argument in its strongest reasonable form before you criticise it."
+
+  - id: calibration
+    bite: "Confidence that matches the evidence"
+    front: "What did studies of 90% ranges show?"
+    back: "People are overconfident; the true answer falls outside their ranges far more than 10% of the time."
+
+  - id: key-question
+    bite: "Questions to ask of any claim"
+    front: "What is the most powerful question to ask about your own belief?"
+    back: "What evidence would change my mind?"
+
+  - id: meta-analysis
+    bite: "VII. How We Know"
+    front: "Does teaching critical thinking work?"
+    back: "Explicit teaching with practice improves it modestly (Abrami et al., 2015)."
+
+  - id: fallacy-fallacy
+    bite: "VIII. Common Misconceptions"
+    front: "If an argument has a fallacy, is its conclusion false?"
+    back: "No. It is only unsupported by that argument. Assuming it is false is the fallacy fallacy."
+
+  - id: transfer
+    bite: "IX. Open Questions"
+    front: "Does critical thinking learned in one subject transfer to others?"
+    back: "Only in a limited way, unless it is practised across many contexts."

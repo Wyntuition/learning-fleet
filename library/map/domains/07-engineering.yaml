@@ -19,7 +19,7 @@ disciplines:
     id: electricity-and-energy
     title: Electricity and energy
     topics:
-      - { id: electricity-and-energy.how-electricity-reaches-you, title: How electricity is made and reaches you, level: intro, foundation: true }
+      - { id: electricity-and-energy.how-electricity-reaches-you, title: How electricity is made and reaches you, level: intro, foundation: true, node: technology.how-electricity-reaches-you }
       - { id: electricity-and-energy.power-systems, title: Power systems and grids, level: intermediate }
       - { id: electricity-and-energy.renewable-energy, title: Renewable energy and storage, level: intermediate }
   - code: "0714"
@@ -35,7 +35,7 @@ disciplines:
     id: mechanical-engineering
     title: Mechanics and metal trades
     topics:
-      - { id: mechanical-engineering.how-machines-work, title: How machines work, level: intro, foundation: true }
+      - { id: mechanical-engineering.how-machines-work, title: How machines work, level: intro, foundation: true, node: technology.how-machines-work }
       - { id: mechanical-engineering.statics-and-strength, title: Statics and strength of materials, level: intermediate }
       - { id: mechanical-engineering.thermofluids, title: Fluids and heat engines, level: intermediate }
       - { id: mechanical-engineering.machine-design, title: Machine design and manufacturing, level: advanced }

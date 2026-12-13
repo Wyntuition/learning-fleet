@@ -1,0 +1,79 @@
+# Flash cards for big-history.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: what
+    bite: "What big history is"
+    front: "What is big history?"
+    back: "The study of the whole past, from the origin of the universe to today, as one connected story across many scales."
+  - id: thresholds
+    bite: "Turning points"
+    front: "What is a threshold in big history?"
+    back: "A moment when something new appears, with new properties that did not exist before."
+  - id: eight
+    bite: "Turning points"
+    front: "Name the eight thresholds in order."
+    back: "Big Bang, stars, new elements, Sun and Earth, life, our species and collective learning, farming, the modern revolution."
+  - id: energy
+    bite: "Energy and Goldilocks conditions"
+    front: "What two things does complexity need, according to big history?"
+    back: "A steady energy flow, and Goldilocks conditions that are just right."
+  - id: first-elements
+    bite: "The Big Bang and the first stars"
+    front: "Which elements existed after the Big Bang?"
+    back: "Hydrogen and helium, with a trace of lithium."
+  - id: star-elements
+    bite: "New elements"
+    front: "Where were the carbon, oxygen and iron in your body made?"
+    back: "In stars, by fusion and supernova explosions, before the Sun was born."
+  - id: earth
+    bite: "The Sun and Earth"
+    front: "When did Earth form?"
+    back: "About 4.5 billion years ago."
+  - id: natural-selection
+    bite: "Life begins"
+    front: "What is natural selection?"
+    back: "Living things better suited to their environment survive and reproduce more, so their features become more common."
+  - id: oxygen
+    bite: "From cells to complex life"
+    front: "Why did oxygen build up in the air from about 2.4 billion years ago?"
+    back: "Bacteria using photosynthesis released oxygen as waste."
+  - id: collective
+    bite: "Collective learning"
+    front: "What is collective learning?"
+    back: "Sharing knowledge through language and passing it across generations so it adds up over time."
+  - id: farming
+    bite: "Farming"
+    front: "Why did farming lead to towns, cities and new jobs?"
+    back: "It captured more energy per piece of land and produced a food surplus."
+  - id: modern
+    bite: "The modern revolution"
+    front: "What energy source drove the modern revolution?"
+    back: "Fossil fuels: coal, then oil and gas."
+  - id: population
+    bite: "The modern revolution"
+    front: "How did world population change from 1800 to 2022?"
+    back: "From about 1 billion to 8 billion."
+  - id: calendar
+    bite: "A cosmic calendar"
+    front: "If the universe's history is one year, when does writing begin?"
+    back: "About 11 seconds before midnight on 31 December."
+  - id: not-progress
+    bite: "Complexity is not progress"
+    front: "Why is big history not a story of progress?"
+    back: "More complex does not mean better, the universe had no goal of making humans, and complex things are fragile."
+  - id: sun-future
+    bite: "What comes next?"
+    front: "What will happen to the Sun in about 5 billion years?"
+    back: "It will swell into a red giant and then fade as a white dwarf."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Which subjects give evidence for big history?"
+    back: "Astronomy and physics, geology, biology and genetics, and archaeology and history."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Was the Big Bang an explosion in space?"
+    back: "No. It was the expansion of space itself from a hot, dense state."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question in big history."
+    back: "For example: how did the first cells arise from non-living chemistry?"

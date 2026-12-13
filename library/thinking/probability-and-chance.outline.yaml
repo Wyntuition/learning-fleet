@@ -1,0 +1,87 @@
+# Reference outline for probability-and-chance.md: the key ideas a complete treatment needs.
+# Groups follow AP Statistics units 4-5 (probability, random variables, sampling
+# distributions) and OpenStax Introductory Statistics 2e chapters 3-7.
+sources:
+  - title: AP Statistics Course and Exam Description, units 4-5 (College Board, effective fall 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-statistics/course
+  - title: OpenStax Introductory Statistics 2e (Rice University, 2023), chapters 3-7
+    url: https://openstax.org/books/introductory-statistics-2e/pages/preface
+ideas:
+  - id: scale
+    group: Basics
+    idea: Probability runs from 0 (impossible) to 1 (certain)
+    terms: [impossible, certain]
+  - id: equally-likely
+    group: Basics
+    idea: With equally likely outcomes, probability = favourable outcomes / all outcomes
+    terms: [outcome, equally likely]
+  - id: long-run
+    group: Basics
+    idea: Probability as long-run frequency; the law of large numbers
+    terms: [law of large numbers, long run]
+    diagram: graph
+  - id: independence
+    group: Rules
+    idea: Independent events do not affect each other; the gambler's fallacy
+    terms: [independent, gambler]
+  - id: and-rule
+    group: Rules
+    idea: For independent events, P(A and B) = P(A) x P(B)
+    terms: [multiply, and]
+  - id: or-rule
+    group: Rules
+    idea: For events that cannot both happen, P(A or B) = P(A) + P(B)
+    terms: [add, or, mutually exclusive]
+  - id: complement
+    group: Rules
+    idea: The complement rule and "at least one"
+    terms: [complement, at least one]
+  - id: conditional
+    group: Conditional
+    idea: Conditional probability - the chance of A given B
+    terms: [conditional, given]
+  - id: base-rate
+    group: Conditional
+    idea: Base rates and false positives in tests (Bayes in natural frequencies)
+    terms: [base rate, false positive]
+    diagram: hierarchy
+  - id: expected-value
+    group: Decisions
+    idea: Expected value - the long-run average of a bet or choice
+    terms: [expected value]
+  - id: variability
+    group: Distributions
+    idea: Random variation; small samples vary more
+    terms: [variation, small sample]
+  - id: normal
+    group: Distributions
+    idea: The normal (bell) curve and the 68-95-99.7 rule
+    terms: [normal distribution, standard deviation]
+    diagram: graph
+  - id: coincidence
+    group: Intuition
+    idea: Coincidences are common (the birthday problem)
+    terms: [birthday, coincidence]
+  - id: randomness-looks
+    group: Intuition
+    idea: Real randomness has streaks and clusters
+    terms: [streak, cluster]
+  - id: risk
+    group: Decisions
+    idea: Using probability to compare everyday risks
+    terms: [risk, micromort]
+  - id: bayes-formula
+    group: Conditional
+    idea: Bayes' theorem in formula form
+    terms: [bayes]
+    level: intermediate
+  - id: monty-hall
+    group: Intuition
+    idea: The Monty Hall problem
+    terms: [monty hall]
+    level: intermediate
+  - id: central-limit
+    group: Distributions
+    idea: The central limit theorem
+    terms: [central limit]
+    level: advanced

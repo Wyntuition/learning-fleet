@@ -14,7 +14,9 @@ describe("knowledgeView", () => {
     const v = knowledgeView(fresh(), map, profiles, nodes);
     expect(v.profile.id).toBe("foundations");
     expect(v.summary.topics).toBe(v.summary.foundations.topics);
-    expect(v.summary.written).toBe(3);
+    const written = new Set(nodes.filter((n) => n.primer_path).map((n) => n.id));
+    const foundationsWritten = map.flatMap((d) => d.disciplines.flatMap((x) => x.topics)).filter((t) => t.foundation && t.node && written.has(t.node)).length;
+    expect(v.summary.written).toBe(foundationsWritten);
     expect(v.summary.read).toBe(0);
     expect(v.profiles[0].id).toBe("foundations");
   });
@@ -27,7 +29,7 @@ describe("knowledgeView", () => {
   test("next lists unread written foundations, and drops a topic once read", () => {
     const state = fresh();
     const before = knowledgeView(state, map, profiles, nodes).next;
-    expect(before.length).toBe(3);
+    expect(before.length).toBe(Math.min(5, knowledgeView(state, map, profiles, nodes).summary.written));
     expect(before.every((t) => t.foundation && t.primer_path)).toBe(true);
     const first = before[0];
     state.topics[first.node_id!] = TopicStateSchema.parse({ status: "read" });

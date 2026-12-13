@@ -1,0 +1,105 @@
+# Flash cards for probability-and-chance.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: scale
+    bite: "From impossible to certain"
+    front: "Why should you ask for a number instead of \"likely\"?"
+    back: "People read words like \"probable\" very differently, from about 50% to over 90%."
+
+  - id: counting
+    bite: "Counting outcomes"
+    front: "What is the chance of rolling higher than 4 on a fair die?"
+    back: "2 of 6 outcomes (5, 6), so 1/3."
+
+  - id: lln
+    bite: "The long run"
+    front: "What does the law of large numbers say, and does a coin \"catch up\" after a streak?"
+    back: "Over many trials, the share of each outcome approaches its probability. The coin does not catch up; the streak is diluted."
+
+  - id: gambler
+    bite: "Independence and the gambler's fallacy"
+    front: "What is the gambler's fallacy?"
+    back: "Believing a result is \"due\" after a run of other results, when the events are independent."
+
+  - id: and-rule
+    bite: "\"And\": multiply"
+    front: "A plan needs 5 independent steps, each 90% likely. What is the chance it all works?"
+    back: "0.9⁵ ≈ 59%."
+
+  - id: or-rule
+    bite: "\"Or\": add (with care)"
+    front: "How do you find the chance of a heart or a king?"
+    back: "Add the chances and take away the overlap - 13/52 + 4/52 − 1/52 = 16/52."
+
+  - id: at-least-one
+    bite: "\"At least one\": use the complement"
+    front: "How do you find the chance of at least one six in four rolls?"
+    back: "1 minus the chance of no sixes - 1 − (5/6)⁴ ≈ 0.52."
+
+  - id: conditional-order
+    bite: "The chance of A, given B"
+    front: "Is P(tall | basketball player) the same as P(basketball player | tall)?"
+    back: "No. Most players are tall, but very few tall people are players. The order matters."
+
+  - id: base-rate
+    bite: "Base rates and false positives"
+    front: "A rare disease (1 in 100), a test that catches 90% and flags 9% of healthy people. If you test positive, about what is your chance of having it?"
+    back: "About 9% (9 of 98 positives in 1,000 people)."
+  - id: natural-freq
+    bite: "Base rates and false positives"
+    front: "What helps doctors get base-rate problems right?"
+    back: "Giving the numbers as natural frequencies (out of 1,000 people), as in a tree."
+
+  - id: expected-value
+    bite: "Expected value"
+    front: "What is expected value?"
+    back: "The long-run average result - each result times its probability, added up."
+  - id: insurance
+    bite: "Expected value"
+    front: "If insurance has negative expected value, why buy it?"
+    back: "It swaps a small, certain loss for protection against a large loss you could not afford."
+
+  - id: micromort
+    bite: "Comparing everyday risks"
+    front: "What is a micromort?"
+    back: "A one-in-a-million chance of death, used to compare risks."
+
+  - id: small-samples
+    bite: "Random variation"
+    front: "Why do small schools appear at both ends of rankings?"
+    back: "Small samples vary more by chance."
+
+  - id: 68-95
+    bite: "The bell curve"
+    front: "In a normal distribution, what share of values lie within 1 and 2 standard deviations of the mean?"
+    back: "About 68% and about 95%."
+
+  - id: birthday
+    bite: "Coincidences are common"
+    front: "How many people give a better-than-even chance of a shared birthday?"
+    back: "23. There are 253 pairs, and any pair can match."
+
+  - id: clusters
+    bite: "What randomness looks like"
+    front: "Does a cluster of events prove a cause?"
+    back: "No. Real randomness has more streaks and clusters than people expect; check if chance would produce it."
+
+  - id: monty
+    bite: "The Monty Hall problem"
+    front: "In the Monty Hall problem, should you switch, and how often does switching win?"
+    back: "Yes. Switching wins two times in three."
+
+  - id: kolmogorov
+    bite: "VII. How We Know"
+    front: "Where do the rules of probability come from?"
+    back: "A small set of axioms set out by Kolmogorov in 1933; every rule can be proved from them."
+
+  - id: forecast-myth
+    bite: "VIII. Common Misconceptions"
+    front: "A 70% rain forecast and a dry day. Was the forecast wrong?"
+    back: "Not necessarily. About 30% of such days should be dry. Only many forecasts can be judged."
+
+  - id: frequentist-bayesian
+    bite: "IX. Open Questions"
+    front: "How do frequentists and Bayesians view probability?"
+    back: "Frequentists - long-run frequency. Bayesians - degree of belief."

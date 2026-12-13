@@ -1,0 +1,13 @@
+id: thinking.reading-charts-and-data
+title: Reading Charts and Data
+one_liner: "How to read a chart or a table without being fooled: kinds of data and charts, axes and scales, distributions and outliers, correlation and causation, samples and margins of error."
+tier: 2
+level: intro
+prerequisites:
+  - thinking.everyday-numbers
+related:
+  - thinking.probability-and-chance
+  - thinking.news-and-media-literacy
+  - science.how-science-works
+primer_path: library/thinking/reading-charts-and-data.md
+discipline: thinking

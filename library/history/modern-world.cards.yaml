@@ -1,0 +1,91 @@
+# Flash cards for modern-world.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: change
+    bite: "A new kind of world"
+    front: "How has life expectancy changed in the modern world?"
+    back: "From under 40 years for most of history to about 73 years globally today."
+  - id: industrial
+    bite: "The Industrial Revolution"
+    front: "When and where did the Industrial Revolution begin, and what powered it?"
+    back: "Britain, around 1760; coal and steam engines driving machines in factories."
+  - id: growth
+    bite: "The Industrial Revolution"
+    front: "What was new about growth after industrialisation?"
+    back: "Output per person grew year after year, instead of rising briefly and falling back."
+  - id: why-britain
+    bite: "Why Britain first?"
+    front: "What is Robert Allen's explanation for why industry began in Britain?"
+    back: "High wages and cheap coal made it pay to invent machines that saved labour and used energy."
+  - id: society
+    bite: "Industrial society"
+    front: "How did workers respond to harsh early factory conditions?"
+    back: "They formed trade unions; over time laws limited child labour and hours, and voting rights widened."
+  - id: revolutions
+    bite: "The age of revolutions"
+    front: "What idea did the Atlantic revolutions spread?"
+    back: "That government needs the consent of the governed and people have natural rights."
+  - id: haiti
+    bite: "The age of revolutions"
+    front: "Why was the Haitian Revolution unique?"
+    back: "Enslaved people overthrew slavery and French rule, founding the first state created by formerly enslaved people."
+  - id: nationalism
+    bite: "Nationalism"
+    front: "What is nationalism, and which countries did it unite in the 1800s?"
+    back: "The idea that each nation should have its own state; it united Italy (1861) and Germany (1871)."
+  - id: abolition
+    bite: "The end of slavery"
+    front: "When did Britain, the US and Brazil abolish slavery?"
+    back: "Britain 1833 (most colonies), the United States 1865, Brazil 1888."
+  - id: imperialism
+    bite: "The new imperialism"
+    front: "What was the Scramble for Africa?"
+    back: "The European division of almost all of Africa, about 1880–1914, with rules agreed at Berlin in 1884–1885."
+  - id: ww1
+    bite: "The First World War"
+    front: "Which four empires collapsed after the First World War?"
+    back: "German, Austro-Hungarian, Russian and Ottoman."
+  - id: fascism
+    bite: "The Second World War and the Holocaust"
+    front: "What is fascism?"
+    back: "Extreme nationalism that rejects democracy and glorifies war and a single leader."
+  - id: holocaust
+    bite: "The Second World War and the Holocaust"
+    front: "What was the Holocaust?"
+    back: "Nazi Germany's planned murder of about six million Jews, as well as Roma, disabled people and others."
+  - id: cold-war
+    bite: "The Cold War"
+    front: "Why is the Cold War called cold?"
+    back: "The US and the Soviet Union never fought each other directly; they competed through nuclear arms, space and wars of allies."
+  - id: decolonisation
+    bite: "Decolonisation"
+    front: "How much did UN membership grow through decolonisation?"
+    back: "From 51 members in 1945 to 193 today."
+  - id: health
+    bite: "Health and wealth"
+    front: "How did extreme poverty change from 1990 to 2019?"
+    back: "It fell from about 38 percent to about 9 percent of the world's people."
+  - id: globalisation
+    bite: "Globalisation and technology"
+    front: "Name two drivers of globalisation since the 1950s."
+    back: "Shipping containers, jet travel, lower trade barriers, and computers and the internet (any two)."
+  - id: acceleration
+    bite: "The Great Acceleration"
+    front: "What is the Great Acceleration?"
+    back: "The very fast growth since 1950 of population, energy use, output and pollution."
+  - id: co2
+    bite: "The Great Acceleration"
+    front: "How has carbon dioxide in the air changed since before industry?"
+    back: "From about 280 parts per million to over 420."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "What makes modern history hard to study despite many records?"
+    back: "So much evidence makes selection hard, death counts vary by source, and recent events are still being interpreted."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Was decolonisation given freely by empires?"
+    back: "No. It was won through mass movements, negotiation and sometimes long wars."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question about the modern world."
+    back: "For example: how should gains in health and wealth be weighed against war, inequality and environmental harm?"

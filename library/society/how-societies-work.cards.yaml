@@ -1,0 +1,115 @@
+# Flash cards for how-societies-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: imagination
+    bite: "The sociological imagination"
+    front: "What is the sociological imagination?"
+    back: "Seeing the link between personal troubles and public issues (C. Wright Mills)."
+  - id: unemployment-example
+    bite: "The sociological imagination"
+    front: "When does unemployment become a public issue, not just a personal trouble?"
+    back: "When millions are unemployed, so the cause lies in the economy and its institutions."
+  - id: social-fact
+    bite: "Social facts"
+    front: "What is a social fact?"
+    back: "A way of acting or thinking that exists outside any one person and constrains them, such as laws, customs and language."
+  - id: durkheim-suicide
+    bite: "Social facts"
+    front: "What did Durkheim link to suicide rates?"
+    back: "Social integration. People more tightly bound into groups had lower rates."
+  - id: perspectives
+    bite: "Three ways of looking"
+    front: "What main question does each of the three perspectives ask?"
+    back: "Functionalism - what does each part do for the whole? Conflict theory - who benefits? Symbolic interactionism - how do people create meaning?"
+  - id: self-fulfilling
+    bite: "Self-fulfilling prophecies"
+    front: "How can a rumour make a sound bank fail?"
+    back: "Depositors rush to withdraw their money, and the bank fails - a self-fulfilling prophecy."
+  - id: culture
+    bite: "Culture"
+    front: "What is the difference between ethnocentrism and cultural relativism?"
+    back: "Ethnocentrism judges other cultures by your own; cultural relativism tries to understand each in its own terms."
+  - id: asch
+    bite: "Norms and conformity"
+    front: "In Asch's experiments, how many people went along with a clearly wrong group answer at least once?"
+    back: "About three quarters."
+  - id: garfinkel
+    bite: "Norms and conformity"
+    front: "How did Garfinkel make hidden norms visible?"
+    back: "Students acted as lodgers in their own family homes, and their families reacted with confusion and anger."
+  - id: socialisation
+    bite: "Socialisation"
+    front: "What is the difference between primary and secondary socialisation?"
+    back: "Primary happens in early childhood, mainly in the family. Secondary continues through school, peers, work and media."
+  - id: deviance
+    bite: "Deviance and social control"
+    front: "Give an example of how what counts as deviant changes over time."
+    back: "Smoking indoors was normal fifty years ago and is now deviant and often illegal."
+  - id: labelling
+    bite: "Deviance and social control"
+    front: "What does labelling theory say?"
+    back: "Being labelled deviant can push people further into deviance by closing off other options."
+  - id: status-role
+    bite: "Status and roles"
+    front: "What is the difference between a status and a role?"
+    back: "A status is a position in society; a role is the behaviour expected of someone in it."
+  - id: tajfel
+    bite: "Groups"
+    front: "What did Tajfel's experiments show about in-groups?"
+    back: "Even people grouped on trivial grounds favoured their own group when sharing rewards."
+  - id: weak-ties
+    bite: "Networks and social capital"
+    front: "Why are weak ties useful for finding jobs?"
+    back: "Acquaintances move in different circles, so they bring new information."
+  - id: social-capital
+    bite: "Networks and social capital"
+    front: "What is social capital?"
+    back: "The value of social networks and the trust and norms that go with them."
+  - id: institutions
+    bite: "Institutions"
+    front: "Name five main social institutions."
+    back: "Family, education, religion, the economy and the state."
+  - id: structure-agency
+    bite: "Structure and agency"
+    front: "How is language an example of structure and agency working together?"
+    back: "Language constrains how you speak, but speaking keeps it alive, and small changes add up to new words."
+  - id: class
+    bite: "Stratification and class"
+    front: "What did Weber add to Marx's idea of class?"
+    back: "Status (social honour) and power also matter and do not always match wealth."
+  - id: global-inequality
+    bite: "Income and wealth"
+    front: "What share of income and wealth do the world's richest 10% hold?"
+    back: "About half of income and about three quarters of wealth."
+  - id: gatsby
+    bite: "Social mobility"
+    front: "What share of US children born in 1940 and in 1980 grew up to earn more than their parents?"
+    back: "About 90% of those born in 1940, about 50% of those born in 1980."
+  - id: race-biology
+    bite: "Race, ethnicity and gender"
+    front: "Is race a clear biological category?"
+    back: "No. Genetic variation does not split into neat races, but race is a real social category with real effects."
+  - id: urbanisation
+    bite: "Modernisation and the demographic transition"
+    front: "What share of the world's people lived in cities in 1950 and 2018?"
+    back: "About 30% in 1950 and about 55% in 2018."
+  - id: demographic-transition
+    bite: "Modernisation and the demographic transition"
+    front: "In the demographic transition, what falls first, deaths or births?"
+    back: "Deaths fall first, causing fast growth; births fall later."
+  - id: trust
+    bite: "Trust"
+    front: "How does social trust vary between countries?"
+    back: "Over 60% say most people can be trusted in Norway and Denmark, under 10% in some countries."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name three methods sociologists use."
+    back: "Surveys, experiments, ethnography (also official statistics and big data)."
+  - id: common-sense
+    bite: "VII. Common Misconceptions"
+    front: "Is sociology just common sense?"
+    back: "No. Many findings, such as the role of weak ties in job finding, surprise people."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about society."
+    back: "What drives rising inequality, and how social media and remote work change communities."

@@ -1,0 +1,121 @@
+# Flash cards for cosmology.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: light-year
+    bite: Distances and light-years
+    front: What is a light-year?
+    back: The distance light travels in one year, about 9.5 trillion km.
+  - id: look-back
+    bite: Distances and light-years
+    front: Why does looking far away mean looking back in time?
+    back: Light takes time to arrive. We see Andromeda as it was about 2.5 million years ago.
+
+  - id: spectra
+    bite: What light tells us
+    front: What do the dark lines in a star's spectrum tell us?
+    back: What the star is made of. Each element absorbs its own set of colours.
+  - id: redshift
+    bite: What light tells us
+    front: What is redshift?
+    back: Light stretched to longer, redder wavelengths when its source moves away.
+
+  - id: fusion
+    bite: How stars shine
+    front: What powers a star like the Sun?
+    back: Nuclear fusion of hydrogen into helium in its core; a little mass becomes energy (E = mc²).
+
+  - id: main-sequence
+    bite: Sorting the stars
+    front: What is the main sequence?
+    back: The band where most stars sit on a brightness–colour plot, made of stars that fuse hydrogen in their cores. Mass sets their place.
+  - id: massive-short
+    bite: Sorting the stars
+    front: Do massive stars live longer or shorter than small ones?
+    back: Much shorter. They burn their fuel far faster.
+
+  - id: sun-fate
+    bite: The life of a star
+    front: How will the Sun end?
+    back: It will swell into a red giant, puff off its outer layers, and leave a white dwarf.
+  - id: massive-fate
+    bite: The life of a star
+    front: How does a star more than about 8 times the Sun's mass end?
+    back: In a supernova, leaving a neutron star or a black hole.
+
+  - id: star-stuff
+    bite: We are made of star stuff
+    front: Where were the elements heavier than helium made?
+    back: In stars, by fusion, and in supernovae and neutron-star collisions for the heaviest.
+
+  - id: solar-system
+    bite: Our solar system
+    front: Why are the inner planets rocky and the outer planets giant?
+    back: Near the hot young Sun only rock and metal stayed solid. Farther out, ice formed too, and planets grew big enough to hold hydrogen and helium gas.
+
+  - id: exoplanets
+    bite: Planets around other stars
+    front: How do telescopes such as Kepler find most exoplanets?
+    back: By the tiny dip in a star's light when a planet passes in front of it.
+
+  - id: milky-way
+    bite: Galaxies
+    front: How big is the Milky Way, and what is at its centre?
+    back: About 100,000 light-years across; a black hole of about 4 million solar masses.
+
+  - id: hubble-law
+    bite: Hubble's discovery
+    front: What did Hubble (and Lemaître) find?
+    back: The farther a galaxy, the faster it moves away. The universe is expanding.
+  - id: raisin
+    bite: Hubble's discovery
+    front: If all galaxies move away from us, are we at the centre?
+    back: No. Like raisins in rising dough, every galaxy sees all others moving away.
+
+  - id: big-bang
+    bite: A hot, dense beginning
+    front: What is the Big Bang theory, and when did it start?
+    back: The universe expanded and cooled from a hot, dense state about 13.8 billion years ago.
+
+  - id: cmb
+    bite: Leftover light
+    front: What is the cosmic microwave background?
+    back: Light set free when atoms formed, 380,000 years after the start, now stretched into microwaves. Found by Penzias and Wilson in 1965.
+
+  - id: helium
+    bite: The first elements
+    front: What share of ordinary matter is helium, and why is this evidence for the Big Bang?
+    back: About 25% by mass. That is what the hot early universe would make; stars alone could not make so much.
+
+  - id: dark-matter
+    bite: Dark matter
+    front: What showed that galaxies hold dark matter?
+    back: Outer stars orbit too fast for the visible mass to hold them (Rubin and Ford, 1970s).
+
+  - id: recipe
+    bite: Dark energy and the full recipe
+    front: What shares of the universe are ordinary matter, dark matter and dark energy?
+    back: About 5%, 27% and 68%.
+  - id: acceleration
+    bite: Dark energy and the full recipe
+    front: What did the 1998 supernova studies find?
+    back: The expansion of the universe is speeding up, not slowing down.
+
+  - id: grav-waves
+    bite: Ripples in space
+    front: What did LIGO detect in 2015?
+    back: Gravitational waves from two merging black holes 1.3 billion light-years away.
+
+  - id: leavitt
+    bite: VII. How We Know
+    front: What did Henrietta Leavitt give astronomy?
+    back: Cepheid variable stars of known brightness (1912), a way to measure distances to galaxies.
+
+  - id: black-hole-myth
+    bite: VIII. Common Misconceptions
+    front: If the Sun became a black hole of the same mass, what would happen to Earth's orbit?
+    back: Nothing. At a distance, its gravity is the same as any object of that mass.
+
+  - id: hubble-tension
+    bite: IX. Open Questions
+    front: What is the Hubble tension?
+    back: Two good methods give different values for today's expansion rate (about 67 versus 73 km/s per megaparsec).

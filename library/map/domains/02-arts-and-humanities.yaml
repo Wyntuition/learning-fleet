@@ -25,7 +25,7 @@ disciplines:
     id: fine-arts
     title: Fine arts
     topics:
-      - { id: fine-arts.history-of-art, title: A short history of art, level: intro, foundation: true }
+      - { id: fine-arts.history-of-art, title: A short history of art, level: intro, foundation: true, node: humanities.history-of-art }
       - { id: fine-arts.drawing, title: Drawing, level: intro }
       - { id: fine-arts.painting, title: Painting, level: intermediate }
       - { id: fine-arts.sculpture, title: Sculpture, level: intermediate }
@@ -40,7 +40,7 @@ disciplines:
     id: music-and-performing-arts
     title: Music and performing arts
     topics:
-      - { id: music-and-performing-arts.how-music-works, title: "How music works (rhythm, melody, harmony)", level: intro, foundation: true }
+      - { id: music-and-performing-arts.how-music-works, title: "How music works (rhythm, melody, harmony)", level: intro, foundation: true, node: humanities.how-music-works }
       - { id: music-and-performing-arts.music-history, title: Music history and styles, level: intro }
       - { id: music-and-performing-arts.music-theory, title: Music theory, level: intermediate }
       - { id: music-and-performing-arts.theatre-and-drama, title: Theatre and drama, level: intermediate }
@@ -50,7 +50,7 @@ disciplines:
     id: religion-and-theology
     title: Religion and theology
     topics:
-      - { id: religion-and-theology.world-religions, title: World religions, level: intro, foundation: true }
+      - { id: religion-and-theology.world-religions, title: World religions, level: intro, foundation: true, node: humanities.world-religions }
       - { id: religion-and-theology.sacred-texts, title: Sacred texts and how they are read, level: intermediate }
       - { id: religion-and-theology.religion-and-society, title: Religion and society, level: intermediate }
       - { id: religion-and-theology.theology, title: Theology and philosophy of religion, level: advanced }
@@ -76,8 +76,8 @@ disciplines:
     id: philosophy-and-ethics
     title: Philosophy and ethics
     topics:
-      - { id: philosophy-and-ethics.big-questions, title: The big questions of philosophy, level: intro, foundation: true }
-      - { id: philosophy-and-ethics.ethics, title: Ethics (how to act well), level: intro, foundation: true }
+      - { id: philosophy-and-ethics.big-questions, title: The big questions of philosophy, level: intro, foundation: true, node: humanities.big-questions }
+      - { id: philosophy-and-ethics.ethics, title: Ethics (how to act well), level: intro, foundation: true, node: humanities.ethics }
       - { id: philosophy-and-ethics.logic, title: Logic, level: intro }
       - { id: philosophy-and-ethics.history-of-philosophy, title: History of philosophy, level: intermediate }
       - { id: philosophy-and-ethics.epistemology, title: Epistemology (knowledge and belief), level: intermediate }
@@ -96,8 +96,8 @@ disciplines:
     id: literature-and-linguistics
     title: Literature and linguistics
     topics:
-      - { id: literature-and-linguistics.great-books, title: Great books and why they last, level: intro, foundation: true }
-      - { id: literature-and-linguistics.how-language-works, title: How language works, level: intro, foundation: true }
+      - { id: literature-and-linguistics.great-books, title: Great books and why they last, level: intro, foundation: true, node: humanities.great-books }
+      - { id: literature-and-linguistics.how-language-works, title: How language works, level: intro, foundation: true, node: thinking.how-language-works }
       - { id: literature-and-linguistics.reading-poetry-and-fiction, title: Reading poetry and fiction, level: intermediate }
       - { id: literature-and-linguistics.world-literature, title: World literature, level: intermediate }
       - { id: literature-and-linguistics.linguistics, title: "Linguistics (sounds, grammar, meaning)", level: intermediate }

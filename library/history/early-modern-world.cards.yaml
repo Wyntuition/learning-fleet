@@ -1,0 +1,95 @@
+# Flash cards for early-modern-world.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: contact
+    bite: "Global contact"
+    front: "What was the biggest change of the early modern period?"
+    back: "Lasting contact between all the world's regions, after the Americas and Afro-Eurasia had been separate for over 10,000 years."
+  - id: discovery
+    bite: "Global contact"
+    front: "Why do historians avoid the phrase \"Age of Discovery\"?"
+    back: "The lands were not unknown to the millions of people who already lived there."
+  - id: zheng-he
+    bite: "China's treasure fleets"
+    front: "What were Zheng He's voyages?"
+    back: "Seven Ming treasure fleet voyages (1405–1433) across the Indian Ocean to India, Arabia and East Africa."
+  - id: da-gama
+    bite: "Portugal and Spain sail out"
+    front: "What did Vasco da Gama and Magellan's expedition achieve?"
+    back: "Da Gama sailed around Africa to India in 1498; Magellan's expedition first sailed around the world (1519–1522)."
+  - id: conquest
+    bite: "Conquest in the Americas"
+    front: "What were the most important factors in the Spanish conquest of the Aztecs and Inca?"
+    back: "Indigenous allies and epidemic disease, more than steel, horses and guns."
+  - id: exchange
+    bite: "The Columbian Exchange"
+    front: "Give two things that moved each way in the Columbian Exchange."
+    back: "To Afro-Eurasia: maize, potatoes, tomatoes, cassava. To the Americas: horses, cattle, wheat, sugar cane, smallpox."
+  - id: dying
+    bite: "The great dying"
+    front: "Why did so many native Americans die after 1492?"
+    back: "No immunity to diseases like smallpox and measles, plus war, enslavement, famine and social breakdown."
+  - id: dying-estimate
+    bite: "The great dying"
+    front: "What did Koch and colleagues (2019) estimate about the Americas' population?"
+    back: "About 60 million people in 1492, falling by about 90 percent by 1600."
+  - id: slave-numbers
+    bite: "The Atlantic slave trade"
+    front: "How many Africans were forced onto slave ships from 1526 to 1866?"
+    back: "About 12.5 million; about 10.7 million survived the Middle Passage."
+  - id: plantations
+    bite: "The Atlantic slave trade"
+    front: "What did most enslaved people in the Americas grow?"
+    back: "Sugar, tobacco, cotton and coffee on plantations, for European markets."
+  - id: african-states
+    bite: "African states and the Atlantic"
+    front: "What did King Afonso I of Kongo complain about in the 1520s?"
+    back: "Portuguese slave traders, in letters to the king of Portugal."
+  - id: silver
+    bite: "The first global economy"
+    front: "Where did most American silver end up, and why?"
+    back: "In China, which needed silver for taxes and paid with silk and porcelain."
+  - id: joint-stock
+    bite: "The first global economy"
+    front: "What was a joint-stock company?"
+    back: "A company owned by many investors through shares, such as the English and Dutch East India Companies."
+  - id: islamic-empires
+    bite: "Ottomans, Safavids and Mughals"
+    front: "Name the three great Islamic empires of the early modern period."
+    back: "Ottoman, Safavid and Mughal."
+  - id: akbar
+    bite: "Ottomans, Safavids and Mughals"
+    front: "How did Akbar rule Mughal India?"
+    back: "With tolerance of his mostly Hindu subjects, including Hindus in his government."
+  - id: tokugawa
+    bite: "China and Japan"
+    front: "What did the Tokugawa shoguns do in the 1630s?"
+    back: "Banned Christianity and limited foreign trade to a few Dutch and Chinese merchants at Nagasaki."
+  - id: printing
+    bite: "Printing"
+    front: "Why did Gutenberg's printing press matter so much?"
+    back: "Books became cheap, more people read, and new ideas spread faster than authorities could stop them."
+  - id: luther
+    bite: "The Reformation"
+    front: "What did Luther argue in 1517?"
+    back: "Salvation comes from faith alone, and the Bible, not the pope, is the final authority."
+  - id: science
+    bite: "The Scientific Revolution"
+    front: "What did Newton show in 1687?"
+    back: "The same laws of motion and gravity govern objects on Earth and the planets."
+  - id: method
+    bite: "The Scientific Revolution"
+    front: "What did the new scientific method rely on?"
+    back: "Observation, experiment, measurement and mathematics, not the authority of ancient writers."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "What is the main limit of early modern records?"
+    back: "Most were written by colonisers and traders; the voices of enslaved and colonised people are rarer."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Was Europe the richest region in 1500?"
+    back: "No. Ming China, Mughal India and the Ottoman Empire were as rich or richer."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question about the early modern world."
+    back: "For example: why did parts of Europe, not China or India, later industrialise first?"

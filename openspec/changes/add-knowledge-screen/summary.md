@@ -8,4 +8,4 @@
 
 **Today:** one line shows your progress on your profile, with a link to the screen.
 
-**A fix:** 8 science topics were counted as written but have no primer yet. Now 28 topics are written, and 3 of the 50 foundations.
+**A fix:** 8 science topics were counted as written but have no primer yet. A topic counts as written only when it has a primer. (With the foundations content from PR 12, all 50 foundations are written.)

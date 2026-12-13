@@ -7,7 +7,7 @@ disciplines:
     id: education-science
     title: Education science
     topics:
-      - { id: education-science.how-to-teach-and-explain, title: How to teach and explain, level: intro, foundation: true }
+      - { id: education-science.how-to-teach-and-explain, title: How to teach and explain, level: intro, foundation: true, node: thinking.how-to-teach-and-explain }
       - { id: education-science.how-people-learn, title: How people learn (the science of learning), level: intermediate }
       - { id: education-science.learning-theories, title: Learning theories (behaviourism to constructivism), level: intermediate }
       - { id: education-science.assessment, title: Assessment and feedback, level: intermediate }
