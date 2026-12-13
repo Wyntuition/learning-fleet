@@ -11,7 +11,7 @@ reviews: []
 
 Artificial intelligence has moved from science fiction into daily life. It suggests the next word as you type, translates signs through your phone camera, recommends videos, helps doctors read scans, and answers questions in fluent language. It is also surrounded by hype and fear: claims that it will solve every problem, or take every job, or that it already thinks like a person. This primer explains, in plain terms, what AI is, how machines learn from data, how language models work, what AI does well and badly, how it is used, what risks it brings, and how to use it wisely. It is an overview; the AI Foundations shelf goes deeper.
 
-Sister primers: [How Computers and the Internet Work](how-computers-work.md), [Neural Networks and How They Learn](../ai-foundations/neural-networks-and-learning.md), [Why Models Hallucinate and Fail](../ai-foundations/hallucination-and-limits.md), [News and Media Literacy](../thinking/news-and-media-literacy.md)
+Sister primers: [How Computers and the Internet Work](how-computers-work.md), [Neural Networks and How They Learn](../ai-foundations/neural-networks-and-learning.md), [Why Models Hallucinate and Fail](../ai-foundations/hallucination-and-limits.md), [News and Media Literacy](../thinking/news-and-media-literacy.md), [Programming Basics](programming-basics.md)
 
 ---
 

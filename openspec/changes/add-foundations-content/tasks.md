@@ -21,8 +21,8 @@
 - [ ] 3.3 Checks pass; PR merged and deployed
 
 ## 4. Technology and Everyday Life (7 primers)
-- [ ] 4.1 Discipline file `technology.yaml`, shelf README
-- [ ] 4.2 7 nodes, outlines, primers, cards; map `node:` links
+- [x] 4.1 Discipline file `technology.yaml`, shelf README
+- [x] 4.2 7 nodes, outlines, primers, cards; map `node:` links
 - [ ] 4.3 Checks pass; PR merged and deployed
 
 ## 5. Ideas, Arts and Belief (6 primers)

@@ -10,7 +10,7 @@ reviews: []
 
 No living thing lives alone. A rabbit eats grass, a fox eats the rabbit, and fungi break down the fox when it dies and return its nutrients to the soil, where the grass can use them again. Ecology is the study of how living things interact with each other and with their surroundings. It explains why some places are full of life and others are bare, why numbers of animals rise and fall, and what happens when people change a habitat. This primer covers how energy flows and matter cycles, how populations grow, how species depend on each other, and why biodiversity matters.
 
-Sister primers: [Genetics and Evolution](genetics-and-evolution.md), [Climate Science](climate.md), [Earth Systems: Rock, Water, and Air](earth-systems.md)
+Sister primers: [Genetics and Evolution](genetics-and-evolution.md), [Climate Science](climate.md), [Earth Systems: Rock, Water, and Air](earth-systems.md), [How Food Is Grown](../technology/how-food-is-grown.md)
 
 ---
 

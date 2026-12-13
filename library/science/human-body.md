@@ -10,7 +10,7 @@ reviews: []
 
 Your body is about 30 trillion cells that work as one. Each cell needs food, oxygen and a steady temperature, and each cell makes waste. Most cells sit deep inside, far from the air and from food. So the body is a set of systems that bring supplies to every cell, take waste away, and keep conditions inside steady. This primer shows how the main systems work, how they are controlled, and how medicine finds out what keeps them healthy.
 
-Sister primers: [Cells and the Molecules of Life](cells-and-molecules.md), [Disease, Infection, and Immunity](disease-and-immunity.md), [The Brain and Mind](brain-and-mind.md)
+Sister primers: [Cells and the Molecules of Life](cells-and-molecules.md), [Disease, Infection, and Immunity](disease-and-immunity.md), [The Brain and Mind](brain-and-mind.md), [Food and Nutrition](../technology/nutrition.md)
 
 ---
 
