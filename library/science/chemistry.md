@@ -22,6 +22,14 @@ An **atom** is the smallest piece of an element that still behaves chemically li
 - The number of protons, the **atomic number**, defines the element. Six protons is always carbon; eight is always oxygen.
 - A neutral atom has as many electrons as protons. Chemistry is almost entirely about what those electrons do.
 
+```mermaid
+flowchart TD
+  A["Atom"] --> N["Nucleus: tiny, more than 99.9% of the mass"]
+  A --> E["Electrons: negative charge, around the nucleus"]
+  N --> P["Protons: positive charge; their number is the atomic number"]
+  N --> Ne["Neutrons: no charge; their number sets the isotope"]
+```
+
 ### Isotopes
 
 Atoms of the same element can carry different numbers of neutrons. These variants are **isotopes**, a name Frederick Soddy introduced in 1913 (from the Greek for "same place," because they share a box in the periodic table). Carbon-12, carbon-13, and carbon-14 all have six protons and behave almost identically in reactions, because the electrons are the same. They differ in mass, and carbon-14 is radioactive, which is what makes radiocarbon dating possible. Changing the nucleus itself — turning one element into another — is nuclear physics, not chemistry. That is why the alchemists could never make gold: no chemical reaction touches the nucleus.
@@ -60,6 +68,18 @@ These were risky predictions in the full sense described in [How Science Works](
 - **Columns (groups)** collect elements with similar chemistry. The alkali metals (lithium, sodium, potassium) all react vigorously with water. The halogens (fluorine, chlorine, bromine, iodine) all grab electrons aggressively. The noble gases (helium, neon, argon) barely react at all.
 - In 1913 Henry Moseley used X-rays to show that the true ordering principle is atomic number — the charge on the nucleus — not weight. That explained Mendeleev's swaps.
 
+```mermaid
+flowchart LR
+  T["Elements"] --> Me["Metals: left and middle"]
+  T --> Ml["Metalloids: along the staircase line"]
+  T --> Nm["Nonmetals: upper right"]
+  Me --> AM["Alkali metals, group 1: Li, Na, K"]
+  Me --> AE["Alkaline earth metals, group 2: Mg, Ca"]
+  Me --> TM["Transition metals, middle block: Fe, Cu, Au"]
+  Nm --> HA["Halogens, group 17: F, Cl, Br, I"]
+  Nm --> NG["Noble gases, group 18: He, Ne, Ar"]
+```
+
 Today 118 elements are known. Element 118, oganesson, was named in 2016. Everything beyond uranium, and a few lighter ones, occurs naturally only in traces or not at all, and is made in reactors and accelerators.
 
 ---
@@ -69,6 +89,13 @@ Today 118 elements are known. Element 118, oganesson, was named in 2016. Everyth
 Mendeleev did not know *why* properties repeat. The answer came from quantum physics in the 1910s and 1920s, the subject of the quantum primer in this library.
 
 Electrons in an atom cannot have just any energy. They occupy **shells** at increasing distances from the nucleus, and each shell is divided into **subshells** that hold a fixed number of electrons: 2, 6, 10, or 14. A rule of quantum mechanics, the Pauli exclusion principle (1925), forbids two electrons from sharing the same state, so electrons cannot all pile into the lowest level. Each new element adds one electron to the next open slot.
+
+```mermaid
+flowchart LR
+  s1["1s: 2"] --> s2["2s: 2"] --> p2["2p: 6"] --> s3["3s: 2"] --> p3["3p: 6"] --> s4["4s: 2"] --> d3["3d: 10"] --> p4["4p: 6"]
+```
+
+The order in which electrons fill subshells. Each box gives a subshell and how many electrons it holds; s, p, d and f subshells hold 2, 6, 10 and 14.
 
 That sequence builds the table's shape directly. The blocks of the table are 2, 6, 10, and 14 columns wide, and the row lengths are 2, 8, 8, 18, 18, 32, and 32.
 
@@ -96,6 +123,15 @@ A **chemical bond** is a lasting attraction that holds atoms together. Every bon
 
 Sodium chloride is the classic ionic case. Sodium gives up its single outer electron and becomes Na⁺; chlorine takes it and becomes Cl⁻. The ions stack into a lattice in which each ion is surrounded by six of the opposite charge. Salt melts at about 801 °C because pulling that lattice apart means fighting electric attraction in every direction. There is no "molecule" of salt, only the lattice.
 
+```mermaid
+flowchart LR
+  Na["Na atom: 1 outer electron"] -- "gives 1 electron" --> Cl["Cl atom: 7 outer electrons"]
+  Na --> NaI["Na⁺ ion"]
+  Cl --> ClI["Cl⁻ ion"]
+  NaI --> L["Lattice: each ion surrounded by 6 of the opposite charge"]
+  ClI --> L
+```
+
 The covalent bond was explained by Gilbert N. Lewis in 1916: two atoms can share a pair of electrons, each counting the pair toward its own outer shell. Atoms can share one, two, or three pairs (single, double, and triple bonds). In 1927 Walter Heitler and Fritz London used quantum mechanics to calculate why sharing lowers the energy of two hydrogen atoms, and Linus Pauling built that into a general theory of the chemical bond in the 1930s.
 
 ### Electronegativity and polarity
@@ -118,6 +154,15 @@ Electron pairs around an atom repel each other and spread as far apart as possib
 - **Methane** (CH₄) is a tetrahedron, with bond angles of about 109.5°.
 - **Water** (H₂O) has two bonds and two unshared electron pairs on the oxygen. The result is a bent molecule, with an angle of about 104.5°. Because it is bent, the polar bonds do not cancel: water has a negative end (the oxygen) and a positive end (the hydrogens).
 
+```mermaid
+flowchart LR
+  A["2 bonds, 0 lone pairs"] --> A2["Linear, 180°: CO₂"]
+  B["4 bonds, 0 lone pairs"] --> B2["Tetrahedral, 109.5°: CH₄"]
+  C["2 bonds, 2 lone pairs"] --> C2["Bent, 104.5°: H₂O"]
+```
+
+Electron pairs around the central atom, and the shape they produce.
+
 Shape matters as much as composition. Your sense of smell, the action of drugs, and the work of enzymes all depend on molecules fitting together like keys and locks.
 
 ### Intermolecular forces
@@ -133,6 +178,42 @@ Bonds hold atoms together *within* a molecule. Much weaker attractions act *betw
 
 Geckos are a vivid case. In 2002 Kellar Autumn and colleagues showed that gecko toes stick equally well to water-repelling and water-attracting surfaces. That ruled out a water-film mechanism and pointed to dispersion forces acting through millions of microscopic hairs.
 
+### Solids, liquids, and gases
+
+Whether a substance is a solid, a liquid, or a gas depends on a contest between the attractions among its particles and the energy of their motion. Temperature is a measure of that motion.
+
+| State | How the particles behave | Shape and volume |
+|-------|--------------------------|------------------|
+| **Solid** | Held in fixed positions; they only vibrate | Keeps its own shape and volume |
+| **Liquid** | Close together but able to slide past each other | Takes the shape of its container; keeps its volume |
+| **Gas** | Far apart, moving fast and freely; nitrogen molecules in room air average about 500 meters per second | Fills any container |
+
+A **phase change** happens when the motion wins against the attractions, or loses to them. Melting and boiling take in heat; freezing and condensing give it out. While ice melts or water boils, the temperature stays steady, because the added heat goes into pulling particles apart rather than speeding them up. Some solids skip the liquid state: dry ice, solid carbon dioxide, turns straight into gas (sublimes) at −78.5 °C at normal pressure.
+
+The boiling point depends on the pressure above the liquid. At the top of Mount Everest, where the air pressure is about a third of that at sea level, water boils at about 70 °C, too cool to cook food well. A pressure cooker does the reverse: it raises the pressure, so water boils at about 120 °C. Boiling also changes volume enormously. A gram of liquid water takes up about one milliliter; as steam at 100 °C it fills about 1.7 liters.
+
+### Gases: pressure, volume, and temperature
+
+Gases follow simple laws, because their molecules are so far apart that the attractions between them hardly matter. **Pressure** is the push of countless molecules hitting the walls of their container.
+
+- **Boyle's law (1662).** At constant temperature, squeeze a gas into half the volume and its pressure doubles. Pressure times volume stays the same.
+- **Charles's law (1787, published by Joseph Louis Gay-Lussac in 1802).** At constant pressure, a gas expands in proportion to its absolute temperature. That is why a balloon shrinks in a freezer and car tire pressure rises on a hot day.
+- **Absolute zero.** Extend Charles's law downward and the volume would reach zero at −273.15 °C. The kelvin scale starts there, so 0 K is absolute zero and 0 °C is 273.15 K.
+- **Avogadro's hypothesis (1811).** Equal volumes of gases at the same temperature and pressure hold equal numbers of molecules. A mole of any gas at 0 °C and normal pressure takes up about 22.4 liters.
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #dc2626"}}}}%%
+xychart-beta
+  title "Boyle's law: pressure against volume, temperature fixed"
+  x-axis "Volume (liters)" [1, 2, 3, 4, 5, 6]
+  y-axis "Pressure (atmospheres)" 0 --> 7
+  line [6, 3, 2, 1.5, 1.2, 1]
+```
+
+The laws combine into the **ideal gas law**, written PV = nRT: pressure times volume equals the amount of gas (in moles) times a constant times the absolute temperature. The **kinetic molecular theory**, developed by James Clerk Maxwell and Ludwig Boltzmann from the 1860s, explains it: gas molecules are tiny, move in straight lines between collisions, and their average energy of motion is proportional to the absolute temperature. Heat a gas and its molecules move faster, hit the walls harder and more often, and the pressure rises.
+
+Real gases depart from the ideal law when they are squeezed hard or cooled until the molecules' own size and their attractions start to matter. Johannes Diderik van der Waals added both corrections in 1873; push far enough and every gas condenses into a liquid.
+
 ### Why water is weird
 
 Each water molecule can form hydrogen bonds with up to four neighbors, and that one fact produces a string of anomalies:
@@ -144,7 +225,19 @@ Each water molecule can form hydrogen bonds with up to four neighbors, and that 
 
 ### Like dissolves like, and soap
 
-Polar substances mix with polar ones; nonpolar with nonpolar. Oil and water separate because water molecules attract each other far more than they attract oil. **Soap** bridges the gap. A soap molecule has a charged head that is attracted to water and a long hydrocarbon tail that mixes with grease. In water, soap molecules gather around oily dirt with their tails inward and heads outward, forming tiny spheres called **micelles** that rinse away. Soap is made by heating fats with a strong base (lye), a reaction known since antiquity.
+Polar substances mix with polar ones; nonpolar with nonpolar. Oil and water separate because water molecules attract each other far more than they attract oil. **Soap** bridges the gap. A soap molecule has a charged head that is attracted to water and a long hydrocarbon tail that mixes with grease. In water, soap molecules gather around oily dirt with their tails inward and heads outward, forming tiny spheres called **micelles** that rinse away.
+
+```mermaid
+flowchart LR
+  S["Soap molecule"] --> H["Charged head: attracted to water"]
+  S --> Tl["Hydrocarbon tail: mixes with grease"]
+  H --> Mi["Micelle: heads face the water outside"]
+  Tl --> Mi2["Tails point in and hold the grease in the middle"]
+  Mi --> R["Water carries the micelle away"]
+  Mi2 --> R
+```
+
+Soap is made by heating fats with a strong base (lye), a reaction known since antiquity.
 
 ---
 
@@ -158,7 +251,14 @@ A **chemical equation** is an atom count. Burning natural gas:
 
 > CH₄ + 2 O₂ → CO₂ + 2 H₂O
 
-In words: one methane molecule and two oxygen molecules become one carbon dioxide and two water molecules. Count both sides and you find one carbon, four hydrogens, and four oxygens. Balancing an equation is just making the atoms add up, which is Lavoisier's principle in shorthand.
+In words: one methane molecule and two oxygen molecules become one carbon dioxide and two water molecules. Count both sides and you find one carbon, four hydrogens, and four oxygens.
+
+```mermaid
+flowchart LR
+  R["CH₄ + 2 O₂<br/>1 C · 4 H · 4 O"] -- "bonds break and re-form" --> P["CO₂ + 2 H₂O<br/>1 C · 4 H · 4 O"]
+```
+
+Balancing an equation is just making the atoms add up, which is Lavoisier's principle in shorthand.
 
 ### The mole: counting by weighing
 
@@ -173,6 +273,18 @@ Some reactions run on their own once started: wood burns, iron rusts, baking sod
 ### Bond energy
 
 Breaking a bond always *costs* energy; forming one always *releases* it. A reaction gives off heat (**exothermic**) when the bonds formed are, overall, stronger than the bonds broken. It absorbs heat (**endothermic**) when the reverse is true. Burning methane releases energy not because breaking methane's bonds frees energy, but because the bonds in carbon dioxide and water are more stable than those in methane and oxygen.
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #dc2626"}}}}%%
+xychart-beta
+  title "Energy during a reaction"
+  x-axis ["Reactants", "Bonds breaking", "Top of barrier", "Bonds forming", "Products"]
+  y-axis "Energy" 0 --> 120
+  line [60, 85, 100, 55, 20]
+  line [20, 70, 100, 80, 60]
+```
+
+The blue line ends lower, so it is exothermic: the products hold less energy than the reactants, and the difference comes out as heat. The red line ends higher, so it is endothermic: it takes in heat.
 
 ### Entropy and free energy
 
@@ -190,7 +302,17 @@ Living things constantly build complex, low-entropy molecules. They do it by cou
 
 ### Equilibrium
 
-Many reactions run both ways at once. They settle at **equilibrium**, a state where forward and reverse reactions proceed at equal rates and the amounts stop changing, though molecules keep reacting. Free energy determines where that balance lies. Adding more of a reactant, removing a product, or changing temperature or pressure shifts it. Industrial chemists exploit this constantly.
+Many reactions run both ways at once. They settle at **equilibrium**, a state where forward and reverse reactions proceed at equal rates and the amounts stop changing, though molecules keep reacting. Free energy determines where that balance lies. Adding more of a reactant, removing a product, or changing temperature or pressure shifts it.
+
+```mermaid
+flowchart LR
+  A["Add a reactant"] --> F["Shifts toward products"]
+  B["Remove a product"] --> F
+  C["Raise the temperature"] --> H["Shifts toward the side that absorbs heat"]
+  D["Raise the pressure of a gas mixture"] --> G["Shifts toward the side with fewer gas molecules"]
+```
+
+This rule of thumb is named after Henry Le Chatelier, who stated it in 1884: an equilibrium shifts to partly undo a change. Industrial chemists exploit this constantly.
 
 ---
 
@@ -199,6 +321,18 @@ Many reactions run both ways at once. They settle at **equilibrium**, a state wh
 Free energy tells you whether a reaction *can* go. It says nothing about how fast. Diamond is less stable than graphite at Earth's surface, yet diamonds do not crumble into pencil lead in any span of time that matters to people. Paper is thermodynamically eager to burn in air, yet a book on a shelf does not burst into flames.
 
 The reason is the **activation energy**: to react, molecules must collide hard enough, and in the right orientation, to distort and break existing bonds before new ones can form. Svante Arrhenius described this energy barrier in 1889. A lit match supplies enough heat to get some molecules over the barrier; the heat released then keeps the fire going.
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #dc2626"}}}}%%
+xychart-beta
+  title "Activation energy, with and without a catalyst"
+  x-axis ["Reactants", "Climbing", "Transition state", "Falling", "Products"]
+  y-axis "Energy" 0 --> 120
+  line [50, 85, 110, 60, 20]
+  line [50, 62, 75, 45, 20]
+```
+
+The hump is the activation energy. The lower, red line is the same reaction with a catalyst: the start and end are unchanged, only the barrier is lower.
 
 Reactions go faster with:
 
@@ -250,6 +384,13 @@ The word **oxidation** began as "combining with oxygen." Chemists later realized
 - **Combustion.** Fuels such as wood, gas, and wax are oxidized rapidly by oxygen, releasing heat and light.
 - **Respiration.** Your cells oxidize glucose to carbon dioxide and water — the same overall reaction as burning sugar. Instead of releasing the energy as a flame, enzymes break it into many small steps and capture much of it in a molecule called ATP. Lavoisier and Pierre-Simon Laplace showed in the early 1780s that the heat an animal gives off matches a slow combustion. **Photosynthesis** runs the reverse, using sunlight to reduce carbon dioxide into sugar.
 - **Batteries.** A battery separates the two halves of a redox reaction and forces the electrons to travel from one to the other through an external wire, where they do work. Alessandro Volta built the first battery in 1800 from stacked discs of two metals separated by brine-soaked cloth. The lithium-ion battery in your phone grew out of work by M. Stanley Whittingham in the 1970s, John Goodenough's roughly four-volt cobalt oxide electrode in 1980, and Akira Yoshino's safer carbon-based design in 1985. The three shared the 2019 Nobel Prize in Chemistry.
+
+```mermaid
+flowchart LR
+  An["Anode: oxidized, loses electrons"] -- "electrons flow through the wire" --> Ld["Device: the electrons do work"]
+  Ld --> Ca["Cathode: reduced, gains electrons"]
+  Ca -. "ions move through the electrolyte" .- An
+```
 
 ---
 

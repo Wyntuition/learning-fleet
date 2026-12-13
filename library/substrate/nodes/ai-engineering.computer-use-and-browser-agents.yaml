@@ -2,6 +2,7 @@ id: ai-engineering.computer-use-and-browser-agents
 title: Computer Use and Browser Agents
 one_liner: Vision and DOM automation with reliability and security constraints.
 tier: 4
+level: intermediate
 prerequisites:
   - ai-engineering.agentic-harness-engineering
   - ai-engineering.safety-guardrails-and-governance

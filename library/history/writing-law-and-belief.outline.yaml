@@ -1,0 +1,97 @@
+# Reference outline for writing-law-and-belief.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax World History Vol. 1 and Andrew Robinson, The Story of Writing;
+# see library/history/reading-plan.md for the full source list.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# A person must review this outline before the primer is written.
+sources:
+  - title: OpenStax World History, Volume 1 (Rice University, 2023)
+    url: https://openstax.org/books/world-history-volume-1/pages/3-section-summary
+  - title: Andrew Robinson, The Story of Writing (2nd edition 2007)
+  - title: Denise Schmandt-Besserat, From Accounting to Writing
+    url: https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/
+  - title: Martha Roth, Law Collections from Mesopotamia and Asia Minor (2nd edition 1997)
+ideas:
+  # Writing
+  - id: tokens
+    group: Writing
+    idea: Clay tokens were used to count goods for thousands of years before writing
+    terms: [token, count]
+  - id: cuneiform
+    group: Writing
+    idea: Writing began about 3200 BCE in Uruk as accounting marks on clay tablets (cuneiform)
+    terms: [cuneiform, tablet, accounting]
+    diagram: process
+  - id: rebus
+    group: Writing
+    idea: Using signs for their sound (the rebus principle) let writing record language, starting with names
+    terms: [rebus, sound]
+  - id: independent-writing
+    group: Writing
+    idea: Writing was invented separately in Egypt, China and Mesoamerica
+    terms: [hieroglyph, oracle bone, mesoamerica]
+    diagram: comparison
+  - id: alphabet
+    group: Writing
+    idea: The alphabet came from Egyptian signs about 1850 BCE and spread through the Phoenicians to Greek and Latin
+    terms: [alphabet, phoenician]
+    diagram: process
+  - id: scribes
+    group: Writing
+    idea: Few people could read; scribes trained for years in schools
+    terms: [scribe, literacy]
+  # Law
+  - id: early-law
+    group: Law
+    idea: The first known written laws came from Urukagina and Ur-Nammu
+    terms: [ur-nammu, urukagina]
+  - id: hammurabi
+    group: Law
+    idea: The Code of Hammurabi (about 1754 BCE) set out cases and punishments
+    terms: [hammurabi, code]
+  - id: law-and-class
+    group: Law
+    idea: Early law gave different punishments by social class, and some codes used fines, others "an eye for an eye"
+    terms: [class, fine, eye]
+    diagram: comparison
+  - id: law-and-legitimacy
+    group: Law
+    idea: Kings used written law to show that the gods gave them the right to rule
+    terms: [king, justice]
+  # Literature
+  - id: enheduanna
+    group: Literature
+    idea: Enheduanna is the first author known by name
+    terms: [enheduanna, author]
+  - id: gilgamesh
+    group: Literature
+    idea: The Epic of Gilgamesh is about friendship, death and the limits of kings
+    terms: [gilgamesh, epic]
+  # Belief
+  - id: city-gods
+    group: Belief
+    idea: Each Mesopotamian city had its own god and temple; religion and the state were joined
+    terms: [god, temple]
+  - id: divine-kingship
+    group: Belief
+    idea: Egyptian kings were divine and kept maat, the order of the world; belief in an afterlife shaped burial
+    terms: [maat, afterlife]
+  - id: big-gods
+    group: Belief
+    idea: Moralizing gods who watch human behavior may have helped large societies cooperate (debated)
+    terms: [moralizing, cooperat]
+  - id: axial-age
+    group: Belief
+    idea: Between about 800 and 200 BCE new ethical traditions appeared in several regions (the Axial Age label is debated)
+    terms: [axial age, ethic]
+    diagram: timeline
+  # Going deeper
+  - id: decipherment
+    group: Going deeper
+    idea: How cuneiform and hieroglyphs were deciphered, and why the Indus script still is not
+    terms: [decipher, rosetta]
+    level: intermediate
+  - id: archives
+    group: Going deeper
+    idea: Most surviving tablets are records and letters, which shows writing's everyday uses
+    terms: [archive, letter]
+    level: intermediate

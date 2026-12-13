@@ -24,6 +24,7 @@ const node = (id: string): Node => ({
   id,
   title: id,
   tier: 1,
+  level: "intro",
   prerequisites: [],
   related: [],
   primer_path: `library/${id}.md`,

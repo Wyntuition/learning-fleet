@@ -2,6 +2,7 @@ id: ai-engineering.agentic-memory-systems
 title: Agentic Memory Systems
 one_liner: Working, episodic, semantic, and procedural memory for agents.
 tier: 2
+level: intermediate
 prerequisites:
   - ai-engineering.context-and-prompt-engineering
 related:

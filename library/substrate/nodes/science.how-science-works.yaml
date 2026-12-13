@@ -2,6 +2,7 @@ id: science.how-science-works
 title: How Science Works
 one_liner: Evidence, models, uncertainty, and why science corrects itself — the toolkit for judging every other claim.
 tier: 1
+level: intro
 prerequisites: []
 related:
   - science.motion-forces-and-energy

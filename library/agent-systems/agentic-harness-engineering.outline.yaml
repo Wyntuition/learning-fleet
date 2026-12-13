@@ -1,0 +1,100 @@
+# Reference outline for agentic-harness-engineering.md: the key ideas a complete treatment needs.
+# Groups follow Anthropic's Building effective agents and Huyen's AI Engineering, chapter 6 (agents).
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Anthropic, Building effective agents (2024)"
+    url: https://www.anthropic.com/engineering/building-effective-agents
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapter 6"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "Anthropic, Effective context engineering for AI agents (2025)"
+    url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+ideas:
+  - id: harness
+    group: "Basics"
+    idea: "A harness is the code around a model: loop, tools, context, checks"
+    terms: ["harness"]
+  - id: workflow-vs-agent
+    group: "Basics"
+    idea: "Workflows follow fixed paths; agents choose their own steps"
+    terms: ["workflow", "agent"]
+    diagram: comparison
+  - id: agent-loop
+    group: "Loop"
+    idea: "The agent loop: model call, tool call, observe, repeat"
+    terms: ["loop"]
+    diagram: cycle
+  - id: tool-calling
+    group: "Tools"
+    idea: "Tool definitions and function calling"
+    terms: ["tool"]
+  - id: tool-design
+    group: "Tools"
+    idea: "Clear tool names, descriptions and errors (agent-computer interface)"
+    terms: ["description"]
+  - id: mcp
+    group: "Tools"
+    idea: "MCP connects tools to many hosts"
+    terms: ["mcp"]
+  - id: context-management
+    group: "Context"
+    idea: "Context management: what goes into each model call"
+    terms: ["context"]
+  - id: react
+    group: "Patterns"
+    idea: "ReAct interleaves reasoning and acting"
+    terms: ["react"]
+  - id: planner-executor
+    group: "Patterns"
+    idea: "Planner-executor splits planning from doing"
+    terms: ["planner"]
+  - id: reflection
+    group: "Patterns"
+    idea: "Reflection: the agent critiques and retries its work"
+    terms: ["reflection"]
+  - id: subagents
+    group: "Patterns"
+    idea: "Subagents get a clean context for one subtask"
+    terms: ["subagent"]
+  - id: prompt-chaining
+    group: "Patterns"
+    idea: "Prompt chaining, routing, parallelization, orchestrator-workers"
+    terms: ["chaining", "rout"]
+    level: intermediate
+  - id: verification
+    group: "Verification"
+    idea: "Verification with tests, checks and evaluators"
+    terms: ["verif", "test"]
+  - id: instructions
+    group: "Instructions"
+    idea: "Instruction files: AGENTS.md, CLAUDE.md, rules and skills"
+    terms: ["agents.md", "skill"]
+  - id: state
+    group: "State"
+    idea: "Session and persistent state; the filesystem as memory"
+    terms: ["state", "filesystem"]
+  - id: long-running
+    group: "State"
+    idea: "Long-running agents need checkpoints and progress notes"
+    terms: ["checkpoint"]
+    level: intermediate
+  - id: cost
+    group: "Economics"
+    idea: "Token cost and budgets"
+    terms: ["cost", "budget"]
+  - id: caching
+    group: "Economics"
+    idea: "Prompt caching cuts cost of repeated prefixes"
+    terms: ["cach"]
+  - id: safety
+    group: "Safety"
+    idea: "Permission tiers, sandboxes and human approval"
+    terms: ["sandbox", "approval"]
+    diagram: hierarchy
+  - id: stopping
+    group: "Safety"
+    idea: "Stop conditions and iteration limits"
+    terms: ["limit"]
+  - id: observability
+    group: "Operations"
+    idea: "Traces and logs of every step"
+    terms: ["trace"]

@@ -1,0 +1,11 @@
+id: history
+title: World History
+description: >-
+  The human story from the first humans to today, told across all regions.
+  Assumes no history background; favors big patterns, evidence and debates over lists of dates.
+library_dir: library/history
+tiers:
+  1: Deep Time
+  2: The Classical World
+  3: Medieval and Early Modern
+  4: The Modern World

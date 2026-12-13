@@ -15,10 +15,10 @@
 <title>Learning Fleet</title>
 <style>
   :root { --bg:#f7f7f4; --card:#fff; --ink:#1d2330; --muted:#667085; --line:#e3e3dc; --accent:#2f5bea;
-          --good:#1a7f4b; --warn:#b26a00; --bad:#c0392b; --soft:#eef2ff; }
+          --good:#1a7f4b; --warn:#b26a00; --bad:#c0392b; --soft:#eef2ff; --on-accent:#fff; --on-good:#fff; }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#14161b; --card:#1d2027; --ink:#e8eaf0; --muted:#98a2b3; --line:#2c303a; --accent:#7b9bff;
-            --good:#4cc38a; --warn:#f0a847; --bad:#ff7b6b; --soft:#232a45; }
+            --good:#4cc38a; --warn:#f0a847; --bad:#ff7b6b; --soft:#232a45; --on-accent:#0b1226; --on-good:#06200f; }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,sans-serif; }
@@ -38,7 +38,9 @@
   button, .btn { font:inherit; padding:.4rem .85rem; border-radius:7px; border:1px solid var(--line); background:var(--card);
                  color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; }
   button:hover, .btn:hover { border-color:var(--accent); }
-  button.primary, .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.primary, .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
+  a { color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   button:disabled { opacity:.5; cursor:default; }
   input, select, textarea { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line);
                             border-radius:7px; padding:.4rem .6rem; }
@@ -55,7 +57,7 @@
   .stat b { font-size:1.6rem; display:block; }
   .err { color:var(--bad); } .ok { color:var(--good); }
   .choices { display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0; }
-  .choices button.sel { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .choices button.sel { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
   .answer { background:var(--soft); border-radius:8px; padding:.7rem 1rem; margin:.8rem 0; white-space:pre-wrap; }
   .doc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.6rem; }
   .doc table { font-size:.9rem; } .doc pre { overflow:auto; background:var(--bg); padding:.7rem; border-radius:6px; }
@@ -69,10 +71,34 @@
   .toast { position:fixed; bottom:1rem; right:1rem; background:var(--ink); color:var(--bg); padding:.6rem 1rem; border-radius:8px; z-index:9; }
   .doc h1, .doc h2, .doc h3, .doc h4 { scroll-margin-top:4.5rem; }
   .doc h2 .sec { font-size:.75rem; font-weight:normal; margin-left:.6rem; vertical-align:middle; padding:.1rem .5rem; }
-  .doc h2 .sec.done { background:var(--good); border-color:var(--good); color:#fff; }
+  .doc h2 .sec.done { background:var(--good); border-color:var(--good); color:var(--on-good); }
   .doc h2.changed::after { content:"edited since you learned it"; font-size:.72rem; font-weight:normal; margin-left:.5rem;
                            color:var(--warn); border:1px solid var(--warn); border-radius:99px; padding:.05rem .5rem; vertical-align:middle; }
-  #confuse { position:absolute; z-index:8; display:none; }
+  #confuse { position:absolute; z-index:8; display:none; gap:.4rem; }
+  #confuse button { box-shadow:0 4px 16px rgba(0,0,0,.25); }
+  /* Bite reader and flash cards */
+  .bitehead { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-bottom:.4rem; }
+  .bitehead .grow { min-width:0; }
+  .doc.bite { min-height:50vh; }
+  .doc.bite h3:first-child { margin-top:.3rem; }
+  .bitebar { position:sticky; bottom:0; display:flex; gap:.6rem; padding:.6rem 0; background:var(--bg); z-index:4; }
+  .bitebar { flex-wrap:wrap; }
+  .bitebar > button { flex:1; min-height:48px; font-size:1rem; }
+  .player { flex-basis:100%; display:flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.35rem .5rem; }
+  .player .grow { min-width:0; flex:1 1 auto !important; font-size:.82rem; }
+  .player button { flex:none; min-height:40px !important; min-width:4.2rem; }
+  .doc .speaking { background:var(--soft); box-shadow:0 0 0 .3rem var(--soft); border-radius:4px; }
+  .fcard { max-width:40rem; margin-left:auto; margin-right:auto; }
+  .fcard .face { font-size:1.15rem; line-height:1.5; margin:.6rem 0 1rem; }
+  .fcard .back { background:var(--soft); border-radius:10px; padding:.8rem 1rem; margin:.6rem 0; white-space:pre-wrap; }
+  .grades { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-top:.6rem; }
+  .grades button { min-height:52px; font-size:1rem; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.2; }
+  .grades button small { color:var(--muted); font-size:.75rem; }
+  .grades .again { border-color:var(--bad); color:var(--bad); } .grades .good { border-color:var(--good); color:var(--good); }
+  .grades .easy { border-color:var(--accent); color:var(--accent); }
+  .diagram { text-align:center; margin:1rem 0; overflow-x:auto; }
+  .diagram svg { max-width:100%; height:auto; }
+  .linkbtn { background:none; border:0; color:var(--muted); text-decoration:underline; padding:.3rem 0; min-height:0 !important; font-size:.85rem; }
   .notepanel { position:fixed; right:1rem; bottom:1rem; width:min(26rem, 90vw); z-index:9; box-shadow:0 6px 24px rgba(0,0,0,.25); }
   .quote { border-left:3px solid var(--warn); padding-left:.6rem; color:var(--muted); font-style:italic; margin:.3rem 0; }
   mark { background:var(--soft); color:inherit; padding:0 .1rem; border-radius:3px; }
@@ -98,8 +124,37 @@
   label.check { display:flex; gap:.6rem; align-items:center; } label.check input { width:1.2rem; height:1.2rem; min-height:0; flex:none; }
   .doc { overflow-wrap:anywhere; }
   .doc table { display:block; overflow-x:auto; }
+  /* Cells wrap at spaces only: "anywhere" above would cut "Random" into "Rand/om" in a narrow column. */
+  .doc th, .doc td { overflow-wrap:normal; word-break:normal; }
+  .doc th { white-space:nowrap; }
+  .doc td code, .doc td a { overflow-wrap:anywhere; } /* long identifiers and URLs may break; words never do */
   .doc pre { overflow-wrap:normal; }
 
+  details.menu { position:relative; display:inline-block; }
+  details.menu > summary { list-style:none; cursor:pointer; padding:.4rem .8rem; border:1px solid var(--line); border-radius:7px; font-weight:700; line-height:1.2; }
+  details.menu > summary::-webkit-details-marker { display:none; }
+  details.menu .menulist { position:absolute; right:0; top:calc(100% + 4px); z-index:6; min-width:13rem; background:var(--card); border:1px solid var(--line);
+                           border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.25); padding:.3rem 0; }
+  details.menu .menulist > * { display:flex; align-items:center; gap:.5rem; padding:.6rem 1rem; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  details.menu .menulist > a:hover { background:var(--soft); }
+  details.menu .menulist select { min-height:36px !important; padding:.2rem .4rem; }
+  .docrow { flex-wrap:nowrap !important; align-items:flex-start; } .docrow .grow { flex:1 1 auto !important; } .docrow > .btn { flex:none !important; }
+  td.acts { white-space:nowrap; } td.acts .btn { margin-right:.3rem; }
+  .eyebrow { color:var(--muted); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+  button.small, .btn.small { padding:.25rem .75rem; font-size:.85rem; }
+  .btn.wide { display:block; text-align:center; padding:.7rem 1rem; font-size:1.02rem; }
+  ol.plansteps { padding:0; margin:.8rem 0 .4rem; list-style:none; counter-reset:st; }
+  ol.plansteps li { counter-increment:st; padding:.55rem 0; border-top:1px solid var(--line); flex-wrap:nowrap; }
+  ol.plansteps li::before { content:counter(st); flex:none; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--soft); color:var(--accent);
+                            display:grid; place-items:center; font-size:.8rem; font-weight:700; }
+  ol.plansteps .grow { min-width:0; flex:1 1 auto !important; } ol.plansteps .btn { flex:none !important; }
+  .shorttime { margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--line); }
+  ul.alt { list-style:none; padding:0; margin:.8rem 0 0; font-size:.9rem; }
+  ul.alt li { padding:.45rem 0; border-top:1px solid var(--line); }
+  ul.alt a { font-weight:600; }
+  .seg { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-top:.6rem; }
+  .seg button { white-space:nowrap; padding-left:.2rem; padding-right:.2rem; }
+  .seg button.sel { background:var(--soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
   /* ---------- Phone ---------- */
   #tabs, #more { display:none; }
   header { padding-top:calc(.6rem + env(safe-area-inset-top)); padding-left:max(1.2rem, env(safe-area-inset-left)); padding-right:max(1.2rem, env(safe-area-inset-right)); }
@@ -119,6 +174,10 @@
     .row > .btn, .row > button, .row > select { flex:1 1 auto; text-align:center; }
     .stats { grid-template-columns:1fr 1fr; gap:.5rem; } .stat b { font-size:1.3rem; }
     .stats .card { margin:0; }
+    /* Six or more numbers (sign off, library health): three small tiles per row. */
+    .stats:has(> :nth-child(5)) { grid-template-columns:repeat(3,1fr); gap:.4rem; }
+    .stats:has(> :nth-child(5)) .stat { padding:.55rem .6rem; font-size:.78rem; line-height:1.25; color:var(--muted); }
+    .stats:has(> :nth-child(5)) .stat b { font-size:1.15rem; color:var(--ink); }
     /* Tables become stacked cards; each cell shows its column name. */
     .card > table, .card > table tbody, .card > table tr, .card > table td,
     #gl table, #gl tbody, #gl tr, #gl td { display:block; width:100%; }
@@ -130,19 +189,44 @@
     .card > table td[data-label]:not(:first-child):not(:empty)::before { content:attr(data-label) ": "; color:var(--muted); font-size:.8rem; }
     .card > table td:empty { display:none; }
     .card > table td.row { display:flex; padding-top:.4rem; }
+    /* Status, mastery, score and review sit on one wrapped line, not four. */
+    .card > table td[data-label]:not(:first-child) { display:inline-block; width:auto; margin:.1rem .9rem .1rem 0; }
+    /* Primer tables stay tables: smaller text and tighter cells so columns fit, wrapping at spaces only.
+       A table that still can't fit scrolls sideways inside its own box. */
+    .doc table { font-size:.82rem; line-height:1.45; margin-left:-1rem; margin-right:-1rem; width:calc(100% + 2rem); max-width:none;
+                 padding:0 1rem; -webkit-overflow-scrolling:touch; }
+    /* When a wide table scrolls, a fade at the right edge shows there is more. */
+    .doc table.scrolls { mask-image:linear-gradient(to right, #000 85%, transparent); -webkit-mask-image:linear-gradient(to right, #000 85%, transparent); }
+    .doc table.scrolls.at-end { mask-image:none; -webkit-mask-image:none; }
+    .doc th, .doc td { padding:.45rem .3rem; }
+    .doc th:first-child, .doc td:first-child { padding-left:0; }
+    .doc th { white-space:normal; font-size:.7rem; letter-spacing:.02em; }
+    .doc td:first-child { font-weight:600; }
+    .docpath { display:none; }
+    .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); }
+    .fullphone { width:100%; min-height:48px; }
+    .goalcard .row { flex-wrap:nowrap; align-items:flex-start; } .goalcard .grow { flex:1 1 auto; }
+    .goalcard .row > button { flex:none; }
+    .bitehead .btn { padding:.25rem .7rem; font-size:.85rem; min-height:36px; }
     .split { gap:.6rem; }
     .panel { top:auto; }
-    .toast { left:1rem; right:1rem; bottom:calc(var(--tabs-h) + 1rem + env(safe-area-inset-bottom)); text-align:center; }
+    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:center; } /* clear of Back / Next and the player */
     .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
                  bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
-    #confuse { position:fixed !important; left:50% !important; top:auto !important; transform:translateX(-50%);
+    .bitebar { bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding:.5rem 0; }
+    /* A wide diagram keeps a readable size and scrolls sideways inside its box. */
+    .diagram { text-align:left; } .diagram svg { max-width:none !important; }
+    #confuse.above { bottom:calc(var(--tabs-h) + 5rem + env(safe-area-inset-bottom)); }
+    .doc.bite { min-height:55vh; }
+    .fcard .face { font-size:1.1rem; }
+    #confuse { position:fixed !important; left:50% !important; top:auto !important; transform:translateX(-50%); white-space:nowrap;
                bottom:calc(var(--tabs-h) + 1rem + env(safe-area-inset-bottom)); box-shadow:0 4px 16px rgba(0,0,0,.3); }
 
     #tabs { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:7; background:var(--card); border-top:1px solid var(--line);
             padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
     #tabs a, #tabs button { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem;
             height:var(--tabs-h); color:var(--muted); text-decoration:none; font-size:.72rem; border:0; border-radius:0; background:none; padding:0; }
-    #tabs .ico { font-size:1.25rem; line-height:1; }
+    #tabs .ico { width:22px; height:22px; }
     #tabs .on { color:var(--accent); }
     #more.open { display:block; position:fixed; inset:0; z-index:6; background:rgba(0,0,0,.35); }
     #more .sheet { position:absolute; left:0; right:0; bottom:0; background:var(--card); border-radius:16px 16px 0 0;
@@ -189,11 +273,24 @@ const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", 
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["path", "Path"], ["topics", "All topics"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
-const TABS = [["today", "Today", "◎"], ["path", "Path", "↗"], ["topics", "Topics", "▤"], ["search", "Search", "⌕"]];
+const ICON = {
+  today: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  cards: '<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/>',
+  path: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>',
+  topics: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+};
+const icon = (id) => `<svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]}</svg>`;
+const TABS = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "Topics"], ["search", "Search"]];
+const isPhone = () => matchMedia("(max-width: 640px)").matches;
+const bitesHref = (path, at) => `#bites=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
+// "Read" always opens bites; the reader has a Full page link.
+const readHref = (path) => bitesHref(path);
 // Sign off and Build change the shared library, so only admins see them. The server checks too.
 const ADMIN_ONLY = new Set(["signoff", "build", "users"]);
 function navItems() {
@@ -207,49 +304,71 @@ function renderNav(active) {
   $("#nav").innerHTML = items.map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
     `<a href="/map" target="_blank">Map ↗</a>`;
   const inMore = !TABS.some(([id]) => id === active);
-  $("#tabs").innerHTML = TABS.map(([id, label, ico]) => `<a href="#${id}" class="${id === active ? "on" : ""}"><span class="ico">${ico}</span>${label}</a>`).join("") +
-    `<button type="button" class="${inMore ? "on" : ""}" onclick="toggleMore()"><span class="ico">⋯</span>More</button>`;
+  $("#tabs").innerHTML = TABS.map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}" ${id === active ? 'aria-current="page"' : ""}>${icon(id)}${label}</a>`).join("") +
+    `<button type="button" class="${inMore ? "on" : ""}" onclick="toggleMore()" aria-haspopup="true">${icon("more")}More</button>`;
   $("#moreSheet").innerHTML = items.filter(([id]) => !TABS.some(([t]) => t === id))
     .map(([id, label]) => `<a href="#${id}" class="${id === active ? "on" : ""}">${label}</a>`).join("") +
     `<a href="/map" target="_blank">Map ↗</a>` + (O?.auth ? `<a href="/logout">Sign out</a>` : "") +
     `<a class="muted" style="border:0">${O?.user ? `Signed in as ${esc(O.user)}` : `learner: ${esc(O?.learner ?? "")}`}</a>`;
   toggleMore(false);
 }
+const TITLES = { doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
+function setTitle(name) {
+  const label = TITLES[name] ?? NAV.concat([["users", "Users"], ["account", "Account"]]).find(([id]) => id === name)?.[1] ?? "Learning Fleet";
+  $("header h1").textContent = isPhone() ? label : "Learning Fleet";
+}
 function toggleMore(open) { $("#more").classList.toggle("open", open ?? !$("#more").classList.contains("open")); }
 
 /* ---------- Today ---------- */
 function goalPicker() {
-  return `<div class="row"><select id="goalSel"><option value="">Choose a goal…</option>${O.goals.map((g) => `<option value="${esc(g.id)}" ${O.goal?.id === g.id ? "selected" : ""}>${esc(g.title)}</option>`).join("")}</select>
-  <button onclick="setGoal()">Set goal</button></div>`;
+  return `<div class="row"><select id="goalSel" aria-label="Goal" onchange="setGoal()"><option value="">Choose a goal…</option>${O.goals.map((g) => `<option value="${esc(g.id)}" ${O.goal?.id === g.id ? "selected" : ""}>${esc(g.title)}</option>`).join("")}</select></div>`;
 }
 async function setGoal() {
-  const id = $("#goalSel").value; if (!id) return;
+  const id = $("#goalSel").value; if (!id || id === O.goal?.id) return;
   await act(async () => { O = await api("/api/goal", { id }); toast("Goal set"); route(); });
 }
+/** One main action for a topic (the step that fits where the learner is), and the rest in a "⋯" menu. */
 function topicActions(t) {
-  const out = [];
-  if (t.primer_path) out.push(`<a class="btn" href="#doc=${encodeURIComponent(t.primer_path)}">Read primer</a>`);
-  if (t.lab_path) out.push(`<a class="btn" href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>`);
-  if (t.primer_path && t.status === "unread" && !t.pretested && t.has_questions) out.push(`<a class="btn" href="#quiz=${t.id}&mode=pretest">Pretest (guess first)</a>`);
-  if (t.primer_path) out.push(`<a class="btn primary" href="#quiz=${t.id}&mode=quiz">Self-check</a>`);
-  return out.join(" ");
+  if (!t.primer_path) return t.lab_path ? `<a class="btn" href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>` : "";
+  const read = ["read", "practiced"].includes(t.status);
+  const main = read ? `<a class="btn primary" href="#quiz=${t.id}&mode=quiz">Self-check</a>`
+    : `<a class="btn primary" href="${readHref(t.primer_path)}">${t.status === "reading" ? "Continue" : "Read"}</a>`;
+  const items = [];
+  if (read) items.push(`<a href="${readHref(t.primer_path)}">Read again</a>`);
+  if (!read && t.status === "unread" && !t.pretested && t.has_questions) items.push(`<a href="#quiz=${t.id}&mode=pretest">Guess first (pretest)</a>`);
+  if (!read) items.push(`<a href="#quiz=${t.id}&mode=quiz">Self-check now</a>`);
+  items.push(`<a href="${docHref(t.primer_path)}">Full page</a>`);
+  if (t.lab_path) items.push(`<a href="#doc=${encodeURIComponent(t.lab_path)}">Lab</a>`);
+  items.push(`<label>Mark as <select onchange="mark('${t.id}', this.value)"><option value="">${esc(t.status)}</option>${["unread", "reading", "read", "practiced"].filter((x) => x !== t.status).map((x) => `<option>${x}</option>`).join("")}</select></label>`);
+  return main + moreMenu(items);
 }
+const moreMenu = (items) => `<details class="menu"><summary aria-label="More actions">⋯</summary><div class="menulist">${items.join("")}</div></details>`;
+// Close any open "⋯" menu when tapping elsewhere.
+document.addEventListener("click", (e) => { for (const d of document.querySelectorAll("details.menu[open]")) if (!d.contains(e.target)) d.open = false; });
 function viewToday() {
   const s = O.summary, n = O.next;
   let h = "";
   if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>`;
-  h += `<div class="card"><div class="row"><div class="grow"><div class="muted">Goal</div><b>${esc(O.goal.title)}</b></div>${goalPicker()}</div></div>`;
+  h += `<div class="card goalcard"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>${esc(O.goal.title)}</b>
+      <div class="muted">${s.read} of ${s.total} topics read</div></div>
+      <button class="small" onclick="$('#goalChange').hidden=!$('#goalChange').hidden">Change</button></div>
+    <div id="goalChange" hidden style="margin-top:.6rem"><div class="muted">Pick a new goal. Your progress on each topic is kept.</div>${goalPicker()}</div></div>`;
   if (O.due.length) {
     h += `<div class="card"><div class="row"><div class="grow"><b>${O.due.length} review${O.due.length > 1 ? "s" : ""} due</b>
       <div class="muted">${O.due.map((d) => esc(d.title) + (d.overdue_days ? ` (${d.overdue_days}d late)` : "")).join(" · ")}</div></div>
       <a class="btn primary" href="#review">Start review</a></div></div>`;
   }
-  h += `<div class="card"><div class="row"><div class="grow"><b>Plan a session</b><div class="muted">Due reviews first, then the next sections to read, then a self-check.</div></div>
-    ${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m})">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
+  if (O.cards_due) {
+    h += `<div class="card"><div class="row"><div class="grow"><b>${O.cards_due} card${O.cards_due > 1 ? "s" : ""} due</b>
+      <div class="muted">Flash cards from what you read. About ${Math.max(1, Math.round(O.cards_due * 8 / 60))} min.</div></div>
+      <a class="btn primary" href="#cards">Start cards</a></div></div>`;
+  }
+  if (n) h += nextUpCard(n);
+  else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
-      <div class="muted">A placement test asks 2 questions on each of the ${O.placement} unchecked topic(s) on this path. Pass one (≥85%) and it is marked read and scheduled for review, so you can skip it.</div></div>
-      <a class="btn" href="#placement">Take placement test</a></div></div>`;
+      <div class="muted">Test out of topics you know: 2 questions on each of the ${O.placement} topic${O.placement > 1 ? "s" : ""} you have not checked. Score 85% or more and that topic counts as read.</div></div>
+      <a class="btn" href="#placement">Test out</a></div></div>`;
   }
   for (const c of O.changed) {
     h += `<div class="card"><span class="pill warn">Edited since you learned it</span> <b>${esc(c.title)}</b>:
@@ -260,13 +379,6 @@ function viewToday() {
       ${O.trouble.map((t) => `<li>${esc(t.prompt)} <span class="muted">(${esc(t.title)}, missed ${t.misses}/${t.attempts})</span>${rereadLink(t.section)}</li>`).join("")}</ul></div>`;
   }
   if (O.notes_open) h += `<div class="card"><a href="#library">${O.notes_open} open confusion note(s)</a> <span class="muted">are listed under Library health.</span></div>`;
-  if (n) {
-    const prog = n.sections_total ? ` · ${n.sections_read}/${n.sections_total} sections read` : "";
-    h += `<div class="card"><div class="muted">Next up${prog}</div><h2 style="margin:.1rem 0">${esc(n.title)}</h2>
-      <p class="muted">${esc(n.one_liner || "")}</p>
-      ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}
-      ${n.planned ? `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p>` : `<div class="row">${topicActions(n)}</div>`}</div>`;
-  } else h += `<div class="card"><b>Goal complete.</b></div>`;
   h += `<h2>Progress</h2><div class="stats">
     <div class="card stat"><b>${s.read}/${s.total}</b>read${bar(s.read, s.total)}</div>
     <div class="card stat"><b>${s.understood}/${s.total}</b>understood (≥85% on self-check)${bar(s.understood, s.total)}</div>
@@ -279,34 +391,58 @@ function viewToday() {
   return h;
 }
 
-async function planSession(minutes) {
+/** Time-boxed plan: due reviews first, then the sections that fit, then a self-check. */
+const shortOnTime = () => `<div class="shorttime"><div class="muted">Short on time? Get a plan that fits:</div>
+  <div class="seg" role="group" aria-label="Session length">${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m}, this)">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
+/** The next topic on the path, with one main action that fits where the learner is. */
+function nextUpCard(n) {
+  const total = n.sections_total, done = n.sections_read;
+  let h = `<div class="card nextup"><div class="eyebrow">Next topic</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+    ${n.one_liner ? `<p class="muted" style="margin:.2rem 0 .7rem">${esc(n.one_liner)}</p>` : ""}
+    ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}`;
+  if (n.planned) return h + `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p></div>`;
+  if (total) h += `<div style="margin:.4rem 0 .8rem">${bar(done, total)}<div class="muted" style="margin-top:.25rem">${done} of ${total} sections read</div></div>`;
+  const allRead = total ? done >= total : ["read", "practiced"].includes(n.status);
+  const main = !n.primer_path ? ""
+    : allRead ? `<a class="btn primary wide" href="#quiz=${n.id}&mode=quiz">Self-check: see what stuck</a>`
+    : `<a class="btn primary wide" href="${readHref(n.primer_path)}">${done ? "Continue reading" : "Start reading"}</a>`;
+  const more = [];
+  if (!allRead && !done && n.status === "unread" && !n.pretested && n.has_questions)
+    more.push(`<a href="#quiz=${n.id}&mode=pretest">Guess first</a> <span class="muted">a quick pretest before you read; wrong guesses help you remember</span>`);
+  if (!allRead && n.primer_path) more.push(`<a href="#quiz=${n.id}&mode=quiz">Self-check now</a> <span class="muted">if you already know this topic</span>`);
+  if (allRead) more.push(`<a href="${readHref(n.primer_path)}">Read again</a> <span class="muted">before the self-check</span>`);
+  if (n.lab_path) more.push(`<a href="#doc=${encodeURIComponent(n.lab_path)}">Open the lab</a>`);
+  return h + main + (more.length ? `<ul class="alt">${more.map((x) => `<li>${x}</li>`).join("")}</ul>` : "") + shortOnTime() + `</div>`;
+}
+async function planSession(minutes, btn) {
+  if (btn) for (const b of btn.parentElement.children) b.classList.toggle("sel", b === btn);
   const p = await act(() => api(`/api/session?minutes=${minutes}`));
   if (!p) return;
   if (!p.steps.length) { $("#plan").innerHTML = `<p class="muted">Nothing to plan: no reviews due and no next primer.</p>`; return; }
+  const secs = (xs) => xs.length <= 2 ? xs.map((x) => esc(x.title)).join(", ") : `${esc(xs[0].title)} and ${xs.length - 1} more sections`;
   const step = (s) => {
-    if (s.kind === "review") return `<b>${s.minutes} min</b> · Review ${esc(s.title)} (${s.questions} questions) <a class="btn" href="#review">Start</a>`;
-    if (s.kind === "quiz") return `<b>${s.minutes} min</b> · Self-check ${esc(s.title)} (${s.questions} questions) <a class="btn primary" href="#quiz=${s.nodeId}&mode=quiz">Start</a>`;
-    return `<b>${s.minutes} min</b> · ${s.resume ? "Resume" : "Read"} ${esc(s.title)}: ${s.sections.map((x) => esc(x.title)).join(", ")}
-      <a class="btn" href="${docHref(p.path, s.sections[0].slug)}">${s.resume ? "Resume" : "Open"}</a>`;
+    const [what, detail, href, label] =
+      s.kind === "review" ? [`Review ${esc(s.title)}`, `${s.questions} questions`, "#review", "Start"]
+      : s.kind === "quiz" ? [`Self-check ${esc(s.title)}`, `${s.questions} questions`, `#quiz=${s.nodeId}&mode=quiz`, "Start"]
+      : [`${s.resume ? "Continue" : "Read"} ${esc(s.title)}`, secs(s.sections), docHref(p.path, s.sections[0].slug), s.resume ? "Continue" : "Start"];
+    return `<div class="grow"><b>${what}</b><div class="muted">${s.minutes} min · ${detail}</div></div><a class="btn" href="${href}">${label}</a>`;
   };
-  $("#plan").innerHTML = `<ol class="steps">${p.steps.map((s) => `<li>${step(s)}</li>`).join("")}</ol><div class="muted">About ${p.planned} of ${p.minutes} min planned. Tick sections off in the reader as you go.</div>`;
+  $("#plan").innerHTML = `<ol class="plansteps">${p.steps.map((s) => `<li class="row">${step(s)}</li>`).join("")}</ol><div class="muted">About ${p.planned} of ${p.minutes} min. Tick sections off in the reader as you go.</div>`;
 }
 
 /* ---------- Path / topics ---------- */
 function topicRow(t) {
   const when = t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
   return `<tr><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
-    <td data-label="Status"><span class="pill ${t.status === "read" || t.status === "practiced" ? "good" : ""}">${t.status}</span></td>
-    <td data-label="Mastery">${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
+    <td data-label="Progress">${t.status === "reading" ? `<span class="pill blue">reading</span> ` : ""}${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
     <td data-label="Last score">${t.last_score === null ? "" : pct(t.last_score)}</td><td data-label="Review">${when}</td>
-    <td class="row">${t.planned ? "" : topicActions(t)}
-      ${t.planned ? "" : `<select onchange="mark('${t.id}', this.value)"><option value="">Mark…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>`}</td></tr>`;
+    <td class="row acts">${t.planned ? "" : topicActions(t)}</td></tr>`;
 }
-const tableHead = `<tr><th>Topic</th><th>Status</th><th>Mastery</th><th>Last score</th><th>Review</th><th></th></tr>`;
+const tableHead = `<tr><th>Topic</th><th>Progress</th><th>Last score</th><th>Review</th><th></th></tr>`;
 async function mark(nodeId, status) { if (!status) return; await act(async () => { O = await api("/api/mark", { nodeId, status }); route(); }); }
 function viewPath() {
   if (!O.goal) return `<div class="card">No goal yet. ${goalPicker()}</div>`;
-  return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card" style="overflow:auto"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
+  return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
 }
 function viewTopics() {
   let h = "";
@@ -316,7 +452,7 @@ function viewTopics() {
     h += `<h2>${esc(d.title)}</h2>`;
     for (const tier of [1, 2, 3, 4]) {
       const row = ts.filter((t) => t.tier === tier);
-      if (row.length) h += `<div class="card" style="overflow:auto"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
+      if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
     }
   }
   return h;
@@ -354,7 +490,7 @@ function renderQuiz() {
     h += `<textarea id="resp" placeholder="Type your answer, or think it through">${esc(Q.cur.response)}</textarea>
       <div class="muted">How sure are you?</div>
       <div class="choices">${[[1, "Guessing"], [2, "Unsure"], [3, "Sure"]].map(([v, l]) => `<button class="${Q.cur.confidence === v ? "sel" : ""}" onclick="setConf(${v})">${l}</button>`).join("")}</div>
-      <button class="primary" ${Q.cur.confidence ? "" : "disabled"} onclick="reveal()">Show answer</button>`;
+      <button class="primary fullphone" ${Q.cur.confidence ? "" : "disabled"} onclick="reveal()">Show answer</button>`;
   } else {
     h += `<div class="muted">Your answer</div><div class="answer">${esc(Q.cur.response) || "<i>(not typed)</i>"}</div>
       <div class="muted">Answer key${it.section ? ` · from <a href="${docHref(it.section.path, it.section.slug)}" target="_blank">${esc(it.section.title)}</a>` : ""}</div><div class="answer">${esc(it.answer)}</div>
@@ -402,21 +538,22 @@ async function viewDoc(path, at) {
   const fm = d.frontMatter, rv = d.review;
   const node = O.all.find((t) => t.primer_path === d.path);
   const errs = d.findings.filter((f) => f.severity === "error");
-  let h = `<div class="card"><div class="row"><div class="grow"><b>${esc(fm?.title ?? d.path)}</b>
-    <div class="muted">${esc(d.path)}</div></div>
-    ${fm ? `<span class="pill">${fm.type}</span><span class="pill ${fm.status === "stable" ? "good" : ""}">${fm.status}</span>` : ""}
+  const menu = [];
+  if (node) menu.push(`<a href="#quiz=${node.id}&mode=quiz">Self-check</a>`,
+    `<label>Mark as <select onchange="mark('${node.id}', this.value)"><option value="">${esc(node.status)}</option>${["unread", "reading", "read", "practiced"].filter((x) => x !== node.status).map((x) => `<option>${x}</option>`).join("")}</select></label>`);
+  if (O.admin !== false) menu.push(`<a href="#signoff=${encodeURIComponent(d.path)}">Review &amp; sign off</a>`);
+  let h = `<div class="card"><div class="row docrow"><div class="grow"><b>${esc(fm?.title ?? d.path)}</b>
+    <div class="muted docpath">${esc(d.path)}${fm ? ` · ${esc(fm.type)} · ${esc(fm.status)}` : ""}</div></div>
+    ${node ? `<a class="btn" href="${bitesHref(d.path)}">Bites</a>` : ""}${menu.length ? moreMenu(menu) : ""}</div>
+    <div class="row" style="margin-top:.4rem;gap:.35rem">
     ${rv ? `<span class="pill ${rv.state === "verified" ? "good" : rv.state === "overdue" ? "bad" : "warn"}">${rv.state === "verified" ? "fact-checked " + rv.lastVerified : rv.state === "overdue" ? "re-check overdue" : "never fact-checked"}</span>` : ""}
     ${errs.length ? `<span class="pill bad">${errs.length} error(s)</span>` : ""}</div>
-    <div class="row" style="margin-top:.6rem">
-      ${node ? `<select onchange="mark('${node.id}', this.value)"><option value="">Mark ${esc(node.status)}…</option>${["unread", "reading", "read", "practiced"].map((s) => `<option>${s}</option>`).join("")}</select>
-        <a class="btn primary" href="#quiz=${node.id}&mode=quiz">Self-check</a>` : ""}
-      <a class="btn" href="#signoff=${encodeURIComponent(d.path)}">Review &amp; sign off</a></div>
     ${d.nodeId && d.sections.length ? `<div id="secProg" style="margin-top:.6rem"></div>` : ""}
-    <div class="muted" style="margin-top:.4rem">Select any passage you don't get to leave a note; notes show up as doc findings so the primer gets fixed.</div></div>
+    <div class="muted" style="margin-top:.5rem;font-size:.82rem">Tip: select text to make a flash card, or to flag a part you don't get.</div></div>
     <div id="docNotes"></div>
     <div class="doc">${d.html}</div>`;
   if (d.findings.length) h += `<details class="card f"><summary>${d.findings.length} check finding(s)</summary>${findingsHtml(d.findings)}</details>`;
-  $("#main").innerHTML = h + `<button id="confuse" class="primary">I don't get this</button>`;
+  $("#main").innerHTML = h + selMenu(!!d.nodeId);
   // In-page anchors would otherwise be read as app routes.
   for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
     const h2 = a.getAttribute("href");
@@ -437,6 +574,8 @@ async function viewDoc(path, at) {
   }
   renderDocNotes();
   wireConfusion();
+  markWideTables($(".doc"));
+  drawDiagrams($(".doc"));
   const target = at && document.getElementById(at);
   if (target) target.scrollIntoView(); else scrollTo(0, 0);
 }
@@ -445,7 +584,7 @@ function renderSecProg() {
   const done = D.sections.filter((s) => s.read).length, next = D.sections.find((s) => !s.read);
   const left = D.sections.filter((s) => !s.read).reduce((a, s) => a + s.minutes, 0);
   el.innerHTML = `<div class="row"><div class="grow">${bar(done, D.sections.length)}<span class="muted">${done}/${D.sections.length} sections read${left ? ` · about ${left} min left` : ""}</span></div>
-    ${next ? `<a class="btn" href="${docHref(D.path, next.slug)}">${done ? "Resume" : "Start"} at ${esc(next.title)}</a>` : `<span class="pill good">All read; time to self-check</span>`}</div>`;
+    ${next ? `<a class="btn" href="${docHref(D.path, next.slug)}">${done ? "Resume" : "Start"} at ${esc(next.title)}</a>` : (D.nodeId ? `<a class="btn primary" href="#quiz=${D.nodeId}&mode=quiz">All read: self-check</a>` : `<span class="pill good">All read</span>`)}</div>`;
 }
 async function toggleSection(s) {
   const r = await act(() => api("/api/section", { nodeId: D.nodeId, slug: s.slug, read: !s.read }));
@@ -470,23 +609,52 @@ async function resolveNote(id) {
   renderDocNotes();
   if (location.hash.startsWith("#library")) route();
 }
-function wireConfusion() {
+const selMenu = (cards) => `<div id="confuse"><button class="primary" id="cfNote">I don't get this</button>${cards ? `<button class="primary" id="cfCard">Make a card</button>` : ""}</div>`;
+/** Text selection menu. `where(sel)` names the section (and bite) the selection is in. */
+function wireConfusion(where) {
   const btn = $("#confuse"), doc = $(".doc");
   let pending = null, timer = null;
-  // Phones select text without a mouseup, so also watch selection changes (the button then sits above the tab bar).
+  where ??= (sel) => {
+    const heads = [...doc.querySelectorAll("h2")].filter((h) => h.compareDocumentPosition(sel.anchorNode) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const sec = heads.at(-1);
+    return { section: (sec && (D.sections.find((s) => s.slug === sec.id)?.title ?? sec.textContent.replace(/(✓ read|mark read)$/, "").trim())) || null, bite: null };
+  };
+  // Phones select text without a mouseup, so also watch selection changes (the menu then sits above the tab bar).
   document.onselectionchange = () => { clearTimeout(timer); timer = setTimeout(() => document.onmouseup?.({ target: null }), 350); };
   document.onmouseup = (e) => {
-    if (e.target === btn) return;
+    if (e.target && btn.contains(e.target)) return;
     const sel = getSelection(), text = sel?.toString().trim();
     if (!text || !sel.rangeCount || !doc.contains(sel.anchorNode)) { btn.style.display = "none"; return; }
     const r = sel.getRangeAt(0).getBoundingClientRect();
-    const heads = [...doc.querySelectorAll("h2")].filter((h) => h.compareDocumentPosition(sel.anchorNode) & Node.DOCUMENT_POSITION_FOLLOWING);
-    const sec = heads.at(-1);
-    const title = sec && (D.sections.find((s) => s.slug === sec.id)?.title ?? sec.textContent.replace(/(✓ read|mark read)$/, "").trim());
-    pending = { quote: text.slice(0, 500), section: title || null };
-    Object.assign(btn.style, { display: "block", left: `${r.left + scrollX}px`, top: `${r.bottom + scrollY + 6}px` });
+    pending = { quote: text.slice(0, 500), ...where(sel) };
+    Object.assign(btn.style, { display: "flex", left: `${r.left + scrollX}px`, top: `${r.bottom + scrollY + 6}px` });
   };
-  btn.onclick = () => { btn.style.display = "none"; if (pending) noteForm(pending); };
+  $("#cfNote").onclick = () => { btn.style.display = "none"; if (pending) noteForm(pending); };
+  const cf = $("#cfCard");
+  if (cf) cf.onclick = () => { btn.style.display = "none"; if (pending) cardForm(pending); };
+}
+function cardForm(p) {
+  document.querySelector(".notepanel")?.remove();
+  const el = document.createElement("div");
+  el.className = "card notepanel";
+  el.innerHTML = `<b>Make a card</b>${p.section ? ` <span class="muted">from ${esc(p.section)}</span>` : ""}
+    <div class="muted" style="margin-top:.4rem">Front: a question that this passage answers</div>
+    <textarea id="cardFront" style="min-height:3.5rem" placeholder="e.g. Why can't a chemical reaction turn lead into gold?"></textarea>
+    <div class="muted">Back: the answer</div>
+    <textarea id="cardBack" style="min-height:5rem">${esc(p.quote)}</textarea>
+    <div class="row" style="margin-top:.5rem"><button class="primary" id="cardSave">Save card</button><button id="cardCancel">Cancel</button></div>`;
+  document.body.append(el);
+  $("#cardFront").focus();
+  $("#cardCancel").onclick = () => el.remove();
+  $("#cardSave").onclick = async () => {
+    const front = $("#cardFront").value.trim(), back = $("#cardBack").value.trim();
+    if (!front || !back) return toast("Write a front and a back.");
+    const c = await act(() => api("/api/cards", { nodeId: D.nodeId, bite: p.bite, section: p.section, quote: p.quote, front, back }));
+    if (!c) return;
+    el.remove();
+    if (B) B.bites.find((b) => b.id === c.bite)?.cards.push({ key: `${D.nodeId}:${c.id}`, front, back, source: "mine", in_deck: true });
+    toast("Card saved. It comes up for review tomorrow.");
+  };
 }
 function noteForm(p) {
   document.querySelector(".notepanel")?.remove();
@@ -507,6 +675,275 @@ function noteForm(p) {
 }
 function findingsHtml(fs) {
   return fs.map((f) => `<div class="finding"><span class="${f.severity === "error" ? "err" : "muted"}">${f.severity}</span> <code>${esc(f.rule)}</code> ${esc(f.message)}${f.line ? ` <span class="muted">[line ${f.line}]</span>` : ""}</div>`).join("");
+}
+
+/* ---------- Primer tables ---------- */
+/** Mark tables that are wider than the screen, so they show a fade until scrolled to the end. */
+function markWideTables(el) {
+  for (const t of el.querySelectorAll("table")) {
+    const update = () => t.classList.toggle("at-end", t.scrollLeft + t.clientWidth >= t.scrollWidth - 4);
+    t.classList.toggle("scrolls", t.scrollWidth > t.clientWidth + 1);
+    t.onscroll = update; update();
+  }
+}
+
+/* ---------- Diagrams ---------- */
+let mermaidReady = null;
+/** Draw ```mermaid blocks inside el. The library loads only when a page has a diagram. */
+async function drawDiagrams(el) {
+  const blocks = [...el.querySelectorAll("pre > code.language-mermaid")];
+  if (!blocks.length) return;
+  mermaidReady ??= new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "/vendor/mermaid.min.js"; s.onload = ok; s.onerror = fail; document.head.append(s);
+  }).then(() => mermaid.initialize({ startOnLoad: false, securityLevel: "strict",
+    theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" }));
+  try { await mermaidReady; } catch { return; } // offline: the diagram stays as text
+  const nodes = blocks.map((code) => {
+    const div = document.createElement("div");
+    div.className = "mermaid diagram";
+    div.textContent = code.textContent;
+    code.parentElement.replaceWith(div);
+    return div;
+  });
+  try { await mermaid.run({ nodes }); } catch (e) { console.warn("diagram", e); }
+  // On a phone, keep a wide diagram at a readable size (at least 70% of natural) and let its box scroll sideways.
+  if (isPhone()) for (const svg of el.querySelectorAll(".diagram svg")) {
+    const w = svg.viewBox?.baseVal?.width;
+    if (w && w * 0.7 > svg.parentElement.clientWidth) svg.style.width = `${Math.round(w * 0.7)}px`;
+  }
+}
+
+/* ---------- Bite reader ---------- */
+let B = null; // primer being read in bites
+async function viewBites(path, at) {
+  const d = await api(`/api/bites?path=${encodeURIComponent(path)}`);
+  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : d.start;
+  B = { ...d, i, phase: "read", ci: 0, show: false, added: 0 };
+  D = { path: d.path, nodeId: d.nodeId, notes: [], sections: [] };
+  renderBite();
+}
+function renderBite() {
+  const m = $("#main"), b = B.bites[B.i], n = B.bites.length;
+  if (B.phase === "done") return renderBitesDone(m);
+  const read = B.bites.filter((x) => x.read).length;
+  const top = `<div class="bitehead"><div style="flex:1;min-width:0"><b>${esc(B.title)}</b><div class="muted">${B.i + 1} of ${n} · ${esc(b.section.title)}</div></div>
+    ${canListen ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${L.on ? "Stop" : `${SPEAKER} Listen`}</button>` : ""}
+    <a class="btn" href="${docHref(B.path, b.section.slug)}">Full page</a></div>${bar(read, n)}`;
+  if (B.phase === "cards") {
+    const c = b.cards[B.ci];
+    m.innerHTML = `${top}<div class="card fcard" style="margin-top:.6rem"><div class="row"><span class="pill blue">Quick recall ${B.ci + 1}/${b.cards.length}</span>
+      <span class="muted">${esc(b.title)}</span></div>
+      <div class="face">${mdLite(c.front)}</div>
+      ${B.show ? `<div class="back">${mdLite(c.back)}</div>${gradeButtons("recallBite")}` : `<button class="primary" style="width:100%;min-height:48px" onclick="B.show=true;renderBite()">Show answer</button>`}
+      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back tomorrow either way.</div></div>`;
+    return;
+  }
+  m.innerHTML = `${top}<div class="doc bite" style="margin-top:.6rem">${b.html}</div>
+    <div class="bitebar">${L.on ? playerBar() : ""}<button onclick="biteBack()" ${B.i === 0 ? "disabled" : ""}>← Back</button>
+    <button class="primary" onclick="biteNext()">${B.i + 1 === n ? "Finish" : "Next →"}</button></div>${selMenu(true)}`;
+  for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
+    const h = a.getAttribute("href");
+    if (!h.startsWith("#doc=")) a.setAttribute("href", docHref(B.path, h.slice(1)));
+  }
+  $("#confuse").classList.add("above"); // keep clear of Back / Next
+  wireConfusion(() => ({ section: b.section.title, bite: b.id }));
+  wireSwipe($(".doc.bite"));
+  markWideTables($(".doc.bite"));
+  drawDiagrams($(".doc.bite"));
+  history.replaceState(null, "", bitesHref(B.path, b.id));
+  scrollTo(0, 0);
+  if (L.on) speakBite(0);
+}
+const gradeButtons = (fn) => `<div class="grades">
+  <button class="again" onclick="${fn}('again')">Again<small>missed it</small></button>
+  <button class="good" onclick="${fn}('good')">Good<small>got it</small></button>
+  <button class="easy" onclick="${fn}('easy')">Easy<small>no effort</small></button></div>`;
+function wireSwipe(el) {
+  let x0 = null, y0 = null;
+  el.ontouchstart = (e) => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } };
+  el.ontouchend = (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (getSelection()?.toString().trim()) return; // selecting text, not swiping
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50) dx < 0 ? biteNext() : B.i > 0 && biteBack();
+  };
+}
+function biteBack() { if (B.i > 0) { B.i--; B.phase = "read"; renderBite(); } }
+async function biteNext() {
+  const b = B.bites[B.i];
+  if (!b.read) {
+    const r = await act(() => api("/api/bite/read", { nodeId: B.nodeId, bite: b.id }));
+    if (!r) return;
+    b.read = true;
+    B.added += r.added;
+    if (r.section_done) toast(`Section read: ${b.section.title}`);
+    // Fresh cards: recall them right away, once. While listening, they wait for the next card review instead.
+    if (b.cards.length && !L.on) { B.phase = "cards"; B.ci = 0; B.show = false; return renderBite(); }
+  }
+  nextBite();
+}
+function nextBite() {
+  B.phase = "read";
+  if (B.i + 1 >= B.bites.length) B.phase = "done"; else B.i++;
+  renderBite();
+}
+async function recallBite(grade) {
+  const c = B.bites[B.i].cards[B.ci];
+  await act(() => api("/api/cards/recall", { key: c.key, grade }));
+  B.show = false;
+  if (++B.ci >= B.bites[B.i].cards.length) nextBite(); else renderBite();
+}
+function renderBitesDone(m) {
+  listen(false);
+  const left = B.bites.filter((b) => !b.read);
+  history.replaceState(null, "", bitesHref(B.path));
+  m.innerHTML = `<div class="card"><h2 style="margin-top:0">${left.length ? "End of the primer" : "All bites read"}</h2>
+    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is tomorrow.` : ""}</p>
+    <div class="row">${left.length ? `<a class="btn" href="${bitesHref(B.path, left[0].id)}">Go to the first unread bite</a>` : ""}
+    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
+}
+
+/* ---------- Listen: read bites aloud with the device's own voice ---------- */
+const canListen = "speechSynthesis" in window;
+const SPEAKER = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
+const RATES = [1, 1.25, 1.5, 1.75, 2, 0.8];
+const L = { on: false, paused: false, idx: 0, blocks: [], token: 0, rate: Number(localStorage.getItem("listen:rate")) || 1, lock: null };
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  return vs.find((v) => /natural|neural|premium|enhanced/i.test(v.name)) ?? vs.find((v) => /google/i.test(v.name) && /en-US/i.test(v.lang))
+    ?? vs.find((v) => v.default) ?? vs[0] ?? null;
+}
+if (canListen) speechSynthesis.getVoices(); // starts loading the voice list early
+const playerBar = () => `<div class="player" role="group" aria-label="Listening">
+  <button onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶ Play" : "❚❚ Pause"}</button>
+  <span class="muted grow">${L.paused ? "Paused" : "Reading aloud"} · next bite plays by itself</span>
+  <button onclick="listenRate()" aria-label="Speed">${L.rate}×</button></div>`;
+function renderPlayer() { const p = $(".player"); if (p) p.outerHTML = playerBar(); }
+/** What to say for one block of a bite. Tables are read row by row with their column names. */
+function speechText(el) {
+  if (el.tagName === "TR") return [...el.children].map((td) => (td.dataset.label && td !== el.firstElementChild ? `${td.dataset.label}: ` : "") + td.textContent.trim()).join(". ");
+  return el.textContent.replace(/(✓ read|mark read)$/, "").trim();
+}
+function speakBite(from) {
+  const doc = $(".doc.bite"); if (!doc) return;
+  const all = [...doc.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,tbody tr,dt,dd")]
+    .filter((el) => !el.closest(".diagram,pre") && !el.querySelector("p,li,blockquote"));
+  L.blocks = all.filter((el) => speechText(el));
+  speakFrom(from);
+}
+function speakFrom(i) {
+  const token = ++L.token;
+  speechSynthesis.cancel();
+  for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
+  L.idx = i;
+  if (L.paused) return;
+  const el = L.blocks[i];
+  if (!el) { // end of this bite: go on to the next one
+    setTimeout(() => { if (token === L.token && L.on && B && B.phase === "read") biteNext(); }, 600);
+    return;
+  }
+  el.classList.add("speaking");
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  const u = new SpeechSynthesisUtterance(speechText(el));
+  const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+  u.rate = L.rate;
+  u.onend = () => { if (token === L.token) speakFrom(i + 1); };
+  u.onerror = (e) => { if (token === L.token && e.error !== "interrupted" && e.error !== "canceled") { toast("Could not read aloud: " + e.error); listen(false); } };
+  speechSynthesis.speak(u);
+}
+async function listen(on) {
+  if (!canListen) return;
+  if (on === L.on) return;
+  L.on = on; L.paused = false; L.token++;
+  speechSynthesis.cancel();
+  for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
+  if (on) {
+    try { L.lock = await navigator.wakeLock?.request("screen"); } catch {} // the phone stops speech when the screen locks
+    if (B && B.phase === "read") renderBite();
+  } else {
+    L.lock?.release?.(); L.lock = null;
+    if (B && B.phase === "read" && $(".doc.bite")) renderBiteChrome();
+  }
+}
+/** Update the head and the bottom bar without re-rendering (and re-scrolling) the bite. */
+function renderBiteChrome() {
+  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = L.on ? "Stop" : `${SPEAKER} Listen`; btn.setAttribute("aria-pressed", L.on); }
+  const p = $(".player"); if (p && !L.on) p.remove();
+}
+function listenToggle() {
+  L.paused = !L.paused;
+  if (L.paused) { L.token++; speechSynthesis.cancel(); } else speakFrom(L.idx);
+  renderPlayer();
+}
+function listenRate() {
+  L.rate = RATES[(RATES.indexOf(L.rate) + 1) % RATES.length];
+  localStorage.setItem("listen:rate", L.rate);
+  renderPlayer();
+  if (L.on && !L.paused) speakFrom(L.idx); // restart the current paragraph at the new speed
+}
+
+/* ---------- Flash card review ---------- */
+let C = null;
+async function viewCards() {
+  const d = await api("/api/cards/due");
+  C = { ...d, i: 0, show: false, tally: { again: 0, good: 0, easy: 0 }, missed: [] };
+  renderCards();
+}
+function renderCards() {
+  const m = $("#main");
+  if (!C.items.length) {
+    m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due</h2>
+      <p class="muted">${C.deck ? `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck. They come back when they are due.` : "Your deck is empty. Cards join it as you read primers in bites."}</p>
+      ${C.can_backfill ? `<p>You read some topics before cards existed. <button onclick="backfillCards()">Add cards for topics I've read</button></p>` : ""}
+      <a class="btn" href="#today">Today</a></div>`;
+    return;
+  }
+  if (C.i >= C.items.length) return renderCardsDone(m);
+  const c = C.items[C.i];
+  const from = c.bite ? `<a href="${bitesHref(c.bite.path, c.bite.id)}">${esc(c.bite.title)}</a>` : "";
+  m.innerHTML = `<div class="muted">Cards · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
+    <div class="bar" style="margin:.4rem 0"><i style="width:${100 * C.i / C.items.length}%"></i></div>
+    <div class="card fcard"><div class="row"><span class="pill blue">${esc(c.topic)}</span>${c.updated ? `<span class="pill warn">Updated</span>` : ""}
+      <span class="pill">${{ glossary: "term", check: "question", authored: "card", mine: "your card" }[c.source] ?? c.source}</span></div>
+      ${c.updated ? `<div class="muted" style="margin-top:.4rem">The text behind this card changed. ${from ? `Reread ${from} if the answer looks new.` : ""}</div>` : ""}
+      <div class="face">${mdLite(c.front)}</div>
+      ${C.show ? `<div class="back">${mdLite(c.back)}</div>${from ? `<div class="muted">From ${from}</div>` : ""}${gradeButtons("gradeCard")}
+        <button class="linkbtn" onclick="suspendCard()">Not useful: don't show this card again</button>`
+      : `<button class="primary" style="width:100%;min-height:48px" onclick="C.show=true;renderCards()">Show answer</button>`}
+    </div><a href="#today">Stop for now</a>`;
+}
+async function gradeCard(grade) {
+  const c = C.items[C.i];
+  const r = await act(() => api("/api/cards/grade", { key: c.key, grade }));
+  if (!r) return;
+  C.tally[grade]++;
+  if (grade === "again") C.missed.push(c);
+  C.i++; C.show = false;
+  renderCards();
+}
+async function suspendCard() {
+  const c = C.items[C.i];
+  if (!(await act(() => api("/api/cards/suspend", { key: c.key })))) return;
+  toast("Card set aside.");
+  C.i++; C.show = false;
+  renderCards();
+}
+async function backfillCards() {
+  const r = await act(() => api("/api/cards/backfill", {}));
+  if (!r) return;
+  toast(r.added ? `${r.added} cards added. Up to 20 new cards start each day.` : "No cards to add.");
+  await viewCards();
+}
+function renderCardsDone(m) {
+  const t = C.tally;
+  m.innerHTML = `<div class="card"><h2 style="margin-top:0">Done</h2>
+    <p><span class="pill bad">Again ${t.again}</span> <span class="pill good">Good ${t.good}</span> <span class="pill blue">Easy ${t.easy}</span></p>
+    ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
+      <p class="muted">They come back tomorrow.</p>` : `<p class="muted">Each card you recalled now waits longer before it comes back.</p>`}
+    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}<a class="btn" href="#today">Today</a></div>`;
+  refresh();
 }
 
 /* ---------- Sign off ---------- */
@@ -572,6 +1009,8 @@ async function viewSignoff(path) {
   S.st = sLoad();
   $("#main").className = "wide";
   $("#main").innerHTML = `<div class="split"><div><div class="doc">${d.html}</div></div><div class="panel" id="sPanel"></div></div>`;
+  markWideTables($(".doc"));
+  drawDiagrams($(".doc"));
   for (const a of document.querySelectorAll('.doc a[href^="#"]')) {
     const href = a.getAttribute("href");
     if (href.startsWith("#doc=")) continue;
@@ -716,6 +1155,7 @@ async function viewLibrary() {
         <a href="${docHref(n.path, n.section ? slugOf(n.section) : "")}">${esc(n.path.replace(/^library\//, ""))}${n.section ? " § " + esc(n.section) : ""}</a>:
         ${n.quote ? `<span class="quote">${esc(n.quote.slice(0, 120))}</span> ` : ""}${esc(n.note)} <button onclick="resolveNote('${n.id}')">Resolved</button></div>`).join("")}</div>`;
   }
+  h += await coverageHtml();
   h += `<div class="card" style="overflow:auto"><table><tr><th>Doc</th><th>Type</th><th>Status</th><th>Fact check</th><th>Errors</th><th>Warnings</th><th></th></tr>`;
   for (const f of r.files) {
     const e = f.findings.filter((x) => x.severity === "error"), w = f.findings.length - e.length;
@@ -726,6 +1166,39 @@ async function viewLibrary() {
     if (f.findings.length) h += `<tr><td colspan="7"><details class="f"><summary class="muted">${f.findings.length} finding(s)</summary>${findingsHtml(f.findings)}</details></td></tr>`;
   }
   $("#main").innerHTML = h + `</table></div>`;
+}
+
+/** Is each topic complete? Shape (bites, cards, glossary, questions) and its reference outline. */
+async function coverageHtml() {
+  const { topics } = await api("/api/coverage");
+  const LV = ["intro", "intermediate", "advanced"];
+  const frac = (x) => (x.total ? `${x.covered}/${x.total}` : "–");
+  const done = topics.filter((t) => t.coverage.complete).length, noOutline = topics.filter((t) => !t.coverage.outline).length;
+  let h = `<div class="card"><b>Topic completeness</b> <span class="muted">${done} complete · ${topics.length - done - noOutline} with gaps · ${noOutline} without a reference outline</span>
+    <p class="muted" style="margin:.3rem 0 0">Shape: every bite has a card, every glossary term is taught, questions touch every section. Outline: the key ideas from a syllabus or textbook, each found in a bite, with the diagram it needs.</p></div>`;
+  h += `<div class="card" style="overflow:auto"><table><tr><th>Topic</th><th>State</th><th>Shape</th><th>Outline</th><th>Diagrams</th></tr>`;
+  const order = (t) => (t.coverage.complete ? 2 : t.coverage.outline ? 0 : 1);
+  for (const t of [...topics].sort((a, b) => order(a) - order(b))) {
+    const c = t.coverage, o = c.outline;
+    const state = c.complete ? `<span class="pill good">complete</span>` : o ? `<span class="pill warn">gaps</span>` : `<span class="pill">no outline</span>`;
+    const shape = `${c.bitesWithCards}/${c.bites} bites with cards${c.glossary.missing.length ? ` · ${c.glossary.missing.length} glossary terms untaught` : ""}`;
+    const outline = o ? `${frac(o.required)} ${esc(o.target)} ideas` + LV.filter((l) => l !== o.target && o.byLevel[l].total).map((l) => ` · ${l} ${frac(o.byLevel[l])}`).join("") : "";
+    h += `<tr><td data-label="Topic"><a href="${docHref(t.path)}">${esc(t.title)}</a></td><td data-label="State">${state}</td>
+      <td data-label="Shape" class="muted">${shape}</td><td data-label="Outline">${outline}</td><td data-label="Diagrams">${o ? frac({ covered: o.diagrams.present, total: o.diagrams.expected }) : c.diagrams || ""}</td></tr>`;
+    if (!o) continue;
+    const req = (r) => LV.indexOf(r.idea.level) <= LV.indexOf(o.target);
+    const missing = o.ideas.filter((r) => !r.bite && req(r)), diag = o.ideas.filter((r) => r.bite && r.diagramMissing && req(r));
+    const deeper = o.ideas.filter((r) => !r.bite && !req(r));
+    if (!missing.length && !diag.length && !deeper.length && !c.bitesWithoutCards.length) continue;
+    h += `<tr><td colspan="5"><details class="f"><summary class="muted">What's missing</summary>
+      ${missing.map((r) => `<div class="finding"><span class="err">missing</span> ${esc(r.idea.idea)} <span class="muted">(${esc(r.idea.group ?? "")})</span></div>`).join("")}
+      ${diag.map((r) => `<div class="finding"><span class="muted">diagram</span> ${esc(r.idea.diagram)} for “${esc(r.idea.idea)}” in <a href="${bitesHref(t.path, r.bite.id)}">${esc(r.bite.title)}</a></div>`).join("")}
+      ${c.bitesWithoutCards.map((b) => `<div class="finding"><span class="muted">no card</span> <a href="${bitesHref(t.path, b.id)}">${esc(b.title)}</a></div>`).join("")}
+      ${deeper.length ? `<div class="finding"><span class="muted">to go deeper</span> ${deeper.length} ${deeper.length > 1 ? "ideas" : "idea"} above ${esc(o.target)}: ${deeper.map((r) => esc(r.idea.idea)).join("; ")}</div>` : ""}
+      <div class="muted" style="margin-top:.3rem">Outline sources: ${o.sources.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title))).join("; ")}</div>
+      </details></td></tr>`;
+  }
+  return h + `</table></div>`;
 }
 
 /* ---------- Search + glossary ---------- */
@@ -869,7 +1342,9 @@ async function route() {
   const main = $("#main");
   try {
     if (!O) await refresh();
-    renderNav(name === "doc" ? "library" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
+    renderNav(name === "doc" ? "library" : name === "bites" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
+    setTitle(name.split("-")[0]);
+    if (name !== "bites") listen(false);
     document.onmouseup = null;
     document.onselectionchange = null;
     main.className = "";
@@ -887,6 +1362,11 @@ async function route() {
       const at = new URLSearchParams(q.join("&")).get("at");
       await viewDoc(decodeURIComponent(p), at);
     }
+    else if (name === "bites") {
+      const [p, ...q] = arg.split("&");
+      await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
+    }
+    else if (name === "cards") await viewCards();
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
     else if (name === "review") { await refresh(); await startReview(); }
     else if (name === "placement") { await refresh(); await startPlacement(); }
@@ -896,7 +1376,11 @@ async function route() {
     main.innerHTML = `<div class="card err">${esc(e.message)}</div><a href="#today">Back</a>`;
   }
 }
-addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; refresh().then(route); });
+addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; refresh().then(route); });
+addEventListener("keydown", (e) => {
+  if (!B || B.phase !== "read" || /input|textarea|select/i.test(document.activeElement?.tagName ?? "")) return;
+  if (e.key === "ArrowRight") biteNext(); else if (e.key === "ArrowLeft") biteBack();
+});
 refresh().then(route);
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 </script>

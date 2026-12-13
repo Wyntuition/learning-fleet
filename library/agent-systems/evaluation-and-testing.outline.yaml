@@ -1,0 +1,89 @@
+# Reference outline for evaluation-and-testing.md: the key ideas a complete treatment needs.
+# Groups follow Huyen's AI Engineering, chapters 3 and 4 (evaluation).
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapters 3-4"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023)"
+    url: https://arxiv.org/abs/2306.05685
+ideas:
+  - id: why
+    group: "Basics"
+    idea: "Evals are the base of reliable AI products"
+    terms: ["eval"]
+  - id: eval-loop
+    group: "Basics"
+    idea: "Eval-driven development loop"
+    terms: ["loop"]
+    diagram: cycle
+  - id: levels
+    group: "Taxonomy"
+    idea: "Unit, task, system and behavioral evals"
+    terms: ["unit", "system"]
+    diagram: hierarchy
+  - id: exact-match
+    group: "Metrics"
+    idea: "Exact match and contains checks"
+    terms: ["exact match"]
+  - id: overlap
+    group: "Metrics"
+    idea: "ROUGE and BLEU overlap metrics"
+    terms: ["rouge", "bleu"]
+  - id: code-exec
+    group: "Metrics"
+    idea: "Functional correctness by running code"
+    terms: ["pass"]
+  - id: tool-metrics
+    group: "Metrics"
+    idea: "Tool selection and argument accuracy"
+    terms: ["tool"]
+  - id: semantic-similarity
+    group: "Metrics"
+    idea: "Embedding-based similarity scoring"
+    terms: ["similarity"]
+    level: intermediate
+  - id: judge
+    group: "LLM as judge"
+    idea: "LLM-as-judge"
+    terms: ["judge"]
+  - id: judge-bias
+    group: "LLM as judge"
+    idea: "Judge biases: position, length, self-preference"
+    terms: ["position bias"]
+  - id: judge-calibration
+    group: "LLM as judge"
+    idea: "Calibrate the judge against human labels"
+    terms: ["calibrat"]
+  - id: human
+    group: "Human eval"
+    idea: "Human evaluation and rubrics"
+    terms: ["rubric"]
+  - id: agreement
+    group: "Human eval"
+    idea: "Inter-annotator agreement"
+    terms: ["agreement"]
+  - id: benchmarks
+    group: "Benchmarks"
+    idea: "Public benchmarks and how to read them"
+    terms: ["benchmark"]
+  - id: contamination
+    group: "Benchmarks"
+    idea: "Contamination and saturation"
+    terms: ["contaminat"]
+  - id: golden-set
+    group: "Practice"
+    idea: "A golden dataset from real cases"
+    terms: ["golden"]
+  - id: regression
+    group: "Practice"
+    idea: "Regression tests in CI"
+    terms: ["regression"]
+  - id: online
+    group: "Practice"
+    idea: "Online evaluation, A/B tests and user feedback"
+    terms: ["a/b"]
+  - id: nondeterminism
+    group: "Practice"
+    idea: "Run several trials because outputs vary"
+    terms: ["trial"]
+    level: intermediate

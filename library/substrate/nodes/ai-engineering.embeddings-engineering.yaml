@@ -2,6 +2,7 @@ id: ai-engineering.embeddings-engineering
 title: Embeddings Engineering
 one_liner: Embedding models, indexing, and production vector concerns.
 tier: 2
+level: intermediate
 prerequisites:
   - ai-engineering.model-selection-and-routing
 related:

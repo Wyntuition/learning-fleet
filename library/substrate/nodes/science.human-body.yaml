@@ -2,6 +2,7 @@ id: science.human-body
 title: The Human Body and Health
 one_liner: Organ systems, immunity, disease, and how medicine knows what works.
 tier: 3
+level: intro
 prerequisites:
   - science.cells-and-molecules
 related:

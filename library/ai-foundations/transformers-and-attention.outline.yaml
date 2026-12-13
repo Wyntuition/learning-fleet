@@ -1,0 +1,102 @@
+# Reference outline for transformers-and-attention.md: the key ideas a complete treatment needs.
+# Groups follow Stanford CS224N (attention, transformers) and CS336 (architecture), and Prince chapter 12.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Stanford CS224N: Natural Language Processing with Deep Learning, lecture topics"
+    url: https://web.stanford.edu/class/cs224n/
+  - title: "Stanford CS336: Language Modeling from Scratch, lecture topics"
+    url: https://cs336.stanford.edu
+  - title: "Simon J.D. Prince, Understanding Deep Learning (MIT Press, 2023)"
+    url: https://udlbook.github.io/udlbook/
+ideas:
+  - id: rnn
+    group: "Before transformers"
+    idea: "Recurrent networks read one token at a time"
+    terms: ["recurrent"]
+  - id: bottleneck
+    group: "Before transformers"
+    idea: "The fixed-vector bottleneck in sequence-to-sequence translation"
+    terms: ["bottleneck"]
+  - id: bahdanau
+    group: "Before transformers"
+    idea: "Attention first helped translation (Bahdanau, 2014)"
+    terms: ["bahdanau"]
+  - id: paper
+    group: "Transformer"
+    idea: "Attention Is All You Need (2017) introduced the transformer"
+    terms: ["attention is all you need"]
+  - id: qkv
+    group: "Attention"
+    idea: "Queries, keys and values"
+    terms: ["query", "key", "value"]
+    diagram: process
+  - id: scaled-dot
+    group: "Attention"
+    idea: "Scaled dot-product attention with softmax weights"
+    terms: ["softmax", "dot"]
+    level: intermediate
+  - id: parallel
+    group: "Attention"
+    idea: "Attention runs in parallel on GPUs"
+    terms: ["parallel"]
+  - id: self-cross
+    group: "Attention"
+    idea: "Self-attention versus cross-attention"
+    terms: ["self-attention", "cross-attention"]
+  - id: multi-head
+    group: "Attention"
+    idea: "Multi-head attention"
+    terms: ["head"]
+  - id: mlp
+    group: "Block"
+    idea: "The feed-forward (MLP) layer in each block"
+    terms: ["feed-forward"]
+  - id: residual
+    group: "Block"
+    idea: "The residual stream carries information through the layers"
+    terms: ["residual"]
+    diagram: structure
+  - id: layernorm
+    group: "Block"
+    idea: "Layer normalization"
+    terms: ["layer norm"]
+  - id: block
+    group: "Block"
+    idea: "One transformer block, stacked many times"
+    terms: ["block"]
+    diagram: structure
+  - id: position
+    group: "Position"
+    idea: "Positional information: sinusoidal, learned, RoPE"
+    terms: ["position", "rope"]
+  - id: encoder-decoder
+    group: "Architectures"
+    idea: "Encoder-only, decoder-only and encoder-decoder shapes"
+    terms: ["encoder", "decoder"]
+    diagram: comparison
+  - id: causal-mask
+    group: "Architectures"
+    idea: "The causal mask stops tokens seeing the future"
+    terms: ["causal mask"]
+  - id: bert-gpt
+    group: "Architectures"
+    idea: "BERT and GPT as the two families"
+    terms: ["bert", "gpt"]
+  - id: quadratic
+    group: "Cost"
+    idea: "Attention cost grows with the square of sequence length"
+    terms: ["quadratic"]
+  - id: flashattention
+    group: "Cost"
+    idea: "FlashAttention reduces memory traffic"
+    terms: ["flashattention"]
+    level: intermediate
+  - id: efficient-attention
+    group: "Cost"
+    idea: "Sparse and linear attention, state-space models"
+    terms: ["sparse", "state-space"]
+    level: intermediate
+  - id: moe
+    group: "Scaling"
+    idea: "Mixture of experts routes tokens to a few experts"
+    terms: ["mixture of experts", "rout"]

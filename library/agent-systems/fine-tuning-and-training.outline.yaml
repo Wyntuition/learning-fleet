@@ -1,0 +1,83 @@
+# Reference outline for fine-tuning-and-training.md: the key ideas a complete treatment needs.
+# Groups follow Huyen's AI Engineering, chapters 7 and 8 (finetuning, dataset engineering), and the LoRA paper.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapters 7-8"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021)"
+    url: https://arxiv.org/abs/2106.09685
+  - title: "Hugging Face PEFT documentation"
+    url: https://huggingface.co/docs/peft/index
+ideas:
+  - id: when
+    group: "Decision"
+    idea: "When to fine-tune versus prompt or retrieve"
+    terms: ["prompt", "fine-tun"]
+    diagram: comparison
+  - id: sft
+    group: "Methods"
+    idea: "Supervised fine-tuning"
+    terms: ["supervised fine-tuning"]
+  - id: preference
+    group: "Methods"
+    idea: "Preference tuning: RLHF and DPO"
+    terms: ["dpo", "rlhf"]
+  - id: grpo
+    group: "Methods"
+    idea: "RL with verifiable rewards (GRPO)"
+    terms: ["grpo"]
+    level: intermediate
+  - id: peft
+    group: "PEFT"
+    idea: "Parameter-efficient fine-tuning"
+    terms: ["parameter-efficient"]
+  - id: lora
+    group: "PEFT"
+    idea: "LoRA trains small low-rank matrices"
+    terms: ["lora", "low-rank"]
+    diagram: structure
+  - id: qlora
+    group: "PEFT"
+    idea: "QLoRA fine-tunes a 4-bit quantized model"
+    terms: ["qlora"]
+  - id: memory
+    group: "PEFT"
+    idea: "GPU memory needed for full versus LoRA tuning"
+    terms: ["memory"]
+  - id: data-quality
+    group: "Data"
+    idea: "Data quality beats quantity"
+    terms: ["quality"]
+  - id: data-volume
+    group: "Data"
+    idea: "How many examples are needed"
+    terms: ["example"]
+  - id: formats
+    group: "Data"
+    idea: "Chat formats and templates"
+    terms: ["format"]
+  - id: synthetic
+    group: "Data"
+    idea: "Synthetic data and distillation"
+    terms: ["synthetic", "distill"]
+  - id: infrastructure
+    group: "Infrastructure"
+    idea: "Managed APIs, rented GPUs or local tuning"
+    terms: ["gpu"]
+  - id: hyperparameters
+    group: "Training"
+    idea: "Learning rate, epochs and batch size"
+    terms: ["learning rate", "epoch"]
+  - id: overfitting
+    group: "Training"
+    idea: "Overfitting and catastrophic forgetting"
+    terms: ["catastrophic forgetting"]
+  - id: evaluation
+    group: "Evaluation"
+    idea: "Evaluate against the base model on held-out data"
+    terms: ["held-out"]
+  - id: merging
+    group: "Advanced"
+    idea: "Model merging"
+    terms: ["merg"]
+    level: advanced

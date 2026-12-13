@@ -1,0 +1,93 @@
+# Reference outline for farming-and-settlement.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax World History Vol. 1 (the Neolithic sections) and Peter Bellwood,
+# First Farmers; see library/history/reading-plan.md for the full source list.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# A person must review this outline before the primer is written.
+sources:
+  - title: OpenStax World History, Volume 1 (Rice University, 2023)
+    url: https://openstax.org/books/world-history-volume-1/pages/3-section-summary
+  - title: Peter Bellwood, First Farmers - The Origins of Agricultural Societies (2005; 2nd edition 2023)
+  - title: Melinda Zeder, The Origins of Agriculture in the Near East, Current Anthropology 52 (2011)
+ideas:
+  # Setting
+  - id: holocene
+    group: Setting
+    idea: The Ice Age ended about 11,700 years ago; a warmer, stabler climate (the Holocene) made farming possible
+    terms: [holocene, climate]
+  - id: natufians
+    group: Setting
+    idea: Some people settled in villages and used wild grain before they farmed (the Natufians)
+    terms: [natufian, sedentary]
+  # Domestication
+  - id: domestication
+    group: Domestication
+    idea: Domestication is a slow genetic change in plants and animals under human selection
+    terms: [domestication, selection]
+  - id: crop-traits
+    group: Domestication
+    idea: Domestic cereals kept their seeds on the stalk (non-shattering) and had bigger seeds
+    terms: [shattering, seed]
+  - id: animals
+    group: Domestication
+    idea: Goats, sheep, cattle and pigs were domesticated after crops; dogs much earlier, by hunter-gatherers
+    terms: [goat, sheep, dog]
+  - id: fertile-crescent
+    group: Domestication
+    idea: In the Fertile Crescent, wheat, barley and lentils were domesticated from about 11,500 years ago
+    terms: [fertile crescent, wheat, barley]
+  # Many centers
+  - id: independent-centers
+    group: Many centers
+    idea: Farming began independently in several regions (China, New Guinea, Mesoamerica, the Andes, Africa, eastern North America)
+    terms: [independent, center]
+    diagram: comparison
+  - id: maize
+    group: Many centers
+    idea: Maize was bred from the wild grass teosinte in Mexico over thousands of years
+    terms: [maize, teosinte]
+  - id: rice-millet
+    group: Many centers
+    idea: Rice in the Yangtze valley and millet in the Yellow River valley started farming in China
+    terms: [rice, millet]
+  # Spread and change
+  - id: spread-by-migration
+    group: Spread and change
+    idea: Ancient DNA shows farming spread into Europe mostly with migrating Anatolian farmers
+    terms: [anatolia, migration, ancient DNA]
+    diagram: process
+  - id: gobekli-tepe
+    group: Spread and change
+    idea: Göbekli Tepe shows big monuments built at the very start of farming
+    terms: [göbekli tepe, monument]
+  - id: villages
+    group: Spread and change
+    idea: Early large villages such as Çatalhöyük had thousands of people but no clear rulers
+    terms: [çatalhöyük, village]
+  - id: health-costs
+    group: Spread and change
+    idea: Early farmers often had worse health, more tooth decay and more disease than hunter-gatherers
+    terms: [health, disease, tooth]
+  - id: population-growth
+    group: Spread and change
+    idea: Farming made populations grow fast (the Neolithic demographic transition)
+    terms: [population, demographic]
+    diagram: graph
+  - id: surplus-inequality
+    group: Spread and change
+    idea: Stored surplus and land ownership made wealth differences possible
+    terms: [surplus, inequality]
+  - id: why-farm
+    group: Spread and change
+    idea: Why people started to farm is still debated (climate, population, feasting, belief)
+    terms: [why, debate]
+  # Going deeper
+  - id: pastoralism
+    group: Going deeper
+    idea: Pastoralism (herding as a way of life) grew beside farming, for example on the steppe
+    terms: [pastoral, herd]
+    level: intermediate
+  - id: zoonoses
+    group: Going deeper
+    idea: Living close to animals brought new diseases that jumped from animals to people
+    terms: [zoono]
+    level: intermediate

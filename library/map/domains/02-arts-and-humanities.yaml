@@ -1,0 +1,105 @@
+code: "02"
+id: arts-and-humanities
+title: Arts and humanities
+description: Art, design, music, history, philosophy, religion, languages and literature.
+disciplines:
+  - code: "0211"
+    id: media-production
+    title: Audio-visual techniques and media production
+    topics:
+      - { id: media-production.photography, title: Photography, level: intro }
+      - { id: media-production.film-and-video, title: Film and video making, level: intermediate }
+      - { id: media-production.sound-and-recording, title: Sound and recording, level: intermediate }
+      - { id: media-production.animation-and-vfx, title: Animation and visual effects, level: advanced }
+  - code: "0212"
+    id: design
+    title: Fashion, interior and industrial design
+    topics:
+      - { id: design.design-principles, title: "Design principles (form, function, colour)", level: intro }
+      - { id: design.graphic-design, title: Graphic design and typography, level: intro }
+      - { id: design.product-design, title: Industrial and product design, level: intermediate }
+      - { id: design.interior-design, title: Interior design, level: intermediate }
+      - { id: design.fashion-design, title: Fashion design, level: intermediate }
+      - { id: design.design-research, title: Design research and user-centred design, level: advanced }
+  - code: "0213"
+    id: fine-arts
+    title: Fine arts
+    topics:
+      - { id: fine-arts.history-of-art, title: A short history of art, level: intro, foundation: true }
+      - { id: fine-arts.drawing, title: Drawing, level: intro }
+      - { id: fine-arts.painting, title: Painting, level: intermediate }
+      - { id: fine-arts.sculpture, title: Sculpture, level: intermediate }
+      - { id: fine-arts.art-theory-and-criticism, title: Art theory and criticism, level: advanced }
+  - code: "0214"
+    id: handicrafts
+    title: Handicrafts
+    topics:
+      - { id: handicrafts.materials-and-tools, title: Craft materials and tools, level: intro }
+      - { id: handicrafts.woodworking-and-ceramics, title: "Woodworking, ceramics and textiles crafts", level: intermediate }
+  - code: "0215"
+    id: music-and-performing-arts
+    title: Music and performing arts
+    topics:
+      - { id: music-and-performing-arts.how-music-works, title: "How music works (rhythm, melody, harmony)", level: intro, foundation: true }
+      - { id: music-and-performing-arts.music-history, title: Music history and styles, level: intro }
+      - { id: music-and-performing-arts.music-theory, title: Music theory, level: intermediate }
+      - { id: music-and-performing-arts.theatre-and-drama, title: Theatre and drama, level: intermediate }
+      - { id: music-and-performing-arts.dance, title: Dance, level: intermediate }
+      - { id: music-and-performing-arts.composition, title: Composition and arranging, level: advanced }
+  - code: "0221"
+    id: religion-and-theology
+    title: Religion and theology
+    topics:
+      - { id: religion-and-theology.world-religions, title: World religions, level: intro, foundation: true }
+      - { id: religion-and-theology.sacred-texts, title: Sacred texts and how they are read, level: intermediate }
+      - { id: religion-and-theology.religion-and-society, title: Religion and society, level: intermediate }
+      - { id: religion-and-theology.theology, title: Theology and philosophy of religion, level: advanced }
+  - code: "0222"
+    id: history-and-archaeology
+    title: History and archaeology
+    topics:
+      - { id: history-and-archaeology.big-history, title: Big history (from the Big Bang to today), level: intro, foundation: true, node: history.big-history }
+      - { id: history-and-archaeology.human-origins, title: Human origins and prehistory, level: intro, foundation: true, node: history.human-origins }
+      - { id: history-and-archaeology.farming-and-settlement, title: Farming and settlement, level: intro, node: history.farming-and-settlement }
+      - { id: history-and-archaeology.first-cities-and-states, title: First cities and states, level: intro, node: history.first-cities-and-states }
+      - { id: history-and-archaeology.writing-law-and-belief, title: "Writing, law and belief", level: intro, node: history.writing-law-and-belief }
+      - { id: history-and-archaeology.ancient-world, title: "The classical world (Greece, Rome, Persia, India, China)", level: intro, foundation: true, node: history.ancient-world }
+      - { id: history-and-archaeology.medieval-world, title: The medieval world, level: intro, foundation: true, node: history.medieval-world }
+      - { id: history-and-archaeology.early-modern-world, title: The early modern world (1450 to 1750), level: intro, foundation: true, node: history.early-modern-world }
+      - { id: history-and-archaeology.modern-world, title: The modern world (1750 to today), level: intro, foundation: true, node: history.modern-world }
+      - { id: history-and-archaeology.how-historians-work, title: How historians work (sources and evidence), level: intermediate }
+      - { id: history-and-archaeology.history-of-science-and-technology, title: History of science and technology, level: intermediate }
+      - { id: history-and-archaeology.economic-history, title: Economic history, level: intermediate }
+      - { id: history-and-archaeology.archaeology, title: Archaeology, level: intermediate }
+      - { id: history-and-archaeology.historiography, title: Historiography, level: advanced }
+  - code: "0223"
+    id: philosophy-and-ethics
+    title: Philosophy and ethics
+    topics:
+      - { id: philosophy-and-ethics.big-questions, title: The big questions of philosophy, level: intro, foundation: true }
+      - { id: philosophy-and-ethics.ethics, title: Ethics (how to act well), level: intro, foundation: true }
+      - { id: philosophy-and-ethics.logic, title: Logic, level: intro }
+      - { id: philosophy-and-ethics.history-of-philosophy, title: History of philosophy, level: intermediate }
+      - { id: philosophy-and-ethics.epistemology, title: Epistemology (knowledge and belief), level: intermediate }
+      - { id: philosophy-and-ethics.political-philosophy, title: Political philosophy, level: intermediate }
+      - { id: philosophy-and-ethics.philosophy-of-mind, title: Philosophy of mind, level: advanced }
+      - { id: philosophy-and-ethics.philosophy-of-science, title: Philosophy of science, level: advanced }
+      - { id: philosophy-and-ethics.metaphysics, title: Metaphysics, level: advanced }
+  - code: "0231"
+    id: language-acquisition
+    title: Language acquisition
+    topics:
+      - { id: language-acquisition.how-to-learn-a-language, title: How to learn a language, level: intro }
+      - { id: language-acquisition.second-language-basics, title: A second language (basics), level: intro }
+      - { id: language-acquisition.second-language-fluency, title: A second language (fluency), level: advanced }
+  - code: "0232"
+    id: literature-and-linguistics
+    title: Literature and linguistics
+    topics:
+      - { id: literature-and-linguistics.great-books, title: Great books and why they last, level: intro, foundation: true }
+      - { id: literature-and-linguistics.how-language-works, title: How language works, level: intro, foundation: true }
+      - { id: literature-and-linguistics.reading-poetry-and-fiction, title: Reading poetry and fiction, level: intermediate }
+      - { id: literature-and-linguistics.world-literature, title: World literature, level: intermediate }
+      - { id: literature-and-linguistics.linguistics, title: "Linguistics (sounds, grammar, meaning)", level: intermediate }
+      - { id: literature-and-linguistics.literary-theory, title: Literary theory, level: advanced }
+      - { id: literature-and-linguistics.rhetoric, title: Rhetoric and argument, level: intermediate }

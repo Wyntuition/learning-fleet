@@ -1,0 +1,86 @@
+# Reference outline for rag-and-retrieval.md: the key ideas a complete treatment needs.
+# Groups follow Lewis et al. (2020) and Huyen's AI Engineering, chapter 6 (RAG).
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)"
+    url: https://arxiv.org/abs/2005.11401
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapter 6"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+ideas:
+  - id: why
+    group: "Basics"
+    idea: "RAG grounds answers in retrieved documents"
+    terms: ["ground"]
+  - id: when-not
+    group: "Basics"
+    idea: "When long context or fine-tuning beats RAG"
+    terms: ["long context"]
+  - id: pipeline
+    group: "Pipeline"
+    idea: "Ingest, chunk, embed, index, retrieve, generate"
+    terms: ["chunk", "index", "retriev"]
+    diagram: process
+  - id: chunking
+    group: "Chunking"
+    idea: "Chunking strategies and size trade-offs"
+    terms: ["chunk size"]
+  - id: late-chunking
+    group: "Chunking"
+    idea: "Late and contextual chunking"
+    terms: ["late chunking"]
+    level: intermediate
+  - id: embeddings
+    group: "Embedding"
+    idea: "Choosing an embedding model"
+    terms: ["embedding model"]
+  - id: vector-db
+    group: "Indexing"
+    idea: "Vector databases and ANN indexes"
+    terms: ["vector database"]
+  - id: hybrid
+    group: "Search"
+    idea: "Hybrid search joins keyword (BM25) and vector search"
+    terms: ["bm25", "hybrid"]
+  - id: rrf
+    group: "Search"
+    idea: "Reciprocal rank fusion"
+    terms: ["reciprocal rank"]
+  - id: rerank
+    group: "Reranking"
+    idea: "Rerankers (cross-encoders) reorder candidates"
+    terms: ["rerank", "cross-encoder"]
+    diagram: process
+  - id: colbert
+    group: "Reranking"
+    idea: "Late interaction (ColBERT)"
+    terms: ["colbert"]
+    level: intermediate
+  - id: query-rewrite
+    group: "Advanced"
+    idea: "Query rewriting, HyDE and multi-query"
+    terms: ["hyde"]
+  - id: graph-rag
+    group: "Advanced"
+    idea: "Graph-RAG"
+    terms: ["graph-rag"]
+  - id: self-rag
+    group: "Advanced"
+    idea: "Self-RAG and corrective RAG"
+    terms: ["self-rag"]
+  - id: agentic
+    group: "Advanced"
+    idea: "Agentic RAG: the agent decides when and what to search"
+    terms: ["agentic rag"]
+  - id: citations
+    group: "Generation"
+    idea: "Citing sources in answers"
+    terms: ["citation"]
+  - id: eval
+    group: "Evaluation"
+    idea: "Retrieval metrics (recall, MRR) and faithfulness"
+    terms: ["recall", "faithful"]
+  - id: ragas
+    group: "Evaluation"
+    idea: "RAG evaluation tools (RAGAS)"
+    terms: ["ragas"]
+    level: intermediate

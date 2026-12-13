@@ -100,3 +100,4 @@ export function buildPath(nodes: Node[], targetIds: string[]): Node[] {
 
   return result;
 }
+export * from "./map";

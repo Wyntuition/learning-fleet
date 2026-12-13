@@ -112,6 +112,7 @@ export function markSectionRead(state: LearnerState, nodeId: string, slug: strin
       due: null,
       fingerprint: null,
       sections_read: read ? [slug] : [],
+      bites_read: [],
     };
     return;
   }

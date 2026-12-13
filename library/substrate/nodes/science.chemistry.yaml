@@ -2,6 +2,7 @@ id: science.chemistry
 title: Atoms, Bonds, and Reactions
 one_liner: The periodic table, chemical bonding, and what drives reactions — how a hundred-odd elements build everything.
 tier: 2
+level: intro
 prerequisites:
   - science.quantum-physics
   - science.thermodynamics-and-entropy

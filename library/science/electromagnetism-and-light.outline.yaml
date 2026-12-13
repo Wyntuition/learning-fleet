@@ -1,0 +1,163 @@
+# Reference outline for electromagnetism-and-light.md: the key ideas a complete treatment needs.
+# Groups follow AP Physics 2 (electricity, magnetism, optics) and OpenStax University Physics volumes 2 and 3.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: AP Physics 2 Course and Exam Description (College Board, revised 2024-25)
+    url: https://apcentral.collegeboard.org/courses/ap-physics-2/course
+  - title: OpenStax University Physics Volume 2 (Rice University, 2016), chapters 5-16
+    url: https://openstax.org/details/books/university-physics-volume-2
+  - title: OpenStax University Physics Volume 3 (Rice University, 2016), chapters 1-4
+    url: https://openstax.org/details/books/university-physics-volume-3
+ideas:
+  # Charge and field
+  - id: charge
+    group: Electric charge
+    idea: Charge comes in two kinds; like repel, unlike attract; charge is conserved
+    terms: [charge, repel, attract]
+  - id: coulomb
+    group: Electric charge
+    idea: Coulomb's law; force falls with the square of distance
+    terms: [coulomb, square]
+  - id: conductors
+    group: Electric charge
+    idea: Conductors let charge move; insulators do not
+    terms: [conductor, insulator]
+  - id: field
+    group: Fields
+    idea: An electric field fills space around a charge and pushes on other charges
+    terms: [field]
+    diagram: structure
+  - id: voltage
+    group: Circuits
+    idea: Voltage is energy per charge; current is flow of charge
+    terms: [voltage, current]
+  - id: ohm
+    group: Circuits
+    idea: Ohm's law relates voltage, current and resistance
+    terms: [ohm, resistance]
+  - id: power-electric
+    group: Circuits
+    idea: Electric power is voltage times current
+    terms: [power, watt]
+  - id: series-parallel
+    group: Circuits
+    idea: Series and parallel circuits
+    terms: [series, parallel]
+    diagram: structure
+    level: intermediate
+  - id: capacitor
+    group: Circuits
+    idea: Capacitors store charge and energy in a field
+    terms: [capacitor]
+    level: intermediate
+  - id: shock
+    group: Circuits
+    idea: Current through the body, not voltage alone, does harm
+    terms: [current, body]
+  # Magnetism
+  - id: magnets
+    group: Magnetism
+    idea: Magnets have north and south poles; there are no lone poles
+    terms: [north, south, pole]
+  - id: oersted
+    group: Magnetism
+    idea: Electric current makes a magnetic field (Ørsted)
+    terms: [current, magnetic field]
+  - id: lorentz
+    group: Magnetism
+    idea: A magnetic field pushes sideways on moving charges; motors use this
+    terms: [motor, moving]
+  - id: earth-field
+    group: Magnetism
+    idea: Earth's magnetic field and compasses
+    terms: [earth, compass]
+  # Induction
+  - id: induction
+    group: Induction
+    idea: A changing magnetic field induces a voltage (Faraday)
+    terms: [faraday, induc]
+  - id: generator
+    group: Induction
+    idea: Generators and transformers use induction
+    terms: [generator, transformer]
+    diagram: process
+  - id: grid-voltage
+    group: Induction
+    idea: High-voltage transmission cuts resistive losses
+    terms: [high voltage, loss]
+  # Maxwell and light
+  - id: maxwell
+    group: Electromagnetic waves
+    idea: Maxwell's equations unite electricity, magnetism and light
+    terms: [maxwell, light]
+  - id: em-wave
+    group: Electromagnetic waves
+    idea: Light is a self-sustaining wave of electric and magnetic fields at speed c
+    terms: [wave, speed]
+    diagram: structure
+  - id: spectrum
+    group: Electromagnetic waves
+    idea: The electromagnetic spectrum from radio to gamma rays
+    terms: [radio, gamma]
+    diagram: comparison
+  - id: ionizing
+    group: Electromagnetic waves
+    idea: Ionizing versus non-ionizing radiation
+    terms: [ionizing]
+  # Optics
+  - id: interference
+    group: Optics
+    idea: Double-slit interference shows light is a wave
+    terms: [double slit, interference]
+    diagram: structure
+  - id: refraction
+    group: Optics
+    idea: Refraction bends light at a boundary; lenses focus light
+    terms: [refraction, lens]
+    diagram: structure
+  - id: reflection
+    group: Optics
+    idea: "Reflection: angle in equals angle out"
+    terms: [reflect, angle]
+    level: intermediate
+  - id: snell
+    group: Optics
+    idea: Snell's law and index of refraction
+    terms: [snell, index]
+    level: intermediate
+  - id: diffraction
+    group: Optics
+    idea: Diffraction spreads waves around edges
+    terms: [diffraction]
+    level: intermediate
+  - id: polarization
+    group: Optics
+    idea: Polarization of light
+    terms: [polariz]
+    level: intermediate
+  - id: scattering
+    group: Optics
+    idea: Rayleigh scattering makes the sky blue
+    terms: [scatter, blue]
+  # Light and matter
+  - id: color-vision
+    group: Light and matter
+    idea: Color is made by three kinds of cone cells in the eye
+    terms: [cone, color]
+  - id: thermal-radiation
+    group: Light and matter
+    idea: Hot objects glow; hotter means shorter wavelength
+    terms: [glow, temperature]
+  - id: spectral-lines
+    group: Light and matter
+    idea: Each element emits and absorbs its own spectral lines
+    terms: [spectral, element]
+  - id: em-everyday
+    group: Light and matter
+    idea: Electromagnetism holds atoms and materials together; contact forces are electric
+    terms: [atom, electric]
+  - id: ether
+    group: Light and matter
+    idea: The speed of light puzzle (no ether) led to relativity
+    terms: [ether, relativity]
+    level: intermediate

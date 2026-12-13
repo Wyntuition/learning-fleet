@@ -1,0 +1,139 @@
+import { describe, expect, test } from "bun:test";
+import type { LearnerCards, LearnerState } from "@learning-fleet/contract";
+import { docBites, primerCards } from "@learning-fleet/doc-check";
+import {
+  addBiteCards,
+  addOwnCard,
+  deckKey,
+  dueCards,
+  gradeCard,
+  markBiteRead,
+  NEW_CARDS_PER_DAY,
+  recallInReader,
+  refreshDeck,
+  type PrimerDeck,
+} from "./index";
+
+const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
+const primer = (isotopeText: string) =>
+  `# T\n\n## I. Atoms\n\n${words(60)}\n\n### Isotopes\n\n**Isotopes** ${isotopeText} ${words(50)}\n\n## Glossary\n\n| Term | Definition |\n|---|---|\n| **Isotope** | Same protons, different neutrons. |\n| **Atom** | Smallest unit of an element. |\n`;
+const deckOf = (text: string): PrimerDeck => {
+  const bites = docBites(text);
+  return { bites, cards: primerCards(text, null, bites) };
+};
+const empty = (): LearnerCards => ({ deck: {}, own: [] });
+const state = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [] });
+
+describe("deck grows with reading", () => {
+  test("cards join only when their bite is read; first review tomorrow", () => {
+    const d = deckOf(primer("differ in neutrons."));
+    const c = empty();
+    expect(addBiteCards(c, "n", d, ["i-atoms/1"], "2026-12-01")).toBe(0);
+    expect(addBiteCards(c, "n", d, ["i-atoms/2"], "2026-12-01")).toBe(1);
+    expect(c.deck[deckKey("n", "g:isotope")]).toMatchObject({ due: "2026-12-02", stability_days: 1, reps: 0 });
+    expect(addBiteCards(c, "n", d, ["i-atoms/2"], "2026-12-01")).toBe(0);
+  });
+
+  test("reading every bite of a section marks the section read", () => {
+    const d = deckOf(primer("x."));
+    const s = state();
+    expect(markBiteRead(s, "n", d.bites, "i-atoms/1")).toBeNull();
+    expect(s.topics.n.status).toBe("reading");
+    expect(markBiteRead(s, "n", d.bites, "i-atoms/2")).toBe("i-atoms");
+    expect(s.topics.n.sections_read).toEqual(["i-atoms"]);
+  });
+
+  test("recall in the reader does not move the schedule", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01");
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    recallInReader(cs, "again", "2026-12-01");
+    expect(cs).toMatchObject({ due: "2026-12-02", lapses: 0, reps: 0 });
+  });
+});
+
+describe("grading", () => {
+  const card = (stability: number, last: string) => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], last);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    cs.stability_days = stability;
+    cs.last = last;
+    cs.reps = 1;
+    return cs;
+  };
+
+  test("Good after 3 days on stability 3 gives about 7 days", () => {
+    const cs = gradeCard(card(3, "2026-12-01"), "good", "2026-12-04");
+    expect(cs.stability_days).toBe(7.5);
+    expect(cs.due).toBe("2026-12-12");
+  });
+
+  test("Easy grows more than Good", () => {
+    expect(gradeCard(card(3, "2026-12-01"), "easy", "2026-12-04").stability_days).toBeGreaterThan(7.5);
+  });
+
+  test("Again: due tomorrow, one more lapse", () => {
+    const cs = gradeCard(card(10, "2026-12-01"), "again", "2026-12-11");
+    expect(cs).toMatchObject({ stability_days: 1, due: "2026-12-12", lapses: 1 });
+  });
+
+  test("first review after reading: 1 day → about 3 days", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01");
+    const cs = gradeCard(c.deck[deckKey("n", "g:isotope")], "good", "2026-12-02");
+    expect(cs.due).toBe("2026-12-05");
+    expect(cs.first_review).toBe("2026-12-02");
+  });
+});
+
+describe("due list", () => {
+  test("at most NEW_CARDS_PER_DAY new cards a day, reviews first", () => {
+    const c = empty();
+    for (let i = 0; i < 50; i++) {
+      c.deck[`n:x${i}`] = { added: "2026-12-01", due: "2026-12-02", stability_days: 1, reps: 0, lapses: 0, last: null, first_review: null, bite_hash: "", updated: false, suspended: false, log: [] };
+    }
+    c.deck["n:old"] = { ...c.deck["n:x0"], reps: 3, due: "2026-11-30" };
+    const due = dueCards(c, "2026-12-02", 100);
+    expect(due.keys[0]).toBe("n:old");
+    expect(due.keys).toHaveLength(NEW_CARDS_PER_DAY + 1);
+    for (const k of due.keys.slice(1, 6)) gradeCard(c.deck[k], "good", "2026-12-02");
+    expect(dueCards(c, "2026-12-02", 100).newLeft).toBe(NEW_CARDS_PER_DAY - 5);
+    expect(dueCards(c, "2026-12-02").keys.length).toBeLessThanOrEqual(30);
+  });
+
+  test("suspended cards are not shown", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01");
+    c.deck[deckKey("n", "g:isotope")].suspended = true;
+    expect(dueCards(c, "2026-12-05").keys).toEqual([]);
+  });
+});
+
+describe("edited bites", () => {
+  test("a changed bite marks its cards updated and due by tomorrow", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("old text.")), ["i-atoms/2"], "2026-12-01");
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    cs.due = "2026-12-30";
+    const edited = deckOf(primer("new text."));
+    expect(refreshDeck(c, () => ({ deck: edited, own: [] }), "2026-12-10")).toBe(true);
+    expect(cs).toMatchObject({ updated: true, due: "2026-12-11" });
+    gradeCard(cs, "good", "2026-12-11");
+    expect(cs.updated).toBe(false);
+  });
+
+  test("a library card removed from the primer leaves the deck; own cards stay", () => {
+    const c = empty();
+    const d = deckOf(primer("x."));
+    addBiteCards(c, "n", d, ["i-atoms/2"], "2026-12-01");
+    c.deck["n:g:gone"] = { ...c.deck[deckKey("n", "g:isotope")] };
+    const own = addOwnCard(c, { node: "n", bite: "i-atoms/2", front: "F", back: "B" }, d.bites[1].hash, "2026-12-01");
+    refreshDeck(c, () => ({ deck: d, own: [{ id: own.id, bite: own.bite, front: "F", back: "B", source: "mine" }] }), "2026-12-02");
+    expect(Object.keys(c.deck).sort()).toEqual([deckKey("n", "g:isotope"), deckKey("n", own.id)].sort());
+  });
+
+  test("an own card needs both sides", () => {
+    expect(() => addOwnCard(empty(), { node: "n", bite: "i-atoms/2", front: " ", back: "B" }, "h")).toThrow();
+  });
+});
