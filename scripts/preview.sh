@@ -6,7 +6,13 @@
 #
 #   scripts/preview.sh up <PR>     create the preview if needed, then deploy the PR's latest commit
 #   scripts/preview.sh down <PR>   delete the preview environment
-#   scripts/preview.sh list        list preview environments
+#   scripts/preview.sh list        list preview environments, their age and when they expire
+#   scripts/preview.sh prune       delete previews with no deploy for PREVIEW_TTL_HOURS (default 72)
+#                                  add --dry-run to only show what it would delete
+#
+# Time limit: a preview is deleted once its last deploy is older than PREVIEW_TTL_HOURS.
+# `up` prunes old previews of other PRs first, and .github/workflows/preview-prune.yml runs
+# `prune` every hour (GitHub repo variable PREVIEW_TTL_HOURS changes the limit there).
 #
 # Needs: curl, python3, and a Railway account or workspace token in RAILWAY_API_TOKEN
 # (Railway > Account Settings > Tokens). To find the PR's commit it uses `gh` if present,
@@ -22,6 +28,7 @@ API=https://backboard.railway.com/graphql/v2
 
 cmd="${1:-help}"
 pr="${2:-}"
+TTL_HOURS="${PREVIEW_TTL_HOURS:-72}"
 
 # gql QUERY [VARS_JSON] -> prints the JSON "data", exits on GraphQL errors.
 gql() {
@@ -52,12 +59,48 @@ pr_head_sha() {
   fi
 }
 
+# prune [--dry-run] [--quiet]: delete pr-* environments whose last deploy (or creation) is older than TTL_HOURS.
+# With "list" as $1 it only prints each preview, its age and expiry.
+prune() {
+  local mode="${1:-}"
+  local envs
+  envs=$(gql 'query($p:String!){ project(id:$p){ environments{ edges{ node{ id name createdAt deployments(first:1){ edges{ node{ createdAt } } } } } } } }' "{\"p\":\"$PROJECT_ID\"}")
+  printf '%s' "$envs" | python3 -c '
+import json, sys, datetime as dt
+ttl, mode = float(sys.argv[1]), sys.argv[2]
+now = dt.datetime.now(dt.timezone.utc)
+ts = lambda s: dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+for e in json.load(sys.stdin)["project"]["environments"]["edges"]:
+    n = e["node"]
+    if not n["name"].startswith("pr-"):
+        continue
+    last = ts(n["createdAt"])
+    for d in n["deployments"]["edges"]:
+        last = max(last, ts(d["node"]["createdAt"]))
+    age = (now - last).total_seconds() / 3600
+    if mode == "list":
+        name = n["name"]
+        print(f"{name}  last deploy {age:.1f} h ago, expires in {max(ttl - age, 0):.1f} h")
+    elif age > ttl:
+        print(n["id"], n["name"], f"{age:.0f}")
+' "$TTL_HOURS" "$mode" | while read -r id name age; do
+    [[ "$mode" == list ]] && { echo "$id $name $age"; continue; }
+    if [[ "$mode" == --dry-run ]]; then
+      echo "Would delete $name (no deploy for ${age} h, limit ${TTL_HOURS} h)."
+    else
+      gql 'mutation($id:String!){ environmentDelete(id:$id) }' "{\"id\":\"$id\"}" >/dev/null
+      echo "Deleted $name (no deploy for ${age} h, limit ${TTL_HOURS} h)."
+    fi
+  done
+}
+
 need_pr() { [[ "$pr" =~ ^[0-9]+$ ]] || { echo "Usage: scripts/preview.sh $cmd <PR number>" >&2; exit 2; }; }
 
 case "$cmd" in
   up)
     need_pr
     name="pr-$pr"
+    prune || echo "Could not prune old previews; going on."
     sha=$(pr_head_sha "$pr")
     env_id=$(env_id_for "$name")
     if [[ -z "$env_id" ]]; then
@@ -77,6 +120,7 @@ case "$cmd" in
         "{\"i\":{\"environmentId\":\"$env_id\",\"serviceId\":\"$SERVICE_ID\"}}" | jq_py "print(d['serviceDomainCreate']['domain'])")
     fi
     echo "Deploy started. In about 2 minutes open: https://$domain"
+    echo "It is deleted on its own after ${TTL_HOURS} h with no new deploy."
     echo "Sign in as admin with the production LEARNING_FLEET_PASSWORD. Google sign-in does not work on previews."
     ;;
   down)
@@ -87,10 +131,12 @@ case "$cmd" in
     echo "Deleted preview pr-$pr."
     ;;
   list)
-    gql 'query($p:String!){ project(id:$p){ environments{ edges{ node{ name } } } } }' "{\"p\":\"$PROJECT_ID\"}" \
-      | jq_py "[print(e['node']['name']) for e in d['project']['environments']['edges'] if e['node']['name'].startswith('pr-')]"
+    prune list
+    ;;
+  prune)
+    prune "${2:-}"
     ;;
   *)
-    sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'
     ;;
 esac

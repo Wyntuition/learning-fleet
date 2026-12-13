@@ -37,7 +37,8 @@ PR preview environments on Railway (see "PR previews" in [docs/deploy-railway.md
 |---|---|---|
 | `scripts/preview.sh up <PR>` | `preview` | Creates environment `pr-<PR>` (copy of production, no volume) if needed, deploys the PR's latest commit, prints the URL. |
 | `scripts/preview.sh down <PR>` | `preview:down` | Deletes that environment. |
-| `scripts/preview.sh list` | none | Lists preview environments. |
+| `scripts/preview.sh list` | none | Lists preview environments and when each one expires. |
+| `scripts/preview.sh prune [--dry-run]` | none | Deletes previews with no deploy for `PREVIEW_TTL_HOURS` (default 72). |
 
 ## users.sh
 

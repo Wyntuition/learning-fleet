@@ -27,6 +27,7 @@ jobs:
       RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
+      PREVIEW_TTL_HOURS: ${{ vars.PREVIEW_TTL_HOURS || '72' }}
     steps:
       - uses: actions/checkout@v4
       - name: Check for the Railway token
