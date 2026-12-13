@@ -11,11 +11,13 @@ import {
 } from "@learning-fleet/contract";
 import { buildPath, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
 import { emptyTopic, localToday, scheduleFirstReview } from "./retention";
+import { isTopicOn } from "./visibility";
 
 export * from "./retention";
 export * from "./plan";
 export * from "./primers";
 export * from "./cards";
+export * from "./visibility";
 
 export function learnerDir(learnerId: string, root = repoRoot()): string {
   return join(root, "learners", learnerId);
@@ -72,7 +74,7 @@ export function nextNode(
   const goal = goals.find((g) => g.id === state.current_goal_id);
   if (!goal) throw new Error(`Unknown goal: ${state.current_goal_id}`);
   const path = pathForGoal(goal, nodes);
-  return path.find((n) => !isComplete(topicStatus(state, n.id))) ?? null;
+  return path.find((n) => isTopicOn(state, n) && !isComplete(topicStatus(state, n.id))) ?? null;
 }
 
 export function setGoal(

@@ -208,8 +208,8 @@ export interface DueList {
 }
 
 /** Cards to review today: due reviews first (most overdue first), then new cards up to the daily cap. */
-export function dueCards(cards: LearnerCards, today = localToday(), max = SESSION_CARDS): DueList {
-  const entries = Object.entries(cards.deck).filter(([, cs]) => !cs.suspended && cs.due <= today);
+export function dueCards(cards: LearnerCards, today = localToday(), max = SESSION_CARDS, hidden: Set<string> = new Set()): DueList {
+  const entries = Object.entries(cards.deck).filter(([k, cs]) => !cs.suspended && cs.due <= today && !hidden.has(splitKey(k).nodeId));
   const startedToday = Object.values(cards.deck).filter((cs) => cs.first_review === today).length;
   const newLeft = Math.max(0, NEW_CARDS_PER_DAY - startedToday);
   const reviews = entries.filter(([, cs]) => cs.reps > 0).sort((a, b) => a[1].due.localeCompare(b[1].due));

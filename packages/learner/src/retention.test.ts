@@ -31,7 +31,7 @@ const node = (id: string): Node => ({
   discipline: "science",
 });
 const NODES = [node("a"), node("b")];
-const fresh = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [] });
+const fresh = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [], hidden_disciplines: [], hidden_topics: [] });
 const answers = (grades: number[], confidence = 2): CheckAnswer[] =>
   grades.map((grade, i) => ({ qid: `q${i}`, grade, confidence }));
 
