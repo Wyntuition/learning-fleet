@@ -1,0 +1,11 @@
+id: society.how-government-works
+title: How Government Works
+one_liner: "States, kinds of government, democracy and elections, the separation of powers, and what governments do."
+tier: 3
+level: intro
+prerequisites: []
+related:
+  - society.how-law-works
+  - society.macroeconomics-basics
+primer_path: library/society/how-government-works.md
+discipline: society

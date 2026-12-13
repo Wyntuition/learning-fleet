@@ -1,0 +1,11 @@
+id: society.how-law-works
+title: How Law Works
+one_liner: "Where law comes from, kinds of law, courts and trials, rights, and the rule of law."
+tier: 3
+level: intro
+prerequisites:
+  - society.how-government-works
+related:
+  - society.how-societies-work
+primer_path: library/society/how-law-works.md
+discipline: society

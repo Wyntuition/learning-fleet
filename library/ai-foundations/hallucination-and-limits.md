@@ -10,7 +10,7 @@ reviews: []
 
 A New York lawyer named Steven Schwartz used ChatGPT to find court decisions for a brief in *Mata v. Avianca*, a personal-injury suit against an airline. One was *Varghese v. China Southern Airlines*. He asked ChatGPT directly: "Is Varghese a real case?" It said yes, and added that the case could be found on the legal research databases Westlaw and LexisNexis. It could not. Varghese and five other decisions cited in the brief, filed by his firm in March 2023, were invented, complete with judges' names, docket numbers, and quotations, and on June 22, 2023 a federal judge sanctioned the lawyers and their firm. That episode captures the subject of this primer. A language model's answers are fluent and confident whether or not they are true, and asking the same model to check its own work is not the same as checking. This primer explains why that happens: what the training objective rewards, why rare facts are especially fragile, how the tests we grade models on encourage guessing, and what a model does and does not "know" about its own uncertainty. It then surveys the other characteristic ways models fail, and why every known mitigation reduces errors without eliminating them.
 
-Sister primers: [Post-Training: From Predictor to Assistant](post-training-and-alignment.md), [Reasoning Models and Test-Time Compute](reasoning-models.md), [Inside the Model: Interpretability](interpretability.md)
+Sister primers: [Post-Training: From Predictor to Assistant](post-training-and-alignment.md), [Reasoning Models and Test-Time Compute](reasoning-models.md), [Inside the Model: Interpretability](interpretability.md), [What AI Is and Is Not](../technology/what-ai-is.md)
 
 ---
 

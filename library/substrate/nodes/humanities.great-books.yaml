@@ -1,0 +1,11 @@
+id: humanities.great-books
+title: Great Books and Why They Last
+one_liner: "What makes literature last, the main forms, how to read closely, and a short tour of world classics."
+tier: 3
+level: intro
+prerequisites:
+  - thinking.clear-writing
+related:
+  - humanities.history-of-art
+discipline: humanities
+primer_path: library/humanities/great-books.md

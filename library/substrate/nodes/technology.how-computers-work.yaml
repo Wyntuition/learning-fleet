@@ -1,0 +1,11 @@
+id: technology.how-computers-work
+title: How Computers and the Internet Work
+one_liner: "Bits and binary, processors and memory, operating systems, networks, the internet and the web, and security."
+tier: 2
+level: intro
+prerequisites: []
+related:
+  - technology.programming-basics
+  - technology.what-ai-is
+discipline: technology
+primer_path: library/technology/how-computers-work.md

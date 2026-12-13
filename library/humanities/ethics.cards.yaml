@@ -1,0 +1,95 @@
+# Flash cards for ethics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: three-questions
+    bite: "Three kinds of question"
+    front: "What do descriptive, normative and meta-ethics each ask?"
+    back: "What people believe is right; what really is right and why; what morality itself is."
+  - id: relativism
+    bite: "Is morality relative?"
+    front: "Why do most philosophers reject cultural relativism?"
+    back: "It implies whatever a culture approves is right, so reformers against practices like slavery could never be right."
+  - id: euthyphro
+    bite: "Morality and religion"
+    front: "What is the Euthyphro question?"
+    back: "Is something good because the gods command it, or do they command it because it is good?"
+  - id: aquinas
+    bite: "Morality and religion"
+    front: "Which side of the Euthyphro question did Aquinas take?"
+    back: "God's commands reflect moral truths that human reason can also grasp."
+  - id: golden-rule
+    bite: "The golden rule"
+    front: "What central moral insight does the golden rule capture?"
+    back: "Other people's interests count as much as your own; do not make an exception of yourself."
+  - id: four-theories
+    bite: "Four main approaches"
+    front: "What makes an act right according to utilitarianism, deontology, virtue ethics and care ethics?"
+    back: "Best overall outcome; following a moral duty; what a good character would do; responding well to those in our relationships."
+  - id: utilitarianism
+    bite: "Consequences: utilitarianism"
+    front: "What does utilitarianism tell you to do?"
+    back: "Act to produce the greatest total wellbeing for everyone affected, counting each equally."
+  - id: surgeon
+    bite: "Consequences: utilitarianism"
+    front: "What is the surgeon objection to utilitarianism?"
+    back: "It seems to approve killing one healthy patient to save five with his organs, which almost everyone finds monstrous."
+  - id: categorical
+    bite: "Duties: Kant"
+    front: "What are the two famous forms of Kant's categorical imperative?"
+    back: "Act only on principles you could will as universal laws; treat humanity always as an end, never merely as a means."
+  - id: golden-mean
+    bite: "Character: virtue ethics"
+    front: "Give an example of Aristotle's golden mean."
+    back: "Courage lies between cowardice and recklessness."
+  - id: care
+    bite: "Care ethics"
+    front: "What does care ethics say traditional theories miss?"
+    back: "The moral importance of attention, responsiveness and responsibility in relationships of dependence."
+  - id: rights
+    bite: "Rights and contracts"
+    front: "What is contractualism?"
+    back: "Morality as the principles that no one could reasonably reject as a basis for living together (Scanlon)."
+  - id: trolley
+    bite: "The trolley problem"
+    front: "Why is the trolley problem useful?"
+    back: "Most people treat the switch and bridge cases differently though the numbers are the same, which tests moral theories."
+  - id: moral-machine
+    bite: "The trolley problem"
+    front: "What was the Moral Machine experiment?"
+    back: "An online survey that collected about 40 million moral judgements from over 200 countries and territories."
+  - id: double-effect
+    bite: "Intended and foreseen harm"
+    front: "What is the doctrine of double effect?"
+    back: "Causing harm as a foreseen side effect of a good goal can be permissible when causing it as a means is not."
+  - id: intuitions
+    bite: "Intuitions and reasoning"
+    front: "What does Haidt say about moral judgements?"
+    back: "Most are fast emotional intuitions, and reasoning usually comes afterwards to justify them."
+  - id: reflective-equilibrium
+    bite: "Reflective equilibrium"
+    front: "What is reflective equilibrium?"
+    back: "Adjusting principles and case judgements back and forth until they fit together."
+  - id: drowning-child
+    bite: "Helping distant strangers"
+    front: "What is Singer's drowning child argument?"
+    back: "If you must save a drowning child at small cost, distance should not excuse you from helping people dying far away."
+  - id: animals
+    bite: "Animals"
+    front: "What did Bentham say is the key question about animals?"
+    back: "\"Can they suffer?\" - not whether they can reason or talk."
+  - id: moral-circle
+    bite: "Moral progress"
+    front: "What is the expanding moral circle?"
+    back: "The growth over history of the group whose interests we count, from tribe to humanity and increasingly animals."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "How are moral theories tested?"
+    back: "Against considered judgements about cases, by argument, and with relevant facts."
+  - id: legal-ethical
+    bite: "VI. Common Misconceptions"
+    front: "If something is legal, is it ethical?"
+    back: "Not necessarily. Laws can be unjust and many wrongs are legal."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name two open questions in ethics."
+    back: "Whether there are objective moral truths, and what we owe future generations."

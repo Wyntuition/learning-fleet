@@ -1,0 +1,68 @@
+# Reference outline for history-of-art.md: the key ideas a complete treatment needs.
+# Groups follow Gombrich, The Story of Art, 16th ed. (1995), and
+# Stokstad and Cothren, Art History, 6th ed. (2018), with Smarthistory.
+sources:
+  - title: Gombrich, E. H. The Story of Art, 16th ed. (Phaidon, 1995)
+  - title: Stokstad, M., and Cothren, M. W. Art History, 6th ed. (Pearson, 2018)
+  - title: Smarthistory
+    url: https://smarthistory.org/
+ideas:
+  - id: purpose
+    group: Looking at art
+    idea: What art was for - religion, power, memory - and the role of patrons
+    terms: [patron]
+  - id: elements
+    group: Looking at art
+    idea: Visual elements and principles of design; composition
+    terms: [composition, line, colour]
+    diagram: comparison
+  - id: looking
+    group: Looking at art
+    idea: How to look - formal analysis, context and iconography
+    terms: [formal analysis, iconography]
+    diagram: process
+  - id: first-images
+    group: Early and ancient art
+    idea: Prehistoric cave art and figures
+    terms: [prehistoric, cave]
+  - id: egypt
+    group: Early and ancient art
+    idea: Egyptian and Mesopotamian art and its rules
+    terms: [egypt, proportion]
+  - id: classical
+    group: Early and ancient art
+    idea: Greek and Roman art - the idealised body and the classical model
+    terms: [contrapposto, classical]
+  - id: asia
+    group: Art around the world
+    idea: Chinese landscape and calligraphy, Indian sculpture, Japanese prints
+    terms: [calligraphy, ukiyo-e]
+  - id: islamic-medieval
+    group: Art around the world
+    idea: Islamic pattern and calligraphy; Byzantine and Gothic art
+    terms: [arabesque, gothic]
+  - id: africa-americas
+    group: Art around the world
+    idea: Art of Africa and the Americas
+    terms: [benin, maya]
+  - id: renaissance
+    group: Renaissance to today
+    idea: The Renaissance and linear perspective
+    terms: [renaissance, linear perspective]
+    diagram: timeline
+  - id: baroque
+    group: Renaissance to today
+    idea: Baroque drama, chiaroscuro and Romanticism
+    terms: [chiaroscuro, romanticism]
+  - id: impressionism
+    group: Renaissance to today
+    idea: Photography and the Impressionist break
+    terms: [photography, monet]
+  - id: modern
+    group: Renaissance to today
+    idea: Cubism, abstraction and the readymade
+    terms: [picasso, readymade]
+  - id: contemporary
+    group: Renaissance to today
+    idea: Art since 1945 - pop, conceptual and global art; repatriation
+    terms: [warhol, repatriation]

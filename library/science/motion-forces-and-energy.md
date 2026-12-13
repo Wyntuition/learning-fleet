@@ -10,7 +10,7 @@ reviews: []
 
 In 1687 Isaac Newton published a handful of rules that describe how everything from a thrown ball to the Moon moves. More than three centuries later, those same rules steer spacecraft between planets. Classical mechanics is the foundation the rest of physics is built on — and it introduces the most powerful idea in all of science: some quantities, like energy and momentum, are never created or destroyed, only moved around. This primer covers what Newton got right, why it works, and where it stops working.
 
-Sister primers: [How Science Works](how-science-works.md), [Electromagnetism and Light](electromagnetism-and-light.md), [Thermodynamics and Entropy](thermodynamics-and-entropy.md), [Relativity](relativity.md), [The Quantum World](quantum-physics.md)
+Sister primers: [How Science Works](how-science-works.md), [Electromagnetism and Light](electromagnetism-and-light.md), [Thermodynamics and Entropy](thermodynamics-and-entropy.md), [Relativity](relativity.md), [The Quantum World](quantum-physics.md), [How Machines Work](../technology/how-machines-work.md)
 
 ---
 

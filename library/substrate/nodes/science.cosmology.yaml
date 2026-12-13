@@ -8,4 +8,5 @@ prerequisites:
   - science.quantum-physics
 related:
   - science.chemistry
+primer_path: library/science/cosmology.md
 discipline: science

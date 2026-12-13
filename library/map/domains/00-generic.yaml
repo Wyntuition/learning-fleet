@@ -13,15 +13,15 @@ disciplines:
     title: Literacy and numeracy
     topics:
       - { id: literacy-and-numeracy.reading-for-understanding, title: Reading for understanding, level: intro }
-      - { id: literacy-and-numeracy.clear-writing, title: Clear writing, level: intro, foundation: true }
-      - { id: literacy-and-numeracy.everyday-numbers, title: "Everyday numbers, percentages and estimates", level: intro, foundation: true }
-      - { id: literacy-and-numeracy.reading-charts-and-data, title: Reading charts and data, level: intro, foundation: true }
+      - { id: literacy-and-numeracy.clear-writing, title: Clear writing, level: intro, foundation: true, node: thinking.clear-writing }
+      - { id: literacy-and-numeracy.everyday-numbers, title: "Everyday numbers, percentages and estimates", level: intro, foundation: true, node: thinking.everyday-numbers }
+      - { id: literacy-and-numeracy.reading-charts-and-data, title: Reading charts and data, level: intro, foundation: true, node: thinking.reading-charts-and-data }
   - code: "0031"
     id: personal-skills
     title: Personal skills and development
     topics:
-      - { id: personal-skills.how-to-learn, title: "How to learn (memory, practice, spacing)", level: intro, foundation: true }
-      - { id: personal-skills.critical-thinking, title: Critical thinking and reasoning, level: intro, foundation: true }
+      - { id: personal-skills.how-to-learn, title: "How to learn (memory, practice, spacing)", level: intro, foundation: true, node: thinking.how-to-learn }
+      - { id: personal-skills.critical-thinking, title: Critical thinking and reasoning, level: intro, foundation: true, node: thinking.critical-thinking }
       - { id: personal-skills.communication-and-listening, title: Communication and listening, level: intro }
       - { id: personal-skills.habits-and-focus, title: "Habits, focus and self-management", level: intro }
       - { id: personal-skills.decision-making, title: Decision making under uncertainty, level: intermediate }

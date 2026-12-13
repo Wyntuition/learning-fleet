@@ -1,0 +1,115 @@
+# Flash cards for world-geography.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: oceans-share
+    bite: "Continents and oceans"
+    front: "What share of Earth's surface do oceans cover, and which ocean is largest?"
+    back: "About 71%. The Pacific, which covers about a third of the surface."
+  - id: largest-continents
+    bite: "Continents and oceans"
+    front: "Which are the two largest continents by area?"
+    back: "Asia (about 44.6 million km²) and Africa (about 30.4 million km²)."
+  - id: lat-long
+    bite: "Latitude and longitude"
+    front: "What do latitude and longitude measure?"
+    back: "Latitude - distance north or south of the equator. Longitude - distance east or west of the prime meridian at Greenwich."
+  - id: time-zones
+    bite: "Latitude and longitude"
+    front: "Why are time zones about 15° wide?"
+    back: "Earth turns 15° of longitude each hour."
+  - id: mercator
+    bite: "Every flat map distorts"
+    front: "How much larger is Africa than Greenland, though they look similar on a Mercator map?"
+    back: "About 14 times larger."
+  - id: plates
+    bite: "Plates and landforms"
+    front: "How did the Himalayas form?"
+    back: "The Indian plate pushed into Asia, and they are still rising."
+  - id: regions
+    bite: "Regions"
+    front: "Why can Egypt belong to several regions?"
+    back: "Regions depend on the question - Africa by continent, the Middle East by culture, the Mediterranean by climate."
+  - id: koppen
+    bite: "Climate zones"
+    front: "What are Köppen's five main climate groups?"
+    back: "Tropical, dry, temperate, continental and polar."
+  - id: gulf-stream
+    bite: "What controls climate"
+    front: "Why is London much milder in January than Calgary at the same latitude?"
+    back: "Warm ocean currents (Gulf Stream, North Atlantic Drift) and the nearby sea; Calgary is inland."
+  - id: altitude
+    bite: "What controls climate"
+    front: "How much does temperature fall with altitude?"
+    back: "About 6.5 °C per 1,000 m, which is why Quito on the equator is mild."
+  - id: rain-shadow
+    bite: "What controls climate"
+    front: "What is a rain shadow?"
+    back: "A dry area on the far side of mountains, where air that dropped its rain on the windward side sinks and warms."
+  - id: biome
+    bite: "Biomes"
+    front: "What decides which biome grows where?"
+    back: "Climate."
+  - id: seven-countries
+    bite: "An uneven spread"
+    front: "About half the world's people live in which seven countries?"
+    back: "India, China, the US, Indonesia, Pakistan, Nigeria and Brazil."
+  - id: density
+    bite: "An uneven spread"
+    front: "Compare the population density of Bangladesh and Mongolia."
+    back: "About 1,300 people per km² in Bangladesh, about 2 in Mongolia."
+  - id: river-civilisations
+    bite: "Rivers and settlement"
+    front: "Along which four rivers did the first cities and states grow?"
+    back: "The Tigris-Euphrates, the Nile, the Indus and the Yellow River."
+  - id: egypt-nile
+    bite: "Rivers and settlement"
+    front: "What share of Egypt's people live on about 5% of its land along the Nile?"
+    back: "About 95%."
+  - id: megacity
+    bite: "Cities"
+    front: "What is a megacity, and which is the largest?"
+    back: "A city of more than 10 million people. Tokyo, with about 37 million."
+  - id: fertility
+    bite: "Population change"
+    front: "What fertility rate keeps a population stable in the long run?"
+    back: "About 2.1 children per woman."
+  - id: korea-fertility
+    bite: "Population change"
+    front: "What was South Korea's fertility rate in 2023?"
+    back: "About 0.7, the lowest in the world."
+  - id: push-pull
+    bite: "Migration"
+    front: "Give two push and two pull factors for migration."
+    back: "Push - poverty, war, persecution, disasters. Pull - jobs, safety, family, education."
+  - id: languages
+    bite: "Languages and religions"
+    front: "About how many languages are spoken today?"
+    back: "About 7,000, nearly half of them endangered."
+  - id: resource-curse
+    bite: "Resources"
+    front: "What is the resource curse?"
+    back: "Countries relying heavily on one resource can suffer price swings, corruption and conflict."
+  - id: water-stress
+    bite: "Water"
+    front: "How many people face severe water scarcity for at least one month a year?"
+    back: "About 4 billion."
+  - id: hormuz
+    bite: "Trade routes and chokepoints"
+    front: "Why does the Strait of Hormuz matter?"
+    back: "It is a chokepoint carrying about a fifth of the world's oil consumption."
+  - id: gis
+    bite: "Mapping with data"
+    front: "What does a GIS do?"
+    back: "Stores data tied to locations and displays it in layers, so they can be overlaid and analysed."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Name a limit of geographic data."
+    back: "Data are weaker in poorer and conflict-affected countries."
+  - id: deserts
+    bite: "VI. Common Misconceptions"
+    front: "What is the largest desert?"
+    back: "Antarctica; deserts are defined by low rainfall, not heat."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name two open questions in world geography."
+    back: "How warming will shift climate zones and where people live, and how countries will share rivers."

@@ -10,7 +10,7 @@ reviews: []
 
 Science is not a body of facts. It is a method for being less wrong about the natural world: state an idea precisely enough that reality could contradict it, check it against careful observation, and let other people try to break your result. Everything else in this library — atoms, cells, climate, the cosmos — is the output of that method. Understanding how it works is what lets you tell a well-established finding from a headline, and a real scientific disagreement from a manufactured one.
 
-Sister primers: [Motion, Forces, and Energy](motion-forces-and-energy.md), [Electromagnetism and Light](electromagnetism-and-light.md), [Atoms, Bonds, and Reactions](chemistry.md)
+Sister primers: [Motion, Forces, and Energy](motion-forces-and-energy.md), [Electromagnetism and Light](electromagnetism-and-light.md), [Atoms, Bonds, and Reactions](chemistry.md), [The Brain and Mind](brain-and-mind.md)
 
 ---
 

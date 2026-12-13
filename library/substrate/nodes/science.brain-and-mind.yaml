@@ -7,4 +7,5 @@ prerequisites:
   - science.human-body
 related:
   - science.genetics-and-evolution
+primer_path: library/science/brain-and-mind.md
 discipline: science

@@ -1,0 +1,87 @@
+# Reference outline for how-societies-work.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Introduction to Sociology 3e (chapters 1-11, 20-21) and
+# Giddens and Sutton, Sociology, 9th edition (2021).
+sources:
+  - title: OpenStax Introduction to Sociology 3e (Rice University, 2021)
+    url: https://openstax.org/books/introduction-sociology-3e/pages/1-introduction
+  - title: Giddens, A., and Sutton, P. W. Sociology, 9th ed. (Polity, 2021)
+ideas:
+  - id: sociological-imagination
+    group: Thinking sociologically
+    idea: The sociological imagination links personal troubles to public issues (Mills)
+    terms: [sociological imagination]
+  - id: durkheim
+    group: Thinking sociologically
+    idea: Social facts - patterns such as suicide rates depend on social integration (Durkheim)
+    terms: [durkheim, social fact]
+  - id: perspectives
+    group: Thinking sociologically
+    idea: Three perspectives - functionalism, conflict theory, symbolic interactionism
+    terms: [functionalism, conflict theory, symbolic interaction]
+    diagram: comparison
+  - id: culture
+    group: Culture and norms
+    idea: Culture is the shared beliefs, values, practices and objects of a group
+    terms: [culture, value]
+  - id: norms
+    group: Culture and norms
+    idea: Norms are expected behaviours; people conform strongly (Asch)
+    terms: [norm, conform]
+  - id: socialisation
+    group: Culture and norms
+    idea: Socialisation - how people learn their culture from family, school, peers and media
+    terms: [socialisation]
+  - id: deviance
+    group: Culture and norms
+    idea: Deviance and social control; what counts as deviant varies
+    terms: [deviance, social control]
+  - id: roles-status
+    group: Groups and institutions
+    idea: Status and roles structure social life
+    terms: [status, role]
+  - id: groups
+    group: Groups and institutions
+    idea: Primary and secondary groups; in-groups and out-groups
+    terms: [primary group, in-group]
+  - id: networks
+    group: Groups and institutions
+    idea: Social networks, weak ties and social capital
+    terms: [weak ties, social capital]
+  - id: institutions
+    group: Groups and institutions
+    idea: Social institutions - family, education, religion, economy, state
+    terms: [institution]
+  - id: structure-agency
+    group: Groups and institutions
+    idea: Structure and agency - society shapes people and people shape society
+    terms: [structure, agency]
+  - id: stratification
+    group: Inequality
+    idea: Social stratification - class, status and power
+    terms: [stratification, social class]
+  - id: inequality
+    group: Inequality
+    idea: Income and wealth inequality within and between countries
+    terms: [inequality, wealth]
+  - id: mobility
+    group: Inequality
+    idea: Social mobility - how far children's positions depend on their parents'
+    terms: [social mobility]
+  - id: ethnicity-gender
+    group: Inequality
+    idea: Race, ethnicity and gender as social categories that shape life chances
+    terms: [ethnicity, gender]
+  - id: social-change
+    group: Social change
+    idea: Modernisation, urbanisation and the demographic transition
+    terms: [urbanisation, demographic transition]
+    diagram: process
+  - id: trust
+    group: Social change
+    idea: Social trust differs greatly between societies
+    terms: [trust]
+  - id: self-fulfilling
+    group: Thinking sociologically
+    idea: Definitions of situations become real in their consequences (Thomas theorem, self-fulfilling prophecy)
+    terms: [self-fulfilling prophecy]
+    level: intermediate

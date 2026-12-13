@@ -1,0 +1,123 @@
+# Flash cards for brain-and-mind.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: neuron-parts
+    bite: The parts of a neuron
+    front: What do dendrites and the axon do?
+    back: Dendrites take in signals. The axon carries the impulse away to other cells.
+  - id: myelin
+    bite: The parts of a neuron
+    front: What does myelin do?
+    back: It wraps axons and makes signals travel much faster.
+
+  - id: all-or-none
+    bite: The action potential
+    front: How does a neuron code a strong stimulus if the action potential is all-or-none?
+    back: It fires more often (and more neurons fire). The impulse is never bigger.
+
+  - id: synapse
+    bite: The synapse
+    front: How does a signal cross a synapse?
+    back: The axon terminal releases a neurotransmitter, which crosses the gap and binds receptors on the next cell.
+
+  - id: caffeine
+    bite: Neurotransmitters and drugs
+    front: How does caffeine make you less sleepy?
+    back: It blocks receptors for adenosine, which builds up while you are awake and makes you sleepy.
+  - id: dopamine
+    bite: Neurotransmitters and drugs
+    front: What is dopamine involved in, and which disease kills dopamine neurons?
+    back: Movement and learning from reward. Parkinson's disease.
+
+  - id: brain-parts
+    bite: The main parts
+    front: What do the brainstem, cerebellum and cortex mainly do?
+    back: Brainstem - life support (breathing, heart rate, waking). Cerebellum - balance and smooth movement. Cortex - perception, language, planning.
+
+  - id: lobes
+    bite: The four lobes
+    front: Name the four lobes and one job of each.
+    back: Frontal - planning and self-control. Parietal - touch and space. Temporal - hearing, language, memory. Occipital - vision.
+
+  - id: broca
+    bite: Clues from damage
+    front: What did Broca's patient "Tan" show?
+    back: Damage to an area of the left frontal lobe (Broca's area) makes speaking hard while understanding stays.
+
+  - id: split-brain
+    bite: Two hemispheres
+    front: What did split-brain patients do when an object was shown only to the right hemisphere?
+    back: They could pick it up with the left hand but could not name it, because speech was in the left hemisphere.
+
+  - id: plasticity
+    bite: A brain that changes
+    front: What did the London taxi driver study show?
+    back: Neuroplasticity. Drivers had a larger rear hippocampus, and it grew with years of driving.
+
+  - id: sensation-perception
+    bite: From sensation to perception
+    front: What is the difference between sensation and perception?
+    back: Sensation is the raw signal from a sense organ. Perception is the brain's best guess about what is out there.
+
+  - id: illusions
+    bite: What illusions show
+    front: What do illusions show about perception?
+    back: The shortcuts a good system uses. The brain judges what the world is like (such as true surface colour), not raw light.
+
+  - id: working-memory
+    bite: Kinds of memory
+    front: How much does working memory hold, and for how long?
+    back: About four chunks, for seconds unless you repeat it.
+  - id: explicit-implicit
+    bite: Kinds of memory
+    front: What is the difference between explicit and implicit memory?
+    back: Explicit memories can be stated (facts, events). Implicit memories show in what you do (skills, habits).
+
+  - id: hm
+    bite: The hippocampus and patient H.M.
+    front: What could H.M. still learn after losing his hippocampus?
+    back: New skills, such as mirror tracing, even though he did not remember practising.
+
+  - id: loftus
+    bite: Memory rebuilds the past
+    front: What did Loftus and Palmer's "smashed" versus "hit" study show?
+    back: The wording of a question changed people's memory of speed, and made some recall broken glass that was not there.
+
+  - id: sleep-stages
+    bite: Sleep
+    front: How long is a sleep cycle, and when does REM sleep mostly come?
+    back: About 90 minutes. REM comes mostly later in the night.
+  - id: sleep-memory
+    bite: Sleep
+    front: How does sleep affect memory?
+    back: People who sleep after learning remember more than those who stay awake for the same time.
+
+  - id: amygdala
+    bite: Emotion
+    front: What brain structure is central to fear?
+    back: The amygdala.
+
+  - id: fmri
+    bite: Tools for looking inside
+    front: What are EEG and fMRI good at, and what are their limits?
+    back: EEG has precise timing but poor location. fMRI locates activity well but is slow and indirect (it measures blood oxygen).
+
+  - id: hard-problem
+    bite: Consciousness
+    front: What is the hard problem of consciousness?
+    back: Why any physical brain process should feel like anything from the inside.
+
+  - id: prefrontal
+    bite: Mind and brain together
+    front: When does the prefrontal cortex finish developing?
+    back: In the mid-20s, among the last brain areas to mature.
+
+  - id: ten-percent
+    bite: VIII. Common Misconceptions
+    front: Do we use only 10% of our brain?
+    back: No. All parts are active at different times, and damage to almost any area has effects.
+
+  - id: memory-storage
+    bite: IX. Open Questions
+    front: What is still unknown about how memories are stored?
+    back: Exactly how a memory is written into connections and kept for decades.

@@ -7,7 +7,7 @@ disciplines:
     id: computer-use
     title: Computer use
     topics:
-      - { id: computer-use.how-computers-work, title: How computers and the internet work, level: intro, foundation: true }
+      - { id: computer-use.how-computers-work, title: How computers and the internet work, level: intro, foundation: true, node: technology.how-computers-work }
       - { id: computer-use.digital-safety, title: Digital safety and privacy, level: intro }
       - { id: computer-use.productivity-tools, title: Productivity tools and spreadsheets, level: intro }
   - code: "0612"
@@ -24,7 +24,7 @@ disciplines:
     id: software-development
     title: Software and applications development and analysis
     topics:
-      - { id: software-development.programming-basics, title: Programming basics, level: intro, foundation: true }
+      - { id: software-development.programming-basics, title: Programming basics, level: intro, foundation: true, node: technology.programming-basics }
       - { id: software-development.algorithms-and-data-structures, title: Algorithms and data structures, level: intermediate }
       - { id: software-development.software-engineering, title: Software engineering practice, level: intermediate }
       - { id: software-development.web-development, title: Web and mobile development, level: intermediate }
@@ -40,7 +40,7 @@ disciplines:
     id: artificial-intelligence
     title: Artificial intelligence and machine learning
     topics:
-      - { id: artificial-intelligence.what-ai-is, title: What AI is and is not, level: intro, foundation: true }
+      - { id: artificial-intelligence.what-ai-is, title: What AI is and is not, level: intro, foundation: true, node: technology.what-ai-is }
       - { id: artificial-intelligence.neural-networks-and-learning, title: Neural networks and how they learn, level: intro, node: ai-foundations.neural-networks-and-learning }
       - { id: artificial-intelligence.tokens-and-embeddings, title: Tokens and embeddings, level: intro, node: ai-foundations.tokens-and-embeddings }
       - { id: artificial-intelligence.transformers-and-attention, title: Transformers and attention, level: intro, node: ai-foundations.transformers-and-attention }

@@ -1,0 +1,143 @@
+# Flash cards for how-to-learn.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: three-stages
+    bite: "Three stages"
+    front: "What are the three stages of memory?"
+    back: "Encoding (getting information in), storage (keeping it) and retrieval (getting it back out)."
+  - id: retrieval-strengthens
+    bite: "Three stages"
+    front: "What does each act of retrieval do to a memory?"
+    back: "It makes the memory easier to recall again."
+  - id: working-memory-size
+    bite: "Working memory is small"
+    front: "About how many meaningful units can working memory hold for most adults?"
+    back: "About four (Cowan 2001), and they fade within seconds unless repeated."
+  - id: chunk-chess
+    bite: "Working memory is small"
+    front: "Why can chess masters rebuild a real game position but not a random one?"
+    back: "They see familiar patterns of pieces as chunks. Random positions have no familiar chunks."
+  - id: schema
+    bite: "Long-term memory and what you already know"
+    front: "What is a schema?"
+    back: "An organised structure of knowledge about a topic, such as what happens in a restaurant."
+  - id: baseball
+    bite: "Long-term memory and what you already know"
+    front: "What did the baseball reading study show?"
+    back: "Students who knew a lot about baseball remembered a baseball passage better than stronger readers who knew little. Prior knowledge matters most."
+  - id: residue-of-thought
+    bite: "You remember what you think about"
+    front: "What does \"memory is the residue of thought\" mean?"
+    back: "You remember what you think about, not what you merely see."
+  - id: elaboration
+    bite: "You remember what you think about"
+    front: "What is elaboration?"
+    back: "Connecting new information to what you know, by asking how and why, comparing, and putting it in your own words."
+  - id: forgetting-curve
+    bite: "The forgetting curve"
+    front: "What shape does the Ebbinghaus forgetting curve have?"
+    back: "Forgetting is fast at first and then slows down. Each review makes the curve flatter."
+  - id: forgetting-numbers
+    bite: "The forgetting curve"
+    front: "About how much of a list did Ebbinghaus keep after one day, measured by savings?"
+    back: "About a third (34%)."
+  - id: testing-effect
+    bite: "Retrieval practice"
+    front: "What is the testing effect?"
+    back: "The finding that taking tests improves long-term memory, not only measures it."
+  - id: roediger
+    bite: "Retrieval practice"
+    front: "In Roediger and Karpicke (2006), what did self-testers and rereaders recall after one week?"
+    back: "Self-testers recalled 61% of the ideas; rereaders recalled 40%."
+  - id: spacing
+    bite: "Spacing"
+    front: "Why is spacing better than cramming?"
+    back: "The same total time spread over several sessions gives much longer-lasting memory. Crammed material is mostly gone within weeks."
+  - id: gap-size
+    bite: "Spacing"
+    front: "How should you choose the gaps between reviews?"
+    back: "Longer gaps for longer goals. Review soon after learning, then at longer and longer intervals."
+  - id: spaced-repetition
+    bite: "Flash cards and spaced repetition"
+    front: "How does spaced repetition schedule flash cards?"
+    back: "Cards you know come back after longer and longer gaps; cards you miss come back soon."
+  - id: good-cards
+    bite: "Flash cards and spaced repetition"
+    front: "What makes a good flash card?"
+    back: "One clear question, a short answer, made from material you already understand."
+  - id: interleaving
+    bite: "Interleaving"
+    front: "In Rohrer and Taylor (2007), how did mixed and blocked practice compare on a test a week later?"
+    back: "Mixed (interleaved) practice scored 63%; blocked practice scored 20%."
+  - id: interleaving-why
+    bite: "Interleaving"
+    front: "Why does interleaving work?"
+    back: "It forces you to decide which method each problem needs, which is what a real test demands."
+  - id: dual-coding
+    bite: "Dual coding"
+    front: "What is dual coding, and what kind of picture helps?"
+    back: "Combining words with pictures. The picture must carry meaning; decorative pictures do not help."
+  - id: high-utility
+    bite: "What the evidence says about common methods"
+    front: "Which two study techniques did Dunlosky et al. (2013) rate high utility?"
+    back: "Practice testing and distributed practice (spacing)."
+  - id: low-utility
+    bite: "What the evidence says about common methods"
+    front: "Which popular study techniques were rated low utility?"
+    back: "Rereading and highlighting (also summarising)."
+  - id: fluency
+    bite: "The illusion of knowing"
+    front: "Why does rereading feel like learning?"
+    back: "The text gets easier to read (fluency), and we mistake that ease for learning. Recognising is not recalling."
+  - id: desirable-difficulties
+    bite: "Desirable difficulties"
+    front: "What are desirable difficulties?"
+    back: "Study conditions that feel harder now but improve long-term learning, such as testing, spacing and interleaving."
+  - id: metacognition
+    bite: "Metacognition: check, do not guess"
+    front: "What is the best way to check whether you know something?"
+    back: "Test yourself. Close the book and explain, answer or solve, because feelings of knowing are unreliable."
+  - id: learning-styles
+    bite: "The myth of learning styles"
+    front: "What did Pashler et al. (2008) find about learning styles?"
+    back: "Almost no studies properly tested the idea, and those that did gave no support for matching teaching to learning styles."
+  - id: deliberate-practice
+    bite: "Deliberate practice"
+    front: "What is deliberate practice?"
+    back: "Focused work on the parts you cannot yet do well, just beyond your level, with quick feedback."
+  - id: practice-share
+    bite: "Deliberate practice"
+    front: "Does practice explain all differences in skill?"
+    back: "No. It explained about a quarter in games, a fifth in music and sport, and much less in education and professions (Macnamara et al. 2014)."
+  - id: sleep
+    bite: "Sleep"
+    front: "How does sleep help learning?"
+    back: "It consolidates recent memories, and lack of sleep harms the encoding of new ones."
+  - id: mindset
+    bite: "Motivation and mindset"
+    front: "How large are the effects of growth mindset interventions?"
+    back: "Small. Weak overall effects on grades, with a small gain mainly for lower-achieving students."
+  - id: motivation-tips
+    bite: "Motivation and mindset"
+    front: "Name two practical ways to keep motivation for study."
+    back: "Break big goals into small steps, and see your progress. Short focused sessions away from your phone also help."
+  - id: cognitive-load
+    bite: "Cognitive load"
+    front: "What is cognitive load, and why do experts handle it better?"
+    back: "The demand a task places on working memory. Experts' chunks and schemas reduce the load."
+  - id: study-plan
+    bite: "Putting it together"
+    front: "Name four steps of the simple study plan."
+    back: "Get the big picture, test yourself, space reviews out, mix topics, and sleep."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name three kinds of evidence behind the science of learning."
+    back: "Laboratory experiments, classroom studies, and meta-analyses (also brain research and replication)."
+  - id: cramming-myth
+    bite: "VII. Common Misconceptions"
+    front: "Does cramming work?"
+    back: "It can work for a test the next day, but most of it is soon forgotten."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions in the science of learning."
+    back: "The best spacing schedules for different material, and how well the findings carry over to complex skills."

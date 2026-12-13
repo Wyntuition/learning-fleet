@@ -1,0 +1,11 @@
+id: society.world-geography
+title: World Geography
+one_liner: "Continents and oceans, climates and biomes, where people live, cities, resources, and how places connect."
+tier: 4
+level: intro
+prerequisites: []
+related:
+  - science.climate
+  - science.earth-systems
+discipline: society
+primer_path: library/society/world-geography.md

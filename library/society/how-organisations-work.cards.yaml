@@ -1,0 +1,99 @@
+# Flash cards for how-organisations-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: coase
+    bite: "Why firms exist"
+    front: "According to Coase, why do firms exist?"
+    back: "Using the market has transaction costs. When organising a task inside is cheaper, firms do it themselves."
+  - id: kinds
+    bite: "Kinds of organisation"
+    front: "How does a cooperative differ from a business owned by shareholders?"
+    back: "It is owned by its members (workers, customers or suppliers), usually one member one vote."
+  - id: limited-liability
+    bite: "Companies and limited liability"
+    front: "What is limited liability, and what is its cost?"
+    back: "Shareholders can lose only what they invested. It can encourage risk-taking, because owners do not bear all losses."
+  - id: board
+    bite: "Who oversees the managers?"
+    front: "What does a company board do?"
+    back: "Appoints and oversees the chief executive, approves major decisions, and is responsible for the company's conduct."
+  - id: span
+    bite: "How organisations are arranged"
+    front: "What is span of control?"
+    back: "The number of people reporting directly to one manager. Wide spans give flatter organisations."
+  - id: structures
+    bite: "How organisations are arranged"
+    front: "What are functional, divisional and matrix structures?"
+    back: "Functional groups by expertise; divisional by product, customer or region; matrix combines both with two bosses."
+  - id: bureaucracy
+    bite: "Bureaucracy"
+    front: "What did Weber see as the strengths of bureaucracy?"
+    back: "Defined offices, written rules applied equally, records, and appointment by qualification, making it efficient and fair."
+  - id: brooks
+    bite: "Coordination costs"
+    front: "What is Brooks's law?"
+    back: "Adding people to a late software project makes it later."
+  - id: pairs
+    bite: "Coordination costs"
+    front: "How many possible pairs are there in a team of 50?"
+    back: "1,225 (compared with 10 in a team of 5)."
+  - id: functions
+    bite: "What managers do"
+    front: "What are the four functions of management?"
+    back: "Planning, organising, leading and controlling."
+  - id: satisficing
+    bite: "How decisions are really made"
+    front: "What is satisficing?"
+    back: "Taking the first option that is good enough, because of bounded rationality (Simon)."
+  - id: escalation
+    bite: "How decisions are really made"
+    front: "What is escalation of commitment?"
+    back: "Continuing to put money into a failing project because of what has already been spent."
+  - id: strategy
+    bite: "Strategy"
+    front: "What are Porter's two basic routes to competitive advantage?"
+    back: "Lower cost than competitors, or a different, more valued offer."
+  - id: management-matters
+    bite: "Management matters"
+    front: "What happened when Indian textile firms got help with basic management practices?"
+    back: "Productivity rose by about 17% in the first year."
+  - id: principal-agent
+    bite: "The principal-agent problem"
+    front: "What is the principal-agent problem?"
+    back: "An agent acting for a principal may have different interests and know more about their own effort."
+  - id: goodhart
+    bite: "Targets and gaming"
+    front: "What is Goodhart's law?"
+    back: "When a measure becomes a target, it tends to stop being a good measure."
+  - id: wells-fargo
+    bite: "Targets and gaming"
+    front: "What did sales targets lead to at Wells Fargo?"
+    back: "Employees opened millions of unrequested accounts; the bank paid 3 billion dollars in 2020."
+  - id: motivation
+    bite: "What motivates people at work"
+    front: "What three needs does self-determination theory name?"
+    back: "Autonomy, competence and relatedness."
+  - id: culture
+    bite: "Organisational culture"
+    front: "What are Schein's three levels of culture?"
+    back: "Visible artefacts, stated values, and underlying assumptions (the deepest and most important)."
+  - id: psych-safety
+    bite: "Teams"
+    front: "Why did the best hospital teams report more errors?"
+    back: "They had psychological safety, so people felt safe to report mistakes."
+  - id: change
+    bite: "Change"
+    front: "Why do people resist organisational change?"
+    back: "They fear losing what they value, or they see real flaws in the plan."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name two ways researchers study organisations."
+    back: "Surveys of firms, field experiments in real firms, and case studies of managers' work."
+  - id: org-chart
+    bite: "VII. Common Misconceptions"
+    front: "Does the org chart show how work really gets done?"
+    back: "No. Much work flows through informal networks the chart does not show."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about organisations."
+    back: "How remote work affects productivity and culture, and how AI will change managers and teams."

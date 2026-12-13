@@ -1,0 +1,11 @@
+id: humanities.history-of-art
+title: A Short History of Art
+one_liner: "How art has changed from cave paintings to today, how to look at a work, and what art is for."
+tier: 4
+level: intro
+prerequisites: []
+related:
+  - humanities.great-books
+  - humanities.how-music-works
+discipline: humanities
+primer_path: library/humanities/history-of-art.md

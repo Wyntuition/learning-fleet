@@ -1,0 +1,12 @@
+id: technology.how-electricity-reaches-you
+title: How Electricity Reaches You
+one_liner: "How power stations, wind and solar make electricity, how the grid carries it, and how it is used safely at home."
+tier: 1
+level: intro
+prerequisites:
+  - science.electromagnetism-and-light
+related:
+  - technology.how-machines-work
+  - science.climate
+discipline: technology
+primer_path: library/technology/how-electricity-reaches-you.md

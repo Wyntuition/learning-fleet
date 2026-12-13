@@ -7,7 +7,7 @@ disciplines:
     id: crop-and-livestock
     title: Crop and livestock production
     topics:
-      - { id: crop-and-livestock.how-food-is-grown, title: How food is grown, level: intro, foundation: true }
+      - { id: crop-and-livestock.how-food-is-grown, title: How food is grown, level: intro, foundation: true, node: technology.how-food-is-grown }
       - { id: crop-and-livestock.soil-science, title: Soil science, level: intermediate }
       - { id: crop-and-livestock.animal-husbandry, title: Animal husbandry, level: intermediate }
       - { id: crop-and-livestock.agricultural-systems, title: Agricultural systems and food security, level: advanced }

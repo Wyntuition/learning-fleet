@@ -1,0 +1,12 @@
+id: society
+title: Economy, Society and Law
+description: >-
+  How people live together: managing your own money, how markets and the
+  whole economy work, how government and law work, how societies and
+  organisations work, and the geography of the world they live in.
+library_dir: library/society
+tiers:
+  1: Money and You
+  2: The Economy
+  3: Government and Law
+  4: People and Places

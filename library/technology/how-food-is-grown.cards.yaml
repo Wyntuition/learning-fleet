@@ -1,0 +1,103 @@
+# Flash cards for how-food-is-grown.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: origins
+    bite: "Where farming began"
+    front: "Where and when did farming first begin?"
+    back: "In the Fertile Crescent of the Middle East, from about 11,500 years ago; it also arose independently elsewhere."
+  - id: domestication
+    bite: "Where farming began"
+    front: "How did domestication change wheat?"
+    back: "Domestic wheat keeps its seeds on the stalk for harvest instead of scattering them."
+  - id: soil
+    bite: "Soil"
+    front: "What three main nutrients do plants take from soil?"
+    back: "Nitrogen, phosphorus and potassium."
+  - id: erosion
+    bite: "Soil"
+    front: "What was the Dust Bowl?"
+    back: "1930s dust storms on the US Great Plains that stripped topsoil after drought and poor farming."
+  - id: staples
+    bite: "Staple crops"
+    front: "Which three cereals provide about 40% of the world's food calories?"
+    back: "Wheat, rice and maize."
+  - id: haber-bosch
+    bite: "Nitrogen and fertiliser"
+    front: "What share of the world's people are fed by crops grown with synthetic nitrogen fertiliser?"
+    back: "About half."
+  - id: nitrogen-harm
+    bite: "Nitrogen and fertiliser"
+    front: "What harm can excess nitrogen fertiliser cause?"
+    back: "It washes into rivers and seas, causing algae blooms and dead zones."
+  - id: yields
+    bite: "Rising yields"
+    front: "How much have world cereal yields risen since the early 1960s?"
+    back: "Roughly tripled, from about 1.4 to about 4.1 tonnes per hectare."
+  - id: green-revolution
+    bite: "The Green Revolution"
+    front: "What did Borlaug's wheat and rice varieties do differently?"
+    back: "Short, sturdy plants put more energy into grain and could use more fertiliser without falling over."
+  - id: irrigation
+    bite: "Irrigation"
+    front: "What share of cropland is irrigated, and what share of food does it produce?"
+    back: "About 20% of cropland produces about 40% of food."
+  - id: pests
+    bite: "Pests and pesticides"
+    front: "What is integrated pest management?"
+    back: "Combining rotation, resistant varieties, natural predators, monitoring and targeted pesticides only when needed."
+  - id: gm-safety
+    bite: "Breeding and genetic modification"
+    front: "What did the US National Academies conclude about GM crop safety?"
+    back: "No substantiated evidence that GM crops on the market are less safe to eat than conventional crops."
+  - id: organic
+    bite: "Organic farming"
+    front: "How do organic yields compare with conventional yields on average?"
+    back: "About 20–25% lower, so more land is needed for the same food."
+  - id: livestock-land
+    bite: "Livestock"
+    front: "Why do animal foods need more land than plant foods?"
+    back: "Animals use most of the energy in their feed to live and move, so only part becomes food."
+  - id: beef-peas
+    bite: "Livestock"
+    front: "Per 100 g protein, how do beef and pea emissions compare?"
+    back: "About 50 kg versus 0.4 kg CO₂-equivalent."
+  - id: land-use
+    bite: "Land use"
+    front: "What share of farmland is used for livestock, and what share of calories do they give?"
+    back: "About three quarters of farmland, for about 18% of calories and 37% of protein."
+  - id: emissions
+    bite: "Emissions"
+    front: "What matters more for a food's emissions, what it is or how far it travelled?"
+    back: "What it is. Transport is usually under 10%."
+  - id: pollinators
+    bite: "Biodiversity and pollinators"
+    front: "Do the main staple crops need animal pollinators?"
+    back: "No. Wheat, rice and maize are wind-pollinated, but about three quarters of leading crop types benefit from animals."
+  - id: food-system
+    bite: "The food system"
+    front: "What are the main steps of the food system?"
+    back: "Farm, processing, transport and storage, retail and food service, homes, then waste or compost."
+  - id: smallholders
+    bite: "Who farms"
+    front: "What share of the world's farms are smaller than 2 hectares?"
+    back: "About 84%."
+  - id: loss-waste
+    bite: "Loss and waste"
+    front: "What is the difference between food loss and food waste?"
+    back: "Loss happens between harvest and shops; waste happens in shops, restaurants and homes."
+  - id: hunger-access
+    bite: "Hunger is about access"
+    front: "Why are people hungry if the world grows enough food?"
+    back: "Hunger is mostly about access - poverty, conflict, disasters and broken markets."
+  - id: rothamsted
+    bite: "VI. How We Know"
+    front: "What are the Rothamsted experiments?"
+    back: "Long-term field trials in England running since 1843."
+  - id: local
+    bite: "VII. Common Misconceptions"
+    front: "Is eating local the best way to cut food's climate impact?"
+    back: "No. What you eat matters far more than how far it travelled."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about food production."
+    back: "How climate change will affect yields, and whether 10 billion people can be fed without clearing more forest."

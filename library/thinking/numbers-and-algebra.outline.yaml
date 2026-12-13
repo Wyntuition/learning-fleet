@@ -1,0 +1,84 @@
+# Reference outline for numbers-and-algebra.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Prealgebra 2e and Elementary Algebra 2e, and the
+# Common Core high-school Number and Quantity and Algebra conceptual categories.
+sources:
+  - title: OpenStax Prealgebra 2e and Elementary Algebra 2e (Rice University, 2020)
+    url: https://openstax.org/books/elementary-algebra-2e/pages/preface
+  - title: Common Core State Standards for Mathematics, High School Algebra (2010)
+    url: https://www.thecorestandards.org/Math/Content/HSA/
+ideas:
+  - id: number-sets
+    group: Numbers
+    idea: Kinds of numbers - natural, integers, rational, irrational, real
+    terms: [integer, rational, irrational, real number]
+    diagram: hierarchy
+  - id: number-line
+    group: Numbers
+    idea: The number line and negative numbers
+    terms: [number line, negative]
+  - id: negative-rules
+    group: Numbers
+    idea: Rules for adding and multiplying negative numbers
+    terms: [negative times a negative]
+  - id: order-of-operations
+    group: Numbers
+    idea: Order of operations (brackets, powers, multiply and divide, add and subtract)
+    terms: [order of operations, brackets]
+  - id: exponents
+    group: Numbers
+    idea: Powers, roots and the rules of exponents
+    terms: [exponent, square root]
+  - id: variables
+    group: Algebra
+    idea: A variable stands for an unknown or changing number; expressions
+    terms: [variable, expression]
+  - id: equations
+    group: Algebra
+    idea: An equation says two things are equal; solve by doing the same to both sides
+    terms: [equation, both sides]
+    diagram: process
+  - id: word-problems
+    group: Algebra
+    idea: Translate a word problem into an equation
+    terms: [word problem, translate]
+  - id: formulas
+    group: Algebra
+    idea: Formulas and rearranging them
+    terms: [formula, rearrang]
+  - id: coordinates
+    group: Graphs
+    idea: The coordinate plane - points as (x, y)
+    terms: [coordinate, x-axis, y-axis]
+  - id: linear
+    group: Graphs
+    idea: A linear equation y = mx + b has a slope and an intercept
+    terms: [slope, intercept, linear]
+    diagram: graph
+  - id: functions
+    group: Functions
+    idea: A function gives one output for each input
+    terms: [function, input, output]
+    diagram: process
+  - id: inequalities
+    group: Algebra
+    idea: Inequalities and how to solve them
+    terms: [inequalit]
+  - id: proof-why
+    group: Reasoning
+    idea: Algebra lets you prove general facts, not just check examples
+    terms: [prove, general]
+  - id: systems
+    group: Algebra
+    idea: Systems of two equations
+    terms: [system of equations]
+    level: intermediate
+  - id: quadratics
+    group: Functions
+    idea: Quadratic equations and parabolas
+    terms: [quadratic, parabola]
+    level: intermediate
+  - id: exponential-functions
+    group: Functions
+    idea: Exponential functions model growth
+    terms: [exponential function]
+    level: intermediate

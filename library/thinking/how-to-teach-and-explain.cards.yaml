@@ -1,0 +1,119 @@
+# Flash cards for how-to-teach-and-explain.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: tapping
+    bite: "The curse of knowledge"
+    front: "In the song-tapping study, how did tappers' predictions compare with what listeners got right?"
+    back: "Tappers predicted about half the songs would be named; listeners named about 1 in 40."
+  - id: curse-cure
+    bite: "The curse of knowledge"
+    front: "What is the cure for the curse of knowledge?"
+    back: "Check, not know less. Ask the learner to explain back, watch them try, and notice where they get stuck."
+  - id: prior-knowledge
+    bite: "Start from what they know"
+    front: "What should you do before explaining something new?"
+    back: "Ask questions to find out the learner's prior knowledge, then start one step back from where they are."
+  - id: cognitive-load
+    bite: "Working memory is the bottleneck"
+    front: "What is cognitive load, and what happens when it is too high?"
+    back: "The demand a task places on working memory. When it is too high, nothing sticks, even if every sentence was correct."
+  - id: reduce-load
+    bite: "Working memory is the bottleneck"
+    front: "Name three ways to reduce unnecessary cognitive load."
+    back: "Introduce a few terms at a time, remove decoration and side topics, and put labels directly on diagrams."
+  - id: misconception
+    bite: "Misconceptions"
+    front: "What works better than simply presenting the correct idea to someone with a misconception?"
+    back: "Name the misconception, show why it seems right, then show evidence that it is wrong (as refutation texts do)."
+  - id: small-steps
+    bite: "Small steps and the big picture"
+    front: "How should an explanation be structured, according to Rosenshine?"
+    back: "Give the big picture first, then new material in small steps with practice after each, then show how the steps fit together."
+  - id: concrete-examples
+    bite: "Concrete examples"
+    front: "Why give several varied examples instead of one?"
+    back: "With one example, learners may attach the idea to its surface details. Varied examples show the shared deep idea."
+  - id: analogy-break
+    bite: "Analogies"
+    front: "What should you do after using an analogy?"
+    back: "Say clearly where it stops working, because every analogy breaks somewhere."
+  - id: words-pictures
+    bite: "Words and pictures"
+    front: "What kinds of extras reduce learning?"
+    back: "Decorative pictures, background music and interesting but irrelevant stories, because they compete for attention."
+  - id: worked-example
+    bite: "Worked examples"
+    front: "Why do worked examples help beginners more than solving problems alone?"
+    back: "Without help, beginners spend working memory searching for any route to the answer, not learning the method."
+  - id: fading
+    bite: "Worked examples"
+    front: "How should worked examples be faded over time?"
+    back: "Show a worked example, then a similar problem; later give examples with missing steps, then problems alone."
+  - id: gradual-release
+    bite: "I do, we do, you do"
+    front: "What are the stages of gradual release?"
+    back: "I do (teacher shows and thinks aloud), we do (together), you do (learners practise, first with help, then alone)."
+  - id: success-rate
+    bite: "I do, we do, you do"
+    front: "What success rate did effective teachers aim for during guided practice?"
+    back: "About 80%, before moving to independent work."
+  - id: guidance
+    bite: "Guidance versus discovery"
+    front: "Why does pure discovery work poorly for beginners?"
+    back: "It asks them to do what experts do, without the experts' knowledge. Explicit teaching with guided practice works better."
+  - id: check-everyone
+    bite: "Ask questions and check everyone"
+    front: "Why is \"Any questions?\" a poor check for understanding?"
+    back: "It almost always gets silence. Ask everyone a specific question, for example with small whiteboards or votes."
+  - id: wait-time
+    bite: "Wait time"
+    front: "What happened when teachers waited three seconds or more after a question?"
+    back: "Students gave longer answers, more students answered, and answers showed more reasoning."
+  - id: feedback-harm
+    bite: "Feedback that helps"
+    front: "In what share of studies did feedback make performance worse (Kluger and DeNisi 1996)?"
+    back: "About a third."
+  - id: feedback-good
+    bite: "Feedback that helps"
+    front: "What three questions should good feedback answer?"
+    back: "Where am I going? How am I going? Where to next?"
+  - id: formative
+    bite: "Formative assessment"
+    front: "What makes a check formative assessment and not just a test?"
+    back: "Its results are used to change what happens next, while there is still time to fix gaps."
+  - id: review
+    bite: "Build in review"
+    front: "How do effective teachers build in review?"
+    back: "They start lessons with a short review and return to key ideas after weeks and months, often with low-stakes quizzes."
+  - id: protege
+    bite: "Explaining helps the explainer"
+    front: "What is the protégé effect?"
+    back: "Learning better because you are preparing to teach others."
+  - id: self-explanation
+    bite: "Explaining helps the explainer"
+    front: "What is self-explanation?"
+    back: "Explaining to yourself why each step of an example or text is there and how it follows from the last."
+  - id: expertise-reversal
+    bite: "When good methods stop helping"
+    front: "What is the expertise reversal effect?"
+    back: "Support that helps beginners, such as worked examples, becomes extra load that hinders more expert learners."
+  - id: two-sigma
+    bite: "The power of tutoring"
+    front: "What was Bloom's two sigma finding?"
+    back: "Students tutored one to one performed better than 98% of students taught in normal classes."
+  - id: tutoring-why
+    bite: "The power of tutoring"
+    front: "Why does tutoring work so well?"
+    back: "The tutor knows what the learner knows, explains at the right level, checks constantly and gives immediate feedback."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name three kinds of evidence behind teaching research."
+    back: "Classroom observation (process-product studies), cognitive science experiments, and randomised classroom trials and meta-analyses."
+  - id: expert-teachers
+    bite: "VII. Common Misconceptions"
+    front: "Do experts make the best teachers?"
+    back: "Not automatically. The curse of knowledge makes experts skip steps; teaching skill is separate."
+  - id: open-ai-tutors
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about teaching."
+    back: "Whether AI tutors can give the benefits of human tutoring at low cost, and how to help learners transfer learning to new situations."

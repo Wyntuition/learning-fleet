@@ -1,0 +1,11 @@
+id: thinking.how-language-works
+title: How Language Works
+one_liner: "Sounds, words, grammar and meaning; how children learn language; why languages differ and change; and what language does to thought."
+tier: 1
+level: intro
+prerequisites: []
+related:
+  - thinking.clear-writing
+  - science.brain-and-mind
+primer_path: library/thinking/how-language-works.md
+discipline: thinking

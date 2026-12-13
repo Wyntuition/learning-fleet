@@ -1,0 +1,191 @@
+# Flash cards for cells-and-molecules.md, one or two per bite.
+# `bite` is a ### heading, a ## section title, or a bite id (<section-slug>/<n>).
+# Every answer comes from the text of its bite.
+cards:
+  - id: cell-theory
+    bite: I. The Cell Is the Unit of Life
+    front: What are the three parts of the cell theory?
+    back: All living things are made of cells; the cell is the smallest unit of life; every cell comes from an existing cell.
+  - id: pasteur-flasks
+    bite: I. The Cell Is the Unit of Life
+    front: What did Pasteur's swan-neck flasks show?
+    back: Broth stays free of life until germs from the air can get in. Life does not start again from non-living matter.
+
+  - id: cell-size
+    bite: How small is a cell?
+    front: About how big is a typical human cell, and how many human cells are in your body?
+    back: About 10–30 micrometres across, and about 30 trillion cells.
+  - id: surface-volume
+    bite: How small is a cell?
+    front: Why do cells stay small?
+    back: When a cell doubles in width, its surface grows 4 times but its volume grows 8 times. The surface cannot feed a large inside.
+
+  - id: six-elements
+    bite: II. The Chemistry That Life Uses
+    front: What is most of a cell made of, by mass?
+    back: Water, about 70%. Most of the rest is four kinds of large molecules.
+
+  - id: water-polar
+    bite: "Water: the solvent of life"
+    front: Why do water molecules stick to each other and to other polar molecules?
+    back: Water is polar. The oxygen end is slightly negative and the hydrogen ends slightly positive, so they form hydrogen bonds.
+  - id: water-oil
+    bite: "Water: the solvent of life"
+    front: Why does oil not dissolve in water, and why does it matter for cells?
+    back: Oily molecules are not polar, so water pushes them together. Cells use this to build their membranes.
+
+  - id: carbon-four
+    bite: "Carbon: the backbone"
+    front: Why is carbon the backbone of life's molecules?
+    back: Each carbon atom makes four bonds, so carbon can form long chains, branches and rings.
+
+  - id: four-macromolecules
+    bite: III. The Four Kinds of Big Molecules
+    front: Name the four kinds of large molecules in cells and their monomers.
+    back: Carbohydrates (sugars), lipids (fatty acids and glycerol; no true monomer), proteins (amino acids), nucleic acids (nucleotides).
+  - id: starch-cellulose
+    bite: III. The Four Kinds of Big Molecules
+    front: Starch and cellulose are both chains of glucose. Why can you digest one but not the other?
+    back: The links between the glucose units point in different directions. Your body can break the links in starch but not in cellulose.
+
+  - id: protein-shape
+    bite: "Proteins: shape is function"
+    front: What sets the shape of a protein, and why does shape matter?
+    back: The order of its amino acids sets how the chain folds (oily parts inside, charged parts out). The shape decides the protein's job.
+
+  - id: enzyme-def
+    bite: "Enzymes: the cell's catalysts"
+    front: What is an enzyme, and where does its substrate bind?
+    back: A protein catalyst that speeds one reaction without being used up. The substrate binds at the active site.
+  - id: enzyme-drugs
+    bite: "Enzymes: the cell's catalysts"
+    front: How do many drugs, such as aspirin, work?
+    back: They block an enzyme's active site. Aspirin blocks an enzyme that makes signals of pain and swelling.
+
+  - id: pro-eu
+    bite: Two plans for a cell
+    front: What is the main difference between a prokaryote and a eukaryote?
+    back: A prokaryote (such as a bacterium) has no nucleus. A eukaryote has a nucleus and organelles with their own membranes.
+
+  - id: organelle-jobs
+    bite: "Organelles: dividing the work"
+    front: What do ribosomes, the Golgi apparatus and mitochondria do?
+    back: Ribosomes build proteins. The Golgi sorts, labels and ships proteins. Mitochondria release energy from food as ATP.
+  - id: chloroplast
+    bite: "Organelles: dividing the work"
+    front: Which organelle captures light energy, and in which cells?
+    back: The chloroplast, in plants and algae.
+
+  - id: endosymbiosis
+    bite: Where mitochondria came from
+    front: What evidence shows that mitochondria were once bacteria?
+    back: They have their own ring of DNA, two membranes, bacteria-like ribosomes, and they divide by splitting.
+
+  - id: bilayer
+    bite: The lipid bilayer
+    front: How does a phospholipid bilayer form?
+    back: Each phospholipid has a water-loving head and oily tails. In water, they line up in two layers with heads out and tails hidden in the middle.
+
+  - id: diffusion-osmosis
+    bite: Moving things across
+    front: What is the difference between diffusion, osmosis and active transport?
+    back: Diffusion is net flow from high to low concentration, with no energy. Osmosis is diffusion of water across a membrane. Active transport moves things against the gradient and uses energy.
+  - id: saline-drip
+    bite: Moving things across
+    front: Why do hospital drips use salt water at the strength of blood?
+    back: In pure water, red blood cells take in water by osmosis and burst. In very salty water, they lose water and shrivel.
+
+  - id: base-pairs
+    bite: The double helix
+    front: Which bases pair in DNA?
+    back: A with T, and G with C.
+  - id: helix-copy
+    bite: The double helix
+    front: Why does base pairing suggest a way to copy DNA?
+    back: Each strand holds the information to build its partner, because each base has only one partner.
+
+  - id: semiconservative
+    bite: Copying DNA
+    front: What does "semiconservative" replication mean, and who showed it?
+    back: Each new double helix has one old strand and one new strand. Meselson and Stahl showed it in 1958.
+
+  - id: central-dogma
+    bite: From gene to protein
+    front: What are the two steps from gene to protein?
+    back: Transcription (DNA to messenger RNA, in the nucleus) and translation (RNA to protein, at a ribosome).
+
+  - id: codon
+    bite: The genetic code
+    front: What is a codon, and how many are there?
+    back: Three RNA bases that name one amino acid or "stop". There are 64 codons for 20 amino acids.
+  - id: universal-code
+    bite: The genetic code
+    front: Why can bacteria make human insulin?
+    back: The genetic code is almost the same in all life, so a bacterium can read the human insulin gene.
+
+  - id: gene-expression
+    bite: Same genes, different cells
+    front: A nerve cell and a skin cell have the same DNA. Why are they different?
+    back: They express different genes. Proteins that bind DNA, and signals from outside, turn genes on and off.
+
+  - id: energy-intro
+    bite: "VII. Energy: How Cells Stay Alive"
+    front: Why must a cell take in energy all the time?
+    back: It must do work all the time (build proteins, pump ions, move), and order does not last on its own.
+
+  - id: atp
+    bite: "ATP: the energy currency"
+    front: How does ATP release energy, and how much do you hold at one time?
+    back: The cell breaks off its last phosphate group. You hold only a few grams, because each ATP is recycled many times a day.
+
+  - id: respiration
+    bite: Cellular respiration
+    front: Write the outline of cellular respiration, and say where most ATP is made.
+    back: Glucose + oxygen → carbon dioxide + water + energy (ATP). Most ATP is made in the mitochondria.
+
+  - id: photosynthesis
+    bite: Photosynthesis
+    front: Write the outline of photosynthesis.
+    back: Carbon dioxide + water + light energy → glucose + oxygen. It happens in chloroplasts.
+  - id: oxygen-source
+    bite: Photosynthesis
+    front: Where does the oxygen released by plants come from?
+    back: From water, not from carbon dioxide. Ruben and Kamen showed it in 1941 with labelled oxygen.
+
+  - id: mitosis-meiosis
+    bite: Mitosis and meiosis
+    front: How do mitosis and meiosis differ in result (human cells)?
+    back: Mitosis makes 2 identical cells with 46 chromosomes. Meiosis makes 4 different sex cells with 23 chromosomes each.
+
+  - id: cancer
+    bite: When division goes wrong
+    front: How does cancer start?
+    back: Mutations break the controls on cell division, so a cell divides when it should not.
+
+  - id: virus
+    bite: "IX. At the Edge of Life: Viruses"
+    front: What is a virus, and why do antibiotics not work on it?
+    back: Genetic material in a protein coat that can only copy itself inside a cell. It has no cell parts for antibiotics to attack.
+
+  - id: dna-genetic
+    bite: X. How We Know
+    front: Which experiments showed that DNA, not protein, carries genes?
+    back: Avery, MacLeod and McCarty (1944), with pure DNA that changed bacteria, and Hershey and Chase (1952), with viruses that inject DNA.
+  - id: first-codon
+    bite: X. How We Know
+    front: How was the first codon cracked?
+    back: Nirenberg and Matthaei (1961) made RNA of only U bases; it built a protein of only phenylalanine.
+
+  - id: tree-mass
+    bite: XI. Common Misconceptions
+    front: Where does most of a tree's mass come from?
+    back: From carbon dioxide in the air, built into sugar by photosynthesis, not from the soil.
+  - id: plants-respire
+    bite: XI. Common Misconceptions
+    front: Do plants respire?
+    back: Yes, day and night, in their mitochondria. In daylight they make more oxygen than they use.
+
+  - id: rna-world
+    bite: XII. Open Questions
+    front: What is the "RNA world" idea?
+    back: Early life may have used RNA both to store information and to act as a catalyst, before DNA and proteins.

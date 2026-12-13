@@ -1,0 +1,78 @@
+# Reference outline for world-religions.md: the key ideas a complete treatment needs.
+# Groups follow Ninian Smart's dimensions of religion (1996), the Harvard Pluralism
+# Project's introductions to traditions, and Pew Research Center data on the global
+# religious landscape (2025).
+sources:
+  - title: Smart, N. Dimensions of the Sacred - An Anatomy of the World's Beliefs (University of California Press, 1996)
+  - title: The Pluralism Project, Harvard University - religious traditions
+    url: https://pluralism.org/religions
+  - title: Pew Research Center, How the Global Religious Landscape Changed From 2010 to 2020 (2025)
+    url: https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/
+ideas:
+  - id: what-religion-is
+    group: Studying religion
+    idea: Religions have several dimensions - beliefs, stories, rituals, ethics, experience, community
+    terms: [dimension, ritual, doctrine]
+  - id: neutral-study
+    group: Studying religion
+    idea: Studying religions fairly - describing beliefs without judging their truth
+    terms: [insider, outsider]
+  - id: numbers
+    group: Studying religion
+    idea: The world's religious landscape in numbers
+    terms: [unaffiliated]
+    diagram: graph
+  - id: hinduism
+    group: Traditions from India
+    idea: Hinduism - dharma, karma, rebirth, Brahman, many paths and deities
+    terms: [hinduism, dharma, karma, brahman]
+  - id: buddhism
+    group: Traditions from India
+    idea: Buddhism - the Four Noble Truths, the Eightfold Path and nirvana
+    terms: [buddhism, four noble truths, nirvana]
+  - id: sikhism
+    group: Traditions from India
+    idea: Sikhism - one God, Guru Nanak, equality and service
+    terms: [sikhism, guru nanak]
+  - id: abrahamic
+    group: Abrahamic traditions
+    idea: Judaism, Christianity and Islam share roots in Abraham and belief in one God
+    terms: [abrahamic, monotheism]
+    diagram: hierarchy
+  - id: judaism
+    group: Abrahamic traditions
+    idea: Judaism - covenant, Torah, law and the Jewish people
+    terms: [judaism, covenant, torah]
+  - id: christianity
+    group: Abrahamic traditions
+    idea: Christianity - Jesus, resurrection, Trinity, and its main branches
+    terms: [christianity, resurrection, trinity]
+  - id: islam
+    group: Abrahamic traditions
+    idea: Islam - Muhammad, the Qur'an, the Five Pillars, Sunni and Shia
+    terms: [islam, five pillars, sunni, shia]
+  - id: east-asian
+    group: Other traditions
+    idea: Chinese and Japanese traditions - Confucianism, Daoism, Shinto
+    terms: [confucianism, daoism, shinto]
+  - id: indigenous
+    group: Other traditions
+    idea: Indigenous and folk religions
+    terms: [indigenous]
+  - id: comparison
+    group: Other traditions
+    idea: Comparing traditions - shared themes and real differences
+    terms: [compar]
+    diagram: comparison
+  - id: spread
+    group: Religion in the world
+    idea: How religions spread - trade, empire, missionaries and migration
+    terms: [missionar, trade]
+  - id: secularisation
+    group: Religion in the world
+    idea: Secularisation in some regions and growth in others
+    terms: [secular]
+  - id: conflict-peace
+    group: Religion in the world
+    idea: Religion's role in conflict, peace, charity and social life
+    terms: [conflict, charity]

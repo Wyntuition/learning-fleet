@@ -1,0 +1,95 @@
+# Reference outline for disease-and-immunity.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Microbiology (chapters on disease, immunity, vaccines,
+# antimicrobials and epidemiology) and AP Biology topic 4.7 and unit 7.
+sources:
+  - title: OpenStax Microbiology (Rice University, 2016), chapters 15-21
+    url: https://openstax.org/books/microbiology/pages/preface
+  - title: OpenStax Biology 2e (Rice University, 2018), chapter 42 The Immune System
+    url: https://openstax.org/books/biology-2e/pages/42-introduction
+ideas:
+  - id: germ-theory
+    group: Germs
+    idea: Germ theory - many diseases are caused by microbes (Pasteur, Koch)
+    terms: [germ theory, koch]
+  - id: pathogen-kinds
+    group: Germs
+    idea: Kinds of pathogen - bacteria, viruses, fungi, parasites, prions
+    terms: [pathogen, bacteri, virus, fung, parasite]
+    diagram: comparison
+  - id: transmission
+    group: Spread
+    idea: Infections spread by air, touch, water and food, blood and vectors
+    terms: [transmission, vector]
+  - id: r0
+    group: Spread
+    idea: The basic reproduction number (R0) and herd immunity
+    terms: [reproduction number, herd immunity]
+    diagram: graph
+  - id: barriers
+    group: Immunity
+    idea: The first line of defence - skin, mucus, acid
+    terms: [skin, mucus]
+  - id: innate
+    group: Immunity
+    idea: Innate immunity responds fast and the same to every germ (inflammation, phagocytes)
+    terms: [innate, inflammation, phagocyte]
+  - id: adaptive
+    group: Immunity
+    idea: Adaptive immunity - B cells make antibodies, T cells kill infected cells
+    terms: [adaptive, antibod, b cell, t cell]
+    diagram: process
+  - id: antigen
+    group: Immunity
+    idea: An antigen is a molecule that the immune system recognises
+    terms: [antigen]
+  - id: memory
+    group: Immunity
+    idea: Memory cells make the second response faster and stronger
+    terms: [memory cell, second]
+    diagram: graph
+  - id: vaccines
+    group: Prevention
+    idea: Vaccines train the immune system with a harmless form of the antigen
+    terms: [vaccine, jenner]
+  - id: vaccine-types
+    group: Prevention
+    idea: Kinds of vaccine (live weakened, inactivated, protein, mRNA)
+    terms: [mrna, inactivated]
+    level: intermediate
+  - id: hygiene
+    group: Prevention
+    idea: Clean water, sanitation and handwashing prevent much infection (Snow, Semmelweis)
+    terms: [snow, semmelweis]
+  - id: antibiotics
+    group: Treatment
+    idea: Antibiotics kill bacteria by attacking parts that human cells lack
+    terms: [antibiotic, penicillin]
+  - id: resistance
+    group: Treatment
+    idea: Antibiotic resistance evolves when antibiotics are used
+    terms: [resistan]
+  - id: antivirals
+    group: Treatment
+    idea: Antivirals block steps in a virus's life cycle
+    terms: [antiviral]
+  - id: autoimmune-allergy
+    group: When immunity goes wrong
+    idea: Allergies and autoimmune diseases are immune responses to the wrong target
+    terms: [allerg, autoimmun]
+  - id: non-infectious
+    group: Disease
+    idea: Many diseases are not infectious (genetic, chronic, deficiency)
+    terms: [non-infectious]
+  - id: epidemic-pandemic
+    group: Spread
+    idea: Endemic, epidemic and pandemic
+    terms: [endemic, epidemic, pandemic]
+  - id: smallpox
+    group: Prevention
+    idea: Smallpox was eradicated in 1980
+    terms: [smallpox, eradicat]
+  - id: mhc
+    group: Immunity
+    idea: MHC molecules show pieces of proteins to T cells
+    terms: [mhc]
+    level: advanced

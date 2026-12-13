@@ -1,0 +1,87 @@
+# Reference outline for how-food-is-grown.md: the key ideas a complete treatment needs.
+# Groups follow FAO, The State of Food and Agriculture and FAOSTAT data, Our World in
+# Data's agriculture topics (Ritchie and Roser), and Poore and Nemecek (2018).
+sources:
+  - title: FAO, The State of Food and Agriculture 2023, and FAOSTAT
+    url: https://www.fao.org/publications/home/fao-flagship-publications/the-state-of-food-and-agriculture
+  - title: Ritchie, H., and Roser, M. Our World in Data - Crop Yields, Land Use, Fertilizers (2022-2024)
+    url: https://ourworldindata.org/agricultural-production
+  - title: Poore, J., and Nemecek, T. Reducing Food's Environmental Impacts Through Producers and Consumers. Science 360, 2018
+    url: https://doi.org/10.1126/science.aaq0216
+ideas:
+  - id: origins
+    group: Farming basics
+    idea: Farming began about 11,000 years ago with the domestication of plants and animals
+    terms: [domesticat]
+  - id: soil
+    group: Farming basics
+    idea: Soil supplies water and nutrients; it forms slowly and can be lost
+    terms: [soil, erosion]
+  - id: staples
+    group: Farming basics
+    idea: A few staple crops - wheat, rice, maize - supply much of the world's food energy
+    terms: [staple, wheat, rice, maize]
+  - id: fertiliser
+    group: Growing more
+    idea: Plants need nitrogen; synthetic fertiliser from the Haber-Bosch process feeds about half of humanity
+    terms: [nitrogen, fertiliser, haber-bosch]
+  - id: yield
+    group: Growing more
+    idea: Crop yields have roughly tripled since 1960
+    terms: [yield]
+    diagram: graph
+  - id: green-revolution
+    group: Growing more
+    idea: The Green Revolution - new varieties, fertiliser and irrigation (Borlaug)
+    terms: [green revolution, borlaug]
+  - id: irrigation
+    group: Growing more
+    idea: Irrigation uses most of the world's fresh water and produces much of its food
+    terms: [irrigation]
+  - id: pests
+    group: Growing more
+    idea: Pests, weeds and diseases; pesticides and integrated pest management
+    terms: [pest, pesticide]
+  - id: breeding
+    group: Growing more
+    idea: Plant breeding and genetically modified crops
+    terms: [breeding, genetically modified]
+  - id: livestock
+    group: Animals
+    idea: Livestock turn feed into meat, milk and eggs, using much land
+    terms: [livestock, feed]
+    diagram: comparison
+  - id: land-use
+    group: Effects on the planet
+    idea: Farming uses about half of habitable land
+    terms: [land use, habitable]
+  - id: emissions
+    group: Effects on the planet
+    idea: Food produces about a quarter of greenhouse gas emissions; beef far more than plants
+    terms: [emissions, greenhouse]
+  - id: biodiversity
+    group: Effects on the planet
+    idea: Farming is the main driver of habitat and biodiversity loss; pollinators matter
+    terms: [biodiversity, pollinat]
+  - id: food-system
+    group: From farm to plate
+    idea: The food system - from farm through processing, transport and retail to plate
+    terms: [food system, supply chain]
+    diagram: process
+  - id: smallholders
+    group: From farm to plate
+    idea: Most farms are small family farms
+    terms: [smallholder]
+  - id: waste
+    group: From farm to plate
+    idea: Much food is lost or wasted
+    terms: [food waste, food loss]
+  - id: hunger-access
+    group: From farm to plate
+    idea: Hunger today is mostly about access and poverty, not total supply
+    terms: [hunger, access]
+  - id: organic
+    group: Growing more
+    idea: Organic farming avoids synthetic inputs but usually yields less
+    terms: [organic]
+    level: intermediate

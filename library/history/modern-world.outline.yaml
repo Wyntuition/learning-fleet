@@ -1,0 +1,74 @@
+# Reference outline for modern-world.md: the key ideas a complete treatment needs.
+# Groups follow the reading plan (library/history/reading-plan.md) key ideas, with
+# OpenStax World History Vol. 2 (2022), Osterhammel (2014) and Westad (2017).
+sources:
+  - title: OpenStax World History, Volume 2 - from 1400 (Rice University, 2022)
+    url: https://openstax.org/books/world-history-volume-2/pages/preface
+  - title: Osterhammel, J. The Transformation of the World (2014); Hobsbawm, E. The Age of Extremes (1994)
+  - title: Our World in Data
+    url: https://ourworldindata.org/
+ideas:
+  - id: new-world
+    group: The great change
+    idea: The modern world - industry, growth, longer lives, uneven power
+    terms: [modern, life expectancy]
+    diagram: timeline
+  - id: industrial
+    group: Industry
+    idea: The Industrial Revolution - coal, steam, factories, sustained growth
+    terms: [industrial revolution, steam engine]
+    diagram: cause-effect
+  - id: why-britain
+    group: Industry
+    idea: Why Britain first - a continuing debate
+    terms: [high wages, institutions]
+  - id: industrial-society
+    group: Industry
+    idea: Urbanisation, the working class, unions and reform
+    terms: [urbanisation, working class]
+  - id: revolutions
+    group: Revolutions and nations
+    idea: American, French, Haitian and Latin American revolutions and rights
+    terms: [rights, haitian]
+    diagram: comparison
+  - id: nationalism
+    group: Revolutions and nations
+    idea: Nationalism and the nation-state
+    terms: [nationalism, nation-state]
+  - id: abolition
+    group: Revolutions and nations
+    idea: The abolition of slavery
+    terms: [abolition]
+  - id: imperialism
+    group: Empire and world wars
+    idea: The new imperialism and the Scramble for Africa
+    terms: [imperialism, scramble for africa]
+  - id: ww1
+    group: Empire and world wars
+    idea: The First World War and the fall of four empires
+    terms: [trench, armistice]
+  - id: ww2
+    group: Empire and world wars
+    idea: Fascism, the Second World War and the Holocaust
+    terms: [fascism, holocaust]
+  - id: cold-war
+    group: A divided and connected world
+    idea: The Cold War and nuclear rivalry
+    terms: [cold war, nuclear]
+  - id: decolonisation
+    group: A divided and connected world
+    idea: Decolonisation and more than 100 new states
+    terms: [decolonisation, independence]
+  - id: health-wealth
+    group: A divided and connected world
+    idea: Health and wealth gains - life expectancy and poverty
+    terms: [vaccine, extreme poverty]
+    diagram: graph
+  - id: globalisation
+    group: A divided and connected world
+    idea: Globalisation and digital technology
+    terms: [globalisation, internet]
+  - id: great-acceleration
+    group: A divided and connected world
+    idea: The Great Acceleration and climate change
+    terms: [great acceleration, climate change]

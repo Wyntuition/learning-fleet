@@ -1,0 +1,12 @@
+id: society.how-markets-work
+title: How Markets Work
+one_liner: "Supply and demand, prices as signals, competition, trade, and where markets fail."
+tier: 2
+level: intro
+prerequisites:
+  - thinking.reading-charts-and-data
+related:
+  - society.macroeconomics-basics
+  - society.personal-finance
+primer_path: library/society/how-markets-work.md
+discipline: society

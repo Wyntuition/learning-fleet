@@ -1,0 +1,115 @@
+# Flash cards for macroeconomics-basics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: gdp
+    bite: "GDP"
+    front: "What does GDP measure?"
+    back: "The market value of all final goods and services produced in a country in a year."
+  - id: real-gdp
+    bite: "GDP"
+    front: "Why do economists compare real GDP?"
+    back: "It removes the effect of price rises, so growth means more stuff, not just higher prices."
+  - id: gdp-limits
+    bite: "What GDP leaves out"
+    front: "Name three things GDP leaves out."
+    back: "Unpaid work, leisure and wellbeing, and pollution or the using up of natural resources."
+  - id: per-person
+    bite: "What GDP leaves out"
+    front: "Why divide GDP by population?"
+    back: "To compare living standards. A large GDP can still mean a poor country if the population is huge."
+  - id: growth-history
+    bite: "Growth and productivity"
+    front: "How much has world GDP per person risen since about 1800?"
+    back: "More than tenfold."
+  - id: productivity
+    bite: "Growth and productivity"
+    front: "What is the main source of long-run growth?"
+    back: "Rising productivity: more output per hour from better tools, skills, technology and organisation."
+  - id: cpi
+    bite: "Inflation"
+    front: "How is inflation measured?"
+    back: "With a consumer price index, which tracks the cost of a fixed basket of goods a typical household buys."
+  - id: inflation-2022
+    bite: "Inflation"
+    front: "Where did inflation peak in 2022 in the US, the euro area and the UK?"
+    back: "9.1% in the US, 10.6% in the euro area, 11.1% in the UK."
+  - id: inflation-causes
+    bite: "Causes of inflation"
+    front: "What is the difference between demand-pull and cost-push inflation?"
+    back: "Demand-pull is spending growing faster than output. Cost-push is production costs rising, such as energy prices."
+  - id: hyperinflation
+    bite: "Hyperinflation"
+    front: "What usually causes hyperinflation?"
+    back: "A government paying its bills by printing large amounts of money."
+  - id: unemployment-rate
+    bite: "Measuring unemployment"
+    front: "Who counts as unemployed?"
+    back: "People in the labour force with no job who are actively looking for one."
+  - id: discouraged
+    bite: "Measuring unemployment"
+    front: "Which groups does the unemployment rate leave out?"
+    back: "Discouraged workers who stopped looking, and part-timers who want full-time work."
+  - id: kinds
+    bite: "Kinds of unemployment"
+    front: "What are frictional, structural and cyclical unemployment?"
+    back: "Frictional is time between jobs. Structural is a mismatch of skills or places. Cyclical comes from recessions."
+  - id: recession
+    bite: "The business cycle"
+    front: "What is a common rule of thumb for a recession?"
+    back: "Two quarters in a row of falling real GDP."
+  - id: money-jobs
+    bite: "What money is"
+    front: "What three jobs does money do?"
+    back: "Medium of exchange, unit of account, and store of value."
+  - id: bank-money
+    bite: "Banks create money"
+    front: "Where does most money come from?"
+    back: "Bank deposits created when banks lend. In the UK in 2014, notes and coins were only about 3% of money."
+  - id: central-bank
+    bite: "Central banks"
+    front: "What does a central bank do when inflation is too high?"
+    back: "It raises interest rates, so borrowing costs more, spending falls, and price rises slow."
+  - id: independence
+    bite: "Central banks"
+    front: "Why are many central banks independent of the government?"
+    back: "So short-term political pressure does not push them to keep rates too low."
+  - id: qe
+    bite: "Quantitative easing"
+    front: "What is quantitative easing?"
+    back: "A central bank creating money to buy bonds and other assets when interest rates are near zero."
+  - id: deficit-debt
+    bite: "Spending, taxes and borrowing"
+    front: "What is the difference between a deficit and debt?"
+    back: "A deficit is one year's gap between spending and revenue. Debt is the total of past borrowing not yet repaid."
+  - id: debt-levels
+    bite: "Spending, taxes and borrowing"
+    front: "About how large was government debt in the US and Japan in 2023?"
+    back: "About 120% of GDP in the US and over 250% in Japan."
+  - id: stabilisers
+    bite: "Fighting recessions"
+    front: "What are automatic stabilisers?"
+    back: "Taxes that fall and benefits that rise in a recession without any new decision, supporting incomes."
+  - id: multiplier
+    bite: "The multiplier"
+    front: "Why can government spending raise total spending by more than the first amount?"
+    back: "One person's spending is another's income, which is partly spent again (the multiplier)."
+  - id: trade-deficit
+    bite: "Exchange rates and trade"
+    front: "Is a trade deficit always bad?"
+    back: "No. Foreigners invest the difference in the country. The US has run deficits for decades and stayed rich."
+  - id: institutions
+    bite: "Why some countries are rich"
+    front: "What deeper cause do many economists give for differences in national income?"
+    back: "Institutions such as property rights, the rule of law, and honest government (the Koreas are an example)."
+  - id: how-we-know
+    bite: "VII. How We Know"
+    front: "Why do many macroeconomic questions stay debated?"
+    back: "The economy cannot be put in a laboratory, and different explanations can fit the same data."
+  - id: misconception-household
+    bite: "VIII. Common Misconceptions"
+    front: "Is a government budget like a household budget?"
+    back: "No. A government can borrow for decades, often issues its own currency, and its spending affects its own income."
+  - id: open-productivity
+    bite: "IX. Open Questions"
+    front: "Name two open questions in macroeconomics."
+    back: "Why productivity growth has been slow since the mid-2000s, and how much government debt is safe."

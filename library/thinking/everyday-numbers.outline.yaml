@@ -1,0 +1,83 @@
+# Reference outline for everyday-numbers.md: the key ideas a complete treatment needs.
+# Groups follow the OECD PIAAC adult numeracy framework (2012/2023) and the
+# Common Core grade 6-7 ratio, proportion and percent standards.
+sources:
+  - title: OECD PIAAC Numeracy Framework (Survey of Adult Skills; OECD, 2012 and 2023 cycles)
+    url: https://www.oecd.org/en/about/programmes/piaac.html
+  - title: Common Core State Standards for Mathematics, Ratios and Proportional Relationships, grades 6-7 (2010)
+    url: https://www.thecorestandards.org/Math/Content/6/RP/
+ideas:
+  - id: place-value
+    group: Size
+    idea: Place value and the size of big numbers (thousand, million, billion)
+    terms: [million, billion, thousand]
+    diagram: comparison
+  - id: powers-of-ten
+    group: Size
+    idea: Powers of ten and scientific notation for very big and small numbers
+    terms: [powers of ten, scientific notation]
+  - id: fractions-decimals-percents
+    group: Parts
+    idea: Fractions, decimals and percentages are three ways to write the same part
+    terms: [fraction, decimal, percent]
+    diagram: comparison
+  - id: percent-of
+    group: Parts
+    idea: Finding a percentage of a number
+    terms: [percent of]
+  - id: percent-change
+    group: Change
+    idea: Percentage change - increase and decrease, and why they do not cancel
+    terms: [percentage change, increase, decrease]
+  - id: points-vs-percent
+    group: Change
+    idea: Percentage points versus percent
+    terms: [percentage point]
+  - id: ratios-rates
+    group: Rates
+    idea: Ratios and rates - per person, per hour, unit price
+    terms: [ratio, rate, unit price]
+  - id: proportion
+    group: Rates
+    idea: Scaling with proportions (recipes, maps)
+    terms: [proportion, scale]
+  - id: per-capita
+    group: Rates
+    idea: Compare totals fairly with per-person rates
+    terms: [per person, total]
+  - id: rounding
+    group: Estimating
+    idea: Rounding and significant figures
+    terms: [round, significant]
+  - id: estimation
+    group: Estimating
+    idea: Fermi estimation - break a problem into parts you can guess
+    terms: [fermi, estimat]
+    diagram: process
+  - id: sanity-check
+    group: Estimating
+    idea: Check that an answer is the right size
+    terms: [sanity check, order of magnitude]
+  - id: units
+    group: Units
+    idea: Units and converting between them
+    terms: [unit, convert]
+  - id: averages
+    group: Summaries
+    idea: Mean, median and mode; when the mean misleads
+    terms: [mean, median, mode]
+    diagram: comparison
+  - id: compound-growth
+    group: Change
+    idea: Compound growth and the rule of 70
+    terms: [compound, rule of 70]
+    diagram: graph
+  - id: relative-absolute
+    group: Risk
+    idea: Relative and absolute risk
+    terms: [relative risk, absolute risk]
+  - id: logarithmic
+    group: Size
+    idea: Logarithmic scales (decibels, Richter, pH)
+    terms: [logarithm]
+    level: intermediate

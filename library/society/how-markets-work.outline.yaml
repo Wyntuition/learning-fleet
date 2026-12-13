@@ -1,0 +1,86 @@
+# Reference outline for how-markets-work.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Principles of Economics 3e (chapters 1-5, 9, 12-13) and
+# the AP Microeconomics Course and Exam Description (units 1-2, 6).
+sources:
+  - title: OpenStax Principles of Economics 3e (Rice University, 2023)
+    url: https://openstax.org/books/principles-economics-3e/pages/1-introduction
+  - title: AP Microeconomics Course and Exam Description (College Board, 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-microeconomics/course
+  - title: CORE Econ, The Economy 2.0 (2023)
+    url: https://www.core-econ.org/
+ideas:
+  - id: scarcity
+    group: Choices
+    idea: Scarcity forces choices; every choice has an opportunity cost
+    terms: [scarcity, opportunity cost]
+  - id: incentives
+    group: Choices
+    idea: People respond to incentives
+    terms: [incentive]
+  - id: marginal
+    group: Choices
+    idea: Decisions are made at the margin - one more unit
+    terms: [marginal]
+  - id: demand
+    group: Supply and demand
+    idea: Law of demand - higher price, less bought
+    terms: [demand]
+  - id: supply
+    group: Supply and demand
+    idea: Law of supply - higher price, more offered
+    terms: [supply]
+  - id: equilibrium
+    group: Supply and demand
+    idea: Equilibrium price where supply meets demand; shortages and surpluses push toward it
+    terms: [equilibrium, shortage, surplus]
+    diagram: graph
+  - id: shifts
+    group: Supply and demand
+    idea: Shifts in demand or supply versus movements along a curve
+    terms: [shift]
+  - id: elasticity
+    group: Supply and demand
+    idea: Elasticity - how strongly quantity responds to price
+    terms: [elasticity]
+  - id: price-signal
+    group: What prices do
+    idea: Prices carry information and coordinate millions of people (Hayek)
+    terms: [signal, hayek]
+  - id: profit
+    group: What prices do
+    idea: Profit and loss tell firms what to make more or less of
+    terms: [profit]
+  - id: price-controls
+    group: What prices do
+    idea: Price ceilings cause shortages; price floors cause surpluses
+    terms: [price ceiling, price floor]
+  - id: division-of-labour
+    group: Trade
+    idea: Specialisation and the division of labour raise output (Smith's pin factory)
+    terms: [division of labour, specialisation]
+  - id: comparative-advantage
+    group: Trade
+    idea: Comparative advantage - trade helps both sides even if one is better at everything
+    terms: [comparative advantage]
+    diagram: comparison
+  - id: competition
+    group: Competition
+    idea: Competition pushes prices toward cost; monopoly raises prices and cuts output
+    terms: [competition, monopoly]
+  - id: externality
+    group: Market failures
+    idea: Externalities - costs or benefits that fall on others, such as pollution
+    terms: [externalit]
+  - id: public-goods
+    group: Market failures
+    idea: Public goods and the free-rider problem
+    terms: [public good, free rider]
+  - id: information
+    group: Market failures
+    idea: Asymmetric information - one side knows more (market for lemons)
+    terms: [asymmetric information]
+  - id: surplus-welfare
+    group: Supply and demand
+    idea: Consumer and producer surplus measure the gains from trade
+    terms: [consumer surplus]
+    level: intermediate

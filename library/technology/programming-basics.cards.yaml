@@ -1,0 +1,91 @@
+# Flash cards for programming-basics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: program-algorithm
+    bite: "Programs and algorithms"
+    front: "What is an algorithm?"
+    back: "A step-by-step method for solving a problem, which a program can carry out."
+  - id: literal
+    bite: "Programs and algorithms"
+    front: "Why must programs be so precise?"
+    back: "Computers do exactly what the instructions say, not what you meant."
+  - id: compiler-interpreter
+    bite: "Languages, compilers and interpreters"
+    front: "How does a compiler differ from an interpreter?"
+    back: "A compiler translates the whole program before it runs; an interpreter carries it out step by step as it runs."
+  - id: variable
+    bite: "Variables and data types"
+    front: "What does = mean in most programming languages?"
+    back: "Store this value in the variable, not \"is equal to\"."
+  - id: types
+    bite: "Variables and data types"
+    front: "Name four common data types."
+    back: "Integers, floating-point numbers, strings and booleans."
+  - id: conditional
+    bite: "Conditionals"
+    front: "What does a conditional do?"
+    back: "Tests a true-or-false condition and runs different code depending on the answer."
+  - id: loops
+    bite: "Loops"
+    front: "What is the difference between a for loop and a while loop?"
+    back: "A for loop repeats once per item in a collection; a while loop repeats as long as a condition is true."
+  - id: infinite-loop
+    bite: "Loops"
+    front: "What causes a loop to run forever?"
+    back: "A condition that never becomes false, for example forgetting to reduce a counter."
+  - id: function
+    bite: "Functions"
+    front: "What are parameters and return values?"
+    back: "Parameters are a function's inputs; the return value is the result it gives back."
+  - id: list-dict
+    bite: "Lists and dictionaries"
+    front: "How does a dictionary differ from a list?"
+    back: "A list holds items in order by position; a dictionary maps keys to values."
+  - id: decomposition
+    bite: "Decomposition"
+    front: "What is decomposition?"
+    back: "Breaking a big problem into smaller parts that can be solved and tested separately."
+  - id: binary-search
+    bite: "Not all algorithms are equal"
+    front: "How many steps does binary search need for a million sorted names, versus linear search?"
+    back: "About 20, versus up to 1,000,000."
+  - id: big-o
+    bite: "Describing growth"
+    front: "What happens to the work of an O(n²) algorithm when the input doubles?"
+    back: "The work quadruples."
+  - id: debug
+    bite: "Bugs and debugging"
+    front: "Name two good debugging habits."
+    back: "Print values to see what the program really does, test small pieces, and change one thing at a time."
+  - id: mars
+    bite: "Bugs and debugging"
+    front: "Why was the Mars Climate Orbiter lost in 1999?"
+    back: "One team's software used imperial units and another's used metric."
+  - id: edge-case
+    bite: "Testing"
+    front: "What is an edge case?"
+    back: "An unusual input at the limits, such as zero, an empty list or a very large value."
+  - id: api
+    bite: "Libraries and APIs"
+    front: "What is an API?"
+    back: "The set of functions and rules one piece of software offers to others."
+  - id: version-control
+    bite: "Working in teams"
+    front: "What does version control record?"
+    back: "Every change, who made it and why, so changes can be merged or undone."
+  - id: ai-assistants
+    bite: "AI coding assistants"
+    front: "Why must AI-written code still be checked?"
+    back: "It can contain subtle bugs and security holes, and can invent functions that do not exist."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "How does computer science know binary search's worst case?"
+    back: "By mathematical proof; measurement and studies of failures add practical evidence."
+  - id: misconception-faster
+    bite: "VII. Common Misconceptions"
+    front: "Does a faster computer fix a slow program?"
+    back: "Often a better algorithm helps far more."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about programming."
+    back: "How AI will change programmers' work, and whether proving programs correct can become practical."

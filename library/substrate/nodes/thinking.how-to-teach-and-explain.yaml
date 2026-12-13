@@ -1,0 +1,11 @@
+id: thinking.how-to-teach-and-explain
+title: How to Teach and Explain
+one_liner: "How to explain ideas so others understand: prior knowledge, examples, worked steps, questions and feedback."
+tier: 4
+level: intro
+prerequisites:
+  - thinking.how-to-learn
+related:
+  - thinking.clear-writing
+primer_path: library/thinking/how-to-teach-and-explain.md
+discipline: thinking

@@ -1,0 +1,13 @@
+id: technology
+title: Technology and Everyday Life
+description: >-
+  How the things around you work: where electricity comes from and how it
+  reaches you, how machines use energy, how computers and the internet work,
+  what programming is, what AI can and cannot do, and how food is grown and
+  what it does for your body.
+library_dir: library/technology
+tiers:
+  1: Energy and Machines
+  2: Computers and Code
+  3: Artificial Intelligence
+  4: Food

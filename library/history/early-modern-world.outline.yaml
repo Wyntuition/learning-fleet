@@ -1,0 +1,69 @@
+# Reference outline for early-modern-world.md: the key ideas a complete treatment needs.
+# Groups follow the reading plan (library/history/reading-plan.md) key ideas, with
+# OpenStax World History Vol. 2 (2022), Mann, 1493 (2011), and Darwin, After Tamerlane (2007).
+sources:
+  - title: OpenStax World History, Volume 2 - from 1400 (Rice University, 2022)
+    url: https://openstax.org/books/world-history-volume-2/pages/preface
+  - title: Mann, C. C. 1493 (2011); Crosby, A. W. The Columbian Exchange (1972)
+  - title: Darwin, J. After Tamerlane (2007)
+ideas:
+  - id: contact
+    group: A world joined by sea
+    idea: Early modern contact joined all regions; avoid "discovery"
+    terms: [early modern, contact]
+    diagram: timeline
+  - id: zheng-he
+    group: Ocean voyages
+    idea: Ming treasure fleets and the busy Indian Ocean world
+    terms: [zheng he]
+  - id: voyages
+    group: Ocean voyages
+    idea: Portuguese and Spanish voyages - da Gama, Columbus, Magellan
+    terms: [vasco da gama, magellan]
+  - id: conquest
+    group: Ocean voyages
+    idea: Conquest of the Aztec and Inca empires; allies and disease
+    terms: [conquistador, pizarro]
+  - id: columbian-exchange
+    group: Exchange and slavery
+    idea: The Columbian Exchange of crops, animals and diseases
+    terms: [columbian exchange, maize]
+    diagram: comparison
+  - id: great-dying
+    group: Exchange and slavery
+    idea: Epidemics killed most native Americans; estimates vary widely
+    terms: [immunity, estimate]
+  - id: slave-trade
+    group: Exchange and slavery
+    idea: The Atlantic slave trade - 12.5 million taken, plantations
+    terms: [middle passage, plantation]
+    diagram: graph
+  - id: african-states
+    group: Exchange and slavery
+    idea: African states and their role in the Atlantic world
+    terms: [songhai, kongo]
+  - id: global-economy
+    group: Exchange and slavery
+    idea: American silver, the Manila galleons and trading companies made the first global economy
+    terms: [silver, joint-stock]
+    diagram: process
+  - id: islamic-empires
+    group: Asian empires
+    idea: Ottoman, Safavid and Mughal empires
+    terms: [ottoman, safavid, mughal]
+  - id: east-asia
+    group: Asian empires
+    idea: Ming and Qing China and Tokugawa Japan
+    terms: [ming, tokugawa]
+  - id: printing
+    group: Europe transformed
+    idea: Gutenberg's printing press spreads books and ideas
+    terms: [gutenberg, printing press]
+  - id: reformation
+    group: Europe transformed
+    idea: Luther, the Reformation and the wars of religion
+    terms: [luther, protestant]
+  - id: science
+    group: Europe transformed
+    idea: The Scientific Revolution - observation, experiment and mathematics
+    terms: [scientific revolution, experiment]

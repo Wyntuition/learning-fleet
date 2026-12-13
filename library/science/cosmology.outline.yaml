@@ -1,0 +1,89 @@
+# Reference outline for cosmology.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Astronomy 2e (stars, galaxies, cosmology chapters) and
+# NGSS HS-ESS1 Earth's Place in the Universe.
+sources:
+  - title: OpenStax Astronomy 2e (Rice University, 2022), chapters 17-30
+    url: https://openstax.org/books/astronomy-2e/pages/preface
+  - title: Next Generation Science Standards, HS-ESS1 Earth's Place in the Universe (2013)
+    url: https://www.nextgenscience.org/topic-arrangement/hsspace-systems
+ideas:
+  - id: scale
+    group: Scale
+    idea: Distances in space are measured in light-years; looking far means looking back in time
+    terms: [light-year, back in time]
+    diagram: hierarchy
+  - id: light-tells
+    group: Tools
+    idea: Spectra tell us what stars are made of, their temperature and their motion
+    terms: [spectr, redshift]
+  - id: fusion
+    group: Stars
+    idea: Stars shine by nuclear fusion of hydrogen into helium
+    terms: [fusion, hydrogen, helium]
+  - id: star-life
+    group: Stars
+    idea: A star's mass sets its life - red giant and white dwarf, or supernova and neutron star or black hole
+    terms: [red giant, white dwarf, supernova, black hole]
+    diagram: process
+  - id: hr-diagram
+    group: Stars
+    idea: Stars sorted by brightness and colour (the Hertzsprung-Russell diagram)
+    terms: [hertzsprung, main sequence]
+    diagram: comparison
+  - id: element-origin
+    group: Stars
+    idea: Elements heavier than helium were made in stars; we are made of star stuff
+    terms: [heavier, element]
+  - id: solar-system
+    group: Planets
+    idea: The solar system formed from a collapsing cloud about 4.6 billion years ago
+    terms: [solar system, 4.6 billion]
+  - id: exoplanets
+    group: Planets
+    idea: Most stars have planets (exoplanets)
+    terms: [exoplanet]
+  - id: galaxies
+    group: Galaxies
+    idea: Galaxies are huge systems of stars; the Milky Way is one of billions
+    terms: [galax, milky way]
+  - id: hubble
+    group: Expansion
+    idea: Distant galaxies move away faster - the universe is expanding (Hubble's law)
+    terms: [hubble, expand]
+    diagram: graph
+  - id: big-bang
+    group: Big Bang
+    idea: The universe began hot and dense about 13.8 billion years ago
+    terms: [big bang, 13.8 billion]
+    diagram: timeline
+  - id: cmb
+    group: Big Bang
+    idea: The cosmic microwave background is leftover light from the early universe
+    terms: [cosmic microwave background]
+  - id: light-elements
+    group: Big Bang
+    idea: The Big Bang predicts the amounts of hydrogen and helium
+    terms: [25%, helium]
+  - id: dark-matter
+    group: Dark universe
+    idea: Dark matter - unseen mass that holds galaxies together
+    terms: [dark matter, rotation]
+  - id: dark-energy
+    group: Dark universe
+    idea: Dark energy makes the expansion speed up
+    terms: [dark energy, accelerat]
+    diagram: comparison
+  - id: gravity-waves
+    group: Tools
+    idea: Gravitational waves are a new way to observe the universe
+    terms: [gravitational wave]
+  - id: inflation
+    group: Big Bang
+    idea: Inflation - a very fast early expansion
+    terms: [inflation]
+    level: intermediate
+  - id: fate
+    group: Dark universe
+    idea: The far future of the universe
+    terms: [far future]
+    level: intermediate
