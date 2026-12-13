@@ -35,7 +35,7 @@ A library card joins your deck only when you read its bite. You see it once righ
 
 Open **Cards**. Think of the answer, tap **Show answer**, then grade:
 
-- **Again**: due tomorrow; the review links back to the bite so you can relearn it.
+- **Again**: due tomorrow; the review links back to the bite so you can relearn it. (On the fixed review plan, Again starts the plan again and Good or Easy moves on to the next gap; see docs/learner/learning-science.md, "Fixed review plan".)
 - **Good**: the gap grows about 2.5 times (1 → 3 → 7 → 18 days …), using the same model as topic reviews (`nextStability` in `packages/learner/src/retention.ts`).
 - **Easy**: a little more than Good.
 
