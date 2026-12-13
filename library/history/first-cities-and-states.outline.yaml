@@ -1,0 +1,92 @@
+# Reference outline for first-cities-and-states.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax World History Vol. 1, chapter 3, and Bruce Trigger, Understanding
+# Early Civilizations; see library/history/reading-plan.md for the full source list.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# A person must review this outline before the primer is written.
+sources:
+  - title: OpenStax World History, Volume 1 (Rice University, 2023), chapter 3
+    url: https://openstax.org/books/world-history-volume-1/pages/3-section-summary
+  - title: Bruce Trigger, Understanding Early Civilizations - A Comparative Study (2003)
+  - title: Marc Van De Mieroop, A History of the Ancient Near East ca. 3000-323 BC (3rd edition 2016)
+ideas:
+  # What a city and a state are
+  - id: city-definition
+    group: Cities and states
+    idea: A city is large, dense and has full-time specialists; Childe's urban revolution gave a list of signs
+    terms: [city, specialist, childe]
+  - id: state-definition
+    group: Cities and states
+    idea: A state has rulers, officials, taxes and the power to use force over a territory
+    terms: [state, tax, official]
+  - id: river-valleys
+    group: Cities and states
+    idea: The first cities grew in river valleys where irrigation gave large grain surpluses
+    terms: [river, irrigation, surplus]
+    diagram: comparison
+  - id: grain-states
+    group: Cities and states
+    idea: Grain is easy to see, measure, store and tax, so early states were built on it
+    terms: [grain, tax]
+  # Mesopotamia
+  - id: uruk
+    group: Mesopotamia
+    idea: Uruk was the first true city, with tens of thousands of people by about 3100 BCE
+    terms: [uruk, mesopotamia]
+  - id: temples-economy
+    group: Mesopotamia
+    idea: Temples were also stores and employers; workers were paid in rations
+    terms: [temple, ration]
+  - id: city-states
+    group: Mesopotamia
+    idea: Sumer was many rival city-states with kings and city gods
+    terms: [sumer, city-state]
+  - id: akkad
+    group: Mesopotamia
+    idea: Sargon of Akkad made the first empire over many cities (about 2334 BCE)
+    terms: [sargon, akkad, empire]
+  # Other early states
+  - id: egypt
+    group: Other early states
+    idea: Egypt was united under one divine king about 3100 BCE; the pyramids show state power over labor
+    terms: [egypt, pharaoh, pyramid]
+  - id: indus
+    group: Other early states
+    idea: Indus cities (Harappa, Mohenjo-daro) had planning, drains and standard weights but no clear palaces
+    terms: [indus, harappa, mohenjo]
+  - id: china
+    group: Other early states
+    idea: Erlitou and then the Shang were the first states in China
+    terms: [erlitou, shang]
+  - id: americas
+    group: Other early states
+    idea: Early complex societies in the Americas grew separately, such as Caral in Peru
+    terms: [caral, americas]
+  # How states worked
+  - id: social-classes
+    group: How states worked
+    idea: Society divided into rulers, priests, specialists, farmers and slaves
+    terms: [class, slave]
+    diagram: hierarchy
+  - id: trade
+    group: How states worked
+    idea: Long-distance trade brought metals, stone and timber that river valleys lacked
+    terms: [trade, bronze]
+  - id: war-and-walls
+    group: How states worked
+    idea: City walls, armies and war between states became common
+    terms: [wall, army, war]
+  - id: collapse
+    group: How states worked
+    idea: Early states often collapsed; the drought about 2200 BCE is linked to the fall of Akkad and Egypt's Old Kingdom
+    terms: [collapse, drought]
+  # Going deeper
+  - id: alternatives
+    group: Going deeper
+    idea: Some large settlements had no clear rulers, so cities did not always mean states
+    terms: [settlement, ruler]
+    level: intermediate
+  - id: xia-debate
+    group: Going deeper
+    idea: Whether Erlitou is the Xia dynasty of Chinese tradition is debated
+    terms: [xia, erlitou]
+    level: intermediate

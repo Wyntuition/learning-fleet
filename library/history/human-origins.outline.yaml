@@ -1,0 +1,96 @@
+# Reference outline for human-origins.md: the key ideas a complete treatment needs.
+# Groups follow the Smithsonian Human Origins Program and the early chapters of
+# OpenStax World History Vol. 1; see library/history/reading-plan.md for the full source list.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# A person must review this outline before the primer is written.
+sources:
+  - title: Smithsonian National Museum of Natural History, Human Origins Program
+    url: https://humanorigins.si.edu/
+  - title: OpenStax World History, Volume 1 (Rice University, 2023)
+    url: https://openstax.org/books/world-history-volume-1/pages/3-section-summary
+  - title: Chris Stringer, Lone Survivors (2012); David Reich, Who We Are and How We Got Here (2018)
+ideas:
+  # How we know
+  - id: evidence-kinds
+    group: How we know
+    idea: Fossils, stone tools, dating methods and ancient DNA are the main kinds of evidence
+    terms: [fossil, dating, ancient DNA]
+  - id: deep-time
+    group: How we know
+    idea: Human evolution covers about 7 million years; most of it happened before any writing
+    terms: [million years, prehistory]
+    diagram: timeline
+  # Early hominins
+  - id: hominin-tree
+    group: Early hominins
+    idea: Humans and chimpanzees share a common ancestor; hominins form a branching bush, not a ladder
+    terms: [hominin, common ancestor, bush]
+    diagram: hierarchy
+  - id: bipedalism
+    group: Early hominins
+    idea: Walking on two legs came before big brains (Sahelanthropus, Australopithecus, Lucy, Laetoli footprints)
+    terms: [bipedal, australopithecus, lucy]
+  - id: stone-tools
+    group: Early hominins
+    idea: Stone tools appear about 2.6 million years ago (Oldowan), then hand axes (Acheulean)
+    terms: [oldowan, acheulean]
+  # Genus Homo
+  - id: homo-erectus
+    group: Genus Homo
+    idea: Homo erectus had a human body shape and was the first hominin to leave Africa
+    terms: [homo erectus, dmanisi]
+  - id: fire
+    group: Genus Homo
+    idea: Control of fire and cooking changed diet, the body and social life
+    terms: [fire, cooking]
+  - id: many-species
+    group: Genus Homo
+    idea: Several human species lived at the same time (Neanderthals, Denisovans, floresiensis, naledi)
+    terms: [neanderthal, denisovan, floresiensis]
+    diagram: comparison
+  # Our species
+  - id: sapiens-africa
+    group: Our species
+    idea: Homo sapiens evolved across Africa from about 300,000 years ago (Jebel Irhoud)
+    terms: [homo sapiens, jebel irhoud, 300,000]
+  - id: out-of-africa
+    group: Our species
+    idea: The main dispersal out of Africa was about 60,000 to 50,000 years ago, reaching Australia and later the Americas
+    terms: [out of africa, dispersal]
+    diagram: process
+  - id: interbreeding
+    group: Our species
+    idea: Sapiens mixed with Neanderthals and Denisovans; people outside Africa carry about 1 to 2 percent Neanderthal DNA
+    terms: [interbreed, neanderthal DNA]
+  - id: neanderthal-end
+    group: Our species
+    idea: Neanderthals disappeared about 40,000 years ago; causes are debated
+    terms: [neanderthal, extinct]
+  # Minds and culture
+  - id: symbols-art
+    group: Minds and culture
+    idea: Beads, ochre and cave art show symbolic thought (Blombos, Sulawesi, Chauvet)
+    terms: [symbol, cave art]
+  - id: language
+    group: Minds and culture
+    idea: Language left no fossils; its origin is inferred from anatomy, genes and culture
+    terms: [language, infer]
+  - id: hunter-gatherers
+    group: Minds and culture
+    idea: For more than 95 percent of our history, all humans lived as mobile hunter-gatherers in small bands
+    terms: [hunter-gatherer, band]
+  - id: ice-age
+    group: Minds and culture
+    idea: Ice Age climate shaped where people could live and how they moved
+    terms: [ice age, climate]
+  # Going deeper
+  - id: dating-methods
+    group: Going deeper
+    idea: How radiocarbon, argon-argon and luminescence dating work and their limits
+    terms: [radiocarbon, argon, luminescence]
+    level: intermediate
+  - id: paleoproteomics
+    group: Going deeper
+    idea: Ancient proteins can identify fossils too old for DNA (the Harbin Denisovan skull)
+    terms: [protein, harbin]
+    level: intermediate

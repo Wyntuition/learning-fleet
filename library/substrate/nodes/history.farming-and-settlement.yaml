@@ -1,0 +1,10 @@
+id: history.farming-and-settlement
+title: Farming and Settlement
+one_liner: "How farming started in several regions after the last Ice Age, and how it changed diet, health and population."
+tier: 1
+level: intro
+prerequisites:
+  - history.human-origins
+related:
+  - history.first-cities-and-states
+discipline: history

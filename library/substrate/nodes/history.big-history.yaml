@@ -1,0 +1,9 @@
+id: history.big-history
+title: Big History
+one_liner: "One story from the Big Bang to today, told through thresholds where new kinds of complexity appear."
+tier: 1
+level: intro
+related:
+  - history.human-origins
+  - science.cosmology
+discipline: history
