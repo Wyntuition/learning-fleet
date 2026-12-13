@@ -1,0 +1,107 @@
+# Flash cards for how-computers-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: bit
+    bite: "Bits and binary"
+    front: "Why do computers use two states for a bit?"
+    back: "Two states are easy to tell apart reliably, even with electrical noise."
+  - id: binary
+    bite: "Bits and binary"
+    front: "What does binary 1011 equal in decimal?"
+    back: "11 (8 + 0 + 2 + 1)."
+  - id: encoding
+    bite: "Bytes and encodings"
+    front: "What is an encoding?"
+    back: "An agreed rule for representing something as bits, such as ASCII or Unicode for text."
+  - id: pixel
+    bite: "Bytes and encodings"
+    front: "How is an image stored?"
+    back: "As a grid of pixels, each with numbers for red, green and blue brightness."
+  - id: compression
+    bite: "Compression"
+    front: "What is the difference between lossless and lossy compression?"
+    back: "Lossless can rebuild the original exactly (ZIP, PNG). Lossy throws away details (JPEG, MP3)."
+  - id: transistor
+    bite: "Transistors and logic gates"
+    front: "What is a transistor?"
+    back: "A tiny electronic switch, controlled by electricity, with no moving parts."
+  - id: gates
+    bite: "Transistors and logic gates"
+    front: "What do AND, OR and NOT gates do?"
+    back: "AND outputs 1 if both inputs are 1; OR if either is 1; NOT flips its input."
+  - id: cycle
+    bite: "The processor"
+    front: "What cycle does a processor repeat?"
+    back: "Fetch, decode, execute."
+  - id: gpu
+    bite: "The processor"
+    front: "How does a GPU differ from a CPU?"
+    back: "It has thousands of small cores for many simple calculations in parallel."
+  - id: memory
+    bite: "Memory and storage"
+    front: "About how much slower is an SSD than RAM?"
+    back: "About 1,000 times slower."
+  - id: moore
+    bite: "Moore's law"
+    front: "What is Moore's law?"
+    back: "Transistor counts on chips double about every two years."
+  - id: moore-numbers
+    bite: "Moore's law"
+    front: "How many transistors did the Intel 4004 (1971) and leading 2023 chips have?"
+    back: "About 2,300 versus over 100 billion."
+  - id: os
+    bite: "The operating system"
+    front: "Name three jobs of an operating system."
+    back: "Shares the processor between programs, gives each its own memory, manages files and devices."
+  - id: abstraction
+    bite: "Layers of abstraction"
+    front: "What is abstraction in computing?"
+    back: "Hiding the details of one layer so the next layer can be built on top."
+  - id: packets
+    bite: "Packets and routers"
+    front: "How does packet switching work?"
+    back: "Data is split into addressed packets that routers forward separately; the receiver reassembles them."
+  - id: cables
+    bite: "Packets and routers"
+    front: "What carries most data between continents?"
+    back: "Undersea fibre-optic cables, about 99%."
+  - id: tcp-ip
+    bite: "Addresses and protocols"
+    front: "What do IP and TCP each do?"
+    back: "IP handles addressing and routing; TCP makes sure all packets arrive and are in order."
+  - id: dns
+    bite: "Names and DNS"
+    front: "What does DNS do?"
+    back: "Turns domain names into IP addresses."
+  - id: web
+    bite: "The web"
+    front: "What is the difference between the internet and the web?"
+    back: "The internet is the network; the web is one service on it, using browsers, HTML and HTTP."
+  - id: cloud
+    bite: "Servers and the cloud"
+    front: "What is \"the cloud\"?"
+    back: "Servers in data centres used over the internet instead of your own computer."
+  - id: public-key
+    bite: "Encryption"
+    front: "What problem does public-key cryptography solve?"
+    back: "How strangers can communicate securely without first sharing a secret key."
+  - id: two-factor
+    bite: "Staying safe"
+    front: "Name three habits that give most account protection."
+    back: "Unique long passwords in a manager, two-factor authentication, and software updates."
+  - id: human-element
+    bite: "Staying safe"
+    front: "In 2024, in what share of breaches was a human element involved?"
+    back: "About 68%."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Why can anyone check exactly how internet protocols work?"
+    back: "They are published openly as standards (RFCs)."
+  - id: https-trust
+    bite: "VII. Common Misconceptions"
+    front: "Does HTTPS mean a site is trustworthy?"
+    back: "No. It means the connection is encrypted; scam sites can use it too."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about computing."
+    back: "How computers keep getting faster after Moore's law, and which problems quantum computers will solve."
