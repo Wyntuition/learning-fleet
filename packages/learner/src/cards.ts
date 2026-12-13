@@ -9,10 +9,11 @@ import {
   type LearnerState,
   type Node,
   type OwnCard,
+  type ReviewPlan,
 } from "@learning-fleet/contract";
 import { cardFilePath, docBites, primerCards, type Bite, type Card } from "@learning-fleet/doc-check";
 import { repoRoot } from "@learning-fleet/substrate";
-import { addDays, daysBetween, emptyTopic, localToday, nextStability, PASS } from "./retention";
+import { addDays, daysBetween, DEFAULT_PLAN, emptyTopic, firstGap, fixedStep, localToday, nextStability, PASS } from "./retention";
 
 /** New cards that may start scheduled review on one day. */
 export const NEW_CARDS_PER_DAY = 20;
@@ -83,11 +84,11 @@ export function ownCards(cards: LearnerCards, nodeId: string): Card[] {
   return cards.own.filter((c) => c.node === nodeId).map((c) => ({ id: c.id, bite: c.bite, front: c.front, back: c.back, source: "mine" as const }));
 }
 
-function newCard(today: string, biteHash: string): CardState {
+function newCard(today: string, biteHash: string, plan: ReviewPlan = DEFAULT_PLAN): CardState {
   return {
     added: today,
-    due: addDays(today, 1),
-    stability_days: 1,
+    due: addDays(today, firstGap(plan)),
+    stability_days: firstGap(plan),
     reps: 0,
     lapses: 0,
     last: today,
@@ -95,12 +96,21 @@ function newCard(today: string, biteHash: string): CardState {
     bite_hash: biteHash,
     updated: false,
     suspended: false,
+    review_step: 0,
+    done: null,
     log: [],
   };
 }
 
-/** Add the cards of these bites to the deck (first review tomorrow). Returns how many were new. */
-export function addBiteCards(cards: LearnerCards, nodeId: string, deck: PrimerDeck, biteIds: string[], today = localToday()): number {
+/** Add the cards of these bites to the deck (first review tomorrow, or after the fixed plan's first gap). Returns how many were new. */
+export function addBiteCards(
+  cards: LearnerCards,
+  nodeId: string,
+  deck: PrimerDeck,
+  biteIds: string[],
+  today = localToday(),
+  plan: ReviewPlan = DEFAULT_PLAN,
+): number {
   const wanted = new Set(biteIds);
   const hash = new Map(deck.bites.map((b) => [b.id, b.hash]));
   let added = 0;
@@ -108,7 +118,7 @@ export function addBiteCards(cards: LearnerCards, nodeId: string, deck: PrimerDe
     if (!wanted.has(c.bite)) continue;
     const key = deckKey(nodeId, c.id);
     if (cards.deck[key]) continue;
-    cards.deck[key] = newCard(today, hash.get(c.bite) ?? "");
+    cards.deck[key] = newCard(today, hash.get(c.bite) ?? "", plan);
     added++;
   }
   return added;
@@ -145,17 +155,33 @@ export function recallInReader(cs: CardState, grade: CardGrade, today = localTod
   cs.last = today;
 }
 
-/** A scheduled review. Good and Easy grow the gap; Again resets it to one day. */
-export function gradeCard(cs: CardState, grade: CardGrade, today = localToday()): CardState {
+/**
+ * A scheduled review. Growing plan: Good and Easy grow the gap; Again resets it
+ * to one day. Fixed plan: Good and Easy move to the next gap (or done after the
+ * last); Again starts the plan again.
+ */
+export function gradeCard(cs: CardState, grade: CardGrade, today = localToday(), plan: ReviewPlan = DEFAULT_PLAN): CardState {
   const elapsed = cs.last ? Math.max(0, daysBetween(cs.last, today)) : 0;
-  if (grade === "again") {
+  if (plan.mode === "fixed") {
+    if (grade === "again") cs.lapses++;
+    const item = { ...cs, due: cs.due as string | null };
+    fixedStep(item, plan.gaps_days, grade === "again" ? "miss" : "pass", today);
+    cs.review_step = item.review_step;
+    cs.done = item.done;
+    cs.stability_days = item.stability_days ?? cs.stability_days;
+    // A done card keeps its last due date; `done` keeps it out of reviews.
+    if (item.due) cs.due = item.due;
+  } else if (grade === "again") {
     cs.stability_days = 1;
     cs.lapses++;
   } else {
     const s = nextStability(cs.stability_days, elapsed, PASS);
     cs.stability_days = Math.round((grade === "easy" ? s * EASY_BONUS : s) * 10) / 10;
   }
-  cs.due = addDays(today, Math.max(1, Math.round(cs.stability_days)));
+  if (plan.mode !== "fixed") {
+    cs.due = addDays(today, Math.max(1, Math.round(cs.stability_days)));
+    cs.done = null;
+  }
   if (cs.reps === 0) cs.first_review = today;
   cs.reps++;
   cs.last = today;
@@ -192,6 +218,7 @@ export function refreshDeck(cards: LearnerCards, lookup: CardLookup, today = loc
     if (!bite || !cs.bite_hash || bite.hash === cs.bite_hash) continue;
     cs.bite_hash = bite.hash;
     cs.updated = true;
+    cs.done = null; // the text changed: worth one more look, even if the plan was done
     const tomorrow = addDays(today, 1);
     if (cs.due > tomorrow) cs.due = tomorrow;
     changed = true;
@@ -209,7 +236,7 @@ export interface DueList {
 
 /** Cards to review today: due reviews first (most overdue first), then new cards up to the daily cap. */
 export function dueCards(cards: LearnerCards, today = localToday(), max = SESSION_CARDS, hidden: Set<string> = new Set()): DueList {
-  const entries = Object.entries(cards.deck).filter(([k, cs]) => !cs.suspended && cs.due <= today && !hidden.has(splitKey(k).nodeId));
+  const entries = Object.entries(cards.deck).filter(([k, cs]) => !cs.suspended && !cs.done && cs.due <= today && !hidden.has(splitKey(k).nodeId));
   const startedToday = Object.values(cards.deck).filter((cs) => cs.first_review === today).length;
   const newLeft = Math.max(0, NEW_CARDS_PER_DAY - startedToday);
   const reviews = entries.filter(([, cs]) => cs.reps > 0).sort((a, b) => a[1].due.localeCompare(b[1].due));
@@ -222,13 +249,14 @@ export function addOwnCard(
   input: { node: string; bite: string; front: string; back: string },
   biteHash: string,
   today = localToday(),
+  plan: ReviewPlan = DEFAULT_PLAN,
 ): OwnCard {
   const front = input.front.trim();
   const back = input.back.trim();
   if (!front || !back) throw new Error("A card needs a front and a back.");
   const card: OwnCard = { id: `m:${crypto.randomUUID().slice(0, 8)}`, node: input.node, bite: input.bite, front, back, created: today };
   cards.own.push(card);
-  cards.deck[deckKey(input.node, card.id)] = newCard(today, biteHash);
+  cards.deck[deckKey(input.node, card.id)] = newCard(today, biteHash, plan);
   return card;
 }
 
@@ -242,7 +270,7 @@ export function backfill(cards: LearnerCards, state: LearnerState, nodes: Node[]
     if (!deck) continue;
     const ids = new Set(ts.bites_read);
     for (const slug of ts.sections_read) for (const id of sectionBites(deck.bites, slug)) ids.add(id);
-    added += addBiteCards(cards, node.id, deck, [...ids], today);
+    added += addBiteCards(cards, node.id, deck, [...ids], today, state.review_plan);
   }
   return added;
 }

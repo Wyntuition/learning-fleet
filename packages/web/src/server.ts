@@ -8,6 +8,7 @@ import {
   ReviewScopeSchema,
   TopicStatusSchema,
   CardGradeSchema,
+  ReviewPlanSchema,
   type CardState,
   type CheckAnswer,
   type LearnerCards,
@@ -38,6 +39,8 @@ import {
 } from "@learning-fleet/doc-check";
 import {
   addNote,
+  DEFAULT_PLAN,
+  FIXED_PRESET_DAYS,
   CALIBRATION_TOLERANCE,
   calibration,
   changedTopics,
@@ -207,6 +210,7 @@ function nodeView(node: Node, state: State, nodes: Node[]) {
     status: topicStatus(state, node.id),
     mastery: mastery(ts),
     due: ts?.due ?? null,
+    done: ts?.done ?? null,
     stability_days: ts?.stability_days ?? null,
     last_score: q?.score ?? null,
     last_confidence: q?.confidence ?? null,
@@ -286,6 +290,7 @@ function overview() {
     knowledge: { profile: kv.profile.title, ...kv.summary },
     notes_open: state.notes.filter((n) => !n.resolved).length,
     cards_due: dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes)).total,
+    review_plan: state.review_plan ?? DEFAULT_PLAN,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
 }
@@ -392,6 +397,8 @@ function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[
       mastery: mastery(topic),
       due: topic.due,
       due_in_days: topic.due ? daysBetween(today, topic.due) : null,
+      done: !!topic.done,
+      plan: state.review_plan?.mode === "fixed" ? { step: topic.review_step, reviews: state.review_plan.gaps_days.length } : null,
     });
   }
   saveState(state, root);
@@ -471,7 +478,7 @@ function biteRead(nodeId: string, biteId: string) {
   const state = loadOrCreateState(learner(), root);
   const cards = loadCards(learner(), root);
   const section = markBiteRead(state, nodeId, deck.bites, biteId);
-  const added = addBiteCards(cards, nodeId, deck, [biteId]);
+  const added = addBiteCards(cards, nodeId, deck, [biteId], localToday(), state.review_plan);
   saveState(state, root);
   saveCards(learner(), cards, root);
   return { added, section_done: section, bites_read: state.topics[nodeId].bites_read.length, bites_total: deck.bites.length };
@@ -502,6 +509,11 @@ function canBackfill(cards: LearnerCards): boolean {
   const state = loadOrCreateState(learner(), root);
   const inDeck = new Set(Object.keys(cards.deck).map((k) => splitKey(k).nodeId));
   return Object.entries(state.topics).some(([id, ts]) => ts.sections_read.length > 0 && !inDeck.has(id));
+}
+
+/** The learner's review schedule (growing gaps unless they chose a fixed plan). */
+function reviewPlan() {
+  return loadOrCreateState(learner(), root).review_plan ?? DEFAULT_PLAN;
 }
 
 function withCard<T>(key: string, fn: (cs: CardState, cards: LearnerCards) => T): T {
@@ -646,6 +658,15 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     saveState(state, root);
     return Response.json(overview());
   }
+  if (p === "/api/review-plan" && req.method === "POST") {
+    const b = await body<{ mode?: string; gaps_days?: unknown }>();
+    const plan = ReviewPlanSchema.safeParse({ mode: b.mode, gaps_days: b.gaps_days ?? FIXED_PRESET_DAYS });
+    if (!plan.success) throw new HttpError(400, "Gaps must be 1 to 10 whole numbers of days, each 1 to 365.");
+    const state = loadOrCreateState(learner(), root);
+    state.review_plan = plan.data;
+    saveState(state, root);
+    return Response.json(overview());
+  }
   if (p === "/api/mark" && req.method === "POST") {
     const { nodeId, status } = await body<{ nodeId: string; status: string }>();
     const state = markTopic(loadOrCreateState(learner(), root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
@@ -691,7 +712,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
       const ts = state.topics[b.nodeId];
       ts.bites_read = [...new Set([...ts.bites_read, ...ids])];
       const cards = loadCards(learner(), root);
-      if (addBiteCards(cards, b.nodeId, deck, ids)) saveCards(learner(), cards, root);
+      if (addBiteCards(cards, b.nodeId, deck, ids, localToday(), state.review_plan)) saveCards(learner(), cards, root);
     }
     saveState(state, root);
     return Response.json({ sections_read: state.topics[b.nodeId].sections_read });
@@ -709,8 +730,8 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     return Response.json(
       withCard(String(b.key), (cs) => {
         if (p === "/api/cards/recall") recallInReader(cs, grade.data);
-        else gradeCard(cs, grade.data);
-        return { due: cs.due, stability_days: cs.stability_days, due_in_days: daysBetween(localToday(), cs.due) };
+        else gradeCard(cs, grade.data, localToday(), reviewPlan());
+        return { due: cs.done ? null : cs.due, done: !!cs.done, stability_days: cs.stability_days, due_in_days: cs.done ? null : daysBetween(localToday(), cs.due) };
       }),
     );
   }
@@ -737,7 +758,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const cards = loadCards(learner(), root);
     let card;
     try {
-      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash);
+      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash, localToday(), reviewPlan());
     } catch (e) {
       throw new HttpError(400, (e as Error).message);
     }

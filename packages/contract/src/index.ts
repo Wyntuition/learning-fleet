@@ -133,8 +133,12 @@ export const TopicStateSchema = z.object({
   checks: z.array(TopicCheckSchema).default([]),
   /** Days the topic is expected to stay recallable; grows with each successful review. */
   stability_days: z.number().positive().nullable().default(null),
-  /** Next spaced review date (YYYY-MM-DD). */
+  /** Next spaced review date (YYYY-MM-DD). Null when none is planned, also once the topic is done. */
   due: z.string().nullable().default(null),
+  /** Fixed plan only: reviews of the plan passed in a row. */
+  review_step: z.number().int().min(0).default(0),
+  /** Fixed plan only: date the last review of the plan was passed; no more reviews come. */
+  done: z.string().nullable().default(null),
   /** Section slug → content hash of the primer when last recalled well; used to spot later edits. */
   fingerprint: z.record(z.string()).nullable().default(null),
   /** Section slugs finished in the reader, for resuming long primers. */
@@ -179,6 +183,10 @@ export const CardStateSchema = z.object({
   updated: z.boolean().default(false),
   /** Set aside with "Not useful": never shown again. */
   suspended: z.boolean().default(false),
+  /** Fixed plan only: reviews of the plan passed in a row. */
+  review_step: z.number().int().min(0).default(0),
+  /** Fixed plan only: date the last review of the plan was passed; the card is not shown again. */
+  done: z.string().nullable().default(null),
   log: z.array(z.object({ date: z.string(), grade: CardGradeSchema, in_reader: z.boolean().optional() })).default([]),
 });
 export type CardState = z.infer<typeof CardStateSchema>;
@@ -201,6 +209,17 @@ export const LearnerCardsSchema = z.object({
 });
 export type LearnerCards = z.infer<typeof LearnerCardsSchema>;
 
+/**
+ * How reviews of topics and cards are spaced.
+ * - growing (default): Anki/SuperMemo style; each success makes the next gap longer, with no end.
+ * - fixed: review after each gap in `gaps_days` in turn (default 5 days, then 14); pass the last one and it is done.
+ */
+export const ReviewPlanSchema = z.object({
+  mode: z.enum(["growing", "fixed"]).default("growing"),
+  gaps_days: z.array(z.number().int().min(1).max(365)).min(1).max(10).default([5, 14]),
+});
+export type ReviewPlan = z.infer<typeof ReviewPlanSchema>;
+
 export const LearnerStateSchema = z.object({
   id: z.string().min(1),
   updated_at: z.string(),
@@ -211,6 +230,8 @@ export const LearnerStateSchema = z.object({
   hidden_disciplines: z.array(z.string()).default([]),
   /** Single topics (node ids) the learner turned off. */
   hidden_topics: z.array(z.string()).default([]),
+  /** Review schedule for this learner's topics and cards. Missing = growing gaps. */
+  review_plan: ReviewPlanSchema.optional(),
   topics: z.record(TopicStateSchema).default({}),
   notes: z.array(ConfusionNoteSchema).default([]),
 });

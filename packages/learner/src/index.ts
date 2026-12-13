@@ -109,7 +109,7 @@ export function markTopic(
         : prev.last_read,
     last_practiced: status === "practiced" ? now : prev.last_practiced,
   };
-  if (isComplete(status)) scheduleFirstReview(next, now);
+  if (isComplete(status)) scheduleFirstReview(next, now, state.review_plan);
   state.topics[nodeId] = next;
   return state;
 }

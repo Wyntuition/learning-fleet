@@ -154,6 +154,7 @@
   ul.alt a { font-weight:600; }
   .seg { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-top:.6rem; }
   .seg button { white-space:nowrap; padding-left:.2rem; padding-right:.2rem; }
+  .seg.two { grid-template-columns:repeat(2,1fr); }
   .seg button.sel { background:var(--soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
 
   /* ---------- Knowledge ---------- */
@@ -312,7 +313,7 @@ function toast(msg) { const t = document.createElement("div"); t.className = "to
 async function act(fn) { try { return await fn(); } catch (e) { toast(e.message); } }
 async function refresh() { O = await api("/api/overview"); $("#who").textContent = O.user ? O.user : `learner: ${O.learner}`; }
 
-const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable", "good"] };
+const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable / done", "good"] };
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
@@ -440,7 +441,41 @@ function viewToday() {
   if (s.overconfident.length) notes.push(`<span class="pill warn">Overconfident</span> ${s.overconfident.map(esc).join(", ")}: you felt surer than you scored`);
   if (s.unchecked.length) notes.push(`<span class="pill warn">Never self-checked</span> ${s.unchecked.map(esc).join(", ")}`);
   if (notes.length) h += `<div class="card">${notes.map((x) => `<div>${x}</div>`).join("")}</div>`;
+  h += reviewPlanCard();
   return h;
+}
+
+/* ---------- Review schedule (setting) ---------- */
+const PRESET_GAPS = [5, 14];
+const daysText = (d) => d % 7 === 0 && d >= 14 ? `${d / 7} weeks` : d === 7 ? "1 week" : `${d} day${d === 1 ? "" : "s"}`;
+const planText = (g) => g.map((d, i) => `${i ? "then " : ""}${daysText(d)}`).join(", ") + ", then done";
+function reviewPlanCard() {
+  const rp = O.review_plan ?? { mode: "growing", gaps_days: PRESET_GAPS };
+  const fixed = rp.mode === "fixed";
+  return `<div class="card" id="rplan"><div class="eyebrow">Review schedule</div>
+    <div class="seg two" role="group" aria-label="Review schedule">
+      <button class="${fixed ? "" : "sel"}" aria-pressed="${!fixed}" onclick="setReviewPlan('growing')">Growing gaps</button>
+      <button class="${fixed ? "sel" : ""}" aria-pressed="${fixed}" onclick="setReviewPlan('fixed')">Fixed plan</button></div>
+    <p class="muted">${fixed
+      ? `Topics and cards are reviewed ${esc(planText(rp.gaps_days))}. A miss starts the plan again.`
+      : "Like Anki and SuperMemo: each review you pass makes the next gap longer (1, 3, 8, 20 days…), with no end."}</p>
+    ${fixed ? `<div class="row"><label class="grow">Gaps in days, in order <input id="rgaps" inputmode="numeric" value="${esc(rp.gaps_days.join(", "))}" style="width:100%"></label>
+      <button class="small" onclick="saveGaps()">Save</button>
+      <button class="small" onclick="$('#rgaps').value='${PRESET_GAPS.join(", ")}';saveGaps()">5 days, 2 weeks</button></div>
+      <div class="muted">Example: 5, 14 means a review 5 days after you learn it, another 2 weeks after that, then done.</div>` : ""}
+    <div class="muted">The change applies from each item's next review.</div></div>`;
+}
+async function setReviewPlan(mode, gaps) {
+  await act(async () => {
+    O = await api("/api/review-plan", { mode, gaps_days: gaps ?? O.review_plan?.gaps_days ?? PRESET_GAPS });
+    toast(mode === "fixed" ? `Reviews: ${planText(O.review_plan.gaps_days)}` : "Reviews: growing gaps");
+    route();
+  });
+}
+function saveGaps() {
+  const gaps = $("#rgaps").value.split(/[^0-9]+/).filter(Boolean).map(Number);
+  if (!gaps.length) return toast("Type at least one gap, such as 5, 14.");
+  setReviewPlan("fixed", gaps);
 }
 
 /** Time-boxed plan: due reviews first, then the sections that fit, then a self-check. */
@@ -646,8 +681,11 @@ async function renderResults(m) {
       : Q.mode === "placement" ? `<p>${x.placement === "pass" ? `<span class="pill good">Tested out</span> Marked read; first review ${esc(x.due)}.`
         : x.placement === "skim" ? `<span class="pill warn">Partly known</span> Skim the primer, focusing on the sections above, then self-check.`
         : `<span class="pill">Read it</span> Read this one in full.`}</p>`
+      : x.done ? `<p><span class="pill good">Done</span> You passed every review of your plan. This topic will not come back for review.</p>`
       : `<p>${mastPill(x.mastery)} Next review ${esc(x.due)} (in ${x.due_in_days} day${x.due_in_days === 1 ? "" : "s"}).
-        ${x.mastery === "gap" ? "Reread the sections behind the missed questions." : x.mastery === "shaky" ? "Partly there; skim what you missed." : "Recalled; the gap before the next review grows."}</p>`}
+        ${x.mastery === "gap" ? `Reread the sections behind the missed questions.${x.plan ? " The review plan starts again." : ""}`
+          : x.mastery === "shaky" ? `Partly there; skim what you missed.${x.plan ? " This review comes back soon." : ""}`
+          : x.plan ? `Review ${x.plan.step + 1} of ${x.plan.reviews} is next.` : "Recalled; the gap before the next review grows."}</p>`}
     </div>`).join("") + `<a class="btn primary" href="#today">Done</a>`;
   Q = null;
 }
