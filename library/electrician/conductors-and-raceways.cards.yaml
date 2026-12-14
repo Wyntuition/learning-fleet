@@ -1,0 +1,99 @@
+# Flash cards for conductors-and-raceways.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: aluminum
+    bite: "Copper and aluminum"
+    front: "Why must aluminum conductors be larger than copper, and what terminals do they need?"
+    back: "Aluminum conducts about 61% as well as copper, so it must be about two sizes larger. It must end on terminals marked for it, such as AL/CU or CO/ALR."
+  - id: stranded
+    bite: "Copper and aluminum"
+    front: "From what size must conductors in a raceway generally be stranded?"
+    back: "8 AWG and larger."
+  - id: awg
+    bite: "Wire sizes"
+    front: "Which is larger, 10 AWG or 12 AWG? What unit is used above 4/0?"
+    back: "10 AWG is larger (the scale runs backwards). Above 4/0, sizes are in kcmil."
+  - id: thhn
+    bite: "Insulation and temperature ratings"
+    front: "What do THHN and THWN-2 mean for temperature and location?"
+    back: "90 °C. THHN for dry locations; THWN-2 also allows wet locations at 90 °C."
+  - id: nm-60
+    bite: "Insulation and temperature ratings"
+    front: "Which ampacity column must NM-B cable use?"
+    back: "The 60 °C column, even though its conductors are rated 90 °C."
+  - id: colors
+    bite: "Conductor colors"
+    front: "What colors are reserved for the grounded and the equipment grounding conductor?"
+    back: "White or gray for the grounded conductor; green, green with yellow stripe, or bare for the equipment grounding conductor."
+  - id: small-conductor
+    bite: "Reading the ampacity table"
+    front: "What are the maximum breaker sizes for 14, 12 and 10 AWG copper?"
+    back: "15 A, 20 A and 30 A (240.4(D))."
+  - id: table-310-16
+    bite: "Reading the ampacity table"
+    front: "What conditions does Table 310.16 assume?"
+    back: "Up to three current-carrying conductors together and an ambient temperature of 30 °C."
+  - id: termination
+    bite: "Termination limits"
+    front: "Which column applies to circuits of 100 A or less, unless marked otherwise?"
+    back: "The 60 °C column (110.14(C))."
+  - id: adjustment
+    bite: "Adjustment and correction"
+    front: "What are the adjustment factors for 4–6, 7–9 and 10–20 current-carrying conductors?"
+    back: "80%, 70% and 50%."
+  - id: correction
+    bite: "Adjustment and correction"
+    front: "What does the correction factor account for?"
+    back: "Ambient temperature above 30 °C, which reduces ampacity."
+  - id: vd-limit
+    bite: "Long runs and voltage drop"
+    front: "What voltage drop does the NEC informational note recommend?"
+    back: "No more than 3% on a branch circuit and 5% in total for feeder plus branch circuit."
+  - id: vd-formula
+    bite: "Long runs and voltage drop"
+    front: "What is the single-phase voltage drop formula?"
+    back: "VD = 2 × K × I × L ÷ CM, with K about 12.9 for copper and L the one-way length in feet."
+  - id: cables
+    bite: "Cables"
+    front: "Where may NM-B not be used?"
+    back: "In wet locations, where exposed to physical damage, and in many larger commercial buildings."
+  - id: raceways
+    bite: "Raceways"
+    front: "Why does PVC conduit need a separate grounding conductor?"
+    back: "PVC does not conduct, so it cannot be the equipment grounding path."
+  - id: fill
+    bite: "Conduit fill"
+    front: "What are the conduit fill limits for one, two, and three or more conductors?"
+    back: "53%, 31% and 40%."
+  - id: bends
+    bite: "Conduit fill"
+    front: "What is the total bend limit between pull points?"
+    back: "360°, the same as four quarter bends."
+  - id: support
+    bite: "Support and protection"
+    front: "How must NM cable be secured?"
+    back: "Within 12 inches of each box and at intervals of no more than 4½ feet."
+  - id: stud
+    bite: "Support and protection"
+    front: "How far from the stud face must a hole for a cable be, or what is needed?"
+    back: "At least 1¼ inches, or a steel plate must cover it."
+  - id: box-fill
+    bite: "Box fill"
+    front: "How do you count grounds and devices in box fill?"
+    back: "All equipment grounding conductors together count as one. Each device counts as two, based on the largest conductor connected to it."
+  - id: box-volume
+    bite: "Box fill"
+    front: "What volume does each 12 AWG conductor take in box fill?"
+    back: "2.25 cubic inches."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "What method are ampacity calculations based on?"
+    back: "The Neher–McGrath method (1957), now in the code's Annex B."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "If a wire's ampacity is enough, is its size always right?"
+    back: "No. Long runs can need larger wire to limit voltage drop."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about conductors."
+    back: "Whether new aluminum alloys will be accepted again for small branch circuits, or how to handle harmonic heating."

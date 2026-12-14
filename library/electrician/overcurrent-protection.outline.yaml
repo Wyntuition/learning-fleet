@@ -1,0 +1,60 @@
+# Reference outline for overcurrent-protection.md: the key ideas a complete treatment needs.
+# Groups follow NEC (NFPA 70, 2026) Articles 110, 210 and 240, UL 489 (circuit breakers),
+# UL 943 (GFCI) and UL 1699 (AFCI), the NCCER Electrical Level 2 module on overcurrent
+# protection, and the Eaton Bussmann "Selecting Protective Devices" handbook.
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition (Articles 110, 210, 240)
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: Eaton Bussmann, Selecting Protective Devices (SPD) handbook, based on the 2023 NEC
+    url: https://www.eaton.com/us/en-us/products/electrical-circuit-protection/fuses/spd.html
+  - title: NCCER, Electrical Level 2 Trainee Guide, 11th ed. (Pearson, 2023), overcurrent protection
+    url: https://www.nccer.org/craft-catalog/electrical/
+ideas:
+  - id: kinds
+    group: What can go wrong
+    idea: Overload, short circuit and ground fault - three kinds of overcurrent
+    terms: [overload, short circuit, ground fault]
+  - id: breakers
+    group: Breakers and fuses
+    idea: Thermal-magnetic breakers - a thermal element for overloads and a magnetic trip for shorts; inverse time
+    terms: [thermal-magnetic, inverse time]
+    diagram: comparison
+  - id: fuses
+    group: Breakers and fuses
+    idea: Fuses - time-delay and fast-acting, current-limiting
+    terms: [fuse, time-delay, current-limiting]
+  - id: ratings
+    group: Breakers and fuses
+    idea: Ampere rating, voltage rating and interrupting rating
+    terms: [interrupting rating, available fault current]
+  - id: fault-calc
+    group: Breakers and fuses
+    idea: Estimating available fault current from a transformer's size and impedance
+    terms: [impedance, available fault current]
+    level: intermediate
+  - id: sizing
+    group: Sizing protection
+    idea: Protect conductors at their ampacity; standard sizes and the next-size-up rule
+    terms: [standard sizes, next size up]
+  - id: continuous
+    group: Sizing protection
+    idea: Continuous loads at 125 percent - the 80 percent rule
+    terms: [continuous load, 125 percent]
+  - id: gfci
+    group: Protecting people and buildings
+    idea: GFCI - where the NEC requires it, how it works, and testing
+    terms: [GFCI, 210.8]
+  - id: afci
+    group: Protecting people and buildings
+    idea: AFCI - series and parallel arcs, and where the NEC requires it
+    terms: [AFCI, series arc, parallel arc]
+  - id: coordination
+    group: Systems
+    idea: Selective coordination - only the device nearest the fault should open
+    terms: [selective coordination]
+    diagram: hierarchy
+    level: intermediate
+  - id: nuisance
+    group: Systems
+    idea: Never upsize a breaker to stop tripping; find the cause
+    terms: [nuisance tripping]

@@ -31,9 +31,9 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 3 | [How the Electrical Code Works](electrical-code.md) | intro | What the NEC is, how it is organized and adopted, how to look things up, and how permits and inspections work. |
-| 4 | Wires, Cables and Conduit *(planned)* | intermediate | Conductor materials and insulation, ampacity, wire sizes, voltage drop, cable types, conduit and boxes. |
-| 5 | Grounding and Bonding *(planned)* | intermediate | Why equipment is grounded and bonded, the grounding electrode system, and how a fault clears. |
-| 6 | Breakers, Fuses, GFCI and AFCI *(planned)* | intermediate | Overloads and short circuits, breakers and fuses, ground-fault and arc-fault protection, and coordination. |
+| 4 | [Wires, Cables and Conduit](conductors-and-raceways.md) | intermediate | Conductor materials and insulation, ampacity, wire sizes, voltage drop, cable types, conduit and boxes. |
+| 5 | [Grounding and Bonding](grounding-and-bonding.md) | intermediate | Why equipment is grounded and bonded, the grounding electrode system, and how a fault clears. |
+| 6 | [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md) | intermediate | Overloads and short circuits, breakers and fuses, ground-fault and arc-fault protection, and coordination. |
 
 ### Tier 3 · Wiring Buildings
 
