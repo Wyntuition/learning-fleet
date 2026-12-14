@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Two electrical shelves
-The library SHALL have an `electrical-engineering` shelf and an `electrician` shelf, each with a discipline file, four tiers, a shelf index, and a node for each of its 12 topics.
+The library SHALL have an `electrical-engineering` shelf and an `electrician` shelf, each with a discipline file, four tiers, a shelf index, and a node for each of its 13 topics.
 
 #### Scenario: Shelves are listed
 - **WHEN** the learner opens the library
-- **THEN** Electrical Engineering and Electrician Trade are shelves, and each lists its 12 topics by tier, with unwritten topics marked planned
+- **THEN** Electrical Engineering and Electrician Trade are shelves, and each lists its 13 topics by tier, with unwritten topics marked planned
 
 ### Requirement: Each electrical primer is complete
 Each primer on the two shelves SHALL have a reference outline that names its sources and a cards file, and SHALL pass `learn coverage` as complete at its level.

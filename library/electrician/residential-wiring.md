@@ -10,6 +10,11 @@ reviews:
     scope: facts
     notes: Checked 230.79(C), 230.85, 230.67, 210.11(C), 210.52, 406.12, 404.2(C),
       250.140 and 300.14. No errors.
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: "Re-check: 2026 NEC moves the dwelling emergency disconnect into 230.70
+      (service disconnect outdoors, marked EMERGENCY DISCONNECT). Updated."
 ---
 
 # Wiring a House
@@ -18,7 +23,7 @@ Wiring a house brings together everything on this shelf: safety, tools, the code
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC (NFPA 70). Many places allow only licensed electricians to wire houses; check the rules and the code edition where you are.
 
-Sister primers: [Load Calculations](load-calculations.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Commercial and Industrial Wiring](commercial-wiring.md), [Troubleshooting](troubleshooting.md)
+Sister primers: [Load Calculations](load-calculations.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Commercial and Industrial Wiring](commercial-wiring.md), [Troubleshooting](troubleshooting.md), [Solar, Batteries, EV Chargers and Pools](special-equipment.md)
 
 ---
 
@@ -44,7 +49,7 @@ The **meter** measures energy in kilowatt-hours. Next is the service disconnect,
 
 Two recent rules change the service of a new house:
 
-- Since the 2020 edition, one- and two-family dwellings need an outdoor **emergency disconnect** that firefighters can reach to cut power without entering the house (NEC 230.85). Often the main breaker is in a meter-main outside, or there is a separate outdoor disconnect.
+- Since the 2020 edition, one- and two-family dwellings need an outdoor **emergency disconnect** that firefighters can reach to cut power without entering the house (NEC 230.85 in 2020 and 2023). The 2026 edition goes further: the service disconnect itself must be outdoors, on the house or within sight of it, and marked "EMERGENCY DISCONNECT" (NEC 230.70). Often the main breaker is in a meter-main outside the house.
 - Since the 2020 edition, dwelling services also need **surge** protection: a surge protective device (SPD) at or near the service equipment, to limit spikes from lightning and switching (NEC 230.67).
 
 Many places adopt editions late, so an older house or a place on an older code may have neither.

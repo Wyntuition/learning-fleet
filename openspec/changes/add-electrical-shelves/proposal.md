@@ -19,6 +19,7 @@ The owner first. Invited learners who want a technical path (engineering) or a t
 - **Map:** every new node is on the knowledge map (domain 07, disciplines 0713 and 0714). Existing map topics (circuits, digital electronics, control, signal processing, power systems) link the new nodes. 15 new map topics are added for the other nodes, most of them electrician topics.
 - **Code:** the electrician shelf teaches the US rules: the National Electrical Code (NFPA 70, 2026), OSHA, and NFPA 70E (2024). The owner chose this on 2026-12-13.
 - The rest of the primers come in batches of 3, one PR each, after the owner approves the topic list.
+- **Topics 25 and 26 (added 2026-12-14).** A cross-check against the NCEES FE exam, NCCER and the journeyman exam found two gaps. The owner chose to add both: `electrical-engineering.communication-systems` (tier 3) and `electrician.special-equipment` (Solar, Batteries, EV Chargers and Pools, tier 3). Each shelf now has 13 topics.
 
 ## Out of scope
 

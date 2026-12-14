@@ -1,0 +1,12 @@
+id: electrical-engineering.communication-systems
+title: Communication Systems
+one_liner: "How information travels by wire and radio: AM and FM, digital modulation, noise, channel capacity, error correction and sharing the spectrum."
+tier: 3
+level: advanced
+prerequisites:
+  - electrical-engineering.signals-and-systems
+  - electrical-engineering.electromagnetics
+related:
+  - electrical-engineering.digital-electronics
+discipline: electrical-engineering
+primer_path: library/electrical-engineering/communication-systems.md

@@ -1,0 +1,75 @@
+# Flash cards for special-equipment.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: pv-parts
+    bite: "How a PV system is built"
+    front: "What is the difference between a string inverter and microinverters?"
+    back: "A string inverter takes several hundred volts DC from strings of modules; microinverters sit under each module so only AC runs across the roof."
+  - id: pv-sizing
+    bite: "Sizing PV circuits"
+    front: "How are PV circuit conductors sized from Isc?"
+    back: "Isc × 125% for bright sun, then × 125% again for continuous current: 156% of Isc."
+  - id: voc-cold
+    bite: "Sizing PV circuits"
+    front: "When is a PV string's voltage highest, and what is the dwelling limit?"
+    back: "On the coldest sunny morning, because Voc rises in the cold; up to 600 V DC at one- and two-family dwellings."
+  - id: rapid-shutdown
+    bite: "Rapid shutdown"
+    front: "What does rapid shutdown require?"
+    back: "Outside the array boundary, 30 V or less within 30 s; inside it, 80 V or less within 30 s (or another listed method)."
+  - id: rule-120
+    bite: "Connecting to the grid"
+    front: "With a 200 A busbar and 200 A main, how large a PV breaker does the 120 percent rule allow?"
+    back: "40 A at the opposite end (240 − 200), for an inverter of up to 32 A output."
+  - id: anti-islanding
+    bite: "Connecting to the grid"
+    front: "What is anti-islanding?"
+    back: "A grid-tied inverter must stop exporting when the grid fails, so it cannot energize lines workers think are dead."
+  - id: ess
+    bite: "Battery energy storage"
+    front: "What listing and size limits apply to a home battery?"
+    back: "UL 9540 listing; units up to 20 kWh, up to 80 kWh total in a garage or on an outside wall, none in habitable spaces."
+  - id: backfeed
+    bite: "Standby generators and transfer switches"
+    front: "Why must a generator connect through a transfer switch or listed interlock?"
+    back: "To prevent backfeed, which can energize utility lines at thousands of volts through the transformer."
+  - id: ev-levels
+    bite: "Charging levels"
+    front: "What are Level 1, Level 2 and DC fast charging?"
+    back: "120 V at about 1.4–1.9 kW; 208/240 V up to 80 A, usually 7–11.5 kW; and 50–350 kW DC from a charger in the station."
+  - id: ev-circuit
+    bite: "Wiring an EV charger"
+    front: "What breaker does a 48 A EVSE need, and why?"
+    back: "60 A, because EVSE is a continuous load sized at 125%."
+  - id: pcs
+    bite: "Wiring an EV charger"
+    front: "How can a power control system avoid a service upgrade?"
+    back: "It limits the total current, and the 2026 NEC lets the load calculation use that limit."
+  - id: esd
+    bite: "Why pools are dangerous"
+    front: "What is electric shock drowning?"
+    back: "A small current in the water paralyzes a swimmer, who then drowns."
+  - id: bonding
+    bite: "Equipotential bonding"
+    front: "What does pool equipotential bonding tie together, and with what?"
+    back: "Shell steel, metal parts, the 3 ft perimeter deck, the pump and the water, with 8 AWG solid copper, so all are at one voltage."
+  - id: pool-receptacles
+    bite: "GFCI, receptacles and hot tubs"
+    front: "How close may a receptacle be to a pool, and which need GFCI?"
+    back: "At least 6 ft from the inside wall; those within 20 ft need GFCI."
+  - id: hot-tub
+    bite: "GFCI, receptacles and hot tubs"
+    front: "Where does a hot tub's disconnect go?"
+    back: "Within sight of the tub and at least 5 ft from its inside wall."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "Which standards test inverters, home batteries and EVSE?"
+    back: "UL 1741, UL 9540 (and 9540A) and UL 2594."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Do solar panels power the house in a blackout?"
+    back: "Not a plain grid-tied system: its inverter must stop when the grid fails. A battery and isolation are needed."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question about this equipment."
+    back: "Battery fire safety, managing many small home sources, or vehicle-to-home power."

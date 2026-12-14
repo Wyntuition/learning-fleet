@@ -1,0 +1,79 @@
+# Flash cards for communication-systems.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: model
+    bite: "Source, channel and destination"
+    front: "What are the five parts of every communication link?"
+    back: "Source, transmitter, channel (which adds noise), receiver and destination."
+  - id: decibels
+    bite: "Decibels and dBm"
+    front: "What is 0 dBm, and what power ratio is 30 dB?"
+    back: "0 dBm is 1 milliwatt; 30 dB is a factor of 1,000."
+  - id: snr
+    bite: "Decibels and dBm"
+    front: "A signal is −70 dBm and the noise −100 dBm. What is the SNR?"
+    back: "30 dB, a power ratio of 1,000."
+  - id: noise
+    bite: "Noise"
+    front: "What is the thermal noise floor at room temperature, and why does bandwidth matter?"
+    back: "−174 dBm per hertz (kTB); a wider band lets in more noise, so a 20 MHz channel has a floor near −101 dBm."
+  - id: am
+    bite: "Amplitude modulation"
+    front: "How wide is an AM signal?"
+    back: "Twice the highest message frequency: a carrier plus an upper and a lower sideband."
+  - id: fm
+    bite: "Frequency modulation"
+    front: "What does Carson's rule give for broadcast FM (75 kHz deviation, 15 kHz audio)?"
+    back: "B ≈ 2 × (75 + 15) = 180 kHz, inside a 200 kHz channel."
+  - id: superhet
+    bite: "The superheterodyne receiver"
+    front: "What does a superheterodyne receiver do?"
+    back: "A mixer and local oscillator shift each station to one fixed intermediate frequency, where fixed filters and amplifiers work."
+  - id: pcm
+    bite: "From voice to bits"
+    front: "What is the bit rate of one PCM phone call?"
+    back: "8,000 samples a second × 8 bits = 64 kbit/s."
+  - id: qam
+    bite: "Digital modulation"
+    front: "How many bits does a 256-QAM symbol carry, and what is the cost?"
+    back: "8 bits; its points are close together, so it needs a much cleaner signal."
+  - id: ber
+    bite: "Errors, eyes and interference"
+    front: "What is intersymbol interference?"
+    back: "Pulses spread in the channel so each symbol leaks into the next; an eye diagram shows it."
+  - id: shannon
+    bite: "Shannon's capacity"
+    front: "What is Shannon's channel capacity formula?"
+    back: "C = B × log₂(1 + SNR), the highest rate with as few errors as you want."
+  - id: capacity-example
+    bite: "Shannon's capacity"
+    front: "What is the capacity of 20 MHz at 30 dB SNR?"
+    back: "About 199 Mbit/s."
+  - id: codes
+    bite: "Error-detecting and error-correcting codes"
+    front: "What is the difference between a parity bit and an error-correcting code?"
+    back: "Parity only detects an error; an error-correcting code (such as Hamming's) can find and fix it."
+  - id: ofdm
+    bite: "Multiplexing"
+    front: "What is OFDM, and where is it used?"
+    back: "Data split across many narrow, slow subcarriers; Wi-Fi, 4G, 5G and digital TV."
+  - id: cells
+    bite: "Spectrum, cells and fiber"
+    front: "How does a cellular network get more capacity from the same spectrum?"
+    back: "It reuses frequencies in cells far enough apart; smaller cells give more reuse."
+  - id: fiber
+    bite: "Spectrum, cells and fiber"
+    front: "Why does long-distance traffic travel on fiber?"
+    back: "Glass loses only about 0.2 dB per km at 1,550 nm, and one fiber carries many wavelengths."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "How do we know modems work near the theoretical limits?"
+    back: "Bit error rate testers measure errors at each SNR, and results match theory within a fraction of a decibel."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Is more power the best way to raise a link's data rate?"
+    back: "No. Capacity grows with the log of SNR; more bandwidth raises it in proportion."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question in communication systems."
+    back: "6G above 100 GHz, sharing spectrum with radar and satellites, or receivers designed by machine learning."
