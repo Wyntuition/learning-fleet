@@ -1,0 +1,11 @@
+id: equity-investing.technical-analysis
+title: "Technical Analysis: Charts, Trends and Patterns"
+one_liner: "Reading price and volume charts: Dow theory, trends, support and resistance, chart patterns, and what the evidence says."
+tier: 1
+level: intermediate
+prerequisites:
+  - equity-investing.how-stock-markets-work
+  - thinking.reading-charts-and-data
+related:
+  - equity-investing.market-efficiency
+discipline: equity-investing

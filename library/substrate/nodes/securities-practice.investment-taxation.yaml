@@ -1,0 +1,8 @@
+id: securities-practice.investment-taxation
+title: "How Investments Are Taxed"
+one_liner: "Dividends, interest and capital gains, cost basis and wash sales, tax-exempt income, and gift and estate tax."
+tier: 3
+level: intermediate
+prerequisites:
+  - securities-practice.opening-accounts
+discipline: securities-practice

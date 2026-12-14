@@ -1,0 +1,10 @@
+id: securities-practice.new-issues
+title: "New Issues, Underwriting and Exempt Offerings"
+one_liner: "The registration process, cooling-off period and red herring, syndicates and spreads, blue-sky laws, Regulations A, D and S, and Rules 144 and 144A."
+tier: 2
+level: intermediate
+prerequisites:
+  - securities-practice.securities-regulation
+related:
+  - equity-investing.how-stock-markets-work
+discipline: securities-practice

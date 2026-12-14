@@ -35,6 +35,39 @@ disciplines:
       - { id: finance.investment-thesis, title: "Building an investment thesis", level: intermediate, node: equity-investing.investment-thesis }
       - { id: finance.portfolio-construction, title: "Building an equity portfolio", level: intermediate, node: equity-investing.portfolio-construction }
       - { id: finance.professional-ethics, title: "Ethics and standards for analysts", level: intro, node: equity-investing.professional-ethics }
+      - { id: finance.analyst-workflow, title: "The analyst's workflow", level: intro, node: equity-investing.analyst-workflow }
+      - { id: finance.technical-analysis, title: "Technical analysis: charts, trends and patterns", level: intermediate, node: equity-investing.technical-analysis }
+      - { id: finance.technical-indicators, title: "Technical indicators, breadth and sentiment", level: intermediate, node: equity-investing.technical-indicators }
+      - { id: finance.how-bonds-work, title: "How bonds work", level: intro, node: fixed-income.how-bonds-work }
+      - { id: finance.bond-markets-and-issuers, title: "Bond markets and issuers", level: intro, node: fixed-income.bond-markets-and-issuers }
+      - { id: finance.money-markets, title: "Money markets and short-term debt", level: intro, node: fixed-income.money-markets }
+      - { id: finance.bond-pricing-and-yield, title: "Bond prices and yields", level: intermediate, node: fixed-income.bond-pricing-and-yield }
+      - { id: finance.yield-curve, title: "The yield curve and interest rates", level: intermediate, node: fixed-income.yield-curve }
+      - { id: finance.interest-rate-risk, title: "Duration, convexity and interest rate risk", level: intermediate, node: fixed-income.interest-rate-risk }
+      - { id: finance.credit-analysis, title: "Credit risk and credit analysis", level: intermediate, node: fixed-income.credit-analysis }
+      - { id: finance.municipal-bonds, title: "Municipal bonds", level: intermediate, node: fixed-income.municipal-bonds }
+      - { id: finance.securitized-products, title: "Mortgage-Backed and asset-backed securities", level: advanced, node: fixed-income.securitized-products }
+      - { id: finance.bond-portfolios, title: "Managing bond portfolios", level: advanced, node: fixed-income.bond-portfolios }
+      - { id: finance.what-derivatives-are, title: "What derivatives are", level: intro, node: derivatives.what-derivatives-are }
+      - { id: finance.forwards-and-futures, title: "Forwards and futures", level: intermediate, node: derivatives.forwards-and-futures }
+      - { id: finance.swaps, title: "Swaps", level: intermediate, node: derivatives.swaps }
+      - { id: finance.options-basics, title: "How options work", level: intro, node: derivatives.options-basics }
+      - { id: finance.option-strategies, title: "Option strategies", level: intermediate, node: derivatives.option-strategies }
+      - { id: finance.option-pricing, title: "Option pricing and the greeks", level: advanced, node: derivatives.option-pricing }
+      - { id: finance.hedging, title: "Hedging with derivatives", level: intermediate, node: derivatives.hedging }
+      - { id: finance.derivatives-risks-and-rules, title: "Derivative risks, margin and rules", level: intermediate, node: derivatives.derivatives-risks-and-rules }
+      - { id: finance.securities-regulation, title: "How securities are regulated", level: intro, node: securities-practice.securities-regulation }
+      - { id: finance.professional-conduct, title: "Registration, conduct and prohibited practices", level: intro, node: securities-practice.professional-conduct }
+      - { id: finance.communications, title: "Communications with the public", level: intro, node: securities-practice.communications }
+      - { id: finance.packaged-products, title: "Funds, annuities and other packaged products", level: intermediate, node: securities-practice.packaged-products }
+      - { id: finance.new-issues, title: "New issues, underwriting and exempt offerings", level: intermediate, node: securities-practice.new-issues }
+      - { id: finance.opening-accounts, title: "Opening customer accounts", level: intro, node: securities-practice.opening-accounts }
+      - { id: finance.best-interest, title: "Suitability and best interest", level: intermediate, node: securities-practice.best-interest }
+      - { id: finance.retirement-accounts, title: "Retirement and education accounts", level: intermediate, node: securities-practice.retirement-accounts }
+      - { id: finance.investment-taxation, title: "How investments are taxed", level: intermediate, node: securities-practice.investment-taxation }
+      - { id: finance.orders-and-execution, title: "Quotes, orders and execution", level: intermediate, node: securities-practice.orders-and-execution }
+      - { id: finance.margin-accounts, title: "Margin accounts", level: intermediate, node: securities-practice.margin-accounts }
+      - { id: finance.operations, title: "Settlement, records and complaints", level: intermediate, node: securities-practice.operations }
   - code: "0413"
     id: management
     title: Management and administration
