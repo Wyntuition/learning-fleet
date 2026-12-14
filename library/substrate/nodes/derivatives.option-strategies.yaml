@@ -1,0 +1,8 @@
+id: derivatives.option-strategies
+title: "Option Strategies"
+one_liner: "Covered calls, protective puts, spreads, straddles and uncovered writing: payoff, break-even, maximum gain and loss."
+tier: 3
+level: intermediate
+prerequisites:
+  - derivatives.options-basics
+discipline: derivatives

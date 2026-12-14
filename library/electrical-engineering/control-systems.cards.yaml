@@ -1,0 +1,67 @@
+# Flash cards for control-systems.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: loops
+    bite: "Open loop and closed loop"
+    front: "What are three benefits of feedback?"
+    back: "It corrects disturbances, makes the system less sensitive to plant changes, and can make slow or unstable systems fast and stable."
+  - id: parts
+    bite: "The parts of a loop"
+    front: "Name the parts of a feedback loop."
+    back: "Setpoint, sensor, error, controller, actuator and plant."
+  - id: on-off
+    bite: "On-off control"
+    front: "Why does an on-off thermostat use hysteresis?"
+    back: "Separate on and off thresholds stop it switching every few seconds; the temperature swings slowly between them."
+  - id: time-constant
+    bite: "Models and the time constant"
+    front: "How far has a first-order system moved after one and after five time constants?"
+    back: "63% after one; more than 99% after five."
+  - id: step
+    bite: "The step response"
+    front: "What four numbers describe a step response?"
+    back: "Rise time, overshoot, settling time and steady-state error."
+  - id: p
+    bite: "Proportional control"
+    front: "Why does proportional-only control leave a steady-state error?"
+    back: "It acts only when there is an error, so the system settles where a small error gives just enough action."
+  - id: i
+    bite: "Integral action"
+    front: "What does integral action do, and what is windup?"
+    back: "It sums the error so the output keeps pushing until the error is zero. Windup is the sum growing too large while the actuator is at its limit."
+  - id: d
+    bite: "Derivative action"
+    front: "What does derivative action add, and what is its drawback?"
+    back: "Damping that reduces overshoot; it amplifies noise."
+  - id: tuning
+    bite: "PID and tuning"
+    front: "What are the Ziegler-Nichols PID settings?"
+    back: "From the oscillating gain K_u and period T_u: K_p = 0.6 K_u, integral time T_u ÷ 2, derivative time T_u ÷ 8."
+  - id: pid-use
+    bite: "PID and tuning"
+    front: "What kind of controller runs most industrial loops?"
+    back: "PID, and most of those are PI."
+  - id: stability
+    bite: "When feedback goes wrong"
+    front: "How does delay make a loop unstable?"
+    back: "A correction that arrives half a cycle late pushes with the oscillation instead of against it, so with enough gain it grows."
+  - id: margins
+    bite: "When feedback goes wrong"
+    front: "What are common targets for gain margin and phase margin?"
+    back: "At least 6 dB gain margin and 45° to 60° phase margin."
+  - id: feedforward
+    bite: "Disturbances, feedforward and modern control"
+    front: "What does model predictive control do?"
+    back: "Predicts the future with a model, picks the best actions within limits, applies the first, and repeats."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Which 1868 paper started control theory?"
+    back: "James Clerk Maxwell's \"On Governors\"."
+  - id: misconceptions
+    bite: "VII. Common Misconceptions"
+    front: "Does more gain always give better control?"
+    back: "No. Too much gain causes overshoot, oscillation and instability."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Name one open question in control."
+    back: "Safe learning-based control, controlling huge networks, or sharing control between people and automation."

@@ -1,0 +1,10 @@
+id: equity-investing.business-and-industry-analysis
+title: Business and Industry Analysis
+one_liner: "How a business makes money, its industry structure, competitive advantage, the industry life cycle, and management and governance."
+tier: 2
+level: intermediate
+prerequisites:
+  - equity-investing.financial-statements
+related:
+  - society.how-markets-work
+discipline: equity-investing

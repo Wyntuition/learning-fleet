@@ -4,7 +4,12 @@ title: How the Electrical Code Works
 status: review
 node: electrician.electrical-code
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked every code article, number and date against the 2026 NEC change
+      summaries (ECM, EC&M, IEC, UL). Fixed Chapter 5-8 structure.
 ---
 
 # How the Electrical Code Works
@@ -13,7 +18,7 @@ Every wire, box and breaker in a US building is there because a rule says how it
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC. Your area may use an earlier edition with local changes, so always check which code applies where you work.
 
-Sister primers: [Electrical Safety](electrical-safety.md), [Tools, Meters and Testing](tools-and-testing.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md)
+Sister primers: [Electrical Safety](electrical-safety.md), [Tools, Meters and Testing](tools-and-testing.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Becoming an Electrician](becoming-an-electrician.md)
 
 ---
 
@@ -78,8 +83,8 @@ The NEC is divided into an introduction (Article 90), nine chapters and informat
 
 ```mermaid
 flowchart TD
-  G["Chapters 1–4<br/>apply to every installation"] --> S["Chapters 5–7<br/>add to or change 1–4<br/>for special cases"]
-  S ~~~ O["Chapters 8 and 9<br/>communications and tables<br/>stand alone"]
+  G["Chapters 1–4<br/>apply to every installation"] --> S["Chapters 5–8<br/>add to or change<br/>the general rules<br/>for specific cases"]
+  S --> T["Chapter 9 tables<br/>and the annexes<br/>support all of them"]
 ```
 
 | Chapter | Title | Examples |
@@ -88,13 +93,13 @@ flowchart TD
 | 2 | Wiring and Protection | Branch circuits, feeders, services, overcurrent protection, grounding |
 | 3 | Wiring Methods and Materials | Conductors, cables, conduit, boxes |
 | 4 | Equipment for General Use | Wiring devices, lights, appliances, motors, transformers |
-| 5 | Special Occupancies | Hazardous locations, health care facilities |
-| 6 | Special Equipment | EV chargers, swimming pools, solar PV |
-| 7 | Special Conditions | Emergency systems, other power sources |
-| 8 | Communications Systems | Telephone, antenna and network cabling |
+| 5 | Specific Occupancies and Locations | Hazardous locations, health care facilities |
+| 6 | Specific Equipment | EV chargers, swimming pools, solar PV |
+| 7 | Specific Conditions and Systems | Emergency systems, other power sources, limited-energy and communications wiring inside buildings |
+| 8 | Communications Systems: Outside and Entering Buildings | Antennas, cable TV and broadband where they enter a building |
 | 9 | Tables | Conductor properties, conduit fill |
 
-The key idea: Chapters 1–4 apply to everything. Chapters 5, 6 and 7, the **special occupancies**, special equipment and special conditions, add to or change those general rules for particular cases. So for a swimming pool, you start with the general rules and then apply Article 680, which wins where it differs. Chapter 8 (communications) stands on its own unless it refers back. The **chapter** 9 tables give data such as conductor sizes and conduit fill. The informative annexes give examples and extra information, but they are not rules.
+The key idea: Chapters 1–4 apply to everything. Chapters 5 to 8 cover **special occupancies**, equipment, conditions and systems (called "specific" in the 2026 titles), and they add to or change the general rules for particular cases. So for a swimming pool, you start with the general rules and then apply Article 680, which wins where it differs. Before 2026, Chapter 8 (communications) stood on its own unless it referred back. The 2026 edition moved most communications and other limited-energy rules into Articles 720 to 750 in Chapter 7, and left Chapter 8 with only systems outside and entering buildings. The **chapter** 9 tables give data such as conductor sizes and conduit fill. The informative annexes give examples and extra information, but they are not rules.
 
 ### Articles and sections
 
@@ -202,7 +207,7 @@ The physics is the same everywhere, but the rules differ: voltages, plug types, 
 | "Meeting code means the design is good." | The code is a minimum for safety, not a design guide. |
 | "Informational notes are rules." | They explain; they are not enforceable. |
 | "If the NEC doesn't mention it, anything goes." | 110.3(B) makes the listing instructions of the equipment enforceable. |
-| "Chapter 6 rules are extra rules that only add to Chapter 2." | Chapters 5–7 can also change or override the general rules for their special cases. |
+| "Chapter 6 rules are extra rules that only add to Chapter 2." | Chapters 5–8 can also change or override the general rules for their specific cases. |
 
 ---
 
@@ -289,7 +294,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Amendment** | A local change to the model code, with the force of law. |
 | **Authority having jurisdiction** | The office or person who enforces the code in a place. |
 | **Chapter** | One of the nine main divisions of the NEC. |
-| **Special occupancies** | Chapter 5 places, such as hospitals and hazardous locations, with added rules. |
+| **Special occupancies** | Chapter 5 places (called "specific occupancies and locations" since 2026), such as hospitals and hazardous locations, with added rules. |
 | **Article** | A division of a chapter on one subject, such as Article 210. |
 | **Section** | A numbered rule within an article, such as 210.8. |
 | **Shall** | The word that marks a mandatory rule. |

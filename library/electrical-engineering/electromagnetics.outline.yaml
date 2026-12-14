@@ -1,0 +1,62 @@
+# Reference outline for electromagnetics.md: the key ideas a complete treatment needs.
+# Groups follow Ulaby and Ravaioli, Fundamentals of Applied Electromagnetics (7th ed.),
+# Griffiths, Introduction to Electrodynamics (4th ed.), and OpenStax University Physics
+# Volume 2 (chapter 16, Electromagnetic Waves).
+sources:
+  - title: Ulaby, F. T. and Ravaioli, U. Fundamentals of Applied Electromagnetics, 7th ed. (Pearson, 2015)
+  - title: Griffiths, D. J. Introduction to Electrodynamics, 4th ed. (Cambridge University Press, 2017)
+  - title: OpenStax University Physics Volume 2 (Rice University, 2016), chapter 16
+    url: https://openstax.org/books/university-physics-volume-2/pages/16-introduction
+ideas:
+  - id: fields
+    group: Fields
+    idea: Electric and magnetic fields describe forces at a distance; field lines show them
+    terms: [electric field, magnetic field, field lines]
+  - id: maxwell
+    group: Fields
+    idea: Maxwell's four equations in words - charges, no monopoles, Faraday's law, Ampere-Maxwell law
+    terms: [Maxwell's equations, Gauss's law, displacement current]
+  - id: waves
+    group: Waves
+    idea: Changing electric and magnetic fields regenerate each other and travel as a wave at the speed of light
+    terms: [electromagnetic wave, speed of light]
+    diagram: cycle
+  - id: wavelength
+    group: Waves
+    idea: Wavelength and frequency are linked by c = f times wavelength
+    terms: [wavelength, frequency]
+  - id: spectrum
+    group: Waves
+    idea: The electromagnetic spectrum from radio to gamma rays, and radio bands
+    terms: [electromagnetic spectrum, radio, microwave]
+    diagram: comparison
+  - id: tlines
+    group: Transmission lines
+    idea: At high frequency, wires become transmission lines with a characteristic impedance
+    terms: [transmission line, characteristic impedance, coaxial]
+  - id: reflection
+    group: Transmission lines
+    idea: Mismatched loads reflect power; matching, reflection coefficient and standing waves
+    terms: [reflection, matching, standing wave]
+    level: advanced
+  - id: skin
+    group: Transmission lines
+    idea: The skin effect pushes high-frequency current to a conductor's surface
+    terms: [skin effect, skin depth]
+  - id: antennas
+    group: Antennas
+    idea: Antennas turn guided waves into radiated waves; the half-wave dipole and radiation patterns
+    terms: [antenna, dipole, radiation pattern]
+  - id: gain
+    group: Antennas
+    idea: Antenna gain and directivity, measured in dBi
+    terms: [gain, dBi, directivity]
+  - id: path-loss
+    group: Antennas
+    idea: Free-space path loss and the inverse square law limit a radio link
+    terms: [path loss, inverse square]
+    diagram: graph
+  - id: emc
+    group: Practice
+    idea: Shielding and electromagnetic compatibility keep devices from interfering
+    terms: [shielding, electromagnetic compatibility, Faraday cage]

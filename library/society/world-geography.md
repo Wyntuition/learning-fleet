@@ -4,7 +4,13 @@ title: World Geography
 status: review
 node: society.world-geography
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, continents table, 8 quiz answers, cards. 3 fixed, 1
+      left for a person; see reports/fact-check/world-geography.md."
 ---
 
 # World Geography
@@ -27,7 +33,7 @@ Earth's surface is about 510 million square kilometres, and oceans cover about 7
 | Africa | 30.4 | 54 countries; the Sahara in the north, rainforest in the centre |
 | North America | 24.7 | Includes Central America and the Caribbean |
 | South America | 17.8 | The Andes and the Amazon basin |
-| Antarctica | 14.2 | Ice sheet up to about 4 km thick; no permanent population |
+| Antarctica | 14.2 | Ice sheet up to about 4.8 km thick; no permanent population |
 | Europe | 10.2 | Joined to Asia; the boundary is a convention (Ural Mountains) |
 | Oceania (Australia) | 8.5 | Australia, New Guinea, New Zealand and Pacific islands |
 
@@ -124,13 +130,13 @@ The pattern continues. About 95% of Egypt's people live on about 5% of its land,
 
 **Urbanisation**, the growth in the share of people living in cities, is one of the biggest changes of modern times. In 2007, for the first time, more people lived in cities than in the countryside. The UN expects about two thirds of people to live in cities by 2050 (UN DESA 2018).
 
-A **megacity** is a city with more than 10 million people. There were 33 in 2018, most of them in Asia, and the number is growing. Tokyo is the largest, with about 37 million people in its metropolitan area; Delhi, Shanghai, Dhaka, São Paulo, Cairo, Mexico City, Lagos and Mumbai are among the others. Most future urban growth will happen in Africa and Asia, often in fast-growing informal settlements that lack basic services.
+A **megacity** is a city with more than 10 million people. There were 33 in 2018, most of them in Asia, and the number is growing. In the 2018 figures, Tokyo was the largest, with about 37 million people in its metropolitan area. The UN's 2025 estimates use a new method and put Jakarta first, with about 42 million (UN DESA 2025). Delhi, Shanghai, Dhaka, São Paulo, Cairo, Mexico City, Lagos and Mumbai are among the others. Most future urban growth will happen in Africa and Asia, often in fast-growing informal settlements that lack basic services.
 
 ### Population change
 
 Populations are growing in some regions and shrinking in others, mainly because of differences in **fertility**: the average number of children per woman. A fertility rate of about 2.1 keeps a population stable in the long run.
 
-In much of Sub-Saharan Africa, fertility is still above 4, and populations are young and growing fast. Africa's population is expected to roughly double by 2100. In East Asia and Europe, fertility is far below replacement: South Korea's was about 0.7 in 2023, the lowest in the world. These countries face shrinking workforces and ageing populations. The world population is projected to peak at about 10.3 billion in the 2080s (UN DESA 2024).
+In much of Sub-Saharan Africa, fertility is still above 4, and populations are young and growing fast. Africa's population is expected to more than double by 2100, to about 3.8 billion. In East Asia and Europe, fertility is far below replacement: South Korea's was about 0.7 in 2023, the lowest in the world. These countries face shrinking workforces and ageing populations. The world population is projected to peak at about 10.3 billion in the 2080s (UN DESA 2024).
 
 ### Migration
 
@@ -267,6 +273,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz soci
 - **Beck, H. E., et al.** "Present and Future Köppen-Geiger Climate Classification Maps at 1-km Resolution." *Scientific Data* 5, 2018. https://doi.org/10.1038/sdata.2018.214
 - **United Nations, Department of Economic and Social Affairs.** *World Population Prospects 2024.* 2024. https://population.un.org/wpp/
 - **United Nations, Department of Economic and Social Affairs.** *World Urbanization Prospects: The 2018 Revision.* 2018. https://population.un.org/wup/
+- **United Nations, Department of Economic and Social Affairs.** *World Urbanization Prospects 2025.* 2025. https://population.un.org/wup/
 - **International Organization for Migration.** *World Migration Report 2024.* 2024. https://worldmigrationreport.iom.int/
 - **Mekonnen, M. M., & Hoekstra, A. Y.** "Four Billion People Facing Severe Water Scarcity." *Science Advances* 2, 2016. https://doi.org/10.1126/sciadv.1500323
 - **UNCTAD.** *Review of Maritime Transport 2024.* 2024. https://unctad.org/topic/transport-and-trade-logistics/review-of-maritime-transport

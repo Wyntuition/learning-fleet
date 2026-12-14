@@ -9,3 +9,4 @@ prerequisites:
 related:
   - electrician.load-calculations
 discipline: electrician
+primer_path: library/electrician/residential-wiring.md

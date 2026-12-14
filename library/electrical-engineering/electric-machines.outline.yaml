@@ -1,0 +1,57 @@
+# Reference outline for electric-machines.md: the key ideas a complete treatment needs.
+# Groups follow Chapman, Electric Machinery Fundamentals (5th ed.), Hughes and Drury,
+# Electric Motors and Drives (5th ed.), and OpenStax University Physics Volume 2
+# (chapters 11, 13 and 14 on magnetic forces, induction and inductance).
+sources:
+  - title: Chapman, S. J. Electric Machinery Fundamentals, 5th ed. (McGraw-Hill, 2012)
+  - title: Hughes, A. and Drury, B. Electric Motors and Drives, 5th ed. (Newnes, 2019)
+  - title: OpenStax University Physics Volume 2 (Rice University, 2016), chapters 11, 13, 14
+    url: https://openstax.org/books/university-physics-volume-2/pages/13-introduction
+ideas:
+  - id: force
+    group: Two principles
+    idea: A current in a magnetic field feels a force (F = BIL), the principle of every motor
+    terms: [magnetic field, force, BIL]
+  - id: induction
+    group: Two principles
+    idea: Faraday's law - a changing magnetic flux induces a voltage, and Lenz's law gives its direction
+    terms: [Faraday's law, flux, Lenz's law]
+  - id: conversion
+    group: Two principles
+    idea: Every machine converts energy both ways; mechanical power is torque times speed
+    terms: [torque, energy conversion]
+    diagram: cycle
+  - id: transformer
+    group: Transformers
+    idea: A transformer changes voltage by the turns ratio; current changes the other way
+    terms: [transformer, turns ratio, primary, secondary]
+    diagram: structure
+  - id: losses
+    group: Transformers
+    idea: Transformer losses - core loss and copper loss; large transformers are over 99 percent efficient
+    terms: [core loss, copper loss, efficiency]
+  - id: dc-motor
+    group: Motors
+    idea: The DC motor - commutator and brushes, back EMF sets the speed
+    terms: [DC motor, commutator, back EMF]
+  - id: induction-motor
+    group: Motors
+    idea: The induction motor - a rotating field induces rotor current; slip; torque-speed curve
+    terms: [induction motor, rotating magnetic field, slip, torque-speed]
+    diagram: graph
+  - id: synchronous
+    group: Motors
+    idea: Synchronous machines turn exactly with the field; most large generators are synchronous
+    terms: [synchronous machine, poles]
+  - id: generator
+    group: Generators
+    idea: Generators - frequency is set by speed and poles; alternators in power plants and cars
+    terms: [generator, alternator, frequency]
+  - id: pm-motors
+    group: Modern machines
+    idea: Brushless permanent magnet motors power EVs, drones and appliances
+    terms: [brushless, permanent magnet]
+  - id: steppers
+    group: Modern machines
+    idea: Stepper motors and servo motors give exact position
+    terms: [stepper motor, servo]

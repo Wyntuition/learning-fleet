@@ -1,0 +1,10 @@
+id: equity-investing.analyst-workflow
+title: "The Analyst's Workflow"
+one_liner: "How a professional analyst works from idea to decision: screening, research, the model, the thesis, earnings seasons, and monitoring a position."
+tier: 4
+level: intro
+prerequisites:
+  - equity-investing.how-stock-markets-work
+related:
+  - equity-investing.investment-thesis
+discipline: equity-investing

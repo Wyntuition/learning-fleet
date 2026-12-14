@@ -1,0 +1,8 @@
+id: equity-investing.dividend-and-residual-income
+title: Dividend and Residual Income Models
+one_liner: "The dividend discount model, the Gordon growth model, and residual income valuation from book value and returns on equity."
+tier: 3
+level: advanced
+prerequisites:
+  - equity-investing.discounted-cash-flow
+discipline: equity-investing

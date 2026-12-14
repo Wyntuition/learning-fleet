@@ -1,0 +1,58 @@
+# Reference outline for motors-and-controls.md: the key ideas a complete treatment needs.
+# Groups follow NEC (NFPA 70, 2026) Article 430, the NCCER Electrical Level 3-4
+# motor and motor-control modules, and Petruzella, Electric Motors and Control
+# Systems (McGraw Hill).
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition (Article 430)
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: Petruzella, F. D. Electric Motors and Control Systems, 3rd ed. (McGraw Hill, 2020)
+  - title: NCCER, Electrical Level 3 and Level 4 Trainee Guides, 11th ed. (Pearson, 2023)
+    url: https://www.nccer.org/craft-catalog/electrical/
+ideas:
+  - id: induction
+    group: How motors work
+    idea: A three-phase induction motor - rotating field, synchronous speed 120f/P, slip
+    terms: [induction motor, synchronous speed, slip]
+  - id: nameplate
+    group: How motors work
+    idea: The motor nameplate - horsepower, voltage, full-load amps, service factor, code letter
+    terms: [nameplate, service factor]
+  - id: starting
+    group: How motors work
+    idea: Starting current is several times running current; soft starters reduce it
+    terms: [locked-rotor, inrush]
+  - id: flc
+    group: Sizing motor circuits
+    idea: Article 430 sizes conductors and short-circuit protection from the table full-load current, not the nameplate
+    terms: [full-load current, Article 430]
+  - id: sizing
+    group: Sizing motor circuits
+    idea: The steps to size a motor branch circuit - conductors at 125 percent, short-circuit protection from Table 430.52, overloads from the nameplate
+    terms: [125%, 250%, overload]
+    diagram: process
+  - id: overloads
+    group: Sizing motor circuits
+    idea: Overload relays protect the motor from overheating at 115 or 125 percent of nameplate current
+    terms: [overload relay, 115%]
+  - id: disconnect
+    group: Sizing motor circuits
+    idea: A disconnecting means must be in sight of the motor and the controller
+    terms: [disconnecting means, in sight]
+  - id: starter
+    group: Controls
+    idea: Contactors and magnetic starters switch motors with a low-voltage control circuit
+    terms: [contactor, magnetic starter]
+  - id: ladder
+    group: Controls
+    idea: Ladder diagrams and the three-wire start-stop circuit with a seal-in contact
+    terms: [ladder diagram, seal-in, three-wire]
+    diagram: structure
+  - id: reversing
+    group: Controls
+    idea: Reversing a three-phase motor by swapping two phases, with interlocks
+    terms: [reversing, interlock]
+  - id: vfd
+    group: Drives
+    idea: Variable frequency drives control speed; the affinity laws make them save energy on fans and pumps
+    terms: [variable frequency drive, affinity laws]
+    diagram: graph

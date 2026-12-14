@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "The Medieval World"
+title: The Medieval World
 status: review
 node: history.medieval-world
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 1 fixed, 2 left for a
+      person; see reports/fact-check/medieval-world.md."
 ---
 
 # The Medieval World
@@ -76,7 +82,7 @@ His successors, the caliphs, led Arab armies that defeated the Byzantine and Per
 
 ### Centres of learning
 
-Under the Abbasid caliphs, who ruled from Baghdad from 750, the Islamic world became a leading centre of learning. Scholars, many in Baghdad's **House of Wisdom**, translated Greek, Persian and Indian works into Arabic and added much of their own.
+Under the Abbasid caliphs, who took power in 750 and ruled from Baghdad, founded in 762, the Islamic world became a leading centre of learning. Scholars, many in Baghdad's **House of Wisdom**, translated Greek, Persian and Indian works into Arabic and added much of their own.
 
 Al-Khwarizmi wrote a book on solving equations whose title gave us the word **algebra**, and his name gave us "algorithm". Ibn Sina (Avicenna) wrote the Canon of Medicine, used in Europe for 500 years. Scholars improved astronomy, optics and mathematics, and adopted Indian numerals. From the 1100s, many of these works were translated into Latin in Spain and Sicily, helping to revive learning in Europe.
 

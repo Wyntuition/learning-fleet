@@ -15,10 +15,10 @@
 ## 2. Next batches (one PR each, 3 primers)
 - [x] 2.1 AC Circuits, Tools/Meters/Testing, How the Electrical Code Works
 - [x] 2.2 Wires/Cables/Conduit, Grounding and Bonding, Breakers/Fuses/GFCI/AFCI
-- [ ] 2.3 Wiring a House, Load Calculations, Becoming an Electrician
-- [ ] 2.4 Diodes and Transistors, Digital Electronics, Motors/Generators/Transformers
-- [ ] 2.5 Remaining 6 topics
-- [ ] 2.6 Goal file for each shelf when its primers are written
+- [x] 2.3 Wiring a House, Load Calculations, Becoming an Electrician
+- [x] 2.4 Commercial and Industrial Wiring, Motors and Motor Controls, Troubleshooting (electrician shelf complete)
+- [x] 2.5 The 10 remaining Electrical Engineering topics (Diodes and Transistors through Power Electronics); all 24 primers coverage complete
+- [ ] 2.6 Goal file for each shelf when its primers are written (goals for both shelves are in PR 24)
 
 ## 3. Finish
 - [ ] 3.1 Archive this change

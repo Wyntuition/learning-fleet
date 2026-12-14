@@ -1,0 +1,10 @@
+id: equity-investing.market-efficiency
+title: Market Efficiency and Investor Behavior
+one_liner: "How fast prices take in news, the efficient market hypothesis, anomalies, behavioral finance, and active versus passive investing."
+tier: 1
+level: intermediate
+prerequisites:
+  - equity-investing.return-and-risk
+related:
+  - thinking.thinking-biases
+discipline: equity-investing

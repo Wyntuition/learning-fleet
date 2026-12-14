@@ -58,6 +58,9 @@
   .err { color:var(--bad); } .ok { color:var(--good); }
   .choices { display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0; }
   .choices button.sel { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .tpart { display:flex; align-items:center; gap:.6rem; padding:.5rem 0; border-top:1px solid var(--line); }
+  .idea { border-top:1px solid var(--line); padding:.6rem 0; } .idea:first-child { border-top:0; }
+  .idea .choices { margin:.3rem 0 0; }
   .answer { background:var(--soft); border-radius:8px; padding:.7rem 1rem; margin:.8rem 0; white-space:pre-wrap; }
   .doc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.6rem; }
   .doc table { font-size:.9rem; } .doc pre { overflow:auto; background:var(--bg); padding:.7rem; border-radius:6px; }
@@ -68,7 +71,8 @@
   .finding { font-size:.88rem; padding:.15rem 0; } .finding code { color:var(--muted); }
   pre.schema { white-space:pre-wrap; font-size:.85rem; }
   details.f > summary { cursor:pointer; padding:.3rem 0; }
-  .toast { position:fixed; bottom:1rem; right:1rem; background:var(--ink); color:var(--bg); padding:.6rem 1rem; border-radius:8px; z-index:9; }
+  .toast { position:fixed; bottom:1rem; right:1rem; background:var(--card); color:var(--ink); padding:.6rem 1rem .6rem .8rem; border-radius:8px; z-index:9;
+           border:1px solid var(--line); border-left:4px solid var(--good); box-shadow:0 4px 16px rgba(0,0,0,.25); pointer-events:none; font-size:.92rem; }
   .doc h1, .doc h2, .doc h3, .doc h4 { scroll-margin-top:4.5rem; }
   .doc h2 .sec { font-size:.75rem; font-weight:normal; margin-left:.6rem; vertical-align:middle; padding:.1rem .5rem; }
   .doc h2 .sec.done { background:var(--good); border-color:var(--good); color:var(--on-good); }
@@ -162,6 +166,15 @@
   ul.alt a { font-weight:600; }
   .seg { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-top:.6rem; }
   .seg button { white-space:nowrap; padding-left:.2rem; padding-right:.2rem; }
+  .seg.two { grid-template-columns:repeat(2,1fr); }
+  ol.gaps { list-style:none; padding:0; margin:.6rem 0; }
+  .gaprow { display:grid; grid-template-columns:5.6rem 4.2rem 1fr 44px; align-items:center; gap:.5rem; padding:.35rem 0; border-bottom:1px solid var(--line); }
+  .gaprow label { font-weight:600; white-space:nowrap; }
+  .gaprow input { width:100%; min-height:44px; text-align:center; padding-left:.2rem; padding-right:.2rem; }
+  .gaprow .muted { line-height:1.25; font-size:.92em; }
+  .gaprow button { width:44px; min-height:44px; padding:0; }
+  ul.when { margin:.3rem 0 .6rem; padding-left:1.2rem; }
+  ul.rules { padding-left:1.2rem; font-size:.92em; }
   .seg button.sel { background:var(--soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
 
   /* ---------- Knowledge ---------- */
@@ -185,6 +198,27 @@
   .kbar { display:flex; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
   .kbar i { display:block; height:100%; } .kbar .r { background:var(--good); } .kbar .w { background:var(--accent); opacity:.35; }
   .knext li { margin:.4rem 0; }
+  a.card.shelf { display:block; color:var(--ink); text-decoration:none; }
+  a.card.shelf:hover { border-color:var(--accent); }
+  a.card.shelf .bar { margin-top:.5rem; }
+  a.card.shelf .row { flex-wrap:nowrap; } a.card.shelf .grow { min-width:0; }
+  .chev { font-size:1.6rem; color:var(--muted); line-height:1; }
+  .kc.off { opacity:.4; text-decoration:line-through; }
+  /* Manage topics: on/off switches, rows big enough to tap. */
+  .mrow { display:flex; align-items:center; gap:.8rem; min-height:44px; padding:.35rem 0; cursor:pointer; }
+  .mrow .grow { min-width:0; }
+  .mtopics { border-top:1px solid var(--line); margin-top:.5rem; }
+  .mtopics .mrow { border-bottom:1px solid var(--line); }
+  .mtopics .mrow:last-child { border-bottom:0; }
+  .mtopics summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--accent); }
+  .mrow.dim { opacity:.5; cursor:default; }
+  input.switch { appearance:none; -webkit-appearance:none; flex:none; width:48px; height:28px; padding:0; margin:0; border-radius:99px;
+                 background:var(--line); border:0; position:relative; cursor:pointer; transition:background .15s; }
+  input.switch::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff;
+                        box-shadow:0 1px 2px rgba(0,0,0,.3); transition:left .15s; }
+  input.switch:checked { background:var(--accent); }
+  input.switch:checked::after { left:23px; }
+  input.switch:disabled { cursor:default; }
   .klegend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.82rem; color:var(--muted); margin-top:.5rem; }
 
   /* ---------- Phone ---------- */
@@ -242,7 +276,7 @@
     .bitehead .btn { padding:.25rem .7rem; font-size:.85rem; min-height:36px; }
     .split { gap:.6rem; }
     .panel { top:auto; }
-    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:center; } /* clear of Back / Next and the player */
+    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:left; } /* clear of Back / Next and the player */
     .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
                  bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
     .bitebar { bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding:.5rem 0; }
@@ -271,6 +305,7 @@
     input, select, textarea { font-size:16px; } /* stops iOS zooming into fields */
     .choices button { min-width:3rem; }
     .kc { min-height:44px; }
+    input.switch { min-height:0; }
     .kdom > summary { min-height:56px; }
   }
   @media (display-mode: standalone) { header h1 { font-size:1.05rem; } }
@@ -299,15 +334,15 @@ async function api(path, body) {
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
 }
-function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 async function act(fn) { try { return await fn(); } catch (e) { toast(e.message); } }
 async function refresh() { O = await api("/api/overview"); $("#who").textContent = O.user ? O.user : `learner: ${O.learner}`; }
 
-const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable", "good"] };
+const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable / done", "good"] };
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["knowledge", "Knowledge"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["manage", "Manage topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
@@ -347,7 +382,7 @@ function renderNav(active) {
     `<a class="muted" style="border:0">${O?.user ? `Signed in as ${esc(O.user)}` : `learner: ${esc(O?.learner ?? "")}`}</a>`;
   toggleMore(false);
 }
-const TITLES = { voice: "Listen voice", doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
+const TITLES = { voice: "Listen voice", teach: "Teach it back", doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
 function setTitle(name) {
   const label = TITLES[name] ?? NAV.concat([["users", "Users"], ["account", "Account"]]).find(([id]) => id === name)?.[1] ?? "Learning Fleet";
   $("header h1").textContent = isPhone() ? label : "Learning Fleet";
@@ -360,7 +395,7 @@ function goalPicker() {
 }
 async function setGoal() {
   const id = $("#goalSel").value; if (!id || id === O.goal?.id) return;
-  await act(async () => { O = await api("/api/goal", { id }); toast("Goal set"); route(); });
+  await act(async () => { O = await api("/api/goal", { id }); toast(`Goal set: ${O.goal?.title ?? ""}`); route(); });
 }
 /** One main action for a topic (the step that fits where the learner is), and the rest in a "⋯" menu. */
 function topicActions(t) {
@@ -370,6 +405,7 @@ function topicActions(t) {
     : `<a class="btn primary" href="${readHref(t.primer_path)}">${t.status === "reading" ? "Continue" : "Read"}</a>`;
   const items = [];
   if (read) items.push(`<a href="${readHref(t.primer_path)}">Read again</a>`);
+  items.push(`<a href="#teach=${t.id}">Teach it back</a>`);
   if (!read && t.status === "unread" && !t.pretested && t.has_questions) items.push(`<a href="#quiz=${t.id}&mode=pretest">Guess first (pretest)</a>`);
   if (!read) items.push(`<a href="#quiz=${t.id}&mode=quiz">Self-check now</a>`);
   items.push(`<a href="${docHref(t.primer_path)}">Full page</a>`);
@@ -383,7 +419,7 @@ document.addEventListener("click", (e) => { for (const d of document.querySelect
 function viewToday() {
   const s = O.summary, n = O.next;
   let h = "";
-  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>`;
+  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>${reviewPlanLine()}`;
   h += `<div class="card goalcard"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>${esc(O.goal.title)}</b>
       <div class="muted">${s.read} of ${s.total} topics read</div></div>
       <button class="small" onclick="$('#goalChange').hidden=!$('#goalChange').hidden">Change</button></div>
@@ -399,6 +435,9 @@ function viewToday() {
       <a class="btn primary" href="#cards">Start cards</a></div></div>`;
   }
   if (n) h += nextUpCard(n);
+  else if (O.path_off_left) h += `<div class="card"><b>The rest of this goal is turned off.</b>
+    <div class="muted">${O.path_off_left} topic${O.path_off_left > 1 ? "s" : ""} on this path ${O.path_off_left > 1 ? "are" : "is"} off. Turn ${O.path_off_left > 1 ? "them" : "it"} on again, or pick a new goal above.</div>
+    <a class="btn" href="#manage" style="margin-top:.5rem">Manage topics</a></div>`;
   else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
@@ -429,7 +468,88 @@ function viewToday() {
   if (s.overconfident.length) notes.push(`<span class="pill warn">Overconfident</span> ${s.overconfident.map(esc).join(", ")}: you felt surer than you scored`);
   if (s.unchecked.length) notes.push(`<span class="pill warn">Never self-checked</span> ${s.unchecked.map(esc).join(", ")}`);
   if (notes.length) h += `<div class="card">${notes.map((x) => `<div>${x}</div>`).join("")}</div>`;
+  h += reviewPlanLine();
   return h;
+}
+
+/* ---------- Review schedule (setting) ---------- */
+const PRESET_GAPS = [5, 14];
+const MAX_GAPS = 10;
+const daysText = (d) => d % 7 === 0 && d >= 14 ? `${d / 7} weeks` : d === 7 ? "1 week" : `${d} day${d === 1 ? "" : "s"}`;
+const planText = (g) => g.map((d, i) => `${i ? "then " : ""}${daysText(d)}`).join(", ") + ", then done";
+const reviewPlan = () => O?.review_plan ?? { mode: "growing", gaps_days: PRESET_GAPS };
+/** When the first review of something learned today comes: "tomorrow" or "in 5 days". */
+const firstReviewText = () => { const rp = reviewPlan(); return rp.mode === "fixed" && rp.gaps_days[0] !== 1 ? `in ${daysText(rp.gaps_days[0])}` : "tomorrow"; };
+const shortDate = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+/** One line on Today; the setting itself is its own screen. */
+function reviewPlanLine() {
+  const rp = reviewPlan();
+  return `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Review schedule</div>
+    <b>${rp.mode === "fixed" ? "Fixed plan" : "Growing gaps"}</b>
+    <div class="muted">${rp.mode === "fixed" ? esc(planText(rp.gaps_days)) : "Each review you pass makes the next gap longer."}</div></div>
+    <a class="btn small" href="#schedule">Change</a></div></div>`;
+}
+let RP = null; // draft of the review schedule screen: { mode, gaps }
+function viewSchedule() {
+  const rp = reviewPlan();
+  RP = { mode: rp.mode, gaps: [...rp.gaps_days] };
+  return `<div id="sched"></div>`;
+}
+function gapsValid(g) { return g.length >= 1 && g.length <= MAX_GAPS && g.every((d) => Number.isInteger(d) && d >= 1 && d <= 365); }
+function renderSchedule() {
+  const el = $("#sched");
+  if (!el) return;
+  const saved = reviewPlan();
+  const fixed = RP.mode === "fixed";
+  const dirty = RP.mode !== saved.mode || (fixed && RP.gaps.join() !== saved.gaps_days.join());
+  const ok = !fixed || gapsValid(RP.gaps);
+  // Example dates for something learned today.
+  let when = "";
+  if (fixed && ok) {
+    let d = new Date();
+    when = RP.gaps.map((g, i) => { d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + g); return `<li>Review ${i + 1}: <b>${shortDate(d)}</b></li>`; }).join("") + `<li>Then done</li>`;
+  }
+  el.innerHTML = `<div class="card"><h2 style="margin-top:0">Review schedule</h2>
+    <p class="muted" style="margin-top:0">How topic reviews and flash cards are spaced after you learn something.</p>
+    <div class="seg two" role="group" aria-label="Review schedule">
+      <button class="${fixed ? "" : "sel"}" aria-pressed="${!fixed}" onclick="RP.mode='growing';renderSchedule()">Growing gaps</button>
+      <button class="${fixed ? "sel" : ""}" aria-pressed="${fixed}" onclick="RP.mode='fixed';renderSchedule()">Fixed plan</button></div>
+    ${fixed ? `
+      <p>Review after each gap in turn. Pass the last review and it is <b>done</b>: it does not come back.</p>
+      <ol class="gaps">${RP.gaps.map((g, i) => `<li class="gaprow">
+        <label for="gap${i}">Review ${i + 1}</label>
+        <input id="gap${i}" type="number" inputmode="numeric" min="1" max="365" step="1" value="${g}" aria-label="Review ${i + 1}: days" oninput="RP.gaps[${i}]=Number(this.value);renderScheduleSoon(${i})">
+        <span class="muted">days after ${i ? `review ${i}` : "you learn it"}</span>
+        ${RP.gaps.length > 1 ? `<button class="small" aria-label="Remove review ${i + 1}" onclick="RP.gaps.splice(${i},1);renderSchedule()">✕</button>` : ""}</li>`).join("")}</ol>
+      <div class="row">
+        ${RP.gaps.length < MAX_GAPS ? `<button class="small" onclick="RP.gaps.push(Math.min(365, (RP.gaps.at(-1) || 7) * 2));renderSchedule()">+ Add a review</button>` : ""}
+        <button class="small" onclick="RP.gaps=[...PRESET_GAPS];renderSchedule()">Use 5 days, 2 weeks</button></div>
+      ${ok ? `<div class="muted" style="margin-top:.6rem">Learn something today and it comes back:</div><ul class="when">${when}</ul>`
+        : `<p class="err">Each gap must be a whole number of days from 1 to 365.</p>`}
+      <ul class="muted rules">
+        <li>Pass a review (85% or more on a topic, Good or Easy on a card): on to the next gap.</li>
+        <li>Partly right (60–84% on a topic): the same review again after the first gap.</li>
+        <li>Missed (below 60%, or Again on a card): the plan starts again.</li></ul>`
+    : `<p>Like Anki and SuperMemo. Each review you pass makes the next gap longer (about 1, 3, 8, 20, 50 days), up to a year. A miss brings it back the next day. Nothing is ever done, so you keep what you learn for years.</p>`}
+    <div class="row" style="margin-top:.8rem">
+      <button class="primary" ${dirty && ok ? "" : "disabled"} onclick="saveSchedule()">${dirty ? "Save" : "Saved"}</button>
+      <a class="btn" href="#today">Back</a></div>
+    <p class="muted">A change applies from each item's next review.${saved.mode === "fixed" && !fixed ? " Topics and cards that are done come back on growing gaps." : ""}</p></div>`;
+}
+let rsTimer = 0;
+/** Re-render after typing stops, then put the cursor back in the same field. */
+function renderScheduleSoon(i) {
+  clearTimeout(rsTimer);
+  rsTimer = setTimeout(() => { const pos = $(`#gap${i}`) === document.activeElement; renderSchedule(); if (pos) { const f = $(`#gap${i}`); f.focus(); const v = f.value; f.value = ""; f.value = v; } }, 400);
+}
+async function saveSchedule() {
+  const body = { mode: RP.mode, gaps_days: RP.mode === "fixed" ? RP.gaps : reviewPlan().gaps_days };
+  const r = await act(() => api("/api/review-plan", body));
+  if (!r) return;
+  O = r;
+  toast(r.resumed ? `Saved. ${r.resumed} done item${r.resumed > 1 ? "s" : ""} came back on growing gaps.` : "Review schedule saved.");
+  RP = { mode: O.review_plan.mode, gaps: [...O.review_plan.gaps_days] };
+  renderSchedule();
 }
 
 /** Time-boxed plan: due reviews first, then the sections that fit, then a self-check. */
@@ -438,7 +558,9 @@ const shortOnTime = () => `<div class="shorttime"><div class="muted">Short on ti
 /** The next topic on the path, with one main action that fits where the learner is. */
 function nextUpCard(n) {
   const total = n.sections_total, done = n.sections_read;
-  let h = `<div class="card nextup"><div class="eyebrow">Next topic</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+  const gw = O.groundwork;
+  let h = `<div class="card nextup"><div class="eyebrow">Next topic${gw ? ` · groundwork from ${esc(gw.shelf)}` : ""}</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+    ${gw ? `<p class="muted" style="margin:.2rem 0">Your goal builds on this. ${gw.left} groundwork topic${gw.left > 1 ? "s come" : " comes"} first${gw.goal_shelf ? `, then ${esc(gw.goal_shelf)}` : ""}. See the order on <a href="#path">Path</a>.</p>` : ""}
     ${n.one_liner ? `<p class="muted" style="margin:.2rem 0 .7rem">${esc(n.one_liner)}</p>` : ""}
     ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}`;
   if (n.planned) return h + `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p></div>`;
@@ -473,8 +595,8 @@ async function planSession(minutes, btn) {
 
 /* ---------- Path / topics ---------- */
 function topicRow(t) {
-  const when = t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
-  return `<tr><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
+  const when = t.done ? `<span class="pill good">review plan done</span>` : t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
+  return `<tr${t.on ? "" : ` class="muted"`}><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}${t.on ? "" : ` <span class="pill">off</span>`}</td>
     <td data-label="Progress">${t.status === "reading" ? `<span class="pill blue">reading</span> ` : ""}${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
     <td data-label="Last score">${t.last_score === null ? "" : pct(t.last_score)}</td><td data-label="Review">${when}</td>
     <td class="row acts">${t.planned ? "" : topicActions(t)}</td></tr>`;
@@ -485,18 +607,65 @@ function viewPath() {
   if (!O.goal) return `<div class="card">No goal yet. ${goalPicker()}</div>`;
   return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
 }
-function viewTopics() {
-  let h = "";
+/** Topics tab: a list of shelves; tap one to see its topics by tier. */
+function viewTopics(shelfId) {
+  const d = shelfId && O.disciplines.find((x) => x.id === shelfId);
+  if (d) return viewShelf(d);
+  const offNote = O.off_topics ? `${O.off_topics} topic${O.off_topics > 1 ? "s are" : " is"} turned off and not shown.` : "Turn off shelves or topics you do not want to see now.";
+  let h = `<div class="card"><div class="row"><div class="grow muted">${offNote}</div><a class="btn small" href="#manage">Manage topics</a></div></div>`;
+  for (const x of O.disciplines) {
+    const ts = O.all.filter((t) => t.discipline === x.id && t.on);
+    if (!ts.length) continue;
+    const written = ts.filter((t) => !t.planned).length;
+    const read = ts.filter((t) => ["read", "practiced"].includes(t.status)).length;
+    const due = ts.filter((t) => t.due && t.due <= O.today).length;
+    h += `<a class="card shelf" href="#topics=${encodeURIComponent(x.id)}"><div class="row"><div class="grow"><b>${esc(x.title)}</b>
+      <div class="muted">${read} of ${ts.length} read${written < ts.length ? ` · ${ts.length - written} planned` : ""}${due ? ` · <span class="pill bad">${due} due</span>` : ""}</div></div>
+      <span class="chev" aria-hidden="true">›</span></div>${bar(read, ts.length)}</a>`;
+  }
+  return h;
+}
+function viewShelf(d) {
+  const ts = O.all.filter((t) => t.discipline === d.id && t.on);
+  let h = `<p style="margin:0 0 .4rem"><a href="#topics">← All shelves</a></p><h2 style="margin-top:0">${esc(d.title)}</h2>
+    ${d.description ? `<p class="muted" style="margin-top:-.2rem">${esc(d.description)}</p>` : ""}`;
+  if (!d.on || !ts.length) return h + `<div class="card">This shelf is turned off. <a href="#manage">Manage topics</a></div>`;
+  for (const tier of [1, 2, 3, 4]) {
+    const row = ts.filter((t) => t.tier === tier);
+    if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
+  }
+  const off = O.all.filter((t) => t.discipline === d.id && !t.on).length;
+  if (off) h += `<p class="muted">${off} topic${off > 1 ? "s" : ""} on this shelf ${off > 1 ? "are" : "is"} off. <a href="#manage">Manage topics</a></p>`;
+  return h;
+}
+
+/* ---------- Manage topics (turn shelves and topics on or off) ---------- */
+const mOpen = new Set();
+function viewManage() {
+  let h = `<div class="card"><h2 style="margin-top:0">Manage topics</h2>
+    <p class="muted" style="margin:.2rem 0 0">Turn off a shelf or a topic that you do not want to see now. A topic that is off is not shown in Today, All topics, reviews, cards or "Learn a little next". Your progress stays. You can turn it on again at any time, and you can still find it with Search.</p></div>`;
   for (const d of O.disciplines) {
     const ts = O.all.filter((t) => t.discipline === d.id);
     if (!ts.length) continue;
-    h += `<h2>${esc(d.title)}</h2>`;
-    for (const tier of [1, 2, 3, 4]) {
-      const row = ts.filter((t) => t.tier === tier);
-      if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
-    }
+    const on = ts.filter((t) => t.on).length;
+    h += `<div class="card"><label class="mrow"><div class="grow"><b>${esc(d.title)}</b>
+        <div class="muted">${d.on ? `${on} of ${ts.length} topics on` : "Shelf off"}</div></div>
+        <input type="checkbox" class="switch" role="switch" aria-label="${esc(d.title)}" ${d.on ? "checked" : ""} onchange="setOn('discipline', '${esc(d.id)}', this.checked)"></label>
+      <details class="mtopics" data-id="${esc(d.id)}" ${mOpen.has(d.id) ? "open" : ""} ontoggle="this.open ? mOpen.add(this.dataset.id) : mOpen.delete(this.dataset.id)">
+        <summary>Choose topics</summary>
+        ${ts.map((t) => `<label class="mrow ${d.on ? "" : "dim"}"><span class="grow">${esc(t.title)}${t.planned ? ` <span class="pill">planned</span>` : ""}</span>
+          <input type="checkbox" class="switch" role="switch" aria-label="${esc(t.title)}" ${t.on ? "checked" : ""} ${d.on ? "" : "disabled"} onchange="setOn('topic', '${esc(t.id)}', this.checked)"></label>`).join("")}
+      </details></div>`;
   }
   return h;
+}
+async function setOn(kind, id, on) {
+  await act(async () => {
+    O = await api("/api/topics/on", { kind, id, on });
+    const y = scrollY;
+    $("#main").innerHTML = viewManage();
+    scrollTo(0, y);
+  });
 }
 
 /* ---------- Knowledge map ---------- */
@@ -507,7 +676,7 @@ const LEVELS = { intro: "intro", intermediate: "intermediate", advanced: "advanc
 const kbar = (c) => `<div class="kbar" title="${c.read} read, ${c.written} written, ${c.topics} in all">
   <i class="r" style="width:${c.topics ? 100 * c.read / c.topics : 0}%"></i><i class="w" style="width:${c.topics ? 100 * (c.written - c.read) / c.topics : 0}%"></i></div>`;
 function kChip(t) {
-  const cls = ["kc", t.foundation ? "found" : "", t.selected ? "" : "out", t.primer_path ? "" : "planned"].join(" ");
+  const cls = ["kc", t.foundation ? "found" : "", t.selected ? "" : "out", t.primer_path ? "" : "planned", t.off ? "off" : ""].join(" ");
   if (!t.primer_path) return `<span class="${cls}" title="Planned: no primer yet">${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></span>`;
   const [g, c] = KGLYPH[t.mastery] ?? KGLYPH.unread;
   return `<a class="${cls}" href="${readHref(t.primer_path)}"><span class="g" style="color:${c}" aria-label="${esc(t.mastery)}">${g}</span>${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></a>`;
@@ -605,10 +774,115 @@ async function renderResults(m) {
       : Q.mode === "placement" ? `<p>${x.placement === "pass" ? `<span class="pill good">Tested out</span> Marked read; first review ${esc(x.due)}.`
         : x.placement === "skim" ? `<span class="pill warn">Partly known</span> Skim the primer, focusing on the sections above, then self-check.`
         : `<span class="pill">Read it</span> Read this one in full.`}</p>`
+      : x.done ? `<p><span class="pill good">Done</span> You passed every review of your plan. This topic will not come back for review.</p>`
       : `<p>${mastPill(x.mastery)} Next review ${esc(x.due)} (in ${x.due_in_days} day${x.due_in_days === 1 ? "" : "s"}).
-        ${x.mastery === "gap" ? "Reread the sections behind the missed questions." : x.mastery === "shaky" ? "Partly there; skim what you missed." : "Recalled; the gap before the next review grows."}</p>`}
+        ${x.mastery === "gap" ? `Reread the sections behind the missed questions.${x.plan ? " The review plan starts again." : ""}`
+          : x.mastery === "shaky" ? `Partly there; skim what you missed.${x.plan ? " This review comes back soon." : ""}`
+          : x.plan ? `Review ${x.plan.step + 1} of ${x.plan.reviews} is next.` : "Recalled; the gap before the next review grows."}</p>
+        <p><a class="btn" href="#teach=${x.nodeId}">Teach it back</a> <span class="muted">explain it from memory; it shows what you can say in your own words</span></p>`}
     </div>`).join("") + `<a class="btn primary" href="#today">Done</a>`;
   Q = null;
+}
+
+/* ---------- Teach it back: explain from memory, then rate idea by idea ---------- */
+let T = null;
+const tKey = () => `teach:${T.nodeId}:${T.part ?? "all"}`;
+const tPart = () => (T.part ? T.parts.find((p) => p.id === T.part) : null);
+const tIdeas = () => (T.part ? tPart().ideas : T.parts.flatMap((p) => p.ideas));
+const scorePill = (s) => (s === null ? `<span class="pill blue">new</span>` : `<span class="pill ${s >= .85 ? "good" : s >= .6 ? "warn" : "bad"}">${pct(s)}</span>`);
+async function viewTeach(nodeId, part) {
+  const d = await api(`/api/teachback?node=${encodeURIComponent(nodeId)}`);
+  T = { ...d, phase: part === undefined ? "pick" : "write", part: part === undefined ? null : part || null, text: "", ratings: {}, grade: null, busy: false };
+  if (T.phase === "write") T.text = localStorage.getItem(tKey()) || "";
+  renderTeach();
+}
+function teachStart(part) {
+  T.part = part; T.phase = "write"; T.ratings = {}; T.grade = null;
+  T.text = localStorage.getItem(tKey()) || "";
+  renderTeach(); scrollTo(0, 0);
+}
+function renderTeach() {
+  const m = $("#main");
+  const head = `<div class="muted">${esc(T.title)}${T.part ? ` · ${esc(tPart().title)}` : T.phase === "pick" ? "" : " · whole topic"}</div>`;
+  if (T.phase === "pick") {
+    const total = T.parts.reduce((a, p) => a + p.ideas.length, 0);
+    const row = (id, title, n, score, hint) => `<div class="tpart">
+      <div style="flex:1;min-width:0"><b>${esc(title)}</b><div class="muted">${n} idea${n === 1 ? "" : "s"}${hint ? ` · ${hint}` : ""}</div></div>
+      ${score}<button class="${id === T.suggested ? "primary" : ""}" onclick='teachStart(${JSON.stringify(id)})'>Start</button></div>`;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Teach it back</h2>
+      <p>Explain it from memory, as if to a friend who has not read it. No notes. Then check what you covered, idea by idea.
+      Putting it in your own words shows what you really know, and the effort helps it stick.</p>
+      <p class="muted">Pick one part for a short session (about 5 minutes), or the whole topic.${T.grader ? " You can check your explanation with AI, or grade it yourself." : ""}</p>
+      ${T.parts.map((p) => row(p.id, p.title, p.ideas.length, scorePill(p.score), p.id === T.suggested ? "suggested" : "")).join("")}
+      ${row(null, "Whole topic", total, "", "about 15 to 20 minutes")}
+      </div>
+      ${T.history.length ? `<div class="card"><b>Recent</b><ul>${T.history.map((h) => `<li>${esc(h.date)} · ${esc(h.part_title)} · ${pct(h.score)}${h.graded_by === "model" ? " · AI checked" : ""}</li>`).join("")}</ul></div>` : ""}
+      <a href="#today">Back</a>`;
+    return;
+  }
+  if (T.phase === "write") {
+    const what = T.part ? `“${esc(tPart().title)}” in ${esc(T.title)}` : esc(T.title);
+    const words = T.text.trim() ? T.text.trim().split(/\s+/).length : 0;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Explain ${what}</h2>
+      <p class="muted">Say what the main ideas are, why they are true, and how they connect. Use an example if you can. Do not look back at the primer.</p>
+      <textarea id="tText" rows="12" placeholder="Start with the big idea, then the details…">${esc(T.text)}</textarea>
+      <div class="muted" id="tCount">${words} word${words === 1 ? "" : "s"}</div>
+      <div class="row" style="margin-top:.6rem">
+        ${T.grader ? `<button class="primary" id="tAI" onclick="teachGradeAI()" ${words ? "" : "disabled"}>${T.busy ? "Checking…" : "Check with AI"}</button>` : ""}
+        <button class="${T.grader ? "" : "primary"}" id="tSelf" onclick="teachSelf()" ${words ? "" : "disabled"}>Grade myself</button>
+      </div></div><a href="#" onclick="teachPick();return false">Back to parts</a>`;
+    $("#tText").oninput = (e) => {
+      T.text = e.target.value; localStorage.setItem(tKey(), T.text);
+      const n = T.text.trim() ? T.text.trim().split(/\s+/).length : 0;
+      $("#tCount").textContent = `${n} word${n === 1 ? "" : "s"}`;
+      for (const b of [$("#tAI"), $("#tSelf")]) if (b && !T.busy) b.disabled = !n;
+    };
+    return;
+  }
+  if (T.phase === "rate") {
+    const ideas = tIdeas();
+    const g = T.grade;
+    const left = ideas.filter((i) => T.ratings[i.id] === undefined).length;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">${g ? "AI check" : "Check what you covered"}</h2>
+      ${g ? `<p>${esc(g.feedback)}</p>${g.errors.length ? `<p><b>To fix</b></p><ul>${g.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        <p class="muted">The AI set each rating below. Change any you disagree with, then save.</p>`
+      : `<p class="muted">For each idea, did your explanation say it, in any words? Be honest: a rating is for you, not a grade.</p>`}
+      <details><summary>Your explanation</summary><div class="answer">${esc(T.text)}</div></details>
+      ${ideas.map((i) => `<div class="idea"><div>${esc(i.idea)}</div>${g?.notes?.[i.id] ? `<div class="muted">${esc(g.notes[i.id])}</div>` : ""}
+        <div class="choices">${[[0, "Missed"], [1, "Partly"], [2, "Got it"]].map(([v, l]) => `<button class="${T.ratings[i.id] === v ? "sel" : ""}" onclick='teachRate(${JSON.stringify(i.id)}, ${v})'>${l}</button>`).join("")}</div></div>`).join("")}
+      <button class="primary fullphone" onclick="teachSave()" ${left ? "disabled" : ""}>${left ? `Rate ${left} more` : "Save"}</button></div>
+      <a href="#" onclick="T.phase='write';renderTeach();return false">Back to my explanation</a>`;
+    return;
+  }
+  if (T.phase === "done") {
+    const r = T.result;
+    const next = r.view.suggested && r.view.suggested !== T.part ? r.view.parts.find((p) => p.id === r.view.suggested) : null;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Saved</h2>
+      <div class="row">${scorePill(r.score)} <span class="muted">${r.missed.length ? `${r.missed.length} idea${r.missed.length === 1 ? "" : "s"} to review` : "you covered every idea"}</span></div>
+      ${r.missed.length ? `<ul>${r.missed.map((i) => `<li>${i.rating === 1 ? "Partly: " : ""}${esc(i.idea)}${i.bite ? ` <a href="${bitesHref(T.primer_path, i.bite.id)}">→ reread “${esc(i.bite.title)}”</a>` : ""}</li>`).join("")}</ul>` : ""}
+      <p class="muted">Teach-backs do not change your review dates. They show which ideas you can explain, part by part.</p>
+      <div class="row">${next ? `<button class="primary" onclick='T.view=null;teachStart(${JSON.stringify(next.id)})'>Next: ${esc(next.title)}</button>` : ""}
+      <button onclick="teachPick()">All parts</button><a class="btn" href="#today">Done</a></div></div>`;
+  }
+}
+function teachPick() { act(() => viewTeach(T.nodeId)).then(() => scrollTo(0, 0)); }
+function teachSelf() { T.grade = null; T.ratings = {}; T.phase = "rate"; renderTeach(); scrollTo(0, 0); }
+function teachRate(id, v) { T.ratings[id] = v; const y = scrollY; renderTeach(); scrollTo(0, y); }
+async function teachGradeAI() {
+  if (T.busy) return;
+  T.busy = true; renderTeach();
+  const g = await act(() => api("/api/teachback/grade", { nodeId: T.nodeId, part: T.part, text: T.text }));
+  T.busy = false;
+  if (!g) { renderTeach(); return; }
+  T.grade = g; T.ratings = { ...g.ratings }; T.phase = "rate"; renderTeach(); scrollTo(0, 0);
+}
+async function teachSave() {
+  const g = T.grade;
+  const r = await act(() => api("/api/teachback", { nodeId: T.nodeId, part: T.part, text: T.text, ratings: T.ratings,
+    graded_by: g ? "model" : "self", feedback: g ? [g.feedback, ...g.errors].join("\n") : undefined, model: g?.model }));
+  if (!r) return;
+  localStorage.removeItem(tKey());
+  T.result = r; T.parts = r.view.parts; T.suggested = r.view.suggested; T.phase = "done"; renderTeach(); scrollTo(0, 0);
 }
 
 /* ---------- Reader ---------- */
@@ -734,7 +1008,7 @@ function cardForm(p) {
     if (!c) return;
     el.remove();
     if (B) B.bites.find((b) => b.id === c.bite)?.cards.push({ key: `${D.nodeId}:${c.id}`, front, back, source: "mine", in_deck: true });
-    toast("Card saved. It comes up for review tomorrow.");
+    toast(`Card saved. It comes up for review ${firstReviewText()}.`);
   };
 }
 function noteForm(p) {
@@ -817,7 +1091,7 @@ function renderBite() {
       <span class="muted">${esc(b.title)}</span></div>
       <div class="face">${mdLite(c.front)}</div>
       ${B.show ? `<div class="back">${mdLite(c.back)}</div>${gradeButtons("recallBite")}` : `<button class="primary" style="width:100%;min-height:48px" onclick="B.show=true;renderBite()">Show answer</button>`}
-      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back tomorrow either way.</div></div>`;
+      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back ${firstReviewText()} either way.</div></div>`;
     return;
   }
   m.innerHTML = `${top}<div class="doc bite" style="margin-top:.6rem">${b.html}</div>
@@ -881,9 +1155,9 @@ function renderBitesDone(m) {
   const left = B.bites.filter((b) => !b.read);
   history.replaceState(null, "", bitesHref(B.path));
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">${left.length ? "End of the primer" : "All bites read"}</h2>
-    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is tomorrow.` : ""}</p>
+    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is ${firstReviewText()}.` : ""}</p>
     <div class="row">${left.length ? `<a class="btn" href="${bitesHref(B.path, left[0].id)}">Go to the first unread bite</a>` : ""}
-    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
+    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#teach=${B.nodeId}">Teach it back</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
 }
 
 /* ---------- Listen: read bites aloud ----------
@@ -1091,7 +1365,7 @@ function renderCards() {
   const m = $("#main");
   if (!C.items.length) {
     m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due</h2>
-      <p class="muted">${C.deck ? `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck. They come back when they are due.` : "Your deck is empty. Cards join it as you read primers in bites."}</p>
+      <p class="muted">${C.deck ? (C.done === C.deck ? `All ${C.deck} card${C.deck > 1 ? "s" : ""} in your deck are done with your review plan.` : `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck${C.done ? `, ${C.done} done` : ""}. They come back when they are due.`) : "Your deck is empty. Cards join it as you read primers in bites."}</p>
       ${C.can_backfill ? `<p>You read some topics before cards existed. <button onclick="backfillCards()">Add cards for topics I've read</button></p>` : ""}
       <a class="btn" href="#today">Today</a></div>`;
     return;
@@ -1137,7 +1411,8 @@ function renderCardsDone(m) {
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">Done</h2>
     <p><span class="pill bad">Again ${t.again}</span> <span class="pill good">Good ${t.good}</span> <span class="pill blue">Easy ${t.easy}</span></p>
     ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
-      <p class="muted">They come back tomorrow.</p>` : `<p class="muted">Each card you recalled now waits longer before it comes back.</p>`}
+      <p class="muted">${reviewPlan().mode === "fixed" ? `Your plan starts again for these: they come back ${firstReviewText()}.` : "They come back tomorrow."}</p>`
+      : `<p class="muted">${reviewPlan().mode === "fixed" ? "Each card you recalled moves on to its next review, or is done after the last one." : "Each card you recalled now waits longer before it comes back."}</p>`}
     ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}<a class="btn" href="#today">Today</a></div>`;
   refresh();
 }
@@ -1538,7 +1813,7 @@ async function route() {
   const main = $("#main");
   try {
     if (!O) await refresh();
-    renderNav(name === "doc" ? "library" : name === "bites" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
+    renderNav(name === "doc" ? "library" : name === "bites" || name === "teach" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     setTitle(name.split("-")[0]);
     if (name !== "bites") listen(false);
     if (name !== "voice") { V.trying = null; stopSpeech(); }
@@ -1547,7 +1822,8 @@ async function route() {
     main.className = "";
     if (name === "today") main.innerHTML = viewToday();
     else if (name === "path") main.innerHTML = viewPath();
-    else if (name === "topics") main.innerHTML = viewTopics();
+    else if (name === "topics") main.innerHTML = viewTopics(decodeURIComponent(arg));
+    else if (name === "manage") main.innerHTML = viewManage();
     else if (name === "knowledge") await viewKnowledge();
     else if (name === "search") await viewSearch(decodeURIComponent(arg));
     else if (name.startsWith("library")) await viewLibrary();
@@ -1566,6 +1842,8 @@ async function route() {
       await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
     }
     else if (name === "cards") await viewCards();
+    else if (name === "teach") { const [id, ...q] = arg.split("&"); const part = new URLSearchParams(q.join("&")).get("part"); await viewTeach(id, part ?? undefined); }
+    else if (name === "schedule") { main.innerHTML = viewSchedule(); renderSchedule(); }
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
     else if (name === "review") { await refresh(); await startReview(); }
     else if (name === "placement") { await refresh(); await startPlacement(); }
@@ -1575,7 +1853,7 @@ async function route() {
     main.innerHTML = `<div class="card err">${esc(e.message)}</div><a href="#today">Back</a>`;
   }
 }
-addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; refresh().then(route); });
+addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; T = null; refresh().then(route); });
 addEventListener("keydown", (e) => {
   if (!B || B.phase !== "read" || /input|textarea|select/i.test(document.activeElement?.tagName ?? "")) return;
   if (e.key === "ArrowRight") biteNext(); else if (e.key === "ArrowLeft") biteBack();

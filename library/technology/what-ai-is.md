@@ -4,7 +4,13 @@ title: What AI Is and Is Not
 status: review
 node: technology.what-ai-is
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 0 fixed, 1 left for a
+      person; see reports/fact-check/what-ai-is.md."
 ---
 
 # What AI Is and Is Not

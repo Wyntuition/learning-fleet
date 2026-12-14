@@ -1,0 +1,10 @@
+id: securities-practice.professional-conduct
+title: "Registration, Conduct and Prohibited Practices"
+one_liner: "Registration and the SIE and Series 7, Form U4, continuing education, outside activities, and prohibited practices such as churning and front-running."
+tier: 1
+level: intro
+prerequisites:
+  - securities-practice.securities-regulation
+related:
+  - equity-investing.professional-ethics
+discipline: securities-practice

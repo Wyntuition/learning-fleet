@@ -4,7 +4,13 @@ title: How Societies Work
 status: review
 node: society.how-societies-work
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, citations, 8 quiz answers, cards. 1 fixed, 1 left for a
+      person; see reports/fact-check/how-societies-work.md."
 ---
 
 # How Societies Work
@@ -135,7 +141,7 @@ Mobility varies. Countries with higher inequality tend to have lower mobility, a
 
 Some of the most important social categories are based on race, **ethnicity** and **gender**. Biologists find that human genetic variation does not divide neatly into separate races; most variation is within groups, not between them. But race is real as a social category: how people are classified affects how they are treated. Ethnicity refers to shared culture, such as language, religion, ancestry and traditions.
 
-Gender refers to the roles, behaviours and expectations that a society attaches to being a man or a woman, as distinct from biological sex. These expectations vary across cultures and have changed greatly over time. Inequalities linked to these categories persist in many areas. For example, women in OECD countries earned on average about 11% less than men for full-time work in 2022 (OECD 2024), and studies that send identical job applications with different names have found discrimination against minority-ethnic applicants in many countries (Quillian et al. 2017).
+Gender refers to the roles, behaviours and expectations that a society attaches to being a man or a woman, as distinct from biological sex. These expectations vary across cultures and have changed greatly over time. Inequalities linked to these categories persist in many areas. For example, women in OECD countries earned on average about 11% less than men for full-time work in 2022 (OECD 2024), and studies that send identical job applications with different names have found discrimination against minority-ethnic applicants, for example against Black and Latino applicants in the US (Quillian et al. 2017).
 
 ---
 

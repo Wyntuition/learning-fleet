@@ -1,0 +1,11 @@
+id: portfolio-management.institutional-investors
+title: "Institutional Investors and Liability-Driven Investing"
+one_liner: "How pension funds, endowments, foundations, insurers and sovereign funds invest, and how liability-driven investing matches assets to what is owed."
+tier: 1
+level: intermediate
+prerequisites:
+  - portfolio-management.investment-policy
+  - fixed-income.interest-rate-risk
+related:
+  - fixed-income.bond-portfolios
+discipline: portfolio-management

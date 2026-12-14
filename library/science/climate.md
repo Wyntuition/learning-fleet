@@ -4,7 +4,13 @@ title: Climate Science
 status: review
 node: science.climate
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, CO2 and warming figures, 8 quiz answers, cards. 3
+      fixed, 0 left for a person; see reports/fact-check/climate.md."
 ---
 # Climate Science
 
@@ -98,7 +104,7 @@ How do we know the extra CO₂ comes from fossil fuels and not from volcanoes or
 
 ### The Keeling curve
 
-In 1958, Charles David **Keeling** began to measure CO₂ on Mauna Loa, a mountain in Hawaii far from cities. His record has continued without a break. It shows a steady rise, and a yearly wave: CO₂ falls each northern summer as plants grow, and rises each winter as they decay. The Keeling curve is the most direct evidence that CO₂ is rising.
+In 1958, Charles David **Keeling** began to measure CO₂ on Mauna Loa, a mountain in Hawaii far from cities. His record has continued almost without a break. It shows a steady rise, and a yearly wave: CO₂ falls each northern summer as plants grow, and rises each winter as they decay. The Keeling curve is the most direct evidence that CO₂ is rising.
 
 ### Other warming gases
 
@@ -165,7 +171,7 @@ flowchart LR
 
 ### Climate models
 
-A **climate model** is a computer program that divides the air and ocean into a 3-D grid and calculates how energy, air and water move, using the laws of physics. Models are not fitted to the warming record: they start from physics. They can be tested on the past. A study of 17 models published between 1970 and 2007 found that most predicted later warming well, once differences in actual emissions were allowed for (Hausfather et al. 2020). Models are less certain about local rainfall and about clouds.
+A **climate model** is a computer program that divides the air and ocean into a 3-D grid and calculates how energy, air and water move, using the laws of physics. Models are not simply fitted to the warming record: they start from physics. They can be tested on the past. A study of 17 models published between 1970 and 2007 found that most predicted later warming well, once differences in actual emissions were allowed for (Hausfather et al. 2020). Models are less certain about local rainfall and about clouds.
 
 ---
 
@@ -205,7 +211,7 @@ There are two kinds of response.
 | Examples | Solar and wind power, electric cars, efficient buildings, less deforestation, cutting methane leaks | Sea walls, crops that resist drought, early warnings for heat, better water storage |
 | Who benefits | Everyone, over decades | Mostly the people who do it, soon |
 
-Both are needed. Some warming is now unavoidable, so adaptation is necessary. But adaptation alone becomes harder and more costly the more warming there is. The cost of solar power fell by about 90% between 2010 and 2020 (IRENA 2021), which makes mitigation much cheaper than it once was.
+Both are needed. Some warming is now unavoidable, so adaptation is necessary. But adaptation alone becomes harder and more costly the more warming there is. The cost of electricity from large solar farms fell by about 85% between 2010 and 2020 (IRENA 2021), which makes mitigation much cheaper than it once was.
 
 ---
 
@@ -293,6 +299,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 
    The long-run warming after a doubling of CO₂. The best estimate is 3 °C, with a likely range of 2.5–4 °C (IPCC 2021).
    </details>
+
+9. [apply] All the floating sea ice in the Arctic melts. Does that raise sea level much? What if the same mass of ice melts from the Greenland ice sheet?
+   <details><summary>Answer</summary>
+
+   Floating ice already pushes aside its own weight of water, so when it melts, sea level changes almost not at all. Greenland's ice sits on land. When it melts or slides into the sea, it adds new water to the ocean and sea level rises. Greenland holds enough ice to raise global sea level by about 7 meters. Melting sea ice still matters, but for a different reason: dark open water absorbs more sunlight than white ice, which causes more warming.
+   </details>
+
+10. [apply] A city has a heat wave that is hotter than any in its records. Someone says, "It's just weather." How can scientists tell if climate change made it more likely?
+    <details><summary>Answer</summary>
+
+    One event is weather, but scientists can compare how often such an event happens in today's climate with how often it would happen in a climate without human warming. They use long records and climate models for this (attribution studies). If the heat wave is, for example, ten times more likely now, warming made a large contribution. A small rise in average temperature causes a much larger rise in the number of extreme hot days.
+    </details>
 
 ---
 

@@ -50,6 +50,23 @@ Per topic: `stability_days` (how long the topic should stay recallable) and `due
 
 - Marking a topic read without a quiz schedules a first review for tomorrow.
 - Using *days since last check* as the base means a success after a long, overdue gap earns more growth. This is FSRS's finding that reviews near forgetting raise stability most.
+### Fixed review plan (a setting)
+
+The scheduler above is the default ("growing gaps", like Anki and SuperMemo): gaps grow with each success and never end. A learner can switch to a **fixed plan** on the Review schedule screen (More > Review schedule, or Change on Today; CLI: `learn review-plan fixed 5,14`). It applies to topics and flash cards:
+
+- Review after each gap in a list, in order. The preset is **5 days, then 2 weeks** (`gaps_days: [5, 14]`); the learner can type their own gaps (1 to 10 gaps, each 1 to 365 days).
+- Pass (≥85% on a topic, Good or Easy on a card): go on to the next gap. Pass the last review and the item is **done**: nothing more is scheduled. A done topic shows as `durable`.
+- Partly (60–84%, topics only): the same review again after the first gap.
+- Miss (<60%, or Again on a card): the plan starts again; the next review is after the first gap.
+- The self-check right after reading, or one before the review is due, is not a plan review: it starts the plan if none is running, and only a miss restarts it.
+- Passing a placement check counts as the first review.
+- A done card whose bite is edited comes back once. A done topic that you self-check again and do not pass goes back into the plan.
+- Switching applies from each item's next review. Changing the gaps keeps progress. Switching back to growing gaps brings done items back: the next review is 2.5 × their last gap after the day they were done.
+
+Evidence: a fixed plan trades the open-ended maintenance of growing gaps for a clear finish line. Two spaced reviews at expanding gaps give good retention over weeks to a few months (Cepeda et al. 2008; Rawson & Dunlosky 2011 found most of the gain of successive relearning in the first few sessions), but memory still decays after "done". For things you need for years, growing gaps are the safer default.
+
+Stored in `learners/<id>/state.yaml` as `review_plan: { mode: growing | fixed, gaps_days: [...] }`, and per topic and card as `review_step` and `done`.
+
 - `review` asks up to 4 questions per topic: last-missed first, then never-asked, then partly right, then known, oldest first within each band.
 
 ### Known limits
@@ -68,15 +85,23 @@ Learning signals also expose doc problems, so they feed back into `learn check` 
 - **Confusion notes** (`learner.confusion`): select a passage in the reader and press "I don't get this", or use `learn notes add`. Notes stay open until resolved.
 - **Edited since learned:** when you recall a topic well, the app stores a hash of each primer section. If a section later changes, `status`, `review` and Today list the edited sections so you can skim them before the next check.
 
+## Teach It Back
+
+Free recall of a whole idea, in your own words, is one of the strongest study methods: it is self-explanation and retrieval practice together, and it shows gaps that short questions miss (Chi et al. 1994; Karpicke & Blunt 2011; Fiorella & Mayer 2016 on learning by teaching). The **Teach it back** screen (`#teach=<topic>`, or `learn teachback`) asks for it:
+
+- You pick one part of a topic (an outline group, usually 2 to 6 ideas) or the whole topic, and write an explanation from memory. The ideas stay hidden while you write.
+- Then you rate each outline idea: missed, partly, or got it. The score and the ideas to review, with a link to the bite to reread, come next.
+- **Model grading (optional):** when the server has an Anthropic API key, Claude rates each idea, lists errors and gives short feedback. You can change any rating. This is the answer to lenient self-grading above.
+- Teach-backs do not move review dates yet; the plan is to let a weak teach-back bring a review forward (Linear TOD-33).
+
 ---
 
 ## Not Built Yet (Ranked By Expected Value)
 
-1. **Explain-back grading.** You write a one-paragraph explanation, and a model grades it against the answer key and the primer, pointing at the missing idea. This tackles self-grading bias and is the strongest form of self-explanation. It needs an LLM seam ([`../architecture/llm-seams.md`](../architecture/llm-seams.md)).
-2. **Cross-topic synthesis questions.** Questions on an index or goal that need two primers at once (e.g. "why does the sky's color follow from the same physics as a thermal camera?"). Integration is where understanding of "the world" actually forms.
-3. **Delayed confidence ratings at review time.** Judgments of learning made after a delay are far more accurate than immediate ones (Nelson & Dunlosky 1991). Asking "how well do you know X?" before a review starts would give a cheap calibration signal for the whole topic.
-4. **Worked examples and diagrams in primers.** Dual coding and worked examples help most for novices; this is a writing guideline, not code.
-5. **FSRS scheduling** once there is enough review history (see above).
+1. **Cross-topic synthesis questions.** Questions on an index or goal that need two primers at once (e.g. "why does the sky's color follow from the same physics as a thermal camera?"). Integration is where understanding of "the world" actually forms.
+2. **Delayed confidence ratings at review time.** Judgments of learning made after a delay are far more accurate than immediate ones (Nelson & Dunlosky 1991). Asking "how well do you know X?" before a review starts would give a cheap calibration signal for the whole topic.
+3. **Worked examples and diagrams in primers.** Dual coding and worked examples help most for novices; this is a writing guideline, not code.
+4. **FSRS scheduling** once there is enough review history (see above).
 
 ---
 

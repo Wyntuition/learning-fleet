@@ -1,0 +1,8 @@
+id: derivatives.options-basics
+title: "How Options Work"
+one_liner: "Calls and puts, strike, premium and expiration, in, at and out of the money, intrinsic and time value, exercise and assignment, and the OCC."
+tier: 3
+level: intro
+prerequisites:
+  - derivatives.what-derivatives-are
+discipline: derivatives

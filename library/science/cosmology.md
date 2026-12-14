@@ -4,7 +4,13 @@ title: Stars, Galaxies, and the Universe
 status: review
 node: science.cosmology
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 2 fixed, 0 left for a
+      person; see reports/fact-check/cosmology.md."
 ---
 # Stars, Galaxies, and the Universe
 
@@ -60,7 +66,7 @@ In the 1910s, Ejnar **Hertzsprung** and Henry Norris Russell each plotted stars 
 | Red giant (old star) | Red, cool surface, very bright | About 1–8 | Late stage |
 | White dwarf (dead core) | White, hot, dim | About 0.6 | Cools for billions of years |
 
-Massive stars burn much faster than small ones. A star 10 times the Sun's mass lives only about 1/1,000 as long.
+Massive stars burn much faster than small ones. A star 10 times the Sun's mass lives only about 1/400 as long, some 25 million years.
 
 ### The life of a star
 
@@ -192,7 +198,7 @@ So everything that physics and chemistry describe, every atom in every star, is 
 
 ### Ripples in space
 
-In 2015, the LIGO detectors in the United States felt a tiny stretching and squeezing of space, smaller than a thousandth of the width of a proton. It came from two black holes, each about 30 times the Sun's mass, that merged 1.3 billion light-years away (Abbott et al. 2016). Einstein had predicted such **gravitational waves** in 1916. They give a new way to observe the universe, from events that give off little or no light.
+In 2015, the LIGO detectors in the United States felt a tiny stretching and squeezing of space, about a four-hundredth of the width of a proton. It came from two black holes, each about 30 times the Sun's mass, that merged 1.3 billion light-years away (Abbott et al. 2016). Einstein had predicted such **gravitational waves** in 1916. They give a new way to observe the universe, from events that give off little or no light.
 
 ---
 
@@ -282,6 +288,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 
    About 5% ordinary matter, 27% dark matter and 68% dark energy.
    </details>
+
+9. [apply] Two stars give out the same amount of light, but one is 4 times farther away than the other. How much dimmer does the farther star look, and how do astronomers use this?
+   <details><summary>Answer</summary>
+
+   It looks 16 times dimmer. Light spreads out over a sphere, so its brightness falls with the square of the distance: 4 × 4 = 16. Astronomers use this with "standard candles", objects whose true brightness is known, such as some kinds of variable stars and supernovae. If you know how bright an object really is and you measure how bright it looks, you can calculate how far away it is.
+   </details>
+
+10. [apply] The light from a galaxy has its hydrogen lines shifted toward the red end of the spectrum. What does this tell you, and how can you estimate the galaxy's distance from it?
+    <details><summary>Answer</summary>
+
+    The redshift shows that the galaxy is moving away from us; more exactly, the expansion of space has stretched its light. Hubble's law says that a galaxy's speed away from us is proportional to its distance. So you measure the speed from the redshift, and divide it by the Hubble constant (about 70 km/s for each megaparsec). A galaxy that moves away at 7,000 km/s is about 100 megaparsecs, or about 330 million light-years, away.
+    </details>
 
 ---
 

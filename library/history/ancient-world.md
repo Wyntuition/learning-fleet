@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "The Classical World"
+title: The Classical World
 status: review
 node: history.ancient-world
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. No errors found. 0 fixed, 0
+      left for a person; see reports/fact-check/ancient-world.md."
 ---
 
 # The Classical World

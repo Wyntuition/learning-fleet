@@ -4,7 +4,13 @@ title: Cells and the Molecules of Life
 status: review
 node: science.cells-and-molecules
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. No errors found. 0 fixed, 0
+      left for a person; see reports/fact-check/cells-and-molecules.md."
 ---
 # Cells and the Molecules of Life
 
@@ -354,6 +360,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 
    Flu is caused by a virus. Antibiotics attack parts that bacteria have, such as their cell walls and ribosomes. A virus has none of these, and it copies itself using the host cell's machinery, so antibiotics do not touch it.
    </details>
+
+9. [apply] Cyanide stops mitochondria from using oxygen. Why can this kill a person within minutes, even though the body has a lot of stored food?
+   <details><summary>Answer</summary>
+
+   Cells make most of their ATP in mitochondria, by cellular respiration that uses oxygen. Without that step, a cell can make only the small amount of ATP that comes from glycolysis. Cells use ATP all the time and keep only a very small supply, so the cells that need the most energy, in the heart and brain, fail first. Stored food cannot help, because the problem is turning food into ATP, not the supply of food.
+   </details>
+
+10. [apply] One DNA letter changes in a gene, but the protein made from that gene is exactly the same. How is this possible?
+    <details><summary>Answer</summary>
+
+    The genetic code has 64 codons but only 20 amino acids, so most amino acids have more than one codon. If the change turns one codon into another codon for the same amino acid (often a change in the third letter), the protein does not change. This is called a silent mutation. A change in DNA outside the part that codes for the protein can also leave the protein the same.
+    </details>
 
 ---
 

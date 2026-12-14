@@ -4,14 +4,21 @@ title: Personal Finance
 status: review
 node: society.personal-finance
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Compound growth, minimum-payment, fee drag, rule of 72 arithmetic; 8 quiz
+      answers, cards. 1 fixed, 2 left for a person; see
+      reports/fact-check/personal-finance.md."
 ---
 
 # Personal Finance
 
 Money decisions shape much of adult life: where you live, how secure you feel, and when you can stop working. Yet few people are taught the basics. In a survey across more than 140 countries, only about one adult in three could answer basic questions about interest, inflation and risk (Klapper, Lusardi & van Oudheusden 2015). The core ideas are not hard. Spend less than you earn, keep a cushion for bad times, avoid expensive debt, invest for the long term at low cost, and protect yourself against large losses. This primer explains each of these and the numbers behind them. Examples use dollars, but the ideas work in any currency; tax rules and account types differ from country to country.
 
-Sister primers: [Everyday Numbers, Percentages and Estimates](../thinking/everyday-numbers.md), [How Markets Work](how-markets-work.md), [Probability and Chance](../thinking/probability-and-chance.md), [The Whole Economy](macroeconomics-basics.md)
+Sister primers: [Everyday Numbers, Percentages and Estimates](../thinking/everyday-numbers.md), [How Markets Work](how-markets-work.md), [Probability and Chance](../thinking/probability-and-chance.md), [The Whole Economy](macroeconomics-basics.md), [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [Reading Financial Statements](../equity-investing/financial-statements.md)
 
 ---
 
@@ -174,7 +181,7 @@ So insure against disasters, such as illness, disability, liability, a house fir
 
 ### Scams
 
-A **scam** is a trick to take your money. Common kinds include fake investment schemes, messages that pretend to be from your bank, romance scams, and calls that say you owe money to the tax office. In 2023, people in the US reported losing over $10 billion to fraud, the largest amount on record (Federal Trade Commission 2024).
+A **scam** is a trick to take your money. Common kinds include fake investment schemes, messages that pretend to be from your bank, romance scams, and calls that say you owe money to the tax office. In 2023, people in the US reported losing over $10 billion to fraud, the largest amount on record at that time (Federal Trade Commission 2024).
 
 Most scams share warning signs: pressure to act now, a promise of high returns with no risk, a request to pay by gift card, cryptocurrency or wire transfer, and a request to keep it secret. No genuine investment offers high returns with no risk. If someone contacts you, hang up and contact the organisation yourself using a number you find independently.
 

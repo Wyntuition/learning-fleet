@@ -4,7 +4,13 @@ title: How Language Works
 status: review
 node: thinking.how-language-works
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 0 fixed, 1 left for a
+      person; see reports/fact-check/how-language-works.md."
 ---
 # How Language Works
 

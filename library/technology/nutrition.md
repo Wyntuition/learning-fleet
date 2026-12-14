@@ -4,7 +4,13 @@ title: Food and Nutrition
 status: review
 node: technology.nutrition
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Numbers, BMI arithmetic, 8 quiz answers, cards. 0 fixed, 1 left for a
+      person; see reports/fact-check/nutrition.md."
 ---
 
 # Food and Nutrition

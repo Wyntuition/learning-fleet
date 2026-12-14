@@ -13,8 +13,6 @@ For how the grid reaches your home, start with [How Electricity Reaches You](../
 
 Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Each primer ends with **Check Your Understanding** questions. Take them with `bun run learn -- quiz` after reading. Then `bun run learn -- review` brings each topic back at growing intervals until it sticks.
 
-Topics marked *planned* are on the shelf plan but not written yet.
-
 ---
 
 ## Topics
@@ -23,33 +21,33 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 1 | [DC Circuits](dc-circuits.md) | intro | Charge, current, voltage and resistance; Ohm's law, power, series and parallel circuits, Kirchhoff's laws, and how to analyse a circuit. |
+| 1 | [DC Circuits](dc-circuits.md) | intro | Charge, current, voltage and resistance; Ohm's law, power, series and parallel circuits, Kirchhoff's laws, and how to analyze a circuit. |
 | 2 | [AC Circuits](ac-circuits.md) | intermediate | Sine waves, capacitors and inductors, impedance and phasors, resonance, and real, reactive and apparent power. |
 
 ### Tier 2 · Electronics
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 3 | Diodes and Transistors *(planned)* | intermediate | How doped silicon makes diodes, LEDs, solar cells and transistors, and how a transistor works as a switch and an amplifier. |
-| 4 | Amplifiers and Op-Amps *(planned)* | intermediate | Gain, feedback, operational amplifiers, filters, and how sensors are connected to the rest of a circuit. |
-| 5 | Digital Electronics *(planned)* | intermediate | Binary, logic gates, Boolean algebra, flip-flops, counters and memory, and how gates become a processor. |
-| 6 | Microcontrollers and Embedded Systems *(planned)* | intermediate | Small computers inside devices: inputs and outputs, sensors, timers, interrupts and programming hardware. |
+| 3 | [Diodes and Transistors](semiconductors.md) | intermediate | How doped silicon makes diodes, LEDs, solar cells and transistors, and how a transistor works as a switch and an amplifier. |
+| 4 | [Amplifiers and Op-Amps](analog-electronics.md) | intermediate | Gain, feedback, operational amplifiers, filters, and how sensors are connected to the rest of a circuit. |
+| 5 | [Digital Electronics](digital-electronics.md) | intermediate | Binary, logic gates, Boolean algebra, flip-flops, counters and memory, and how gates become a processor. |
+| 6 | [Microcontrollers and Embedded Systems](microcontrollers.md) | intermediate | Small computers inside devices: inputs and outputs, sensors, timers, interrupts and programming hardware. |
 
 ### Tier 3 · Signals, Control and Waves
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Signals and Systems *(planned)* | advanced | Signals in time and frequency, sampling, the Fourier transform, filters and linear systems. |
-| 8 | Control Systems *(planned)* | advanced | Feedback, stability, PID controllers and how machines hold a speed, a temperature or a position. |
-| 9 | Fields, Waves and Antennas *(planned)* | advanced | Electric and magnetic fields, Maxwell's equations in practice, transmission lines, radio waves and antennas. |
+| 7 | [Signals and Systems](signals-and-systems.md) | advanced | Signals in time and frequency, sampling, the Fourier transform, filters and linear systems. |
+| 8 | [Control Systems](control-systems.md) | advanced | Feedback, stability, PID controllers and how machines hold a speed, a temperature or a position. |
+| 9 | [Fields, Waves and Antennas](electromagnetics.md) | advanced | Electric and magnetic fields, Maxwell's equations in practice, transmission lines, radio waves and antennas. |
 
 ### Tier 4 · Power and Machines
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 10 | Motors, Generators and Transformers *(planned)* | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
-| 11 | Power Systems and Grids *(planned)* | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
-| 12 | Power Electronics *(planned)* | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
+| 10 | [Motors, Generators and Transformers](electric-machines.md) | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
+| 11 | [Power Systems and Grids](power-systems.md) | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
+| 12 | [Power Electronics](power-electronics.md) | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
 
 ---
 

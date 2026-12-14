@@ -1,0 +1,11 @@
+id: think-numbers-and-learning
+title: Think, reason and learn better
+description: "The Thinking, Numbers and Learning shelf: clear writing, numbers and chance, reading data, critical thinking, media literacy, language, and how to learn and teach."
+target_node_ids:
+  - thinking.how-language-works
+  - thinking.clear-writing
+  - thinking.probability-and-chance
+  - thinking.reading-charts-and-data
+  - thinking.numbers-and-algebra
+  - thinking.news-and-media-literacy
+  - thinking.how-to-teach-and-explain

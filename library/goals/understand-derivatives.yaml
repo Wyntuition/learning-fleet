@@ -1,0 +1,8 @@
+id: understand-derivatives
+title: "Understand options, futures and swaps"
+description: "The Options, Futures and Swaps shelf: futures, swaps, options and option strategies, pricing and the Greeks, hedging, risks and rules. Most primers are still planned."
+target_node_ids:
+  - derivatives.swaps
+  - derivatives.option-pricing
+  - derivatives.hedging
+  - derivatives.derivatives-risks-and-rules

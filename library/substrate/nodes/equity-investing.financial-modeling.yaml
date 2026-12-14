@@ -1,0 +1,9 @@
+id: equity-investing.financial-modeling
+title: Forecasting and Financial Models
+one_liner: "Building a three-statement model: revenue drivers, margins, working capital, capital spending, scenarios and checks."
+tier: 4
+level: intermediate
+prerequisites:
+  - equity-investing.ratio-analysis
+  - equity-investing.business-and-industry-analysis
+discipline: equity-investing

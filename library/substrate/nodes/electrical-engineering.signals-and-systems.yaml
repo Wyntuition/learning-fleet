@@ -8,3 +8,4 @@ prerequisites:
 related:
   - electrical-engineering.control-systems
 discipline: electrical-engineering
+primer_path: library/electrical-engineering/signals-and-systems.md
