@@ -18,7 +18,7 @@ reviews:
 
 Programming is telling a computer exactly what to do. Every app, website, game, and AI system is built from programs, and the same few building blocks appear in almost all of them: values stored in variables, decisions, repetition, named functions, and collections of data. Learning these basics helps you understand how software works and why it fails, even if you never write code for a living. It also trains a useful way of thinking: breaking problems into small, precise steps. This primer explains what programs are, the main building blocks with short examples in Python, how programmers think about problems, how they find and prevent errors, and how software is built in teams.
 
-Sister primers: [How Computers and the Internet Work](how-computers-work.md), [Numbers and Algebra](../thinking/numbers-and-algebra.md), [What AI Is and Is Not](what-ai-is.md)
+Sister primers: [How Computers and the Internet Work](how-computers-work.md), [Numbers and Algebra](../thinking/numbers-and-algebra.md), [What AI Is and Is Not](what-ai-is.md), [Microcontrollers and Embedded Systems](../electrical-engineering/microcontrollers.md)
 
 ---
 

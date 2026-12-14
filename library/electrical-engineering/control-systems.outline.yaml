@@ -1,0 +1,56 @@
+# Reference outline for control-systems.md: the key ideas a complete treatment needs.
+# Groups follow Astrom and Murray, Feedback Systems (2nd ed.), Franklin, Powell and
+# Emami-Naeini, Feedback Control of Dynamic Systems (8th ed.), and Ogata, Modern
+# Control Engineering (5th ed.).
+sources:
+  - title: Astrom, K. J. and Murray, R. M. Feedback Systems - An Introduction for Scientists and Engineers, 2nd ed. (Princeton University Press, 2021)
+    url: https://fbswiki.org/
+  - title: Franklin, G. F., Powell, J. D. and Emami-Naeini, A. Feedback Control of Dynamic Systems, 8th ed. (Pearson, 2019)
+  - title: Ogata, K. Modern Control Engineering, 5th ed. (Pearson, 2010)
+ideas:
+  - id: loop
+    group: Feedback
+    idea: Open-loop versus closed-loop control; feedback measures the output and corrects it
+    terms: [open-loop, closed-loop, feedback]
+    diagram: structure
+  - id: parts
+    group: Feedback
+    idea: The parts of a loop - setpoint, error, controller, actuator, plant, sensor
+    terms: [setpoint, error, actuator, plant, sensor]
+  - id: on-off
+    group: Feedback
+    idea: On-off control with hysteresis, as in a thermostat
+    terms: [on-off, hysteresis]
+  - id: models
+    group: Models
+    idea: Models of the plant - first-order systems and the time constant
+    terms: [model, first-order, time constant]
+  - id: step
+    group: Models
+    idea: The step response - rise time, overshoot and settling time
+    terms: [step response, overshoot, settling time, rise time]
+    diagram: graph
+  - id: p
+    group: PID control
+    idea: Proportional control and steady-state error
+    terms: [proportional, steady-state error]
+  - id: i
+    group: PID control
+    idea: Integral action removes steady-state error; integrator windup
+    terms: [integral, windup]
+  - id: d
+    group: PID control
+    idea: Derivative action adds damping but amplifies noise
+    terms: [derivative, damping]
+  - id: tuning
+    group: PID control
+    idea: Tuning a PID controller, including the Ziegler-Nichols method
+    terms: [PID, tuning, Ziegler-Nichols]
+  - id: stability
+    group: Stability
+    idea: Feedback can make a system unstable; poles, delay, gain margin and phase margin
+    terms: [stability, delay, gain margin, phase margin]
+  - id: disturbance
+    group: Beyond PID
+    idea: Disturbances and feedforward; digital control and modern methods
+    terms: [disturbance, feedforward, model predictive control]

@@ -1,0 +1,67 @@
+# Flash cards for power-electronics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: linear
+    bite: "Linear versus switching"
+    front: "What is the best possible efficiency of a linear regulator, and why are switching converters better?"
+    back: "V_out ÷ V_in. A switch fully on or off has near-zero voltage or current, so it wastes little power; switchers reach about 90% or more."
+  - id: devices
+    bite: "Power switches"
+    front: "When is an IGBT used instead of a power MOSFET?"
+    back: "For hundreds to thousands of volts at high current and lower switching frequency, such as motor drives and trains."
+  - id: losses
+    bite: "Losses and heat"
+    front: "What are a converter's two main switch losses?"
+    back: "Conduction loss while on, and switching loss during each transition, which grows with frequency."
+  - id: buck
+    bite: "The buck converter"
+    front: "What is the output of a buck converter, and what duty cycle makes 5 V from 12 V?"
+    back: "V_out = D × V_in; D ≈ 0.42."
+  - id: buck-parts
+    bite: "The buck converter"
+    front: "What do the inductor and capacitor do in a buck converter?"
+    back: "The inductor smooths the current and keeps it flowing when the switch is off; the capacitor smooths the voltage."
+  - id: boost
+    bite: "The boost converter"
+    front: "What is the output of a boost converter?"
+    back: "V_out = V_in ÷ (1 − D); at D = 0.5 the output is twice the input."
+  - id: flyback
+    bite: "Isolated converters and the flyback"
+    front: "Why is a phone charger's transformer tiny?"
+    back: "It runs at tens to hundreds of kilohertz, and transformer size falls as frequency rises."
+  - id: pfc
+    bite: "Rectifiers and power factor correction"
+    front: "What does power factor correction do?"
+    back: "Makes the input current follow a sine wave in step with the voltage, cutting harmonics and raising power factor near 1."
+  - id: inverter
+    bite: "Inverters"
+    front: "How does an inverter make a clean sine wave?"
+    back: "An H-bridge switches at many kilohertz with sine-wave PWM, and a filter removes the switching ripple."
+  - id: ev
+    bite: "Electric vehicles"
+    front: "What does an EV's traction inverter do?"
+    back: "Turns battery DC into variable-frequency three-phase AC for the motor, and works in reverse in regenerative braking."
+  - id: mppt
+    bite: "Solar, wind and the grid"
+    front: "What is maximum power point tracking?"
+    back: "Continually adjusting a solar panel's voltage to the point where it gives the most power."
+  - id: anti-island
+    bite: "Solar, wind and the grid"
+    front: "Why must a grid-tied inverter stop exporting when the grid is down?"
+    back: "To keep line workers safe; IEEE 1547 and UL 1741 require it."
+  - id: wbg
+    bite: "Wide-bandgap switches"
+    front: "Where are silicon carbide and gallium nitride switches used?"
+    back: "SiC: EV inverters, fast chargers and solar inverters. GaN: small, fast, high-power chargers."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "What principles give the steady-state converter formulas?"
+    back: "Volt-second balance on the inductor and charge balance on the capacitor."
+  - id: misconceptions
+    bite: "VI. Common Misconceptions"
+    front: "Does a boost converter create power?"
+    back: "No. Output current is lower than input current; power out is slightly less than power in."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question in power electronics."
+    back: "Grid-forming inverters at scale, converter reliability, or practical solid-state transformers."

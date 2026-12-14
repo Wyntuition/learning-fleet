@@ -1,0 +1,57 @@
+# Reference outline for analog-electronics.md: the key ideas a complete treatment needs.
+# Groups follow Horowitz and Hill, The Art of Electronics (3rd ed., chapters 2, 4, 6),
+# Sedra and Smith, Microelectronic Circuits (8th ed., chapter 2), and Carter and Mancini,
+# Op Amps for Everyone (5th ed.).
+sources:
+  - title: Horowitz, P. and Hill, W. The Art of Electronics, 3rd ed. (Cambridge University Press, 2015)
+  - title: Sedra, A. S. and Smith, K. C. Microelectronic Circuits, 8th ed. (Oxford University Press, 2020), chapter 2
+  - title: Carter, B. and Mancini, R. Op Amps for Everyone, 5th ed. (Newnes, 2017)
+ideas:
+  - id: gain
+    group: Amplifiers
+    idea: Gain is output over input, often given in decibels
+    terms: [gain, decibel]
+  - id: feedback
+    group: Amplifiers
+    idea: Negative feedback trades gain for accuracy, stability and lower distortion
+    terms: [negative feedback, distortion]
+  - id: opamp
+    group: Op-amps
+    idea: The ideal op-amp and the two golden rules
+    terms: [op-amp, open-loop gain, golden rules]
+  - id: inverting
+    group: Op-amps
+    idea: The inverting amplifier - gain is minus Rf over Rin
+    terms: [inverting amplifier, virtual ground]
+    diagram: structure
+  - id: noninverting
+    group: Op-amps
+    idea: The non-inverting amplifier and the voltage follower (buffer)
+    terms: [non-inverting, voltage follower, buffer]
+  - id: summing
+    group: Op-amps
+    idea: Summing and difference amplifiers add and subtract signals
+    terms: [summing amplifier, difference amplifier]
+  - id: comparator
+    group: Op-amps
+    idea: Comparators and positive feedback - a Schmitt trigger with hysteresis
+    terms: [comparator, hysteresis, Schmitt trigger]
+  - id: filters
+    group: Filters
+    idea: Active filters use op-amps with resistors and capacitors; higher order filters roll off faster
+    terms: [active filter, order, roll-off]
+    diagram: graph
+  - id: limits
+    group: Real op-amps
+    idea: Real op-amps have limits - gain-bandwidth product, slew rate, output swing and offset
+    terms: [gain-bandwidth product, slew rate, rail-to-rail, offset]
+    level: advanced
+  - id: sensors
+    group: Sensors
+    idea: Connecting sensors - voltage dividers, bridges and instrumentation amplifiers condition signals for an ADC
+    terms: [sensor, signal conditioning, instrumentation amplifier]
+    diagram: process
+  - id: noise
+    group: Sensors
+    idea: Noise and how to keep it out - shielding, grounding, filtering and bypass capacitors
+    terms: [noise, bypass capacitor]

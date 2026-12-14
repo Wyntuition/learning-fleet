@@ -1,0 +1,62 @@
+# Reference outline for digital-electronics.md: the key ideas a complete treatment needs.
+# Groups follow Harris and Harris, Digital Design and Computer Architecture (2nd ed.,
+# chapters 1-5), Floyd, Digital Fundamentals (11th ed.), and Horowitz and Hill,
+# The Art of Electronics (3rd ed., chapters 10-11).
+sources:
+  - title: Harris, D. M. and Harris, S. L. Digital Design and Computer Architecture, 2nd ed. (Morgan Kaufmann, 2012)
+  - title: Floyd, T. L. Digital Fundamentals, 11th ed. (Pearson, 2015)
+  - title: Horowitz, P. and Hill, W. The Art of Electronics, 3rd ed. (Cambridge University Press, 2015), chapters 10-11
+ideas:
+  - id: binary
+    group: Numbers and signals
+    idea: Binary numbers, bits and hexadecimal
+    terms: [binary, bit, hexadecimal]
+  - id: twos
+    group: Numbers and signals
+    idea: Two's complement represents negative numbers
+    terms: [two's complement]
+  - id: levels
+    group: Numbers and signals
+    idea: Logic levels - voltage ranges for 0 and 1 give digital circuits their noise margin
+    terms: [logic level, noise margin]
+  - id: gates
+    group: Logic
+    idea: Logic gates and truth tables - NOT, AND, OR, NAND, NOR, XOR
+    terms: [logic gate, truth table, NAND, XOR]
+    diagram: comparison
+  - id: boolean
+    group: Logic
+    idea: Boolean algebra and De Morgan's laws simplify logic; NAND is universal
+    terms: [Boolean algebra, De Morgan, universal]
+  - id: combinational
+    group: Logic
+    idea: Combinational circuits - adders, multiplexers and decoders
+    terms: [combinational, adder, multiplexer]
+    diagram: structure
+  - id: sequential
+    group: Memory and time
+    idea: Sequential circuits remember - latches, flip-flops and the clock
+    terms: [sequential, flip-flop, clock]
+  - id: registers
+    group: Memory and time
+    idea: Registers, counters and shift registers are built from flip-flops
+    terms: [register, counter, shift register]
+  - id: fsm
+    group: Memory and time
+    idea: Finite state machines - a traffic light as states and transitions
+    terms: [state machine, transition]
+    diagram: cycle
+  - id: timing
+    group: Memory and time
+    idea: Propagation delay limits the clock speed
+    terms: [propagation delay, critical path]
+    level: advanced
+  - id: memory
+    group: Building computers
+    idea: Memory chips - SRAM, DRAM and flash
+    terms: [SRAM, DRAM, flash]
+  - id: processor
+    group: Building computers
+    idea: From gates to a processor - ALU, registers, control; FPGAs and hardware description languages
+    terms: [ALU, FPGA, hardware description language]
+    diagram: hierarchy

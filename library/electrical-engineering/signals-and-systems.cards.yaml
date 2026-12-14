@@ -1,0 +1,67 @@
+# Flash cards for signals-and-systems.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: signals
+    bite: "Signals"
+    front: "What is the difference between a continuous-time and a discrete-time signal?"
+    back: "Continuous-time has a value at every instant, x(t); discrete-time has values only at samples, x[n]."
+  - id: lti
+    bite: "Linear time-invariant systems"
+    front: "What makes a system LTI?"
+    back: "Linear (superposition: responses add and scale) and time-invariant (a delayed input gives an equally delayed output)."
+  - id: impulse
+    bite: "Impulse response and convolution"
+    front: "Why does the impulse response fully describe an LTI system?"
+    back: "Any input is a row of tiny impulses, so the output is the sum of shifted, scaled impulse responses: convolution."
+  - id: convolution
+    bite: "Impulse response and convolution"
+    front: "What is the output of h = [0.5, 0.5] for x = [2, 4, 6]?"
+    back: "[1, 3, 5, 3]."
+  - id: fourier-series
+    bite: "Fourier series"
+    front: "What does a square wave's Fourier series contain?"
+    back: "The fundamental and the odd harmonics, with amplitudes falling as 1/n."
+  - id: fft
+    bite: "The Fourier transform and the FFT"
+    front: "How much faster is the FFT than a direct discrete Fourier transform for 1024 samples?"
+    back: "About N log₂ N ≈ 10,000 operations instead of N² ≈ 1,000,000, about 100 times faster."
+  - id: freq-response
+    bite: "Frequency response and transfer function"
+    front: "How does the output spectrum of an LTI system relate to its input?"
+    back: "Y(f) = H(f) × X(f): convolution in time is multiplication in frequency."
+  - id: poles
+    bite: "Laplace and z-transforms"
+    front: "Where must poles be for a stable system, in continuous and discrete time?"
+    back: "Continuous: in the left half of the s-plane. Discrete: inside the unit circle of the z-plane."
+  - id: sampling
+    bite: "The sampling theorem and aliasing"
+    front: "What does the sampling theorem require?"
+    back: "No frequencies at or above half the sampling rate (the Nyquist frequency); otherwise they alias."
+  - id: alias
+    bite: "The sampling theorem and aliasing"
+    front: "Where does a 30 kHz tone appear when sampled at 44.1 kHz?"
+    back: "At 44.1 − 30 = 14.1 kHz, a false audible tone."
+  - id: quantization
+    bite: "Quantization"
+    front: "How much signal-to-noise ratio does each ADC bit add?"
+    back: "About 6 dB (best case 6.02 × N + 1.76 dB; about 98 dB for 16 bits)."
+  - id: filters
+    bite: "Digital filters"
+    front: "How do FIR and IIR filters differ?"
+    back: "FIR uses only recent inputs and is always stable; IIR also feeds back outputs, so it is efficient but can be unstable."
+  - id: modulation
+    bite: "Modulation"
+    front: "Why is a signal modulated onto a carrier?"
+    back: "To shift its spectrum to a high frequency so many signals can share the spectrum and antennas can be a practical size."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Who published the FFT, and when?"
+    back: "James Cooley and John Tukey, in 1965."
+  - id: misconceptions
+    bite: "VI. Common Misconceptions"
+    front: "Are frequencies above the Nyquist frequency simply lost when sampling?"
+    back: "No. They alias to false lower frequencies unless filtered out first."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question in signal processing."
+    back: "How widely compressed sensing applies, when learned systems beat classical ones, or Fourier ideas for signals on graphs."

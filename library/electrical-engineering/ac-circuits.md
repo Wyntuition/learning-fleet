@@ -4,14 +4,19 @@ title: AC Circuits
 status: review
 node: electrical-engineering.ac-circuits
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked all worked examples, ANSI C84.1, IEEE 1459, Steinmetz 1893. No
+      errors.
 ---
 
 # AC Circuits
 
 The electricity in every wall outlet is alternating current (AC): the voltage swings from positive to negative and back, 60 times a second in North America and 50 times in most other places. AC is used because transformers can raise and lower its voltage easily. But AC adds something that DC does not have: time. Capacitors and inductors, which do nothing interesting in a steady DC circuit, now pass current, store energy and give it back every cycle. This primer explains sine waves and RMS values, reactance and impedance, phasors, resonance and filters, the three kinds of AC power, and the three-phase systems that run motors and buildings. It builds directly on [DC Circuits](dc-circuits.md); every rule there still holds, with impedance in place of resistance.
 
-Sister primers: [DC Circuits](dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Electrical Safety](../electrician/electrical-safety.md)
+Sister primers: [DC Circuits](dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Electrical Safety](../electrician/electrical-safety.md), [Load Calculations](../electrician/load-calculations.md), [Motors and Motor Controls](../electrician/motors-and-controls.md), [Diodes and Transistors](semiconductors.md), [Amplifiers and Op-Amps](analog-electronics.md), [Motors, Generators and Transformers](electric-machines.md), [Power Systems and Grids](power-systems.md), [Signals and Systems](signals-and-systems.md), [Fields, Waves and Antennas](electromagnetics.md), [Power Electronics](power-electronics.md)
 
 ---
 
@@ -264,7 +269,7 @@ AC circuit theory is settled. The open questions are about new kinds of loads:
 
 - **Harmonics.** Electronic loads draw currents that are not sine waves. How much distortion the grid can take, and how to share the cost of fixing it, is still argued.
 - **Inverter-based grids.** As solar, wind and batteries replace spinning generators, grids lose the natural inertia that holds frequency steady. Engineers are still learning how inverters should "form" the grid.
-- **AC or DC?** High-voltage DC links and DC microgrids in data centres and buildings are growing. Where DC should replace AC is an open design question.
+- **AC or DC?** High-voltage DC links and DC microgrids in data centers and buildings are growing. Where DC should replace AC is an open design question.
 
 ---
 

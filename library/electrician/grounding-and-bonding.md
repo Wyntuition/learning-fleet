@@ -4,7 +4,12 @@ title: Grounding and Bonding
 status: review
 node: electrician.grounding-and-bonding
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked 250.66 and 250.122 sizes, electrode rules and bonding terms. No
+      errors.
 ---
 
 # Grounding and Bonding
@@ -13,7 +18,7 @@ Grounding and bonding are the least visible parts of an electrical system and am
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows Article 250 of the 2026 NEC (NFPA 70). Check the edition and local amendments your inspector enforces.
 
-Sister primers: [Wires, Cables and Conduit](conductors-and-raceways.md), [Electrical Safety](electrical-safety.md), [How the Electrical Code Works](electrical-code.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md)
+Sister primers: [Wires, Cables and Conduit](conductors-and-raceways.md), [Electrical Safety](electrical-safety.md), [How the Electrical Code Works](electrical-code.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Wiring a House](residential-wiring.md), [Commercial and Industrial Wiring](commercial-wiring.md)
 
 ---
 

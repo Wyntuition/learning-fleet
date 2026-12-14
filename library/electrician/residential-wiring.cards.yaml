@@ -1,0 +1,71 @@
+# Flash cards for residential-wiring.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: service
+    bite: "From the street to the panel"
+    front: "What is the minimum service size for a one-family house?"
+    back: "100 A (NEC 230.79(C)); 200 A is common in new homes."
+  - id: service-parts
+    bite: "From the street to the panel"
+    front: "List the parts of a house service from the transformer to the outlets."
+    back: "Service drop or lateral, meter, main breaker (service disconnect), panel bus bars, branch breakers, outlets."
+  - id: newer
+    bite: "Newer service rules"
+    front: "What two service rules did the 2020 NEC add for dwellings?"
+    back: "An outdoor emergency disconnect for firefighters, and surge protection at the service."
+  - id: double-pole
+    bite: "Inside the panel"
+    front: "What does a double-pole breaker feed?"
+    back: "A 240 V circuit, using both hot legs, such as a range, dryer or water heater."
+  - id: required
+    bite: "Circuits the code requires"
+    front: "What 20 A circuits must every dwelling have?"
+    back: "Two or more small-appliance circuits, one laundry, one bathroom and one garage circuit."
+  - id: countertop-circuits
+    bite: "Circuits the code requires"
+    front: "Why must countertop receptacles be on at least two circuits?"
+    back: "So two high-power appliances, such as a kettle and a toaster, can run at once."
+  - id: wall-rule
+    bite: "Where receptacles go"
+    front: "What is the wall receptacle rule, and the countertop rule?"
+    back: "Walls: no point more than 6 ft from a receptacle. Countertops: no point more than 24 in from one."
+  - id: tamper
+    bite: "Where receptacles go"
+    front: "What does a tamper-resistant receptacle do?"
+    back: "Shutters inside block a child from pushing an object into one slot."
+  - id: switches
+    bite: "Lighting and switches"
+    front: "How do you control a light from three places?"
+    back: "Two three-way switches and one four-way switch between them."
+  - id: neutral-switch
+    bite: "Lighting and switches"
+    front: "Why is a neutral now required at most switch boxes?"
+    back: "Smart switches, timers and sensors need it to power their electronics."
+  - id: four-wire
+    bite: "Appliance circuits"
+    front: "How many wires do new range and dryer circuits need?"
+    back: "Four: two hots, a neutral and a separate grounding conductor."
+  - id: stages
+    bite: "Stages of a job"
+    front: "What are the stages of wiring a house?"
+    back: "Plan, permit, rough-in, rough-in inspection, drywall, trim-out, final inspection."
+  - id: free-conductor
+    bite: "Stages of a job"
+    front: "How much free conductor must be left in each box?"
+    back: "At least 6 in, with at least 3 in outside the box."
+  - id: smoke
+    bite: "Other codes that matter"
+    front: "Which code requires interconnected smoke alarms in houses?"
+    back: "The building code (the International Residential Code, R314), not the NEC."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "Where did the outdoor emergency disconnect rule come from?"
+    back: "Fire services that needed a safe way to cut power."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Can a switch open the neutral instead of the hot?"
+    back: "No. A switched neutral leaves the fixture live; switches must open the hot."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question in residential wiring."
+    back: "Whether load management lets electrified homes avoid larger services, or how to treat smart panels."
