@@ -29,6 +29,13 @@
   nav a { padding:.3rem .7rem; border-radius:6px; color:var(--muted); text-decoration:none; }
   nav a.on, nav a:hover { background:var(--soft); color:var(--accent); }
   .who { margin-left:auto; color:var(--muted); font-size:.85rem; }
+  .helpbtn { display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%;
+             border:1px solid var(--line); color:var(--accent); text-decoration:none; font-weight:600; flex:none; }
+  .helpbtn:hover { background:var(--soft); } .helpbtn[hidden] { display:inline-flex; visibility:hidden; }
+  .helplist { list-style:none; margin:0; padding:0; }
+  .helplist li { border-bottom:1px solid var(--line); } .helplist li:last-child { border:0; }
+  .helplist a { display:block; padding:.7rem .2rem; text-decoration:none; color:var(--ink); }
+  .helplist a b { color:var(--accent); }
   main { max-width:62rem; margin:1.2rem auto; padding:0 1rem 4rem; }
   h2 { margin:1.4rem 0 .6rem; font-size:1.15rem; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; margin:.7rem 0; }
@@ -229,6 +236,7 @@
     body { font-size:16px; -webkit-text-size-adjust:100%; }
     header { padding:calc(.5rem + env(safe-area-inset-top)) 1rem .5rem; gap:.5rem; }
     header nav, .who { display:none; }
+    .helpbtn { margin-left:auto; width:2.75rem; height:2.75rem; font-size:1.1rem; }
     main, main.wide { margin:.6rem auto; padding:0 .6rem calc(var(--tabs-h) + 2rem + env(safe-area-inset-bottom)); }
     h2 { font-size:1.1rem; }
     .card { padding:.85rem .9rem; border-radius:12px; }
@@ -316,6 +324,7 @@
   <h1>Learning Fleet</h1>
   <nav id="nav"></nav>
   <span class="who" id="who"></span>
+  <a class="helpbtn" id="helpBtn" href="#help" hidden aria-label="How this works" title="How this works">?</a>
 </header>
 <main id="main">Loading…</main>
 <nav id="tabs" aria-label="Main"></nav>
@@ -342,7 +351,7 @@ const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", 
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["manage", "Manage topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["manage", "Manage topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["help", "Help"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
@@ -1805,6 +1814,25 @@ async function viewSchema(type) {
     <div class="card"><pre class="schema">${esc(r.text)}</pre></div>`;
 }
 
+/* ---------- Help: the user guide (docs/guide/*.md) ---------- */
+let GUIDE = null; // { pages: [{ slug, title, summary }], screens: { screenId: slug } }
+async function guideIndex() { return (GUIDE ??= await api("/api/guide")); }
+/** The "?" button in the header opens the guide page for this screen. */
+function setHelp(screen) {
+  const slug = GUIDE?.screens?.[screen], b = $("#helpBtn");
+  b.hidden = !slug || screen === "help";
+  if (slug) b.href = `#help=${encodeURIComponent(slug)}`;
+}
+async function viewHelp(slug) {
+  const g = await guideIndex();
+  if (!slug) {
+    return `<h2 style="margin-top:0">Help</h2><div class="card"><ul class="helplist">${g.pages.map((p) =>
+      `<li><a href="#help=${encodeURIComponent(p.slug)}"><b>${esc(p.title)}</b><div class="muted">${esc(p.summary)}</div></a></li>`).join("")}</ul></div>`;
+  }
+  const p = await api(`/api/guide?page=${encodeURIComponent(slug)}`);
+  return `<p><a href="#help">← All help</a></p><article class="doc"><h1>${esc(p.title)}</h1>${p.html}</article>`;
+}
+
 /* ---------- Router ---------- */
 async function route() {
   const hash = location.hash.slice(1) || "today";
@@ -1815,6 +1843,8 @@ async function route() {
     if (!O) await refresh();
     renderNav(name === "doc" ? "library" : name === "bites" || name === "teach" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     setTitle(name.split("-")[0]);
+    if (!GUIDE) await guideIndex().catch(() => null);
+    setHelp(name.split("-")[0]);
     if (name !== "bites") listen(false);
     if (name !== "voice") { V.trying = null; stopSpeech(); }
     document.onmouseup = null;
@@ -1832,6 +1862,7 @@ async function route() {
     else if (name === "account") main.innerHTML = viewAccount();
     else if (name === "voice") { V.trying = null; main.innerHTML = viewVoice(); }
     else if (name === "users") main.innerHTML = await viewUsers();
+    else if (name === "help") { main.innerHTML = await viewHelp(decodeURIComponent(arg)); scrollTo(0, 0); }
     else if (name === "doc") {
       const [p, ...q] = arg.split("&");
       const at = new URLSearchParams(q.join("&")).get("at");
