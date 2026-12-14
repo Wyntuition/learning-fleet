@@ -9,6 +9,8 @@ Listen reads bites with the phone's own voice. On Android the default voice soun
 - Voice engines are plug-ins with one shape (device, cloud). Only the device engine is active.
 - Server: `TtsProvider` interface and `TtsRegistry` (`packages/web/src/tts.ts`), `GET /api/tts/voices`, `POST /api/tts` with an in-memory audio cache. No provider is built in, so the cloud engine stays hidden.
 
+- Listen keeps your place per topic (bite and paragraph) and resumes there; a player row with start over, previous/next paragraph, pause/play and a paragraph counter (wyn, 2026-12-14, PR 39).
+
 ## Out of scope
 - A real paid provider (OpenAI, Google Cloud TTS, ElevenLabs …) and its API key.
 - Saving audio to disk or making audio ahead of time.

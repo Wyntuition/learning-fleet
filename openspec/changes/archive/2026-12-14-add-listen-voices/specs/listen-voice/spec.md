@@ -26,3 +26,27 @@ The server SHALL offer online voices only from configured providers, and the app
 #### Scenario: Provider configured
 - **WHEN** a provider lists voices
 - **THEN** the app shows them under Online voices, and a chosen online voice reads bites with audio from `POST /api/tts`, cached on the server
+
+### Requirement: Listen keeps your place
+The app SHALL save where Listen is in a topic (the bite and the paragraph) on the device each time it starts a paragraph, and SHALL keep it when the learner stops Listen, leaves the screen or closes the app. The saved place SHALL be cleared when the learner finishes the topic.
+
+#### Scenario: Resume after stop
+- **GIVEN** Listen is reading paragraph 3 of a bite
+- **WHEN** the learner taps Stop
+- **THEN** the button shows "Resume", and tapping it reads from paragraph 3
+
+#### Scenario: Reopen the topic
+- **GIVEN** a saved place in bite 5 of a topic
+- **WHEN** the learner opens the topic without a bite in the link
+- **THEN** it opens at bite 5, and Resume reads from the saved paragraph
+
+### Requirement: Player controls
+While Listen is on, the app SHALL show a player row with: start the bite again, previous paragraph, pause or play, next paragraph, the paragraph number, Voice and speed. Every control SHALL work with touch at 390px. Tapping a paragraph while Listen is on SHALL read from that paragraph.
+
+#### Scenario: Skip ahead
+- **WHEN** the learner taps next paragraph on the last paragraph of a bite
+- **THEN** Listen goes on to the next bite
+
+#### Scenario: Start over
+- **WHEN** the learner taps start the bite again
+- **THEN** Listen reads from the first paragraph of the bite
