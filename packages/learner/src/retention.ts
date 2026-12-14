@@ -1,4 +1,5 @@
 import type { CheckAnswer, LearnerState, Node, ReviewPlan, TopicCheck, TopicState } from "@learning-fleet/contract";
+import { isTopicOn } from "./visibility";
 
 /**
  * Spaced retrieval for whole topics. Each topic has a stability (days it should
@@ -274,6 +275,7 @@ export interface DueTopic {
 export function dueTopics(state: LearnerState, nodes: Node[], today = localToday()): DueTopic[] {
   return nodes
     .flatMap((node) => {
+      if (!isTopicOn(state, node)) return [];
       const topic = state.topics[node.id];
       if (!topic?.due || topic.due > today) return [];
       return [{ node, topic, overdueDays: daysBetween(topic.due, today) }];

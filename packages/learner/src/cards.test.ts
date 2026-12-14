@@ -23,7 +23,7 @@ const deckOf = (text: string): PrimerDeck => {
   return { bites, cards: primerCards(text, null, bites) };
 };
 const empty = (): LearnerCards => ({ deck: {}, own: [] });
-const state = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [] });
+const state = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [], hidden_disciplines: [], hidden_topics: [] });
 
 describe("deck grows with reading", () => {
   test("cards join only when their bite is read; first review tomorrow", () => {

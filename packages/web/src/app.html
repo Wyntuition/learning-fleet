@@ -186,6 +186,27 @@
   .kbar { display:flex; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
   .kbar i { display:block; height:100%; } .kbar .r { background:var(--good); } .kbar .w { background:var(--accent); opacity:.35; }
   .knext li { margin:.4rem 0; }
+  a.card.shelf { display:block; color:var(--ink); text-decoration:none; }
+  a.card.shelf:hover { border-color:var(--accent); }
+  a.card.shelf .bar { margin-top:.5rem; }
+  a.card.shelf .row { flex-wrap:nowrap; } a.card.shelf .grow { min-width:0; }
+  .chev { font-size:1.6rem; color:var(--muted); line-height:1; }
+  .kc.off { opacity:.4; text-decoration:line-through; }
+  /* Manage topics: on/off switches, rows big enough to tap. */
+  .mrow { display:flex; align-items:center; gap:.8rem; min-height:44px; padding:.35rem 0; cursor:pointer; }
+  .mrow .grow { min-width:0; }
+  .mtopics { border-top:1px solid var(--line); margin-top:.5rem; }
+  .mtopics .mrow { border-bottom:1px solid var(--line); }
+  .mtopics .mrow:last-child { border-bottom:0; }
+  .mtopics summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--accent); }
+  .mrow.dim { opacity:.5; cursor:default; }
+  input.switch { appearance:none; -webkit-appearance:none; flex:none; width:48px; height:28px; padding:0; margin:0; border-radius:99px;
+                 background:var(--line); border:0; position:relative; cursor:pointer; transition:background .15s; }
+  input.switch::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff;
+                        box-shadow:0 1px 2px rgba(0,0,0,.3); transition:left .15s; }
+  input.switch:checked { background:var(--accent); }
+  input.switch:checked::after { left:23px; }
+  input.switch:disabled { cursor:default; }
   .klegend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.82rem; color:var(--muted); margin-top:.5rem; }
 
   /* ---------- Phone ---------- */
@@ -272,6 +293,7 @@
     input, select, textarea { font-size:16px; } /* stops iOS zooming into fields */
     .choices button { min-width:3rem; }
     .kc { min-height:44px; }
+    input.switch { min-height:0; }
     .kdom > summary { min-height:56px; }
   }
   @media (display-mode: standalone) { header h1 { font-size:1.05rem; } }
@@ -308,7 +330,7 @@ const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", 
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["manage", "Manage topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
@@ -399,6 +421,9 @@ function viewToday() {
       <a class="btn primary" href="#cards">Start cards</a></div></div>`;
   }
   if (n) h += nextUpCard(n);
+  else if (O.path_off_left) h += `<div class="card"><b>The rest of this goal is turned off.</b>
+    <div class="muted">${O.path_off_left} topic${O.path_off_left > 1 ? "s" : ""} on this path ${O.path_off_left > 1 ? "are" : "is"} off. Turn ${O.path_off_left > 1 ? "them" : "it"} on again, or pick a new goal above.</div>
+    <a class="btn" href="#manage" style="margin-top:.5rem">Manage topics</a></div>`;
   else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
@@ -555,7 +580,7 @@ async function planSession(minutes, btn) {
 /* ---------- Path / topics ---------- */
 function topicRow(t) {
   const when = t.done ? `<span class="pill good">review plan done</span>` : t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
-  return `<tr><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
+  return `<tr${t.on ? "" : ` class="muted"`}><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}${t.on ? "" : ` <span class="pill">off</span>`}</td>
     <td data-label="Progress">${t.status === "reading" ? `<span class="pill blue">reading</span> ` : ""}${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
     <td data-label="Last score">${t.last_score === null ? "" : pct(t.last_score)}</td><td data-label="Review">${when}</td>
     <td class="row acts">${t.planned ? "" : topicActions(t)}</td></tr>`;
@@ -566,18 +591,65 @@ function viewPath() {
   if (!O.goal) return `<div class="card">No goal yet. ${goalPicker()}</div>`;
   return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
 }
-function viewTopics() {
-  let h = "";
+/** Topics tab: a list of shelves; tap one to see its topics by tier. */
+function viewTopics(shelfId) {
+  const d = shelfId && O.disciplines.find((x) => x.id === shelfId);
+  if (d) return viewShelf(d);
+  const offNote = O.off_topics ? `${O.off_topics} topic${O.off_topics > 1 ? "s are" : " is"} turned off and not shown.` : "Turn off shelves or topics you do not want to see now.";
+  let h = `<div class="card"><div class="row"><div class="grow muted">${offNote}</div><a class="btn small" href="#manage">Manage topics</a></div></div>`;
+  for (const x of O.disciplines) {
+    const ts = O.all.filter((t) => t.discipline === x.id && t.on);
+    if (!ts.length) continue;
+    const written = ts.filter((t) => !t.planned).length;
+    const read = ts.filter((t) => ["read", "practiced"].includes(t.status)).length;
+    const due = ts.filter((t) => t.due && t.due <= O.today).length;
+    h += `<a class="card shelf" href="#topics=${encodeURIComponent(x.id)}"><div class="row"><div class="grow"><b>${esc(x.title)}</b>
+      <div class="muted">${read} of ${ts.length} read${written < ts.length ? ` · ${ts.length - written} planned` : ""}${due ? ` · <span class="pill bad">${due} due</span>` : ""}</div></div>
+      <span class="chev" aria-hidden="true">›</span></div>${bar(read, ts.length)}</a>`;
+  }
+  return h;
+}
+function viewShelf(d) {
+  const ts = O.all.filter((t) => t.discipline === d.id && t.on);
+  let h = `<p style="margin:0 0 .4rem"><a href="#topics">← All shelves</a></p><h2 style="margin-top:0">${esc(d.title)}</h2>
+    ${d.description ? `<p class="muted" style="margin-top:-.2rem">${esc(d.description)}</p>` : ""}`;
+  if (!d.on || !ts.length) return h + `<div class="card">This shelf is turned off. <a href="#manage">Manage topics</a></div>`;
+  for (const tier of [1, 2, 3, 4]) {
+    const row = ts.filter((t) => t.tier === tier);
+    if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
+  }
+  const off = O.all.filter((t) => t.discipline === d.id && !t.on).length;
+  if (off) h += `<p class="muted">${off} topic${off > 1 ? "s" : ""} on this shelf ${off > 1 ? "are" : "is"} off. <a href="#manage">Manage topics</a></p>`;
+  return h;
+}
+
+/* ---------- Manage topics (turn shelves and topics on or off) ---------- */
+const mOpen = new Set();
+function viewManage() {
+  let h = `<div class="card"><h2 style="margin-top:0">Manage topics</h2>
+    <p class="muted" style="margin:.2rem 0 0">Turn off a shelf or a topic that you do not want to see now. A topic that is off is not shown in Today, All topics, reviews, cards or "Learn a little next". Your progress stays. You can turn it on again at any time, and you can still find it with Search.</p></div>`;
   for (const d of O.disciplines) {
     const ts = O.all.filter((t) => t.discipline === d.id);
     if (!ts.length) continue;
-    h += `<h2>${esc(d.title)}</h2>`;
-    for (const tier of [1, 2, 3, 4]) {
-      const row = ts.filter((t) => t.tier === tier);
-      if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
-    }
+    const on = ts.filter((t) => t.on).length;
+    h += `<div class="card"><label class="mrow"><div class="grow"><b>${esc(d.title)}</b>
+        <div class="muted">${d.on ? `${on} of ${ts.length} topics on` : "Shelf off"}</div></div>
+        <input type="checkbox" class="switch" role="switch" aria-label="${esc(d.title)}" ${d.on ? "checked" : ""} onchange="setOn('discipline', '${esc(d.id)}', this.checked)"></label>
+      <details class="mtopics" data-id="${esc(d.id)}" ${mOpen.has(d.id) ? "open" : ""} ontoggle="this.open ? mOpen.add(this.dataset.id) : mOpen.delete(this.dataset.id)">
+        <summary>Choose topics</summary>
+        ${ts.map((t) => `<label class="mrow ${d.on ? "" : "dim"}"><span class="grow">${esc(t.title)}${t.planned ? ` <span class="pill">planned</span>` : ""}</span>
+          <input type="checkbox" class="switch" role="switch" aria-label="${esc(t.title)}" ${t.on ? "checked" : ""} ${d.on ? "" : "disabled"} onchange="setOn('topic', '${esc(t.id)}', this.checked)"></label>`).join("")}
+      </details></div>`;
   }
   return h;
+}
+async function setOn(kind, id, on) {
+  await act(async () => {
+    O = await api("/api/topics/on", { kind, id, on });
+    const y = scrollY;
+    $("#main").innerHTML = viewManage();
+    scrollTo(0, y);
+  });
 }
 
 /* ---------- Knowledge map ---------- */
@@ -588,7 +660,7 @@ const LEVELS = { intro: "intro", intermediate: "intermediate", advanced: "advanc
 const kbar = (c) => `<div class="kbar" title="${c.read} read, ${c.written} written, ${c.topics} in all">
   <i class="r" style="width:${c.topics ? 100 * c.read / c.topics : 0}%"></i><i class="w" style="width:${c.topics ? 100 * (c.written - c.read) / c.topics : 0}%"></i></div>`;
 function kChip(t) {
-  const cls = ["kc", t.foundation ? "found" : "", t.selected ? "" : "out", t.primer_path ? "" : "planned"].join(" ");
+  const cls = ["kc", t.foundation ? "found" : "", t.selected ? "" : "out", t.primer_path ? "" : "planned", t.off ? "off" : ""].join(" ");
   if (!t.primer_path) return `<span class="${cls}" title="Planned: no primer yet">${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></span>`;
   const [g, c] = KGLYPH[t.mastery] ?? KGLYPH.unread;
   return `<a class="${cls}" href="${readHref(t.primer_path)}"><span class="g" style="color:${c}" aria-label="${esc(t.mastery)}">${g}</span>${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></a>`;
@@ -1516,7 +1588,8 @@ async function route() {
     main.className = "";
     if (name === "today") main.innerHTML = viewToday();
     else if (name === "path") main.innerHTML = viewPath();
-    else if (name === "topics") main.innerHTML = viewTopics();
+    else if (name === "topics") main.innerHTML = viewTopics(decodeURIComponent(arg));
+    else if (name === "manage") main.innerHTML = viewManage();
     else if (name === "knowledge") await viewKnowledge();
     else if (name === "search") await viewSearch(decodeURIComponent(arg));
     else if (name.startsWith("library")) await viewLibrary();

@@ -91,6 +91,9 @@ import {
   SECONDS_PER_CARD,
   splitKey,
   knowledgeView,
+  hiddenTopicIds,
+  isTopicOn,
+  setTopicOn,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, repoRoot } from "@learning-fleet/substrate";
@@ -201,6 +204,7 @@ function nodeView(node: Node, state: State, nodes: Node[]) {
     one_liner: node.one_liner ?? null,
     tier: node.tier,
     discipline: node.discipline,
+    on: isTopicOn(state, node),
     primer_path: node.primer_path ?? null,
     lab_path: node.lab_path ?? null,
     planned: !node.primer_path,
@@ -243,7 +247,9 @@ function overview() {
   const path = goal ? pathForGoal(goal, nodes) : [];
   const next = goal ? nextNode(state, nodes, goals) : null;
   const today = localToday();
-  const views = path.map((n) => nodeView(n, state, nodes));
+  const allViews = path.map((n) => nodeView(n, state, nodes));
+  // Topics the learner turned off stay on the Path screen but leave the counts.
+  const views = allViews.filter((v) => v.on);
   return {
     learner: state.id,
     auth: ACCOUNTS,
@@ -254,7 +260,8 @@ function overview() {
     today,
     goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
     goal: goal && { id: goal.id, title: goal.title },
-    path: views,
+    path: allViews,
+    path_off_left: allViews.filter((v) => !v.on && !isComplete(v.status)).length,
     next: next ? nodeView(next, state, nodes) : null,
     due: dueTopics(state, nodes, today).map((d) => ({
       id: d.node.id,
@@ -264,7 +271,8 @@ function overview() {
       mastery: mastery(d.topic),
     })),
     all: nodes.map((n) => nodeView(n, state, nodes)),
-    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, tiers: d.tiers })),
+    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, description: d.description ?? "", tiers: d.tiers, on: !state.hidden_disciplines.includes(d.id) })),
+    off_topics: hiddenTopicIds(state, nodes).size,
     summary: {
       total: path.length,
       read: views.filter((v) => isComplete(v.status)).length,
@@ -282,7 +290,7 @@ function overview() {
     }),
     knowledge: { profile: kv.profile.title, ...kv.summary },
     notes_open: state.notes.filter((n) => !n.resolved).length,
-    cards_due: dueCards(loadCards(learner(), root), today).total,
+    cards_due: dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes)).total,
     review_plan: state.review_plan ?? DEFAULT_PLAN,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
@@ -486,7 +494,7 @@ function cardsDue() {
     return deck ? { deck, own: ownCards(cards, nodeId) } : null;
   };
   if (refreshDeck(cards, lookup)) saveCards(learner(), cards, root);
-  const due = dueCards(cards);
+  const due = dueCards(cards, undefined, undefined, hiddenTopicIds(loadOrCreateState(learner(), root), nodes));
   const items = due.keys.map((k) => cardView(k, cards.deck[k], cards, nodes)).filter((x) => x !== null);
   return {
     items,
@@ -637,6 +645,20 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     state.map_profile = profile.id;
     saveState(state, root);
     return Response.json(knowledge());
+  }
+  if (p === "/api/topics/on" && req.method === "POST") {
+    const b = await body<{ kind: string; id: string; on: boolean }>();
+    if ((b.kind !== "discipline" && b.kind !== "topic") || typeof b.id !== "string" || typeof b.on !== "boolean") {
+      throw new HttpError(400, "kind (discipline or topic), id and on are required");
+    }
+    const state = loadOrCreateState(learner(), root);
+    try {
+      setTopicOn(state, loadNodes(root), loadDisciplines(root).map((d) => d.id), { kind: b.kind, id: b.id, on: b.on });
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    saveState(state, root);
+    return Response.json(overview());
   }
   if (p === "/api/review-plan" && req.method === "POST") {
     const b = await body<{ mode?: string; gaps_days?: unknown }>();

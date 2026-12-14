@@ -226,6 +226,10 @@ export const LearnerStateSchema = z.object({
   current_goal_id: z.string().nullable().default(null),
   /** Knowledge-map profile the learner chose (library/map/profiles). Missing = foundations. */
   map_profile: z.string().optional(),
+  /** Shelves (discipline ids) the learner turned off. Their topics leave Today, Path, Topics, reviews and cards. */
+  hidden_disciplines: z.array(z.string()).default([]),
+  /** Single topics (node ids) the learner turned off. */
+  hidden_topics: z.array(z.string()).default([]),
   /** Review schedule for this learner's topics and cards. Missing = growing gaps. */
   review_plan: ReviewPlanSchema.optional(),
   topics: z.record(TopicStateSchema).default({}),
