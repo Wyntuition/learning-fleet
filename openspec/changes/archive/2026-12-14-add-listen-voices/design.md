@@ -6,6 +6,9 @@ An engine is `{ id, label, available(), voices(), speak(text, opts), stop() }`; 
 - `cloudEngine`: loads `/api/tts/voices` once; plays `/api/tts` audio in an `<audio>` element, with `playbackRate` for speed.
 - Choice: `localStorage["listen:voice"]` (voices differ per device, so not in learner YAML). Default: the best device voice (free).
 
+## Place and player
+`localStorage["listen:place:<primer path>"] = { bite, idx }`, written each time a paragraph starts. `viewBites` opens at that bite when the link has no `at`. `resumeIdx()` gives the paragraph when the saved bite is the current one. Cleared when the topic reaches `done`. Device-local, like the voice, so no server state.
+
 ## Server (`packages/web/src/tts.ts`)
 `TtsProvider { id, label, voices(), synthesize(text, voice) }`. `ttsProvidersFromEnv` returns the providers whose keys are set (none yet). Voice ids are `<provider>:<voice>`. Text is limited to 3,000 characters (one paragraph is far less). The registry keeps the last 200 paragraphs of audio in memory, so replays cost nothing. Both endpoints need sign-in like every `/api/` path.
 
