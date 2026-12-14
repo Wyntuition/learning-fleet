@@ -4,7 +4,13 @@ title: The Whole Economy
 status: review
 node: society.macroeconomics-basics
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 0 fixed, 2 left for a
+      person; see reports/fact-check/macroeconomics-basics.md."
 ---
 
 # The Whole Economy

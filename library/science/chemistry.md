@@ -4,7 +4,14 @@ title: Atoms, Bonds, and Reactions
 status: review
 node: science.chemistry
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, Mendeleev predictions, gas-law figures, 8 quiz
+      answers, cards. 4 fixed, 0 left for a person; see
+      reports/fact-check/chemistry.md."
 ---
 # Atoms, Bonds, and Reactions
 
@@ -212,7 +219,7 @@ xychart-beta
 
 The laws combine into the **ideal gas law**, written PV = nRT: pressure times volume equals the amount of gas (in moles) times a constant times the absolute temperature. The **kinetic molecular theory**, developed by James Clerk Maxwell and Ludwig Boltzmann from the 1860s, explains it: gas molecules are tiny, move in straight lines between collisions, and their average energy of motion is proportional to the absolute temperature. Heat a gas and its molecules move faster, hit the walls harder and more often, and the pressure rises.
 
-Real gases depart from the ideal law when they are squeezed hard or cooled until the molecules' own size and their attractions start to matter. Johannes Diderik van der Waals added both corrections in 1873; push far enough and every gas condenses into a liquid.
+Real gases depart from the ideal law when they are squeezed hard or cooled until the molecules' own size and their attractions start to matter. Johannes Diderik van der Waals added both corrections in 1873; cool a gas below its critical temperature and squeeze it, and it condenses into a liquid.
 
 ### Why water is weird
 
@@ -357,7 +364,7 @@ Acids taste sour and dissolve some metals; bases taste bitter and feel slippery.
 
 ### The pH scale
 
-In 1909 Søren Sørensen, working at the Carlsberg Laboratory in Copenhagen, introduced **pH** to express hydrogen ion concentration compactly. pH 7 is neutral (pure water at 25 °C); lower is acidic, higher is basic. The scale is logarithmic: each step of one unit is a **tenfold** change in hydrogen ion concentration, so pH 3 is a hundred times more acidic than pH 5.
+In 1909 Søren Sørensen, working at the Carlsberg Laboratory in Copenhagen, introduced **pH** to express hydrogen ion concentration compactly. pH 7 is neutral (pure water at 25 °C); lower is acidic, higher is basic. The scale is logarithmic: each step of one unit is a **tenfold** change in hydrogen ion concentration, so pH 3 has a hundred times the hydrogen ion concentration of pH 5.
 
 | Substance | Approximate pH |
 |-----------|----------------|
@@ -370,7 +377,7 @@ In 1909 Søren Sørensen, working at the Carlsberg Laboratory in Copenhagen, int
 | Household ammonia | About 11–12 |
 | Drain cleaner (lye) | 13–14 |
 
-Your body holds blood pH in that narrow range using **buffers**, mixtures of weak acids and bases that soak up added acid or base. The oceans have absorbed much of the carbon dioxide from fossil fuels; dissolved CO₂ forms carbonic acid, and surface seawater has become measurably more acidic since the industrial revolution, which makes it harder for corals and shellfish to build their shells.
+Your body holds blood pH in that narrow range using **buffers**, mixtures of weak acids and bases that soak up added acid or base. The oceans have absorbed much of the carbon dioxide from fossil fuels; dissolved CO₂ forms carbonic acid, and surface seawater has become measurably more acidic since the industrial revolution, which makes it harder for corals and shellfish to build their skeletons and shells.
 
 **Strength is not concentration.** A *strong* acid, like hydrochloric acid, gives up essentially all its protons in water; a *weak* acid, like the acetic acid in vinegar, gives up only a small fraction. A dilute strong acid can be milder than a concentrated weak one.
 
@@ -431,7 +438,7 @@ About 96% of the mass of your body is just four elements — oxygen, carbon, hyd
 |---------------|---------|
 | "Chemicals are bad; natural is safe." | Everything is made of chemicals, including water, air, and you. Toxicity depends on the substance and the dose, not whether it came from a plant or a factory. |
 | "Breaking bonds releases energy." | Breaking a bond always costs energy. Reactions like burning release energy because the new bonds formed are stronger than the old bonds broken. |
-| "Atoms *want* a full outer shell, and noble gases can't react." | Atoms don't want anything; arrangements with lower energy are more likely. Full shells make atoms unreactive, not inert — xenon compounds have been made since 1962. |
+| "Atoms *want* a full outer shell, and noble gases can't react." | Atoms don't want anything; arrangements with lower energy are more likely. Full shells make atoms much less reactive, not completely inert — xenon compounds have been made since 1962. |
 | "Salt is made of NaCl molecules." | Ionic compounds are lattices of alternating ions with no individual molecules, as X-ray crystallography showed in 1913. |
 | "When wood burns, matter is destroyed." | Mass is conserved. Most of the wood's mass leaves as invisible carbon dioxide and water vapor; collect them and the totals balance. |
 | "The bubbles in boiling water are air, or hydrogen and oxygen." | They are water vapor. Boiling is a physical change; no water molecules are broken apart. |
@@ -503,6 +510,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
 
    All are oxidation–reduction reactions, in which electrons move from one substance to another. Iron, wax, and glucose are oxidized (lose electrons) while something else, usually oxygen, is reduced (gains them). A battery separates the two halves so the electrons must flow through an external circuit; your cells break the process into small enzyme-controlled steps and capture the energy as ATP.
    </details>
+
+9. [apply] A sealed bag of chips puffs up when you drive up a mountain. Why?
+   <details><summary>Answer</summary>
+
+   Air pressure outside the bag becomes lower as you go higher. The gas inside the bag stays the same in amount and in temperature, so it expands until its pressure equals the pressure outside. At a constant temperature, the pressure of a gas multiplied by its volume stays the same (Boyle's law), so lower pressure gives a larger volume.
+   </details>
+
+10. [apply] Lemon juice has a pH of about 2. Black coffee has a pH of about 5. How many times more hydrogen ions does lemon juice have than coffee?
+    <details><summary>Answer</summary>
+
+    About 1,000 times more. The pH scale is logarithmic: each step of 1 pH unit is a factor of 10 in the concentration of hydrogen ions. The difference here is 3 units, so the factor is 10 × 10 × 10 = 1,000.
+    </details>
 
 ---
 

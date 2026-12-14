@@ -12,7 +12,7 @@ cards:
   - id: hobbes
     bite: "Why government exists"
     front: "What did Hobbes say life would be like without government?"
-    back: "A \"war of all against all\", \"solitary, poor, nasty, brutish, and short\"."
+    back: "A war \"of every man against every man\", with life \"solitary, poor, nasty, brutish, and short\"."
   - id: locke
     bite: "Why government exists"
     front: "How did Locke's social contract differ from Hobbes's?"

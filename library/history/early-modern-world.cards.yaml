@@ -71,8 +71,8 @@ cards:
     back: "Books became cheap, more people read, and new ideas spread faster than authorities could stop them."
   - id: luther
     bite: "The Reformation"
-    front: "What did Luther argue in 1517?"
-    back: "Salvation comes from faith alone, and the Bible, not the pope, is the final authority."
+    front: "What did Luther attack in 1517, and what did he argue?"
+    back: "The sale of indulgences; he argued that salvation comes from faith alone, and the Bible, not the pope, is the final authority."
   - id: science
     bite: "The Scientific Revolution"
     front: "What did Newton show in 1687?"

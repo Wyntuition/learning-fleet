@@ -4,7 +4,13 @@ title: Disease, Infection, and Immunity
 status: review
 node: science.disease-and-immunity
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, R0 arithmetic, 8 quiz answers, cards. 1 fixed, 0
+      left for a person; see reports/fact-check/disease-and-immunity.md."
 ---
 # Disease, Infection, and Immunity
 
@@ -32,7 +38,7 @@ A germ that causes disease is a **pathogen**. There are five main kinds.
 | **Viruses** | Genes in a protein coat; copy only inside cells | About 0.02–0.3 micrometres | Flu, measles, HIV, COVID-19 |
 | **Fungi** | Yeasts and moulds | Cells or threads | Thrush, athlete's foot |
 | **Parasites** | Single-cell protozoa and worms | From cells to metres long | Malaria, tapeworm |
-| **Prions** | Misfolded proteins that make other proteins misfold | Single molecules | Mad cow disease (CJD in people) |
+| **Prions** | Misfolded proteins that make other proteins misfold | Single molecules | Mad cow disease (BSE); variant CJD in people |
 
 Most microbes are not pathogens. Your gut holds trillions of bacteria that help you digest food, and many bacteria in soil and water are essential to life on Earth.
 
@@ -298,6 +304,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 
    To get natural immunity, you must get the disease and take its risks, which include pneumonia, brain swelling and death. The vaccine gives strong, lasting memory without those risks.
    </details>
+
+9. [apply] Penicillin works by stopping bacteria from building their cell walls. Why does it not harm human cells, and why does it do nothing against a virus?
+   <details><summary>Answer</summary>
+
+   Human cells have no cell wall, so the target of the drug is not in our cells. A virus also has no cell wall, and it does not build anything by itself: it uses the machinery of the cells it infects. So penicillin has nothing to attack in a virus. This is why antibiotics treat bacterial infections only, and why some antiviral drugs attack steps that only the virus uses.
+   </details>
+
+10. [apply] A new illness spreads on a cruise ship. Most of the sick people ate at one buffet, but many of the people who share their cabins stay well. What route of spread does this suggest, and what should the crew do first?
+    <details><summary>Answer</summary>
+
+    It suggests spread through food (or water), not through the air or close contact. If the illness spread through the air, people who share a cabin with a sick person would also become ill. The crew should close and inspect the buffet, test the food and the people who handled it, and make sure everyone washes their hands well. This is the same logic John Snow used with the water pump.
+    </details>
 
 ---
 
