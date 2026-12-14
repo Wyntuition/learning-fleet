@@ -1,0 +1,62 @@
+code: "10"
+id: services
+title: Services
+description: Practical services such as cooking, sport, travel, safety, security and transport.
+disciplines:
+  - code: "1011"
+    id: domestic-services
+    title: Domestic services
+    topics:
+      - { id: domestic-services.running-a-home, title: Running a home, level: intro }
+  - code: "1012"
+    id: hair-and-beauty
+    title: Hair and beauty services
+    topics:
+      - { id: hair-and-beauty.hair-and-skin-care, title: Hair and skin care, level: intro }
+  - code: "1013"
+    id: hospitality
+    title: Hotel, restaurants and catering
+    topics:
+      - { id: hospitality.cooking-basics, title: Cooking basics, level: intro }
+      - { id: hospitality.nutrition, title: Food and nutrition, level: intro, foundation: true, node: technology.nutrition }
+      - { id: hospitality.culinary-arts, title: Culinary arts, level: intermediate }
+      - { id: hospitality.hospitality-management, title: Hospitality management, level: advanced }
+  - code: "1014"
+    id: sports
+    title: Sports
+    topics:
+      - { id: sports.fitness-and-training, title: Fitness and training, level: intro }
+      - { id: sports.sports-science, title: Sports science, level: intermediate }
+      - { id: sports.coaching, title: Coaching, level: advanced }
+  - code: "1015"
+    id: travel-and-tourism
+    title: Travel, tourism and leisure
+    topics:
+      - { id: travel-and-tourism.travel-and-cultures, title: Travel and other cultures, level: intro }
+      - { id: travel-and-tourism.tourism-management, title: Tourism management, level: advanced }
+  - code: "1021"
+    id: community-sanitation
+    title: Community sanitation
+    topics:
+      - { id: community-sanitation.water-and-sanitation, title: Clean water and sanitation, level: intermediate }
+  - code: "1022"
+    id: occupational-health
+    title: Occupational health and safety
+    topics:
+      - { id: occupational-health.safety-at-work, title: Safety at work, level: intro }
+      - { id: occupational-health.risk-assessment, title: Risk assessment, level: intermediate }
+  - code: "1031"
+    id: military-and-defence
+    title: Military and defence
+    topics:
+      - { id: military-and-defence.military-history-and-strategy, title: Military history and strategy, level: intermediate }
+  - code: "1032"
+    id: protection
+    title: Protection of persons and property
+    topics:
+      - { id: protection.emergency-preparedness, title: Emergency preparedness, level: intro }
+  - code: "1041"
+    id: transport-services
+    title: Transport services
+    topics:
+      - { id: transport-services.logistics, title: Transport and logistics, level: intermediate }

@@ -1,0 +1,115 @@
+# Flash cards for how-language-works.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: special
+    bite: "Arbitrary, creative, displaced"
+    front: "Name three features that set human language apart from animal communication."
+    back: "It is arbitrary (sound and meaning linked by convention), creative (infinite sentences from finite parts), and can talk about things not present."
+
+  - id: levels
+    bite: "From sounds to use"
+    front: "Name the five levels of language from sounds to use."
+    back: "Phonology, morphology, syntax, semantics, pragmatics."
+
+  - id: phoneme
+    bite: "Sounds: phonemes"
+    front: "What makes two sounds different phonemes?"
+    back: "Swapping them can change the meaning of a word, like /p/ and /b/ in \"pat\" and \"bat\"."
+  - id: baby-sounds
+    bite: "Sounds: phonemes"
+    front: "What happens to babies' ability to hear sound differences by about age one?"
+    back: "They lose much of the ability to hear differences that their own language does not use."
+
+  - id: morpheme
+    bite: "Words: morphemes"
+    front: "What is a morpheme? How many are in \"unhappiness\"?"
+    back: "The smallest unit with meaning. Three - un-, happy, -ness."
+  - id: wug
+    bite: "Words: morphemes"
+    front: "What did the \"wug\" test show?"
+    back: "Children apply word rules to new words (\"two wugs\"), so they have learned rules, not just copied words."
+
+  - id: word-order
+    bite: "Sentences: syntax"
+    front: "Which two basic word orders cover most of the world's languages?"
+    back: "SOV (Japanese, Turkish) and SVO (English, Mandarin)."
+
+  - id: descriptive
+    bite: "Describing, not prescribing"
+    front: "What is the difference between descriptive and prescriptive grammar?"
+    back: "Descriptive grammar describes how people really speak. Prescriptive grammar says how someone thinks they should speak."
+
+  - id: ambiguity
+    bite: "Words and sentences"
+    front: "Give an example of an ambiguous sentence and its two meanings."
+    back: "\"I saw the man with the telescope\" - you used a telescope, or the man had one."
+
+  - id: pragmatics
+    bite: "Meaning in context"
+    front: "Why is \"Can you pass the salt?\" a request, not a question?"
+    back: "Pragmatics. In context, listeners assume the speaker is cooperative and relevant, so they read it as a polite request."
+
+  - id: stages
+    bite: "The stages"
+    front: "At about what ages do babbling, first words and two-word phrases start?"
+    back: "Babbling at about 6–10 months, first words at about 12 months, two-word phrases at about 18–24 months."
+
+  - id: critical-period
+    bite: "Early is easier"
+    front: "Until about what age does the ability to learn a new language's grammar stay high?"
+    back: "About 17–18 (Hartshorne et al., 2018)."
+
+  - id: seven-thousand
+    bite: "Thousands of languages"
+    front: "About how many languages are there, and what share is endangered?"
+    back: "About 7,000; about 40% are endangered."
+
+  - id: sign
+    bite: "Sign languages"
+    front: "What did Nicaraguan Sign Language show?"
+    back: "Deaf children brought together created a new full language, and younger children made its grammar richer."
+
+  - id: dialect
+    bite: "Dialects and accents"
+    front: "Is any dialect linguistically worse than another?"
+    back: "No. All have regular rules. The standard is usually the dialect of the group that held power."
+
+  - id: change
+    bite: "All languages change"
+    front: "Why do languages change?"
+    back: "Each generation learns from the speech it hears, not a fixed rulebook, so small differences add up; new things and borrowing add words."
+
+  - id: indo-european
+    bite: "Language families"
+    front: "What is Proto-Indo-European?"
+    back: "The unwritten ancestor of most languages of Europe, Iran and northern India, spoken about 6,000 years ago."
+
+  - id: writing
+    bite: "A recent invention"
+    front: "How old is writing, and where was it first invented?"
+    back: "About 5,000 years. First in Mesopotamia (about 3200 BCE), and separately in China and Mesoamerica."
+
+  - id: relativity
+    bite: "Does your language shape how you think?"
+    front: "What do the \"Russian blues\" show about language and thought?"
+    back: "Russian speakers, with two basic words for blue, are slightly faster at telling light and dark blue apart. Language nudges perception; it does not cage thought."
+
+  - id: universal-grammar
+    bite: "Is there a universal grammar?"
+    front: "What did Chomsky argue about language?"
+    back: "That humans have an innate capacity, a \"universal grammar\", that limits what a human language can be. It is still debated."
+
+  - id: methods
+    bite: "IX. How We Know"
+    front: "Name two ways linguists gather evidence."
+    back: "Fieldwork with speakers; experiments with children; comparing many languages; old texts; brain studies."
+
+  - id: primitive
+    bite: "X. Common Misconceptions"
+    front: "Are some languages primitive?"
+    back: "No. Every known language is fully complex."
+
+  - id: origin
+    bite: "XI. Open Questions"
+    front: "What is unknown about the origin of language?"
+    back: "When and how humans first spoke; estimates range from about 50,000 to several hundred thousand years ago."

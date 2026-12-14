@@ -1,0 +1,12 @@
+id: humanities.big-questions
+title: The Big Questions of Philosophy
+one_liner: "What philosophy is, and its oldest questions: knowledge, reality, mind, free will, God and the meaning of life."
+tier: 1
+level: intro
+prerequisites:
+  - thinking.critical-thinking
+related:
+  - humanities.ethics
+  - humanities.world-religions
+discipline: humanities
+primer_path: library/humanities/big-questions.md

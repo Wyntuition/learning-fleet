@@ -1,0 +1,11 @@
+id: thinking.clear-writing
+title: Clear Writing
+one_liner: "How to write so that readers understand you the first time: know the reader, lead with the point, short sentences, plain words, and revision."
+tier: 1
+level: intro
+prerequisites: []
+related:
+  - thinking.how-language-works
+  - thinking.how-to-teach-and-explain
+primer_path: library/thinking/clear-writing.md
+discipline: thinking

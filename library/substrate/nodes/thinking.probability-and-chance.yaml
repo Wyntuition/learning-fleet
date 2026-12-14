@@ -1,0 +1,13 @@
+id: thinking.probability-and-chance
+title: Probability and Chance
+one_liner: "How to think about chance: the probability scale, combining events, independence, conditional probability and base rates, expected value, the law of large numbers and the bell curve."
+tier: 2
+level: intro
+prerequisites:
+  - thinking.everyday-numbers
+related:
+  - thinking.reading-charts-and-data
+  - thinking.thinking-biases
+  - science.how-science-works
+primer_path: library/thinking/probability-and-chance.md
+discipline: thinking

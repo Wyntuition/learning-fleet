@@ -1,0 +1,12 @@
+id: thinking.critical-thinking
+title: Critical Thinking and Reasoning
+one_liner: "How to judge claims and arguments: premises and conclusions, deduction and induction, weighing evidence, spotting fallacies, and holding beliefs with the right confidence."
+tier: 3
+level: intro
+prerequisites: []
+related:
+  - thinking.thinking-biases
+  - thinking.news-and-media-literacy
+  - science.how-science-works
+primer_path: library/thinking/critical-thinking.md
+discipline: thinking

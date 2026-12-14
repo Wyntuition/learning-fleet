@@ -1,0 +1,100 @@
+# Reference outline for reasoning-models.md: the key ideas a complete treatment needs.
+# Groups follow Stanford CS224N and CS336 lectures on reasoning and RL, and the DeepSeek-R1 report.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Stanford CS224N: Natural Language Processing with Deep Learning, lecture topics"
+    url: https://web.stanford.edu/class/cs224n/
+  - title: "Stanford CS336: Language Modeling from Scratch, lecture topics"
+    url: https://cs336.stanford.edu
+  - title: "DeepSeek-AI, DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (Nature, 2025)"
+    url: https://www.nature.com/articles/s41586-025-09422-z
+ideas:
+  - id: fixed-compute
+    group: "Motivation"
+    idea: "A fixed amount of computation per token"
+    terms: ["fixed"]
+  - id: cot
+    group: "Prompting"
+    idea: "Chain-of-thought prompting"
+    terms: ["chain-of-thought"]
+  - id: zero-shot-cot
+    group: "Prompting"
+    idea: "Let's think step by step"
+    terms: ["step by step"]
+  - id: self-consistency
+    group: "Sampling"
+    idea: "Self-consistency voting over samples"
+    terms: ["self-consistency", "vote"]
+  - id: best-of-n
+    group: "Sampling"
+    idea: "Best-of-N with a verifier"
+    terms: ["best-of-n", "verifier"]
+  - id: pass-at-k
+    group: "Sampling"
+    idea: "pass@k and other ways to count success"
+    terms: ["pass@k"]
+    level: intermediate
+  - id: process-reward
+    group: "Rewards"
+    idea: "Process versus outcome reward models"
+    terms: ["process", "outcome"]
+    diagram: comparison
+  - id: tree-search
+    group: "Rewards"
+    idea: "Search over reasoning steps (tree of thoughts, MCTS)"
+    terms: ["search"]
+    level: intermediate
+  - id: rlvr
+    group: "Training"
+    idea: "Reinforcement learning with verifiable rewards"
+    terms: ["verifiable reward"]
+    diagram: process
+  - id: grpo
+    group: "Training"
+    idea: "GRPO compares a group of answers"
+    terms: ["grpo"]
+  - id: o1
+    group: "Training"
+    idea: "OpenAI o1"
+    terms: ["o1"]
+  - id: r1
+    group: "Training"
+    idea: "DeepSeek-R1 open recipe"
+    terms: ["deepseek-r1"]
+  - id: distillation
+    group: "Training"
+    idea: "Distilling reasoning into smaller models"
+    terms: ["distill"]
+  - id: test-time-compute
+    group: "Scaling"
+    idea: "Test-time compute as a new scaling axis"
+    terms: ["test-time compute"]
+    diagram: graph
+  - id: overthinking
+    group: "Limits"
+    idea: "Overthinking"
+    terms: ["overthinking"]
+  - id: gaming
+    group: "Limits"
+    idea: "Reward hacking the checker"
+    terms: ["gaming"]
+  - id: verifiable-domains
+    group: "Limits"
+    idea: "Gains concentrate where answers can be checked"
+    terms: ["checked"]
+  - id: faithfulness
+    group: "Faithfulness"
+    idea: "Is the visible reasoning faithful?"
+    terms: ["faithful"]
+  - id: cot-monitoring
+    group: "Faithfulness"
+    idea: "Monitoring the chain of thought and the risk of hiding"
+    terms: ["monitor"]
+  - id: thinking-controls
+    group: "Practice"
+    idea: "Hidden reasoning and thinking budgets"
+    terms: ["budget"]
+  - id: real-reasoning
+    group: "Debate"
+    idea: "Is it real reasoning?"
+    terms: ["real reasoning"]

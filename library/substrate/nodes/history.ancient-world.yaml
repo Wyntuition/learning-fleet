@@ -1,0 +1,10 @@
+id: history.ancient-world
+title: The Classical World
+one_liner: "Persia, Greece, Rome, India and China from about 800 BCE to 500 CE: empires, philosophies and religions that still shape the world."
+tier: 2
+level: intro
+related:
+  - history.writing-law-and-belief
+  - history.medieval-world
+discipline: history
+primer_path: library/history/ancient-world.md

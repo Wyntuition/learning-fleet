@@ -1,0 +1,90 @@
+# Reference outline for clear-writing.md: the key ideas a complete treatment needs.
+# Groups follow the US Federal Plain Language Guidelines (2011) and Williams and
+# Bizup, Style: Lessons in Clarity and Grace (12th ed., 2016).
+sources:
+  - title: Federal Plain Language Guidelines (PLAIN, US government, revision 1, 2011)
+    url: https://www.plainlanguage.gov/guidelines/
+  - title: Williams, J. M., and Bizup, J. Style - Lessons in Clarity and Grace, 12th edition (Pearson, 2016)
+ideas:
+  - id: reader
+    group: Plan
+    idea: Write for a particular reader and purpose
+    terms: [reader, purpose]
+  - id: one-point
+    group: Plan
+    idea: Know your main point and state it in one or two sentences before you write
+    terms: [main point]
+  - id: lead-with-point
+    group: Organise
+    idea: Put the main point first (the inverted pyramid, bottom line up front)
+    terms: [inverted pyramid, first]
+    diagram: hierarchy
+  - id: structure
+    group: Organise
+    idea: Use headings, short paragraphs and lists to show structure
+    terms: [heading, paragraph, list]
+  - id: topic-sentence
+    group: Organise
+    idea: Each paragraph starts with a topic sentence and keeps to one idea
+    terms: [topic sentence]
+  - id: short-sentences
+    group: Sentences
+    idea: Prefer short sentences with one main idea each
+    terms: [short sentence, 20 words]
+  - id: actors-actions
+    group: Sentences
+    idea: Make characters the subjects and actions the verbs
+    terms: [subject, verb, character]
+  - id: nominalizations
+    group: Sentences
+    idea: Turn hidden verbs (nominalizations) back into verbs
+    terms: [nominali]
+    diagram: comparison
+  - id: active-voice
+    group: Sentences
+    idea: Use the active voice unless there is a reason not to
+    terms: [active voice, passive]
+  - id: old-new
+    group: Sentences
+    idea: Put old information first and new information last in a sentence
+    terms: [old information, new information]
+  - id: plain-words
+    group: Words
+    idea: Use common, concrete words; avoid jargon or define it
+    terms: [plain, jargon]
+    diagram: comparison
+  - id: concise
+    group: Words
+    idea: Cut words that do no work
+    terms: [cut, redundan]
+  - id: consistent-terms
+    group: Words
+    idea: Use the same term for the same thing
+    terms: [same term]
+  - id: examples
+    group: Words
+    idea: Give concrete examples for abstract points
+    terms: [example, abstract]
+  - id: revise
+    group: Process
+    idea: Write a draft fast, then revise; read it aloud
+    terms: [draft, revis, aloud]
+    diagram: process
+  - id: test
+    group: Process
+    idea: Test with real readers
+    terms: [test, real reader]
+  - id: readability
+    group: Process
+    idea: Readability formulas give a rough guide only
+    terms: [readability, flesch]
+  - id: controlled-language
+    group: Words
+    idea: Controlled languages such as Simplified Technical English
+    terms: [simplified technical english]
+    level: intermediate
+  - id: rhetoric
+    group: Plan
+    idea: Persuasion - ethos, pathos, logos
+    terms: [ethos, pathos, logos]
+    level: intermediate

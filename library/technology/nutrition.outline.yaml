@@ -1,0 +1,86 @@
+# Reference outline for nutrition.md: the key ideas a complete treatment needs.
+# Groups follow the WHO Healthy Diet fact sheet (2020), the Dietary Guidelines for
+# Americans 2020-2025, and OpenStax Nutrition for Nurses (2024).
+sources:
+  - title: World Health Organization, Healthy Diet fact sheet (2020)
+    url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+  - title: US Departments of Agriculture and Health and Human Services, Dietary Guidelines for Americans 2020-2025
+    url: https://www.dietaryguidelines.gov/
+  - title: OpenStax Nutrition for Nurses (Rice University, 2024)
+    url: https://openstax.org/books/nutrition/pages/1-introduction
+ideas:
+  - id: energy
+    group: Energy
+    idea: Food gives energy, measured in calories; energy balance sets weight change
+    terms: [calorie, energy balance]
+    diagram: process
+  - id: macronutrients
+    group: Nutrients
+    idea: Carbohydrates, proteins and fats are the macronutrients
+    terms: [carbohydrate, protein, fat]
+  - id: fibre
+    group: Nutrients
+    idea: Fibre and whole grains support gut health and lower disease risk
+    terms: [fibre, whole grain]
+  - id: sugar
+    group: Nutrients
+    idea: Free sugars should be limited
+    terms: [free sugar]
+  - id: fat-types
+    group: Nutrients
+    idea: Unsaturated fats are healthier than saturated; trans fats are harmful
+    terms: [saturated, unsaturated, trans fat]
+  - id: micronutrients
+    group: Nutrients
+    idea: Vitamins and minerals are needed in small amounts; deficiencies cause disease
+    terms: [vitamin, mineral, deficienc]
+  - id: water
+    group: Nutrients
+    idea: Water and hydration
+    terms: [water, hydrat]
+  - id: healthy-pattern
+    group: A healthy diet
+    idea: A healthy pattern - mostly vegetables, fruit, whole grains, legumes, nuts; limited red and processed meat
+    terms: [vegetable, legume, processed meat]
+    diagram: comparison
+  - id: salt
+    group: A healthy diet
+    idea: Too much salt raises blood pressure
+    terms: [salt, blood pressure]
+  - id: upf
+    group: A healthy diet
+    idea: Ultra-processed foods make it easy to overeat
+    terms: [ultra-processed]
+  - id: alcohol
+    group: A healthy diet
+    idea: Alcohol adds energy and raises health risks
+    terms: [alcohol]
+  - id: malnutrition
+    group: Weight and health
+    idea: Malnutrition includes both undernutrition and obesity
+    terms: [malnutrition, undernutrition, obesity]
+  - id: bmi
+    group: Weight and health
+    idea: BMI is a rough screening measure with limits
+    terms: [bmi]
+  - id: diets
+    group: Weight and health
+    idea: Many weight-loss diets work similarly; sticking to one matters most
+    terms: [diet, adherence]
+  - id: evidence
+    group: Judging nutrition claims
+    idea: Nutrition evidence - observational studies versus randomised trials
+    terms: [observational, randomised]
+  - id: labels
+    group: Judging nutrition claims
+    idea: Reading food labels and serving sizes
+    terms: [label, serving]
+  - id: supplements
+    group: Judging nutrition claims
+    idea: Most people do not need supplements, with some exceptions
+    terms: [supplement]
+  - id: microbiome
+    group: Nutrients
+    idea: The gut microbiome interacts with diet
+    terms: [microbiome]
+    level: intermediate

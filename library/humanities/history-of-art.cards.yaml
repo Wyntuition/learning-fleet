@@ -1,0 +1,99 @@
+# Flash cards for history-of-art.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: purpose
+    bite: "What art is for"
+    front: "For most of history, what purposes did art serve?"
+    back: "Honouring gods, showing rulers' power, keeping the memory of the dead, recording events, and making everyday objects beautiful."
+  - id: patron
+    bite: "What art is for"
+    front: "What is a patron, and why did patrons matter?"
+    back: "The person or institution that paid for a work; they often decided its subject, size and materials."
+  - id: elements
+    bite: "Elements and principles"
+    front: "Name five visual elements artists work with."
+    back: "Line, shape and form, colour, space, texture and light (any five)."
+  - id: composition
+    bite: "Elements and principles"
+    front: "What is composition?"
+    back: "The arrangement of all the parts of a work."
+  - id: two-steps
+    bite: "How to look at a work"
+    front: "What two steps do art historians use to analyse a work?"
+    back: "Formal analysis (describe what you see) and context (who, when, for whom, why), including iconography."
+  - id: oldest
+    bite: "The first images"
+    front: "What and where is the oldest known figurative painting?"
+    back: "A scene of people and a wild pig in a cave in Sulawesi, Indonesia, at least 51,200 years old."
+  - id: egypt-rules
+    bite: "Egypt and Mesopotamia"
+    front: "Why did Egyptian art change so little over centuries?"
+    back: "It followed strict rules and a grid of proportions, aiming to be clear and lasting, not to copy what the eye sees."
+  - id: contrapposto
+    bite: "Greece and Rome"
+    front: "What is contrapposto?"
+    back: "A pose with the weight on one leg, so hips and shoulders tilt and the figure looks alive and relaxed."
+  - id: china
+    bite: "Asian traditions"
+    front: "Which arts were most respected in China?"
+    back: "Calligraphy and landscape painting."
+  - id: ukiyo-e
+    bite: "Asian traditions"
+    front: "What were ukiyo-e, and whom did they influence?"
+    back: "Japanese woodblock prints of popular life and landscapes; they strongly influenced French painters in the nineteenth century."
+  - id: islamic
+    bite: "Islamic art and medieval Europe"
+    front: "What does Islamic religious art usually use instead of images of people?"
+    back: "Calligraphy of the Qur'an, geometric patterns and the arabesque."
+  - id: gothic
+    bite: "Islamic art and medieval Europe"
+    front: "What building methods let Gothic cathedrals have tall walls of stained glass?"
+    back: "Pointed arches and flying buttresses."
+  - id: benin
+    bite: "Africa and the Americas"
+    front: "What happened to the Benin Bronzes in 1897?"
+    back: "British soldiers looted thousands of them; many are still in Western museums, though some have been returned."
+  - id: americas
+    bite: "Africa and the Americas"
+    front: "What was among the most valued art forms in the Andes?"
+    back: "Textiles; Inca cloth was so precious it was given as a royal gift."
+  - id: perspective
+    bite: "The Renaissance"
+    front: "What is linear perspective, and who showed it around 1420?"
+    back: "Lines moving away from the viewer meet at a vanishing point, giving depth on a flat surface; Filippo Brunelleschi."
+  - id: chiaroscuro
+    bite: "Baroque to Romanticism"
+    front: "What is chiaroscuro, and which Baroque painter is known for it?"
+    back: "Strong contrast between light and dark; Caravaggio."
+  - id: photography
+    bite: "Impressionism and the break with tradition"
+    front: "How did the invention of photography in 1839 change painting?"
+    back: "A camera could record appearances, so painters explored what only painting could do."
+  - id: impressionism
+    bite: "Impressionism and the break with tradition"
+    front: "Where did the name Impressionism come from?"
+    back: "From Monet's Impression, Sunrise, shown in 1874; it was first used as an insult."
+  - id: cubism
+    bite: "Modern art"
+    front: "What did Cubism do?"
+    back: "Showed objects from several viewpoints at once, broken into geometric planes."
+  - id: readymade
+    bite: "Modern art"
+    front: "What question did Duchamp's Fountain (1917) raise?"
+    back: "Is art defined by skill and beauty, or by the artist's idea and the setting where it is shown?"
+  - id: since-1945
+    bite: "Art since 1945"
+    front: "What is conceptual art?"
+    back: "Art in which the idea is more important than the object."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Name three ways art historians learn about works."
+    back: "Looking (formal analysis), documents, scientific analysis such as dating and X-rays, and archaeology and provenance research."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Were ancient Greek statues plain white marble?"
+    back: "No. Many were brightly painted; the paint has mostly worn away."
+  - id: open-question
+    bite: "VII. Open Questions"
+    front: "Name one open question in art history."
+    back: "For example: which objects taken during colonial rule should return to their places of origin, and how?"

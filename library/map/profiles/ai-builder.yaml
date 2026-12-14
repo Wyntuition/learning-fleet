@@ -1,0 +1,13 @@
+id: ai-builder
+title: AI builder
+description: Foundations everywhere, intro science and computing, and advanced depth in AI and software.
+default: foundations
+domains:
+  natural-sciences: intro
+  ict: intermediate
+disciplines:
+  mathematics: intermediate
+  statistics: intermediate
+  artificial-intelligence: advanced
+  ai-engineering: advanced
+  software-development: advanced

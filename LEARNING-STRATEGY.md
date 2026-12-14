@@ -235,6 +235,8 @@ The rule of thumb:
 
 ## V. Reproducing This Library for Another Discipline
 
+In this repo, the exact files, commands and final checklist are in [docs/add-content.md](docs/add-content.md).
+
 To generate a primer library for a new discipline (e.g., platform engineering, data engineering, security engineering):
 
 1. **Define the boundary** (§II Step 1)

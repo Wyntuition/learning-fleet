@@ -1,0 +1,68 @@
+# Reference outline for medieval-world.md: the key ideas a complete treatment needs.
+# Groups follow the reading plan (library/history/reading-plan.md) key ideas, with
+# Wickham, Medieval Europe (2016), and Hansen, The Year 1000 (2020).
+sources:
+  - title: Wickham, C. Medieval Europe (Yale, 2016)
+  - title: Hansen, V. The Year 1000 (2020); Frankopan, P. The Silk Roads (2015)
+  - title: OpenStax World History, Volume 1 (Rice University, 2023)
+    url: https://openstax.org/books/world-history-volume-1/pages/3-section-summary
+ideas:
+  - id: not-dark
+    group: A connected world
+    idea: Medieval is not "dark"; a connected, growing world
+    terms: [medieval, dark ages]
+    diagram: timeline
+  - id: west
+    group: Europe and Byzantium
+    idea: After Rome in the West - kingdoms, monasteries, Charlemagne, towns and universities
+    terms: [monaster, charlemagne]
+  - id: byzantium
+    group: Europe and Byzantium
+    idea: The Byzantine Empire, Justinian, Orthodoxy and the split of 1054
+    terms: [justinian, orthodox]
+  - id: feudalism
+    group: Europe and Byzantium
+    idea: Lords, serfs and the Church; feudalism as a label with limits
+    terms: [feudalism, serf]
+  - id: crusades
+    group: Europe and Byzantium
+    idea: The Crusades, 1095 to 1291
+    terms: [crusade]
+  - id: islam
+    group: The Islamic world
+    idea: The rise of Islam and the caliphates from Spain to Central Asia
+    terms: [muhammad, caliphate]
+  - id: learning
+    group: The Islamic world
+    idea: Baghdad's scholars keep and extend Greek, Persian and Indian learning
+    terms: [house of wisdom, algebra]
+  - id: tang-song
+    group: Asia
+    idea: Tang and Song China - printing, paper money, gunpowder, compass, exams
+    terms: [tang, gunpowder]
+  - id: mongols
+    group: Asia
+    idea: The Mongol Empire - conquest and connected trade
+    terms: [genghis, pax mongolica]
+  - id: asia
+    group: Asia
+    idea: The Delhi Sultanate, Angkor and samurai Japan
+    terms: [delhi, angkor]
+  - id: africa
+    group: Africa and the Americas
+    idea: African states - Mali, Great Zimbabwe, the Swahili coast
+    terms: [mansa musa, swahili]
+  - id: americas
+    group: Africa and the Americas
+    idea: Aztec, Inca and other American societies without contact with Eurasia
+    terms: [tenochtitlan, inca]
+  - id: trade
+    group: Trade and catastrophe
+    idea: Networks of trade across Afro-Eurasia (Indian Ocean, Ibn Battuta)
+    terms: [indian ocean, ibn battuta]
+    diagram: comparison
+  - id: black-death
+    group: Trade and catastrophe
+    idea: The Black Death and its effects on labour and society
+    terms: [black death, plague]
+    diagram: cause-effect

@@ -1,0 +1,68 @@
+# Reference outline for big-history.md: the key ideas a complete treatment needs.
+# Groups follow Christian, Brown and Benjamin, Big History: Between Nothing and
+# Everything (2014), and the OER Project Big History course; see reading-plan.md.
+sources:
+  - title: Christian, D., Brown, C. S., and Benjamin, C. Big History - Between Nothing and Everything (McGraw-Hill, 2014)
+  - title: OER Project, Big History Project
+    url: https://www.oerproject.com/Big-History
+  - title: Christian, D. Origin Story (2018)
+ideas:
+  - id: what-it-is
+    group: One story
+    idea: Big history tells the whole past as one story across many scales
+    terms: [big history, scale]
+  - id: thresholds
+    group: One story
+    idea: Thresholds where new complexity appears; the count is a frame, not a fact
+    terms: [threshold]
+    diagram: timeline
+  - id: energy-goldilocks
+    group: One story
+    idea: Complexity needs energy flows and Goldilocks conditions
+    terms: [energy flow, goldilocks]
+  - id: big-bang
+    group: The universe and Earth
+    idea: The Big Bang 13.8 billion years ago and the first stars of hydrogen and helium
+    terms: [hydrogen, helium]
+  - id: elements
+    group: The universe and Earth
+    idea: Heavier elements are made in stars and supernovae
+    terms: [supernova, carbon]
+  - id: earth
+    group: The universe and Earth
+    idea: The Sun, solar system and Earth form about 4.5 billion years ago
+    terms: [solar system, plate tectonics]
+  - id: life
+    group: Life
+    idea: Life appears and evolves by natural selection
+    terms: [cell, natural selection]
+  - id: complex-life
+    group: Life
+    idea: Photosynthesis, oxygen and the rise of complex life; mass extinctions
+    terms: [photosynthesis, cambrian]
+  - id: collective-learning
+    group: Humans
+    idea: Collective learning makes human change faster than biological evolution
+    terms: [collective learning]
+  - id: farming
+    group: Humans
+    idea: Farming captures more energy and produces a surplus
+    terms: [agriculture, surplus]
+  - id: modern
+    group: Humans
+    idea: Fossil fuels and the modern revolution; the Anthropocene
+    terms: [fossil fuels, anthropocene]
+    diagram: graph
+  - id: cosmic-calendar
+    group: Seeing it whole
+    idea: Scales of time on a cosmic calendar
+    terms: [cosmic calendar]
+    diagram: comparison
+  - id: not-progress
+    group: Seeing it whole
+    idea: More complex is not better; avoid a story with humans as the goal
+    terms: [progress]
+  - id: future
+    group: Seeing it whole
+    idea: The future of humans, Earth and the universe
+    terms: [future, red giant]

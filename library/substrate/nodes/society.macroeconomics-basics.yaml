@@ -1,0 +1,12 @@
+id: society.macroeconomics-basics
+title: The Whole Economy
+one_liner: "GDP and growth, inflation, unemployment, money and central banks, government budgets and the business cycle."
+tier: 2
+level: intro
+prerequisites:
+  - society.how-markets-work
+related:
+  - society.how-government-works
+  - society.personal-finance
+primer_path: library/society/macroeconomics-basics.md
+discipline: society

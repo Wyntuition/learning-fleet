@@ -10,7 +10,7 @@ reviews: []
 
 In 2016 a team of five researchers (Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, and Oriol Vinyals) took the 50,000 training photos of a standard image benchmark, threw away the true labels ("cat," "truck," "frog"), and attached labels drawn at random. A standard image-recognition network learned to label every one of those training photos "correctly" anyway, memorizing 50,000 meaningless pairings. Trained on the real labels instead, the same network got roughly 86–89% of never-seen photos right. So the network had the capacity to memorize pure noise, yet, given real data, it learned something that carried over to new cases. That puzzle sits at the heart of this primer. A neural network is a very large adjustable function: millions or billions of numbers called **weights**, none set by hand, all tuned by a simple recipe of measuring how wrong the network is and nudging every weight slightly in the direction that makes it less wrong. This primer explains that recipe (the loss function, gradient descent, and backpropagation), why it works far better than anyone in 1960 had reason to expect, and the part of the story that is still not fully understood.
 
-Sister primers: [Tokens and Embeddings: Text as Numbers](tokens-and-embeddings.md), [Transformers and Attention](transformers-and-attention.md)
+Sister primers: [Tokens and Embeddings: Text as Numbers](tokens-and-embeddings.md), [Transformers and Attention](transformers-and-attention.md), [What AI Is and Is Not](../technology/what-ai-is.md)
 
 ---
 

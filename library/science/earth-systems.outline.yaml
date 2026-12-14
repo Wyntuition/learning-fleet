@@ -1,0 +1,99 @@
+# Reference outline for earth-systems.md: the key ideas a complete treatment needs.
+# Groups follow the Earth's Systems and Earth's Place in the Universe strands of NGSS
+# (HS-ESS1, HS-ESS2) and OpenStax-style physical geology (Earle, Physical Geology 2e).
+sources:
+  - title: Next Generation Science Standards, HS-ESS2 Earth's Systems (2013)
+    url: https://www.nextgenscience.org/topic-arrangement/hsearths-systems
+  - title: Earle, S. Physical Geology, 2nd edition (BCcampus Open Education, 2019)
+    url: https://opentextbc.ca/physicalgeology2ed/
+ideas:
+  - id: four-spheres
+    group: Earth as a system
+    idea: Earth has four linked spheres - rock, water, air and life
+    terms: [geosphere, hydrosphere, atmosphere, biosphere]
+    diagram: concept-map
+  - id: layers
+    group: Inside the Earth
+    idea: Earth has a crust, mantle and core, known from seismic waves
+    terms: [crust, mantle, core, seismic]
+    diagram: structure
+  - id: plates
+    group: Plate tectonics
+    idea: The surface is broken into plates that move a few centimetres a year
+    terms: [plate, centimetres a year]
+  - id: boundaries
+    group: Plate tectonics
+    idea: Three kinds of plate boundary - divergent, convergent, transform
+    terms: [divergent, convergent, transform]
+    diagram: comparison
+  - id: tectonic-evidence
+    group: Plate tectonics
+    idea: Evidence for plate tectonics - fitting coasts, fossils, seafloor stripes, GPS
+    terms: [wegener, magnetic stripes]
+  - id: earthquakes-volcanoes
+    group: Plate tectonics
+    idea: Most earthquakes and volcanoes occur at plate edges
+    terms: [earthquake, volcano]
+  - id: mountains
+    group: Plate tectonics
+    idea: Mountains form where plates collide
+    terms: [himalaya, collid]
+  - id: rock-types
+    group: Rocks
+    idea: Three rock types - igneous, sedimentary, metamorphic
+    terms: [igneous, sedimentary, metamorphic]
+  - id: rock-cycle
+    group: Rocks
+    idea: The rock cycle turns one kind of rock into another
+    terms: [rock cycle]
+    diagram: cycle
+  - id: weathering-erosion
+    group: Surface
+    idea: Weathering breaks rock; erosion moves the pieces
+    terms: [weathering, erosion]
+  - id: water-cycle
+    group: Water
+    idea: The water cycle - evaporation, condensation, precipitation, runoff
+    terms: [evaporation, condensation, precipitation]
+    diagram: cycle
+  - id: water-budget
+    group: Water
+    idea: Almost all water is salt water in the oceans; little is fresh and liquid
+    terms: [97, fresh water]
+    diagram: comparison
+  - id: atmosphere-layers
+    group: Air
+    idea: The atmosphere is mostly nitrogen and oxygen, in layers
+    terms: [nitrogen, troposphere, stratosphere]
+  - id: circulation
+    group: Air and ocean
+    idea: Uneven heating of Earth drives winds and ocean currents
+    terms: [wind, current, uneven]
+    diagram: cause-effect
+  - id: weather-climate
+    group: Air
+    idea: Weather is the state of the air now; climate is the long-run average
+    terms: [weather, climate]
+  - id: deep-time
+    group: Time
+    idea: Earth is about 4.5 billion years old; dated by radioactive decay
+    terms: [4.5 billion, radioactive]
+  - id: hazards
+    group: Hazards
+    idea: Natural hazards (earthquakes, tsunamis, floods) and how risk is reduced
+    terms: [tsunami, hazard]
+  - id: resources
+    group: Resources
+    idea: Minerals, fossil fuels and groundwater are resources formed slowly
+    terms: [mineral, groundwater, fossil fuel]
+    level: intermediate
+  - id: magnetic-field
+    group: Inside the Earth
+    idea: The liquid outer core makes Earth's magnetic field
+    terms: [magnetic field, outer core]
+    level: intermediate
+  - id: coriolis
+    group: Air and ocean
+    idea: The Coriolis effect turns winds and currents
+    terms: [coriolis]
+    level: advanced

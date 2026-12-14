@@ -1,0 +1,12 @@
+id: thinking.numbers-and-algebra
+title: Numbers and Algebra
+one_liner: "Kinds of numbers, negative numbers and powers, and algebra: using letters for unknowns, solving equations, and reading straight-line graphs and functions."
+tier: 2
+level: intro
+prerequisites:
+  - thinking.everyday-numbers
+related:
+  - thinking.probability-and-chance
+  - technology.programming-basics
+primer_path: library/thinking/numbers-and-algebra.md
+discipline: thinking

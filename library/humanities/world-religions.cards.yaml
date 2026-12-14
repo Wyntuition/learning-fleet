@@ -1,0 +1,91 @@
+# Flash cards for world-religions.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: dimensions
+    bite: "What is a religion?"
+    front: "Instead of one definition of religion, what did Ninian Smart suggest?"
+    back: "Look at several dimensions religions share: doctrine, narrative, ritual, ethics, experience, social and material."
+  - id: insider-outsider
+    bite: "Studying fairly"
+    front: "What is the difference between an insider and an outsider view of a religion?"
+    back: "Insider: what it means to believers. Outsider: its history, relations to others and social effects. Good study uses both."
+  - id: neutrality
+    bite: "Studying fairly"
+    front: "What do scholars of religion try to do, and what do they not decide?"
+    back: "Describe each tradition accurately and fairly, as its members understand it, without deciding whether its claims are true."
+  - id: numbers
+    bite: "The world's religions in numbers"
+    front: "What were the three largest religious groups in the world in 2020?"
+    back: "Christians (about 29%), Muslims (about 26%), and the religiously unaffiliated (about 24%)."
+  - id: hindu-ideas
+    bite: "Hinduism"
+    front: "What do dharma, karma and moksha mean in Hinduism?"
+    back: "Dharma: duty and right order. Karma: actions have consequences. Moksha: liberation from the cycle of rebirth."
+  - id: noble-truths
+    bite: "Buddhism"
+    front: "What are the Four Noble Truths?"
+    back: "Life involves suffering; suffering comes from craving; suffering can end; the way to end it is the Noble Eightfold Path."
+  - id: sikh-guru
+    bite: "Sikhism"
+    front: "Who founded Sikhism, and what is the eternal Guru today?"
+    back: "Guru Nanak; after the tenth Guru, the scripture itself, the Guru Granth Sahib."
+  - id: langar
+    bite: "Sikhism"
+    front: "What is a langar?"
+    back: "The free kitchen in every gurdwara, which serves meals to anyone of any religion, sitting together."
+  - id: abrahamic
+    bite: "One family of faiths"
+    front: "Why are Judaism, Christianity and Islam called Abrahamic?"
+    back: "Each traces its story to Abraham's covenant with the one God, and all three practise monotheism."
+  - id: covenant
+    bite: "Judaism"
+    front: "What is the covenant in Judaism?"
+    back: "A binding relationship between God and the people of Israel, made with Abraham and renewed through Moses at Sinai."
+  - id: trinity
+    bite: "Christianity"
+    front: "What is the Trinity?"
+    back: "One God in three persons: the Father, the Son and the Holy Spirit."
+  - id: christian-branches
+    bite: "Christianity"
+    front: "What are the three main branches of Christianity?"
+    back: "Catholic, Eastern Orthodox (separated in 1054) and Protestant (from the sixteenth-century Reformation)."
+  - id: five-pillars
+    bite: "Islam"
+    front: "What are the Five Pillars of Islam?"
+    back: "Declaration of faith, prayer five times a day, giving to the poor, fasting in Ramadan, and pilgrimage to Mecca."
+  - id: sunni-shia
+    bite: "Islam"
+    front: "Why did Sunni and Shia Muslims divide?"
+    back: "Over who should lead the community after Muhammad."
+  - id: east-asia
+    bite: "East Asian traditions"
+    front: "What does each of Confucianism, Daoism and Shinto centre on?"
+    back: "Confucianism: ethics, family and ancestors. Daoism: harmony with the Dao, the way. Shinto: reverence for kami spirits."
+  - id: indigenous
+    bite: "Indigenous and folk religions"
+    front: "How are indigenous and folk religions usually passed on?"
+    back: "Through ritual, story and community, usually with no single founder or written scripture."
+  - id: compare
+    bite: "Comparing traditions"
+    front: "What does respectful comparison of religions take seriously?"
+    back: "Both the shared themes, such as the golden rule, prayer and fasting, and the real, sometimes incompatible differences."
+  - id: spread
+    bite: "How religions spread"
+    front: "Name four ways religions have spread."
+    back: "Trade, empire and conquest, missionaries (including colonial expansion), and migration."
+  - id: secularisation
+    bite: "Secularisation and growth"
+    front: "Why may the religious share of the world not fall much, even as some countries secularise?"
+    back: "Religion stays strong in Africa, the Middle East and South Asia, which have young, growing populations."
+  - id: conflict
+    bite: "Conflict, peace and community"
+    front: "Is religion the main cause of most wars?"
+    back: "No. Most wars have many causes, such as land, power and resources; religion is often one identity marker among several."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "What are the main ways scholars learn about religions?"
+    back: "Texts and history, fieldwork with believers, surveys and censuses, and comparative study."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name one open question about religion in the world."
+    back: "For example: why has religion declined in some societies and not others, and will that continue?"

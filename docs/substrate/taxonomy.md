@@ -2,6 +2,8 @@
 
 The substrate is a **DAG**, not a tree. Below describes the depth strategy, the seed sources used at each depth, and the pre-fill vs. on-demand rules.
 
+The first version of depths 0 and 1, with planned topics, levels, foundations and profiles, is in [`knowledge-map.md`](knowledge-map.md).
+
 This supersedes the initial taxonomy sketch and reflects the formal-standards review (see [`external-standards.md`](external-standards.md) and [ADR 0002](../architecture/decisions/0002-hybrid-taxonomy-seed.md)).
 
 ---

@@ -10,7 +10,7 @@ reviews: []
 
 By 1900, physics looked nearly finished: Newton explained motion, Maxwell explained light. Yet the simplest questions about matter had no answer. Why does a hot poker glow red and then white? Why does each element emit light only at its own few wavelengths? And why don't atoms collapse? Classical physics said an orbiting electron should spiral into its nucleus in a fraction of a billionth of a second. Answering those questions took a new set of rules, worked out between 1900 and 1927. In this quantum world energy comes in lumps, particles travel like waves, and nature deals in probabilities. Those same rules are why atoms are stable and why chemistry is possible. They also run the device you are reading this on.
 
-Sister primers: [Electromagnetism and Light](electromagnetism-and-light.md), [Motion, Forces, and Energy](motion-forces-and-energy.md)
+Sister primers: [Electromagnetism and Light](electromagnetism-and-light.md), [Motion, Forces, and Energy](motion-forces-and-energy.md), [Stars, Galaxies, and the Universe](cosmology.md)
 
 ---
 

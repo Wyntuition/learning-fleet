@@ -1,0 +1,97 @@
+# Reference outline for brain-and-mind.md: the key ideas a complete treatment needs.
+# Groups follow the biological, sensation-and-perception, memory and consciousness
+# units of OpenStax Psychology 2e and AP Psychology (units 1-2, 2024 framework).
+sources:
+  - title: OpenStax Psychology 2e (Rice University, 2020), chapters 3-5 and 8
+    url: https://openstax.org/books/psychology-2e/pages/preface
+  - title: AP Psychology Course and Exam Description, units 1-2 (College Board, effective fall 2024)
+    url: https://apcentral.collegeboard.org/courses/ap-psychology/course
+ideas:
+  - id: neuron
+    group: Neurons
+    idea: A neuron has dendrites, a cell body and an axon
+    terms: [neuron, dendrite, axon]
+    diagram: structure
+  - id: action-potential
+    group: Neurons
+    idea: A neuron fires an all-or-none electrical impulse (action potential)
+    terms: [action potential, all-or-none]
+  - id: synapse
+    group: Neurons
+    idea: At a synapse, neurotransmitters carry the signal across a gap
+    terms: [synapse, neurotransmitter]
+    diagram: process
+  - id: transmitters
+    group: Neurons
+    idea: Common neurotransmitters and how drugs act on them (dopamine, serotonin)
+    terms: [dopamine, serotonin]
+  - id: brain-regions
+    group: Brain structure
+    idea: Main brain parts - brainstem, cerebellum, limbic system, cerebral cortex
+    terms: [brainstem, cerebellum, cortex]
+    diagram: hierarchy
+  - id: lobes
+    group: Brain structure
+    idea: The four lobes of the cortex and their main jobs
+    terms: [frontal, parietal, temporal, occipital]
+    diagram: comparison
+  - id: localization
+    group: Brain structure
+    idea: Some functions are localized, shown by damage (Broca, Phineas Gage)
+    terms: [broca, gage]
+  - id: hemispheres
+    group: Brain structure
+    idea: Two hemispheres joined by the corpus callosum; split-brain studies
+    terms: [hemisphere, corpus callosum]
+  - id: plasticity
+    group: Change
+    idea: The brain changes with use (neuroplasticity)
+    terms: [plasticity]
+  - id: perception
+    group: Perception
+    idea: Perception is the brain's best guess built from senses and expectations
+    terms: [perception, sensation]
+  - id: illusions
+    group: Perception
+    idea: Illusions show the rules the brain uses
+    terms: [illusion]
+  - id: memory-kinds
+    group: Memory
+    idea: Kinds of memory - working, long-term (explicit and implicit)
+    terms: [working memory, long-term, explicit, implicit]
+    diagram: hierarchy
+  - id: hippocampus
+    group: Memory
+    idea: The hippocampus is needed to form new long-term memories (patient H.M.)
+    terms: [hippocampus, h.m.]
+  - id: reconstructive
+    group: Memory
+    idea: Memory is reconstructed, so it can be wrong (Loftus)
+    terms: [reconstruct, loftus]
+  - id: sleep
+    group: States
+    idea: Sleep has stages and helps memory
+    terms: [sleep, rem]
+  - id: emotion
+    group: States
+    idea: Emotions involve the body and brain systems such as the amygdala
+    terms: [emotion, amygdala]
+  - id: methods
+    group: Methods
+    idea: How we study the brain - lesions, EEG, fMRI
+    terms: [eeg, fmri]
+    diagram: comparison
+  - id: consciousness
+    group: Mind
+    idea: Consciousness and the hard problem remain open
+    terms: [consciousness, hard problem]
+  - id: mental-illness
+    group: Mind
+    idea: Mental disorders involve brain, mind and life events
+    terms: [depression, disorder]
+    level: intermediate
+  - id: development
+    group: Change
+    idea: The brain develops into the mid-20s; the prefrontal cortex matures last
+    terms: [prefrontal, adolescen]
+    level: intermediate

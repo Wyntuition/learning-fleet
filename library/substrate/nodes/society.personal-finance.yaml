@@ -1,0 +1,12 @@
+id: society.personal-finance
+title: Personal Finance
+one_liner: "Budgeting, saving, debt and interest, investing, risk and insurance, and the traps that cost people money."
+tier: 1
+level: intro
+prerequisites:
+  - thinking.everyday-numbers
+related:
+  - society.how-markets-work
+  - thinking.probability-and-chance
+primer_path: library/society/personal-finance.md
+discipline: society

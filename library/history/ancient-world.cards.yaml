@@ -1,0 +1,91 @@
+# Flash cards for ancient-world.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: axial
+    bite: "The big picture"
+    front: "What did Karl Jaspers call the Axial Age, and is it accepted?"
+    back: "The time when new ideas arose in several regions (prophets, Buddha, Confucius, Greek philosophers); many historians doubt it was one connected event."
+  - id: why-empires
+    bite: "Why empires grew"
+    front: "Name three changes that made large classical empires possible."
+    back: "Iron tools and weapons, coinage, roads and postal systems, writing, and trained officials (any three)."
+  - id: persia
+    bite: "Persia, the first world empire"
+    front: "How did the Achaemenid Persians rule their empire?"
+    back: "Through satraps in provinces, a Royal Road, and tolerance of local languages, religions and customs in return for taxes and soldiers."
+  - id: cyrus
+    bite: "Persia, the first world empire"
+    front: "What did Cyrus allow after taking Babylon in 539 BCE?"
+    back: "He allowed the exiled Jews to return home and rebuild their temple."
+  - id: polis
+    bite: "Greek city-states"
+    front: "Who could take part in Athenian democracy?"
+    back: "Only adult male citizens; women, enslaved people and foreigners were excluded."
+  - id: greek-thought
+    bite: "Greek thought"
+    front: "What new approach did Greek thinkers take to explaining the world?"
+    back: "Reason and argument, not only myths (Socrates, Plato, Aristotle; histories based on inquiry)."
+  - id: hellenistic
+    bite: "Alexander and the Hellenistic world"
+    front: "What was the Hellenistic world?"
+    back: "The kingdoms after Alexander's conquests, where Greek culture spread from Egypt to Afghanistan and mixed with local traditions."
+  - id: republic
+    bite: "The Roman Republic"
+    front: "How was the Roman Republic governed?"
+    back: "Two consuls elected each year, advised by the senate; citizen assemblies voted on laws and elected officials."
+  - id: augustus
+    bite: "The Roman Empire"
+    front: "What was the Pax Romana?"
+    back: "About two centuries of mostly stable, prosperous rule after Augustus became the first emperor in 27 BCE."
+  - id: rome-legacy
+    bite: "The Roman Empire"
+    front: "Name two lasting legacies of Rome."
+    back: "Roman law and Latin, parent of Italian, Spanish, French, Portuguese and Romanian."
+  - id: christianity
+    bite: "Christianity in the Roman world"
+    front: "How did Christianity become the Roman Empire's religion?"
+    back: "Constantine converted and allowed Christian worship in 313; by 380 it was the official religion."
+  - id: fall
+    bite: "The end of the Western Empire"
+    front: "Give three explanations for the end of the Western Roman Empire."
+    back: "Invasion and economic collapse, slow transformation into new kingdoms, and plague and climate change."
+  - id: ashoka
+    bite: "The Maurya Empire and Ashoka"
+    front: "What did Ashoka do after the Kalinga war?"
+    back: "He turned to Buddhism, ruled by dhamma, carved moral messages on rocks and pillars, and sent missionaries abroad."
+  - id: gupta-maths
+    bite: "The Gupta period"
+    front: "What did Indian mathematicians give the world?"
+    back: "The decimal place-value system and zero as a number, which spread through the Islamic world to Europe."
+  - id: qin
+    bite: "The Qin unite China"
+    front: "What did the Qin standardise when they united China in 221 BCE?"
+    back: "Writing, weights, measures and coins, with provinces run by appointed officials."
+  - id: han
+    bite: "The Han dynasty"
+    front: "What did the Han make the basis of government?"
+    back: "The teachings of Confucius, with officials trained in Confucian texts."
+  - id: compare
+    bite: "Rome and Han China"
+    front: "What was a key difference in what happened after Rome and Han China fell?"
+    back: "The Western Roman Empire was never rebuilt; China was reunited under the Sui and Tang."
+  - id: silk-roads
+    bite: "Silk roads and sea routes"
+    front: "What did monsoon winds let sailors do?"
+    back: "Cross the Indian Ocean between Egypt, Arabia, India and Southeast Asia, using winds that change direction with the season."
+  - id: beyond
+    bite: "Beyond Eurasia"
+    front: "Name two important states outside the Eurasian empires in this period."
+    back: "Aksum, Kush at Meroë, the Maya, and Teotihuacan (any two)."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "What is the main limit of written sources for the classical world?"
+    back: "They mostly show the view of elites; women, the poor and the enslaved left few records."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Did Rome fall suddenly in 476?"
+    back: "No. The West changed over centuries, and the Eastern Empire lasted until 1453."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question about the classical world."
+    back: "For example: why was China reunited after the Han while the Western Roman Empire never was?"

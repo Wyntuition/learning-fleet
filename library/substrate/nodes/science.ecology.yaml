@@ -2,10 +2,12 @@ id: science.ecology
 title: Ecology and Ecosystems
 one_liner: Energy flow, nutrient cycles, populations, and biodiversity — how living things shape each other and the planet.
 tier: 3
+level: intro
 prerequisites:
   - science.genetics-and-evolution
   - science.thermodynamics-and-entropy
 related:
   - science.climate
   - science.earth-systems
+primer_path: library/science/ecology.md
 discipline: science

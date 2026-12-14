@@ -1,0 +1,122 @@
+# Reference outline for quantum-physics.md: the key ideas a complete treatment needs.
+# Groups follow the modern-physics unit of AP Physics 2 and OpenStax University Physics volume 3, chapters 6-11.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: AP Physics 2 Course and Exam Description, modern physics unit (College Board, revised 2024-25)
+    url: https://apcentral.collegeboard.org/courses/ap-physics-2/course
+  - title: OpenStax University Physics Volume 3 (Rice University, 2016), chapters 6-11
+    url: https://openstax.org/details/books/university-physics-volume-3
+ideas:
+  - id: planck
+    group: Quanta
+    idea: "Planck: energy is exchanged in lumps, E = hf"
+    terms: [planck, quant]
+  - id: blackbody
+    group: Quanta
+    idea: The blackbody (ultraviolet catastrophe) problem started quantum theory
+    terms: [blackbody]
+    level: intermediate
+  - id: photoelectric
+    group: Photons
+    idea: The photoelectric effect shows light comes as photons
+    terms: [photoelectric, photon]
+  - id: work-function
+    group: Photons
+    idea: Threshold frequency and work function in the photoelectric effect
+    terms: [threshold, frequency]
+    level: intermediate
+  - id: bohr
+    group: Atoms
+    idea: "Bohr's atom: electrons in fixed energy levels, jumps emit set colors"
+    terms: [bohr, energy level]
+    diagram: structure
+  - id: spectral-lines
+    group: Atoms
+    idea: Spectral lines are fingerprints of the energy levels
+    terms: [spectral, line]
+  - id: de-broglie
+    group: Wave-particle duality
+    idea: Matter has a wavelength (de Broglie); electron diffraction confirms it
+    terms: [broglie, wavelength]
+  - id: double-slit
+    group: Wave-particle duality
+    idea: Single particles build up an interference pattern
+    terms: [double slit, interference]
+    diagram: structure
+  - id: wavefunction
+    group: Wavefunction
+    idea: The wavefunction describes a quantum system; Schrödinger's equation evolves it
+    terms: [wavefunction, schr]
+  - id: born-rule
+    group: Wavefunction
+    idea: "Born's rule: the squared amplitude gives probability"
+    terms: [born, probabilit]
+  - id: superposition
+    group: Wavefunction
+    idea: Superposition of states
+    terms: [superposition]
+  - id: measurement
+    group: Wavefunction
+    idea: Measurement and decoherence
+    terms: [measurement, decoherence]
+  - id: interpretations
+    group: Wavefunction
+    idea: Interpretations of quantum mechanics (Copenhagen, many-worlds)
+    terms: [copenhagen, many-worlds]
+    level: advanced
+  - id: uncertainty
+    group: Uncertainty
+    idea: Heisenberg's uncertainty principle limits position and momentum together
+    terms: [heisenberg, uncertainty]
+  - id: atom-stability
+    group: Uncertainty
+    idea: Uncertainty keeps electrons from falling into the nucleus
+    terms: [nucleus, collapse]
+  - id: tunneling
+    group: Tunneling
+    idea: Particles can tunnel through barriers; fusion in stars and electronics use it
+    terms: [tunnel, barrier]
+    diagram: graph
+  - id: spin
+    group: Spin and exclusion
+    idea: Spin is intrinsic angular momentum
+    terms: [spin]
+  - id: pauli
+    group: Spin and exclusion
+    idea: "The Pauli exclusion principle: no two electrons share a state"
+    terms: [pauli, exclusion]
+  - id: periodic-table
+    group: Spin and exclusion
+    idea: Shells and exclusion explain the periodic table
+    terms: [shell, periodic]
+    diagram: structure
+  - id: fermions-bosons
+    group: Spin and exclusion
+    idea: Fermions and bosons
+    terms: [fermion, boson]
+    level: intermediate
+  - id: entanglement
+    group: Entanglement
+    idea: Entangled particles share correlations no local story explains
+    terms: [entangle]
+  - id: bell
+    group: Entanglement
+    idea: Bell's theorem and its experimental tests
+    terms: [bell, experiment]
+  - id: no-signaling
+    group: Entanglement
+    idea: Entanglement cannot send messages faster than light
+    terms: [faster than light]
+  - id: technology
+    group: Technology
+    idea: Lasers, transistors and MRI rest on quantum physics
+    terms: [laser, transistor]
+  - id: quantum-computing
+    group: Technology
+    idea: Qubits and quantum computers
+    terms: [qubit]
+  - id: quantum-field
+    group: Beyond
+    idea: Quantum field theory unites quantum mechanics and special relativity
+    terms: [field theory]
+    level: advanced

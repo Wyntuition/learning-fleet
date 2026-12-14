@@ -1,0 +1,126 @@
+# Flash cards for human-body.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: levels
+    bite: From cells to systems
+    front: List the levels of the body from cell to organ system.
+    back: Cell, tissue, organ, organ system.
+
+  - id: tissue-kinds
+    bite: Four kinds of tissue
+    front: Name the four basic kinds of tissue.
+    back: Epithelial (covers and lines), connective (supports and joins), muscle (contracts), nervous (carries signals).
+
+  - id: homeostasis
+    bite: Negative feedback
+    front: What is negative feedback?
+    back: A control in which a change triggers a response that reverses the change, like a thermostat.
+  - id: fever
+    bite: Negative feedback
+    front: Is a fever a failure of temperature control?
+    back: No. The brain sets the target temperature higher on purpose, to help fight an infection.
+
+  - id: nerve-hormone
+    bite: Two ways to send a message
+    front: How do nerve signals and hormone signals differ?
+    back: Nerve signals are electrical, fast (milliseconds), short and go to one target. Hormones travel in the blood, are slower, last longer and reach any cell with the right receptor.
+
+  - id: insulin-glucagon
+    bite: "Blood sugar: a worked example"
+    front: What do insulin and glucagon do?
+    back: Insulin makes cells take up glucose, so blood sugar falls. Glucagon makes the liver release glucose, so blood sugar rises.
+  - id: diabetes-types
+    bite: "Blood sugar: a worked example"
+    front: How do type 1 and type 2 diabetes differ?
+    back: In type 1, the immune system destroys the insulin-making cells. In type 2, cells stop responding well to insulin.
+
+  - id: two-loops
+    bite: The heart and its two loops
+    front: What are the two loops of the circulation?
+    back: The right side pumps blood to the lungs and back. The left side pumps blood around the body and back.
+  - id: harvey
+    bite: The heart and its two loops
+    front: How did Harvey show that blood moves in a circle?
+    back: He measured how much blood each beat pushes out and showed the body could not make that much new blood each hour.
+
+  - id: capillaries
+    bite: Arteries, veins and capillaries
+    front: Where does exchange between blood and cells happen, and why there?
+    back: In capillaries. Their wall is only one cell thick.
+
+  - id: blood-parts
+    bite: What blood is made of
+    front: What do red blood cells, white blood cells and platelets do?
+    back: Red cells carry oxygen; white cells fight infection; platelets start clots.
+
+  - id: alveoli
+    bite: The lungs
+    front: Why can the lungs exchange gases so fast?
+    back: Hundreds of millions of alveoli give a huge surface, and the wall to the blood is very thin.
+  - id: breathing-urge
+    bite: The lungs
+    front: What mainly drives your urge to breathe?
+    back: Rising carbon dioxide in the blood, not low oxygen.
+
+  - id: small-intestine
+    bite: Digestion
+    front: Where do most digestion and absorption happen, and what helps?
+    back: In the small intestine. Enzymes break food into small molecules, and folds (villi) give a huge surface for absorption.
+
+  - id: kidneys
+    bite: Liver and kidneys
+    front: How much fluid do the kidneys filter each day, and how much becomes urine?
+    back: About 180 litres; only about 1–2 litres becomes urine.
+
+  - id: muscles-pull
+    bite: Bones, muscles and joints
+    front: Why do muscles work in pairs?
+    back: A muscle can only pull, never push. One muscle bends a joint, and its partner straightens it.
+
+  - id: reflex
+    bite: The nervous system
+    front: Why do you pull your hand off a hot pan before you feel pain?
+    back: A reflex in the spinal cord acts before the signal reaches the brain.
+
+  - id: immune-memory
+    bite: The immune system in brief
+    front: Why is a second infection with the same germ usually beaten faster?
+    back: Some white blood cells learn to recognise the germ and remember it. Vaccines use this memory.
+
+  - id: fertilisation
+    bite: Reproduction
+    front: What happens at fertilisation?
+    back: A sperm and an egg join; their 23 chromosomes each make one cell with 46.
+
+  - id: rct
+    bite: Fair tests
+    front: Why does a randomized controlled trial show cause?
+    back: Chance makes the groups alike in every other way, so a difference in outcome is caused by the treatment.
+  - id: lind
+    bite: Fair tests
+    front: What did James Lind's 1747 scurvy test find?
+    back: The sailors given oranges and lemons recovered fastest.
+
+  - id: chronic
+    bite: What makes people ill today
+    front: What causes most deaths in rich countries today?
+    back: Chronic diseases such as heart disease, stroke, cancer, lung disease and diabetes.
+  - id: smoking
+    bite: What makes people ill today
+    front: How much life does lifelong smoking cost on average, and what does quitting before 40 do?
+    back: About ten years. Quitting before 40 avoids about 90% of the extra risk.
+
+  - id: how-we-know
+    bite: VIII. How We Know
+    front: Who saw capillaries first, and why did it matter?
+    back: Malpighi (1661). It closed the loop between arteries and veins in Harvey's circulation.
+
+  - id: blue-blood
+    bite: IX. Common Misconceptions
+    front: Is blood in veins blue?
+    back: No. It is darker red. Veins look blue because of how skin scatters light.
+
+  - id: microbiome
+    bite: X. Open Questions
+    front: What do gut bacteria do, as far as we know?
+    back: They help digest fibre and train the immune system. Their effects on weight, mood and disease are still being studied.

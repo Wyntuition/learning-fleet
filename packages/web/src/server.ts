@@ -7,7 +7,10 @@ import {
   DocTypeSchema,
   ReviewScopeSchema,
   TopicStatusSchema,
+  CardGradeSchema,
+  type CardState,
   type CheckAnswer,
+  type LearnerCards,
   type Node,
 } from "@learning-fleet/contract";
 import {
@@ -29,6 +32,7 @@ import {
   signoffQueue,
   slugify,
   splitFrontMatter,
+  libraryCoverage,
   todayIso,
   type SelfCheckQuestion,
 } from "@learning-fleet/doc-check";
@@ -66,15 +70,84 @@ import {
   setGoal,
   topicStatus,
   troubleQuestions,
+  addBiteCards,
+  addOwnCard,
+  backfill,
+  deckKey,
+  dueCards,
+  gradeCard,
+  loadCards,
+  markBiteRead,
+  ownCards,
+  primerDeck,
+  recallInReader,
+  refreshDeck,
+  saveCards,
+  sectionBites,
+  SECONDS_PER_CARD,
+  splitKey,
+  knowledgeView,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
-import { loadDisciplines, loadGoals, loadNodes, repoRoot } from "@learning-fleet/substrate";
+import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, repoRoot } from "@learning-fleet/substrate";
 import { renderMapHtml, writeMap } from "@learning-fleet/viz";
+import { AsyncLocalStorage } from "node:async_hooks";
+import {
+  clearCookie,
+  COOKIE,
+  isLoopback,
+  isPublicPath,
+  loadSecret,
+  loginPage,
+  readCookie,
+  readSession,
+  safeNext,
+  sessionCookie,
+  sessionValue,
+  startupProblem,
+} from "./auth";
+import { clearFlowCookie, FLOW_COOKIE, finishFlow, GoogleError, googleConfig, startFlow } from "./google";
+import { toPublic, UserError, UserStore, type Role, type User } from "./users";
 
-const LEARNER = process.env.LEARNER_ID ?? "default";
-const PORT = Number(process.env.WEB_PORT ?? 8788);
+// Learner used when accounts are off (local use). With accounts, each request uses the signed-in user's folder.
+const LOCAL_LEARNER = process.env.LEARNER_ID ?? "default";
+// Railway (and most hosts) set PORT; WEB_PORT keeps working for local use.
+const PORT = Number(process.env.PORT ?? process.env.WEB_PORT ?? 8788);
+const HOST = process.env.HOST ?? "127.0.0.1";
+const BOOTSTRAP_PASSWORD = process.env.LEARNING_FLEET_PASSWORD || undefined;
 const root = repoRoot();
+const LEARNERS_DIR = join(root, "learners");
+const users = new UserStore(LEARNERS_DIR);
 const PAGE = join(import.meta.dir, "app.html");
+const PUBLIC_DIR = join(import.meta.dir, "public");
+const MERMAID = Bun.resolveSync("mermaid/dist/mermaid.min.js", import.meta.dir);
+const STATIC: Record<string, string> = {
+  "/manifest.webmanifest": "application/manifest+json",
+  "/sw.js": "text/javascript; charset=utf-8",
+};
+
+const problem = startupProblem(HOST, BOOTSTRAP_PASSWORD, users.exists());
+if (problem) {
+  console.error(problem);
+  process.exit(1);
+}
+const bootstrapped = await users.bootstrap(process.env.LEARNING_FLEET_ADMIN ?? "admin", BOOTSTRAP_PASSWORD);
+if (bootstrapped) console.log(`Created the first admin "${bootstrapped.name}" (progress: learners/default). Sign in with LEARNING_FLEET_PASSWORD.`);
+// Accounts are on whenever users exist, or when the app is reachable from outside this machine.
+const ACCOUNTS = users.exists() || !isLoopback(HOST);
+const SECRET = ACCOUNTS ? loadSecret(LEARNERS_DIR) : "";
+// Google sign-in is on when accounts are on and GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set.
+const GOOGLE = ACCOUNTS ? googleConfig() : null;
+
+type Ctx = { user: User | null; learnerId: string };
+const context = new AsyncLocalStorage<Ctx>();
+const learner = () => context.getStore()?.learnerId ?? LOCAL_LEARNER;
+const currentUser = () => context.getStore()?.user ?? null;
+/** Without accounts (local use) the person at the keyboard can do everything. */
+const isAdmin = () => !ACCOUNTS || currentUser()?.role === "admin";
+function requireAdmin() {
+  if (!isAdmin()) throw new HttpError(403, "Only an admin can do this.");
+}
 
 class HttpError extends Error {
   constructor(public status: number, message: string) {
@@ -150,9 +223,15 @@ function sectionRef(node: Node, q: SelfCheckQuestion) {
   return q.section && node.primer_path ? { ...q.section, path: node.primer_path } : null;
 }
 
+function knowledge(profileId?: string) {
+  const state = loadOrCreateState(learner(), root);
+  return knowledgeView(state, loadMap(root), loadProfiles(root), loadNodes(root), profileId ?? state.map_profile);
+}
+
 function overview() {
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
+  const kv = knowledgeView(state, loadMap(root), loadProfiles(root), nodes);
   const goals = loadGoals(root);
   const disciplines = loadDisciplines(root);
   const goal = goals.find((g) => g.id === state.current_goal_id) ?? null;
@@ -162,6 +241,11 @@ function overview() {
   const views = path.map((n) => nodeView(n, state, nodes));
   return {
     learner: state.id,
+    auth: ACCOUNTS,
+    user: currentUser()?.name ?? null,
+    has_password: !!currentUser()?.passwordHash,
+    google: !!GOOGLE,
+    admin: isAdmin(),
     today,
     goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
     goal: goal && { id: goal.id, title: goal.title },
@@ -191,7 +275,9 @@ function overview() {
       const q = node && questionsFor(node).questions.find((x) => x.id === t.qid);
       return { ...t, title: node?.title ?? t.nodeId, prompt: q?.prompt ?? t.qid, section: node && q ? sectionRef(node, q) : null };
     }),
+    knowledge: { profile: kv.profile.title, ...kv.summary },
     notes_open: state.notes.filter((n) => !n.resolved).length,
+    cards_due: dueCards(loadCards(learner(), root), today).total,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
 }
@@ -210,7 +296,7 @@ function toItems(node: Node, questions: SelfCheckQuestion[]) {
 
 function placementItems(perTopic: number) {
   const nodes = loadNodes(root);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const goal = loadGoals(root).find((g) => g.id === state.current_goal_id);
   if (!goal) throw new HttpError(400, "Set a goal first.");
   const candidates = placementCandidates(state, pathForGoal(goal, nodes)).filter((n) => !questionsFor(n).fallback);
@@ -222,7 +308,7 @@ function placementItems(perTopic: number) {
 }
 
 function sessionView(minutes: number) {
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
   const next = nextNode(state, nodes, loadGoals(root));
   return { ...planSession(state, nodes, next, minutes, docInfo), path: next?.primer_path ?? null };
@@ -240,7 +326,7 @@ function quizItems(nodeId: string, mode: string, max?: number) {
   const node = nodes.find((n) => n.id === nodeId);
   if (!node) throw new HttpError(404, `Unknown node ${nodeId}`);
   if (!node.primer_path) throw new HttpError(400, `${node.title} is planned; its primer is not written yet.`);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const { questions, fallback } = questionsFor(node);
   if (mode === "pretest" && fallback) throw new HttpError(400, `${node.title} has no self-check questions to pretest with.`);
   const picked = mode === "pretest" ? questions : selectQuestions(questions, state.topics[nodeId], max ?? questions.length);
@@ -249,7 +335,7 @@ function quizItems(nodeId: string, mode: string, max?: number) {
 
 function reviewItems(perTopic: number, maxTopics: number) {
   const nodes = loadNodes(root);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const chosen = dueTopics(state, nodes).slice(0, maxTopics);
   const groups = chosen.map((d) => toItems(d.node, selectQuestions(questionsFor(d.node).questions, d.topic, perTopic)));
   const items: ReturnType<typeof toItems> = [];
@@ -262,7 +348,7 @@ type Submission = { nodeId: string; qid: string; prompt?: string; grade: number;
 
 function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[]) {
   const nodes = loadNodes(root);
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const today = localToday();
   const byNode = new Map<string, Submission[]>();
   for (const s of submissions) byNode.set(s.nodeId, [...(byNode.get(s.nodeId) ?? []), s]);
@@ -305,17 +391,218 @@ function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[
   return { results };
 }
 
+// ---------- Bites and flash cards ----------
+
+function nodeById(nodeId: string): Node {
+  const node = loadNodes(root).find((n) => n.id === nodeId);
+  if (!node) throw new HttpError(404, `Unknown node ${nodeId}`);
+  return node;
+}
+
+function deckFor(node: Node) {
+  const deck = primerDeck(node, root);
+  if (!deck) throw new HttpError(400, `${node.title} has no primer yet.`);
+  return deck;
+}
+
+function cardView(key: string, cs: CardState | undefined, cards: LearnerCards, nodes: Node[]) {
+  const { nodeId, cardId } = splitKey(key);
+  const node = nodes.find((n) => n.id === nodeId);
+  const deck = node ? primerDeck(node, root) : null;
+  if (!node || !deck) return null;
+  const card = deck.cards.find((c) => c.id === cardId) ?? ownCards(cards, nodeId).find((c) => c.id === cardId);
+  if (!card) return null;
+  const bite = deck.bites.find((b) => b.id === card.bite);
+  return {
+    key,
+    front: card.front,
+    back: card.back,
+    source: card.source,
+    node: nodeId,
+    topic: node.title,
+    bite: bite ? { id: bite.id, title: bite.title, path: node.primer_path } : null,
+    in_deck: !!cs,
+    updated: cs?.updated ?? false,
+    due: cs?.due ?? null,
+  };
+}
+
+async function bitesView(abs: string) {
+  const rel = abs.slice(root.length + 1);
+  const nodes = loadNodes(root);
+  const node = nodes.find((n) => n.primer_path === rel);
+  if (!node) throw new HttpError(400, "Only topic primers can be read in bites.");
+  const deck = deckFor(node);
+  const state = loadOrCreateState(learner(), root);
+  const cards = loadCards(learner(), root);
+  const read = new Set(state.topics[node.id]?.bites_read ?? []);
+  const sectionsRead = new Set(state.topics[node.id]?.sections_read ?? []);
+  const all = [...deck.cards, ...ownCards(cards, node.id)];
+  const bites = await Promise.all(
+    deck.bites.map(async (b) => ({
+      id: b.id,
+      title: b.title,
+      section: b.section,
+      minutes: b.minutes,
+      html: await renderDoc(b.text, abs),
+      read: read.has(b.id) || sectionsRead.has(b.section.slug),
+      cards: all
+        .filter((c) => c.bite === b.id)
+        .map((c) => cardView(deckKey(node.id, c.id), cards.deck[deckKey(node.id, c.id)], cards, nodes))
+        .filter((c) => c !== null && !cards.deck[c.key]?.suspended),
+    })),
+  );
+  const firstUnread = bites.findIndex((b) => !b.read);
+  return { path: rel, nodeId: node.id, title: node.title, bites, start: firstUnread === -1 ? 0 : firstUnread };
+}
+
+function biteRead(nodeId: string, biteId: string) {
+  const node = nodeById(nodeId);
+  const deck = deckFor(node);
+  if (!deck.bites.some((b) => b.id === biteId)) throw new HttpError(404, `Unknown bite ${biteId}`);
+  const state = loadOrCreateState(learner(), root);
+  const cards = loadCards(learner(), root);
+  const section = markBiteRead(state, nodeId, deck.bites, biteId);
+  const added = addBiteCards(cards, nodeId, deck, [biteId]);
+  saveState(state, root);
+  saveCards(learner(), cards, root);
+  return { added, section_done: section, bites_read: state.topics[nodeId].bites_read.length, bites_total: deck.bites.length };
+}
+
+function cardsDue() {
+  const nodes = loadNodes(root);
+  const cards = loadCards(learner(), root);
+  const lookup = (nodeId: string) => {
+    const node = nodes.find((n) => n.id === nodeId);
+    const deck = node ? primerDeck(node, root) : null;
+    return deck ? { deck, own: ownCards(cards, nodeId) } : null;
+  };
+  if (refreshDeck(cards, lookup)) saveCards(learner(), cards, root);
+  const due = dueCards(cards);
+  const items = due.keys.map((k) => cardView(k, cards.deck[k], cards, nodes)).filter((x) => x !== null);
+  return {
+    items,
+    total: due.total,
+    minutes: Math.max(1, Math.round((items.length * SECONDS_PER_CARD) / 60)),
+    deck: Object.values(cards.deck).filter((c) => !c.suspended).length,
+    can_backfill: canBackfill(cards),
+  };
+}
+
+/** Topics read before bites existed, with no cards in the deck yet. */
+function canBackfill(cards: LearnerCards): boolean {
+  const state = loadOrCreateState(learner(), root);
+  const inDeck = new Set(Object.keys(cards.deck).map((k) => splitKey(k).nodeId));
+  return Object.entries(state.topics).some(([id, ts]) => ts.sections_read.length > 0 && !inDeck.has(id));
+}
+
+function withCard<T>(key: string, fn: (cs: CardState, cards: LearnerCards) => T): T {
+  const cards = loadCards(learner(), root);
+  const cs = cards.deck[key];
+  if (!cs) throw new HttpError(404, "That card is not in your deck.");
+  const out = fn(cs, cards);
+  saveCards(learner(), cards, root);
+  return out;
+}
+
 async function route(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const p = url.pathname;
+
+  if (p === "/healthz") return new Response("ok", { headers: { "cache-control": "no-store" } });
+  if (STATIC[p] || p.startsWith("/icons/")) return staticFile(p);
+
+  let user: User | null = null;
+  if (ACCOUNTS) {
+    if (p === "/login" && req.method === "POST") {
+      const form = await req.formData();
+      const next = safeNext(String(form.get("next") ?? "/"));
+      const name = String(form.get("name") ?? "");
+      const u = await users.verify(name, String(form.get("password") ?? ""));
+      if (!u) {
+        await Bun.sleep(750); // slow down guessing
+        return html(loginPage("Wrong name or password.", next, name, !!GOOGLE), 401);
+      }
+      return new Response(null, { status: 303, headers: { location: next, "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
+    }
+    if (p === "/login") return html(loginPage(null, safeNext(url.searchParams.get("next")), "", !!GOOGLE));
+    if (p === "/auth/google" || p === "/auth/google/callback") {
+      if (!GOOGLE) throw new HttpError(404, "Google sign-in is not set up.");
+      if (p === "/auth/google") {
+        const { location, cookie } = startFlow(GOOGLE, req, SECRET, safeNext(url.searchParams.get("next")));
+        return new Response(null, { status: 303, headers: { location, "set-cookie": cookie } });
+      }
+      return googleCallback(req);
+    }
+    if (p === "/logout") return new Response(null, { status: 303, headers: { location: "/login", "set-cookie": clearCookie() } });
+    const id = readSession(SECRET, readCookie(req, COOKIE), (x) => users.get(x));
+    user = id ? (users.get(id) ?? null) : null;
+    if (!user && !isPublicPath(p)) {
+      if (p.startsWith("/api/")) throw new HttpError(401, "Sign in again.");
+      return new Response(null, { status: 303, headers: { location: `/login?next=${encodeURIComponent(p + url.search)}` } });
+    }
+  } else if (p === "/login" || p === "/logout") {
+    return new Response(null, { status: 303, headers: { location: "/" } });
+  }
+  return context.run({ user, learnerId: user?.learnerId ?? LOCAL_LEARNER }, () => app(req, url, user));
+}
+
+async function app(req: Request, url: URL, user: User | null): Promise<Response> {
+  const p = url.pathname;
   const body = async <T>() => (await req.json()) as T;
 
+  if (p === "/api/me") {
+    return Response.json({ accounts: ACCOUNTS, user: user && toPublic(user), admin: isAdmin(), learner: learner() });
+  }
+  if (p === "/api/account/password" && req.method === "POST") {
+    if (!user) throw new HttpError(400, "Accounts are off.");
+    const b = await body<{ current: string; next: string }>();
+    // A Google-only user has no current password to give.
+    if (user.passwordHash && !(await users.verify(user.name, b.current ?? ""))) {
+      await Bun.sleep(750);
+      throw new HttpError(400, "Your current password is wrong.");
+    }
+    const u = await userAction(() => users.setPassword(user.id, b.next ?? ""));
+    // Keep this device signed in with the new session version; other devices are signed out.
+    return Response.json({ ok: true }, { headers: { "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
+  }
+  if (p.startsWith("/api/users")) {
+    requireAdmin();
+    if (!ACCOUNTS) throw new HttpError(400, "Accounts are off. Set LEARNING_FLEET_PASSWORD or add a user with scripts/users.sh.");
+    if (p === "/api/users" && req.method === "GET") return Response.json({ users: users.all().map(toPublic) });
+    if (p === "/api/users" && req.method === "POST") {
+      const b = await body<{ name: string; password?: string; email?: string; role?: Role }>();
+      const role: Role = b.role === "admin" ? "admin" : "learner";
+      return Response.json(
+        toPublic(await userAction(() => users.add(b.name ?? "", b.password || undefined, role, undefined, b.email?.trim() || undefined))),
+      );
+    }
+    if (p === "/api/users/email" && req.method === "POST") {
+      const b = await body<{ id: string; email: string }>();
+      return Response.json(toPublic(await userAction(async () => users.setEmail(b.id, b.email ?? ""))));
+    }
+    if (p === "/api/users/reset" && req.method === "POST") {
+      const b = await body<{ id: string; password: string }>();
+      return Response.json(toPublic(await userAction(() => users.setPassword(b.id, b.password ?? ""))));
+    }
+    if (p === "/api/users/remove" && req.method === "POST") {
+      const b = await body<{ id: string }>();
+      await userAction(async () => users.remove(b.id, user?.id));
+      return Response.json({ ok: true });
+    }
+    throw new HttpError(404, "Not found");
+  }
+
+  if (p === "/vendor/mermaid.min.js") {
+    // Diagrams in primers (```mermaid blocks) are drawn in the browser; served from our own dependency, no CDN.
+    return new Response(Bun.file(MERMAID), { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=604800" } });
+  }
   if (p === "/" ) {
-    return new Response(readFileSync(PAGE, "utf8"), { headers: { "content-type": "text/html; charset=utf-8" } });
+    return html(readFileSync(PAGE, "utf8"));
   }
   if (p === "/map") {
     return new Response(
-      renderMapHtml(loadOrCreateState(LEARNER, root), loadNodes(root), loadGoals(root), loadDisciplines(root)),
+      renderMapHtml(loadOrCreateState(learner(), root), loadNodes(root), loadGoals(root), loadDisciplines(root)),
       { headers: { "content-type": "text/html; charset=utf-8" } },
     );
   }
@@ -323,13 +610,23 @@ async function route(req: Request): Promise<Response> {
 
   if (p === "/api/goal" && req.method === "POST") {
     const { id } = await body<{ id: string }>();
-    const state = setGoal(loadOrCreateState(LEARNER, root), id, loadGoals(root));
+    const state = setGoal(loadOrCreateState(learner(), root), id, loadGoals(root));
     saveState(state, root);
     return Response.json(overview());
   }
+  if (p === "/api/knowledge") return Response.json(knowledge(url.searchParams.get("profile") ?? undefined));
+  if (p === "/api/knowledge/profile" && req.method === "POST") {
+    const { id } = await body<{ id: string }>();
+    const state = loadOrCreateState(learner(), root);
+    const profile = loadProfiles(root).find((x) => x.id === id);
+    if (!profile) throw new HttpError(400, `Unknown profile: ${id}`);
+    state.map_profile = profile.id;
+    saveState(state, root);
+    return Response.json(knowledge());
+  }
   if (p === "/api/mark" && req.method === "POST") {
     const { nodeId, status } = await body<{ nodeId: string; status: string }>();
-    const state = markTopic(loadOrCreateState(LEARNER, root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
+    const state = markTopic(loadOrCreateState(learner(), root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
     saveState(state, root);
     return Response.json(overview());
   }
@@ -362,13 +659,71 @@ async function route(req: Request): Promise<Response> {
   if (p === "/api/section" && req.method === "POST") {
     const b = await body<{ nodeId: string; slug: string; read: boolean }>();
     if (!loadNodes(root).some((n) => n.id === b.nodeId)) throw new HttpError(404, `Unknown node ${b.nodeId}`);
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     markSectionRead(state, b.nodeId, String(b.slug), b.read !== false);
+    // Ticking a whole section read counts as reading its bites: their cards join the deck.
+    const node = loadNodes(root).find((n) => n.id === b.nodeId)!;
+    const deck = primerDeck(node, root);
+    if (deck && b.read !== false) {
+      const ids = sectionBites(deck.bites, String(b.slug));
+      const ts = state.topics[b.nodeId];
+      ts.bites_read = [...new Set([...ts.bites_read, ...ids])];
+      const cards = loadCards(learner(), root);
+      if (addBiteCards(cards, b.nodeId, deck, ids)) saveCards(learner(), cards, root);
+    }
     saveState(state, root);
     return Response.json({ sections_read: state.topics[b.nodeId].sections_read });
   }
+  if (p === "/api/bites") return Response.json(await bitesView(libraryPath(url.searchParams.get("path"))));
+  if (p === "/api/bite/read" && req.method === "POST") {
+    const b = await body<{ nodeId: string; bite: string }>();
+    return Response.json(biteRead(String(b.nodeId), String(b.bite)));
+  }
+  if (p === "/api/cards/due") return Response.json(cardsDue());
+  if ((p === "/api/cards/grade" || p === "/api/cards/recall") && req.method === "POST") {
+    const b = await body<{ key: string; grade: string }>();
+    const grade = CardGradeSchema.safeParse(b.grade);
+    if (!grade.success) throw new HttpError(400, "grade must be again, good or easy");
+    return Response.json(
+      withCard(String(b.key), (cs) => {
+        if (p === "/api/cards/recall") recallInReader(cs, grade.data);
+        else gradeCard(cs, grade.data);
+        return { due: cs.due, stability_days: cs.stability_days, due_in_days: daysBetween(localToday(), cs.due) };
+      }),
+    );
+  }
+  if (p === "/api/cards/suspend" && req.method === "POST") {
+    const b = await body<{ key: string }>();
+    return Response.json(withCard(String(b.key), (cs) => ((cs.suspended = true), { ok: true })));
+  }
+  if (p === "/api/cards/backfill" && req.method === "POST") {
+    const cards = loadCards(learner(), root);
+    const added = backfill(cards, loadOrCreateState(learner(), root), loadNodes(root), root);
+    saveCards(learner(), cards, root);
+    return Response.json({ added });
+  }
+  if (p === "/api/cards" && req.method === "POST") {
+    const b = await body<{ nodeId: string; bite?: string; section?: string; quote?: string; front: string; back: string }>();
+    const deck = deckFor(nodeById(String(b.nodeId)));
+    // From the full-page reader: the bite in that section that holds the selected text.
+    const squash = (x: string) => x.replace(/[*_`#|>\[\]()-]/g, "").replace(/\s+/g, " ").toLowerCase().trim();
+    const inSection = b.section ? deck.bites.filter((x) => x.section.slug === slugify(b.section!) || x.section.title === b.section) : [];
+    const q = squash(b.quote ?? "").slice(0, 60);
+    const bite =
+      deck.bites.find((x) => x.id === b.bite) ?? (q ? inSection.find((x) => squash(x.text).includes(q)) : undefined) ?? inSection[0];
+    if (!bite) throw new HttpError(404, "Couldn't tell which bite this card belongs to.");
+    const cards = loadCards(learner(), root);
+    let card;
+    try {
+      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash);
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    saveCards(learner(), cards, root);
+    return Response.json(card);
+  }
   if (p === "/api/notes" && req.method === "GET") {
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     const path = url.searchParams.get("path");
     const all = url.searchParams.get("all") === "1";
     return Response.json({ notes: state.notes.filter((n) => (!path || n.path === path) && (all || !n.resolved)) });
@@ -377,7 +732,7 @@ async function route(req: Request): Promise<Response> {
     const b = await body<{ path: string; note: string; section?: string; quote?: string }>();
     libraryPath(b.path);
     if (!b.note?.trim()) throw new HttpError(400, "note required");
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     const n = addNote(state, {
       path: b.path,
       note: b.note.trim(),
@@ -389,7 +744,7 @@ async function route(req: Request): Promise<Response> {
   }
   if (p === "/api/notes/resolve" && req.method === "POST") {
     const { id } = await body<{ id: string }>();
-    const state = loadOrCreateState(LEARNER, root);
+    const state = loadOrCreateState(learner(), root);
     let n;
     try {
       n = resolveNote(state, id);
@@ -399,6 +754,7 @@ async function route(req: Request): Promise<Response> {
     saveState(state, root);
     return Response.json(n);
   }
+  if (p === "/api/coverage") return Response.json({ topics: libraryCoverage(root) });
   if (p === "/api/search") {
     return Response.json({ hits: searchLibrary(root, url.searchParams.get("q") ?? "", 60) });
   }
@@ -407,9 +763,11 @@ async function route(req: Request): Promise<Response> {
   }
 
   if (p === "/api/doc") return Response.json(await docView(libraryPath(url.searchParams.get("path"))));
+  // Library writes and sign-off are for admins; learners read only.
+  if (p.startsWith("/api/signoff") || p === "/api/verify" || p === "/api/maintain" || p === "/api/author") requireAdmin();
   if (p === "/api/signoff") {
     const queue = signoffQueue(root, await checkLibrary(root));
-    return Response.json({ reviewer: process.env.USER ?? "", queue });
+    return Response.json({ reviewer: currentUser()?.name ?? process.env.USER ?? "", queue });
   }
   if (p === "/api/signoff/doc") {
     const abs = libraryPath(url.searchParams.get("path"));
@@ -421,7 +779,7 @@ async function route(req: Request): Promise<Response> {
     const questions = parseSelfCheck(text).length;
     return Response.json({
       ...doc,
-      reviewer: process.env.USER ?? "",
+      reviewer: currentUser()?.name ?? process.env.USER ?? "",
       reports,
       flags,
       references,
@@ -430,13 +788,14 @@ async function route(req: Request): Promise<Response> {
     });
   }
   if (p === "/api/check") {
+    if (url.searchParams.get("online") === "1" || url.searchParams.get("citations") === "1") requireAdmin();
     const report = await checkLibrary(root, {
       online: url.searchParams.get("online") === "1",
       citations: url.searchParams.get("citations") === "1",
     });
     const nodes = loadNodes(root);
-    const learner = learnerFindings(loadOrCreateState(LEARNER, root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
-    return Response.json({ ...report, learner });
+    const findings = learnerFindings(loadOrCreateState(learner(), root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
+    return Response.json({ ...report, learner: findings });
   }
   if (p === "/api/schema") {
     const t = url.searchParams.get("type");
@@ -454,7 +813,7 @@ async function route(req: Request): Promise<Response> {
     const abs = libraryPath(b.path);
     const status = b.status ? DocStatusSchema.parse(b.status) : undefined;
     let notes = b.notes?.trim();
-    let by = b.by?.trim() || process.env.USER || "unknown";
+    let by = b.by?.trim() || currentUser()?.name || process.env.USER || "unknown";
     if (b.signoff) {
       const input = { ...b.signoff, by: b.by ?? "", notes, status };
       const problem = signoffProblem(input);
@@ -487,23 +846,72 @@ async function route(req: Request): Promise<Response> {
   throw new HttpError(404, "Not found");
 }
 
-async function docView(abs: string) {
-  const text = readFileSync(abs, "utf8");
-  const split = splitFrontMatter(text);
-  // Relative .md links open inside the app; images and others are left alone.
+/** Google sends the browser back here. Only an invited, verified email signs in; nobody is created. */
+async function googleCallback(req: Request): Promise<Response> {
+  const fail = (msg: string) =>
+    new Response(loginPage(msg, "/", "", true), {
+      status: 401,
+      headers: { "content-type": "text/html; charset=utf-8", "set-cookie": clearFlowCookie() },
+    });
+  try {
+    const { identity, next } = await finishFlow(GOOGLE!, req, SECRET, readCookie(req, FLOW_COOKIE));
+    const u = users.findByGoogleSub(identity.sub) ?? users.findByEmail(identity.email);
+    if (!u) return fail(`No invite for ${identity.email}. Ask the person who invited you to add this email.`);
+    users.linkGoogle(u.id, identity.sub);
+    const headers = new Headers({ location: next });
+    headers.append("set-cookie", sessionCookie(req, sessionValue(SECRET, users.get(u.id)!)));
+    headers.append("set-cookie", clearFlowCookie());
+    return new Response(null, { status: 303, headers });
+  } catch (e) {
+    if (e instanceof GoogleError) return fail(e.message);
+    console.error("Google sign-in failed:", e);
+    return fail("Google sign-in failed. Try again, or use your name and password.");
+  }
+}
+
+async function userAction<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof UserError) throw new HttpError(400, e.message);
+    throw e;
+  }
+}
+
+function html(body: string, status = 200): Response {
+  return new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+}
+
+function staticFile(p: string): Response {
+  const abs = resolve(PUBLIC_DIR, "." + p);
+  if (!abs.startsWith(PUBLIC_DIR + sep) || !existsSync(abs)) throw new HttpError(404, "Not found");
+  const type = STATIC[p] ?? (abs.endsWith(".png") ? "image/png" : abs.endsWith(".svg") ? "image/svg+xml" : "application/octet-stream");
+  // The service worker must be re-checked on every load so updates reach the phone.
+  const cache = p === "/sw.js" || p === "/manifest.webmanifest" ? "no-cache" : "public, max-age=604800";
+  return new Response(Bun.file(abs), { headers: { "content-type": type, "cache-control": cache } });
+}
+
+/** Markdown to reader HTML: heading ids, and relative .md links that open inside the app. */
+async function renderDoc(markdown: string, abs: string): Promise<string> {
   const dir = abs.slice(0, abs.lastIndexOf(sep));
-  const html = anchorHeadings(await marked.parse(split.body)).replace(
+  return anchorHeadings(await marked.parse(markdown)).replace(
     /href="([^"#:]+\.md)(#[^"]*)?"/g,
     (_m, target: string, hash?: string) => {
       const rel = resolve(dir, target).slice(root.length + 1);
       return `href="#doc=${encodeURIComponent(rel)}${hash ? `&at=${hash.slice(1)}` : ""}" data-doc="${rel}"`;
     },
   );
+}
+
+async function docView(abs: string) {
+  const text = readFileSync(abs, "utf8");
+  const split = splitFrontMatter(text);
+  const html = await renderDoc(split.body, abs);
   const check = checkDoc(text);
   const rel = abs.slice(root.length + 1);
   const nodes = loadNodes(root);
   const node = nodes.find((n) => n.primer_path === rel) ?? null;
-  const state = loadOrCreateState(LEARNER, root);
+  const state = loadOrCreateState(learner(), root);
   const read = new Set(node ? (state.topics[node.id]?.sections_read ?? []) : []);
   const changed = new Set(node ? (changedTopics(state, [node])[0]?.sections.map((s) => s.slug) ?? []) : []);
   return {
@@ -522,7 +930,7 @@ async function docView(abs: string) {
 
 const server = Bun.serve({
   port: PORT,
-  hostname: "127.0.0.1",
+  hostname: HOST,
   async fetch(req) {
     try {
       return await route(req);
@@ -533,4 +941,7 @@ const server = Bun.serve({
   },
 });
 
-console.log(`Learning Fleet at http://localhost:${server.port}/  (learner: ${LEARNER})`);
+const shown = HOST === "0.0.0.0" || HOST === "::" ? "localhost" : HOST;
+console.log(
+  `Learning Fleet at http://${shown}:${server.port}/  (${ACCOUNTS ? `accounts on, ${users.all().length} user(s)${GOOGLE ? ", Google sign-in on" : ""}` : `learner: ${LOCAL_LEARNER}`})`,
+);

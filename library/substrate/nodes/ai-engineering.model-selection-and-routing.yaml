@@ -2,6 +2,7 @@ id: ai-engineering.model-selection-and-routing
 title: Model Selection and Routing
 one_liner: Cost, capability, and routing tradeoffs for production models.
 tier: 1
+level: intermediate
 prerequisites:
   - ai-engineering.agentic-harness-engineering
 related:

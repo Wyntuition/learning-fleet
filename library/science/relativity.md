@@ -10,7 +10,7 @@ reviews: []
 
 Your phone's map works only because engineers accepted something that sounds absurd: clocks on GPS satellites and clocks on the ground tick at different rates, by an amount Einstein's theories predict to the microsecond. Relativity is the discovery that space and time are not a fixed stage on which physics happens. They stretch, tilt, and curve depending on how you move and where you are, in a way that keeps the speed of light the same for everyone. Special relativity (1905) explained why clocks and rulers disagree between moving observers; general relativity (1915) explained gravity itself as the curvature of spacetime. Together they replaced Newton's picture wherever speeds approach light's or gravity becomes strong, and they have passed every test thrown at them for more than a century.
 
-Sister primers: [Motion, Forces, and Energy](motion-forces-and-energy.md), [Electromagnetism and Light](electromagnetism-and-light.md)
+Sister primers: [Motion, Forces, and Energy](motion-forces-and-energy.md), [Electromagnetism and Light](electromagnetism-and-light.md), [Stars, Galaxies, and the Universe](cosmology.md)
 
 ---
 

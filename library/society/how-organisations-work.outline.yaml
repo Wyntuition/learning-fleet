@@ -1,0 +1,80 @@
+# Reference outline for how-organisations-work.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Principles of Management (2019) and OpenStax Organizational
+# Behavior (2019).
+sources:
+  - title: OpenStax Principles of Management (Rice University, 2019)
+    url: https://openstax.org/books/principles-management/pages/1-introduction
+  - title: OpenStax Organizational Behavior (Rice University, 2019)
+    url: https://openstax.org/books/organizational-behavior/pages/1-introduction
+ideas:
+  - id: why-firms
+    group: Why organisations exist
+    idea: Firms exist because some tasks are cheaper to organise inside than to buy in the market (Coase, transaction costs)
+    terms: [transaction cost, coase]
+  - id: kinds
+    group: Why organisations exist
+    idea: Kinds of organisation - businesses, nonprofits, public bodies, cooperatives
+    terms: [nonprofit, cooperative]
+  - id: ownership
+    group: Why organisations exist
+    idea: Companies, shareholders and limited liability
+    terms: [limited liability, shareholder]
+  - id: governance
+    group: Why organisations exist
+    idea: Boards and corporate governance oversee managers
+    terms: [board, governance]
+  - id: principal-agent
+    group: Incentives and motivation
+    idea: The principal-agent problem - those who act may not share the owners' interests
+    terms: [principal-agent]
+  - id: structure
+    group: Structure
+    idea: Organisational structures - functional, divisional, matrix; hierarchy and span of control
+    terms: [hierarchy, functional, divisional, matrix, span of control]
+    diagram: structure
+  - id: bureaucracy
+    group: Structure
+    idea: Bureaucracy - rules, roles and records (Weber); its strengths and weaknesses
+    terms: [bureaucracy]
+  - id: management-functions
+    group: Management
+    idea: The functions of management - planning, organising, leading, controlling
+    terms: [planning, organising, leading, controlling]
+    diagram: process
+  - id: bounded-rationality
+    group: Management
+    idea: Bounded rationality and satisficing in decisions (Simon)
+    terms: [bounded rationality, satisfic]
+  - id: strategy
+    group: Management
+    idea: Strategy - choosing where to compete and how to win
+    terms: [strategy, competitive advantage]
+  - id: management-practices
+    group: Management
+    idea: Good management practices measurably raise productivity
+    terms: [management practices]
+  - id: motivation
+    group: Incentives and motivation
+    idea: Intrinsic and extrinsic motivation; autonomy, competence and relatedness
+    terms: [intrinsic, extrinsic]
+  - id: goodhart
+    group: Incentives and motivation
+    idea: Targets get gamed - Goodhart's law
+    terms: [goodhart]
+  - id: culture
+    group: People and culture
+    idea: Organisational culture - shared assumptions about how things are done
+    terms: [organisational culture]
+  - id: teams
+    group: People and culture
+    idea: Teams work best with psychological safety
+    terms: [team, psychological safety]
+  - id: change
+    group: People and culture
+    idea: Organisational change and why it is hard
+    terms: [change, resist]
+  - id: brooks
+    group: Structure
+    idea: Coordination costs grow with size (Brooks's law, Conway's law)
+    terms: [brooks, conway]
+    level: intermediate

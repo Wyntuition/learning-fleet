@@ -1,0 +1,95 @@
+# Flash cards for what-ai-is.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: narrow
+    bite: "A working definition"
+    front: "What does it mean that today's AI is narrow?"
+    back: "Each system is built or trained for particular kinds of tasks; none has flexible human-level ability across almost all tasks."
+  - id: rules-learning
+    bite: "Rules or learning"
+    front: "Why were expert systems brittle?"
+    back: "They followed hand-written rules and failed on cases their authors had not foreseen."
+  - id: machine-learning
+    bite: "Rules or learning"
+    front: "What is machine learning?"
+    back: "Giving a computer many examples and letting it find the patterns itself, instead of writing rules."
+  - id: history
+    bite: "A short history"
+    front: "When and where was the term \"artificial intelligence\" coined?"
+    back: "For a 1956 summer workshop at Dartmouth College."
+  - id: deep-learning-start
+    bite: "A short history"
+    front: "What powered the deep learning breakthroughs from 2012?"
+    back: "More data and faster graphics chips."
+  - id: supervised
+    bite: "Learning from examples"
+    front: "What is supervised learning?"
+    back: "Learning from training examples that each have the correct answer (label) attached."
+  - id: weights
+    bite: "Neural networks"
+    front: "What does training a neural network change?"
+    back: "Its weights, adjusted slightly over millions of examples to reduce errors."
+  - id: deep
+    bite: "Neural networks"
+    front: "What does \"deep\" mean in deep learning?"
+    back: "Networks with many layers; early layers learn simple features, later ones complex ones."
+  - id: overfit
+    bite: "Generalising, not memorising"
+    front: "What is overfitting?"
+    back: "Learning the training examples and their quirks so closely that the model does worse on new data."
+  - id: llm
+    bite: "Predicting the next word"
+    front: "What is a large language model trained to do?"
+    back: "Predict the next token of text, learned from trillions of tokens."
+  - id: stages
+    bite: "From predictor to assistant"
+    front: "What are the stages that turn a text predictor into an assistant?"
+    back: "Pre-training, fine-tuning on good answers, and learning from human feedback."
+  - id: strengths
+    bite: "What AI does well and badly"
+    front: "Name two typical strengths and two weaknesses of AI."
+    back: "Strengths - patterns in huge data, fluent writing. Weaknesses - reliable correctness, physical tasks in messy environments."
+  - id: hallucination
+    bite: "Hallucination"
+    front: "Why do language models hallucinate?"
+    back: "They generate likely-sounding text, and a false statement can be as fluent as a true one."
+  - id: avianca
+    bite: "Hallucination"
+    front: "What happened in Mata v. Avianca (2023)?"
+    back: "Lawyers cited six court cases a chatbot had invented, and the judge fined them."
+  - id: bias
+    bite: "Bias"
+    front: "What did the Gender Shades study find?"
+    back: "Face-analysis error rates up to about 35% for darker-skinned women versus under 1% for lighter-skinned men."
+  - id: conscious
+    bite: "Does it understand?"
+    front: "Is emotional-sounding text from AI evidence of feelings?"
+    back: "No. A model can produce it by learning how people write about feelings."
+  - id: alphafold
+    bite: "What AI is used for"
+    front: "What does AlphaFold do?"
+    back: "Predicts the 3D shapes of proteins; it has predicted over 200 million and won a share of the 2024 Nobel Prize in Chemistry."
+  - id: alignment
+    bite: "Risks"
+    front: "What is the alignment problem?"
+    back: "Keeping capable AI systems pursuing the goals people actually intend."
+  - id: compute
+    bite: "Why progress has been fast"
+    front: "How fast has training compute for leading AI models grown since 2010?"
+    back: "About four to five times each year."
+  - id: use-well
+    bite: "Using AI well"
+    front: "What should you do with important facts from an AI?"
+    back: "Verify them against reliable sources, and keep your own judgement in charge."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Name two limits of AI benchmarks."
+    back: "They can be taught to, and results change quickly; companies do not disclose all model details."
+  - id: database
+    bite: "VII. Common Misconceptions"
+    front: "Does a language model look up answers in a database?"
+    back: "No. It generates text from learned patterns, unless connected to search."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions about AI."
+    back: "Whether and when human-level AI will arrive, and how to keep capable AI aligned with human goals."

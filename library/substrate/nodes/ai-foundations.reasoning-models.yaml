@@ -2,6 +2,7 @@ id: ai-foundations.reasoning-models
 title: "Reasoning Models and Test-Time Compute"
 one_liner: Chain of thought, reinforcement learning on verifiable tasks, and why thinking longer at answer time became a new scaling axis.
 tier: 4
+level: intro
 prerequisites:
   - ai-foundations.post-training-and-alignment
   - ai-foundations.inference-and-sampling

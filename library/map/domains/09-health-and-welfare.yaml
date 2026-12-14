@@ -1,0 +1,62 @@
+code: "09"
+id: health-and-welfare
+title: Health and welfare
+description: How the body works, how illness is prevented and treated, and how people are cared for.
+disciplines:
+  - code: "0911"
+    id: dental-studies
+    title: Dental studies
+    topics:
+      - { id: dental-studies.oral-health, title: Oral health, level: intro }
+  - code: "0912"
+    id: medicine
+    title: Medicine
+    topics:
+      - { id: medicine.human-body, title: The human body and health, level: intro, foundation: true, node: science.human-body }
+      - { id: medicine.disease-and-immunity, title: "Disease, infection and immunity", level: intro, foundation: true, node: science.disease-and-immunity }
+      - { id: medicine.public-health, title: Public health and epidemiology, level: intermediate }
+      - { id: medicine.anatomy-and-physiology, title: Anatomy and physiology, level: intermediate }
+      - { id: medicine.pathology, title: Pathology (how disease works), level: advanced }
+      - { id: medicine.evidence-based-medicine, title: Evidence-based medicine and clinical trials, level: advanced }
+  - code: "0913"
+    id: nursing
+    title: Nursing and midwifery
+    topics:
+      - { id: nursing.first-aid, title: First aid, level: intro }
+      - { id: nursing.nursing-care, title: Nursing care, level: intermediate }
+  - code: "0914"
+    id: medical-technology
+    title: Medical diagnostic and treatment technology
+    topics:
+      - { id: medical-technology.medical-imaging, title: Medical imaging and diagnostics, level: intermediate }
+  - code: "0915"
+    id: therapy-and-rehabilitation
+    title: Therapy and rehabilitation
+    topics:
+      - { id: therapy-and-rehabilitation.exercise-and-movement, title: "Exercise, movement and recovery", level: intro }
+  - code: "0916"
+    id: pharmacy
+    title: Pharmacy
+    topics:
+      - { id: pharmacy.how-medicines-work, title: How medicines work, level: intro }
+      - { id: pharmacy.pharmacology, title: Pharmacology, level: advanced }
+  - code: "0917"
+    id: traditional-medicine
+    title: Traditional and complementary medicine and therapy
+    topics:
+      - { id: traditional-medicine.evaluating-health-claims, title: Traditional medicine and how to judge health claims, level: intermediate }
+  - code: "0921"
+    id: elderly-and-disabled-care
+    title: Care of the elderly and of disabled adults
+    topics:
+      - { id: elderly-and-disabled-care.ageing, title: Ageing and care, level: intermediate }
+  - code: "0922"
+    id: child-care
+    title: Child care and youth services
+    topics:
+      - { id: child-care.parenting, title: Parenting and child care, level: intro }
+  - code: "0923"
+    id: social-work
+    title: Social work and counselling
+    topics:
+      - { id: social-work.social-work-and-counselling, title: Social work and counselling, level: intermediate }

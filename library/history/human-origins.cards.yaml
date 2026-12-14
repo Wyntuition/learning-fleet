@@ -1,0 +1,95 @@
+# Flash cards for human-origins.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: evidence
+    bite: "Bones, stones and genes"
+    front: "What are the main kinds of evidence for human origins?"
+    back: "Fossils, stone tools, dating methods and, since 2010, ancient DNA."
+  - id: radiocarbon
+    bite: "Bones, stones and genes"
+    front: "Up to about what age does radiocarbon dating work?"
+    back: "About 50,000 years; older volcanic layers are dated by argon-argon."
+  - id: scale
+    bite: "Seven million years"
+    front: "About how long does human evolution cover, and how much of it is prehistory?"
+    back: "About seven million years; almost all of it is prehistory, before writing."
+  - id: bush
+    bite: "A branching bush"
+    front: "Why is human evolution called a bush, not a ladder?"
+    back: "It had many branches and often several hominin species alive at once; most branches died out."
+  - id: common-ancestor
+    bite: "A branching bush"
+    front: "When did the common ancestor of humans and chimpanzees live?"
+    back: "About 7 to 6 million years ago, in Africa."
+  - id: upright-first
+    bite: "Standing up first"
+    front: "What does Lucy show about the order of human evolution?"
+    back: "She walked upright 3.2 million years ago with a chimpanzee-sized brain: walking upright came before big brains."
+  - id: tools
+    bite: "The first stone tools"
+    front: "What are Oldowan and Acheulean tools, and when did they appear?"
+    back: "Oldowan: sharp flakes, about 2.6 million years ago. Acheulean: shaped hand axes, about 1.76 million years ago."
+  - id: erectus
+    bite: "Homo erectus leaves Africa"
+    front: "What was special about Homo erectus?"
+    back: "A body much like ours, and it was the first hominin known to leave Africa (Dmanisi, about 1.8 million years ago)."
+  - id: cooking
+    bite: "Fire and cooking"
+    front: "Why might cooking have mattered for human evolution?"
+    back: "It makes food easier to digest, giving more energy, which may have allowed a smaller gut and a larger brain."
+  - id: fire-date
+    bite: "Fire and cooking"
+    front: "From when is regular use of fire clear?"
+    back: "From about 400,000 years ago; earlier claims are debated."
+  - id: species
+    bite: "Many human species"
+    front: "Name three human species other than Homo sapiens."
+    back: "Neanderthals, Denisovans, Homo floresiensis and Homo naledi (any three)."
+  - id: harbin
+    bite: "Many human species"
+    front: "Why is the Harbin skull important?"
+    back: "Proteins and DNA suggest it is probably a Denisovan, giving them a face for the first time."
+  - id: sapiens
+    bite: "Born in Africa"
+    front: "Where are the oldest Homo sapiens fossils, and how old are they?"
+    back: "Jebel Irhoud, Morocco, about 300,000 years old."
+  - id: dispersal
+    bite: "Out of Africa"
+    front: "When was the main dispersal of Homo sapiens out of Africa?"
+    back: "About 60,000 to 50,000 years ago."
+  - id: neanderthal-dna
+    bite: "Mixing with other humans"
+    front: "How much Neanderthal DNA do people outside Africa carry?"
+    back: "About 1 to 2 percent, from mixing mainly between about 50,500 and 43,500 years ago."
+  - id: neanderthal-end
+    bite: "The end of the Neanderthals"
+    front: "When did the Neanderthals become extinct, and why?"
+    back: "About 40,000 years ago; probably several causes together, such as competition, small populations, climate and absorption."
+  - id: symbols
+    bite: "Symbols and art"
+    front: "Where is the oldest known figurative painting?"
+    back: "In Sulawesi, Indonesia, at least 51,200 years old."
+  - id: language
+    bite: "The origin of language"
+    front: "How do scientists infer when language began?"
+    back: "From throat anatomy and the hyoid bone, brain shape, genes linked to speech, and complex tools and symbols."
+  - id: hunter-gatherers
+    bite: "Hunter-gatherer life"
+    front: "How did humans live for more than 95 percent of our species' history?"
+    back: "As hunter-gatherers in small, mobile bands of about 20 to 50 people."
+  - id: ice-age
+    bite: "Living through the Ice Age"
+    front: "How did lower sea levels in the Ice Age help people spread?"
+    back: "They joined Siberia to Alaska (Beringia) and joined many islands of Southeast Asia."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "What are the main limits of the evidence for human origins?"
+    back: "The fossil record is small and patchy, many dates have large error ranges, and one new find can change the story."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Did humans evolve from chimpanzees?"
+    back: "No. Humans and chimpanzees share a common ancestor; neither evolved from the other."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question about human origins."
+    back: "For example: when did people first reach the Americas, and by which route?"

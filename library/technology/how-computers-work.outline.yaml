@@ -1,0 +1,78 @@
+# Reference outline for how-computers-work.md: the key ideas a complete treatment needs.
+# Groups follow the AP Computer Science Principles Course and Exam Description
+# (big ideas 2 Data and 4 Computing Systems and Networks, plus Impact) and
+# OpenStax Introduction to Computer Science (2024).
+sources:
+  - title: AP Computer Science Principles Course and Exam Description (College Board, 2020)
+    url: https://apcentral.collegeboard.org/courses/ap-computer-science-principles/course
+  - title: OpenStax Introduction to Computer Science (Rice University, 2024)
+    url: https://openstax.org/books/introduction-computer-science/pages/1-introduction
+ideas:
+  - id: bits
+    group: Data
+    idea: Computers store everything as bits; binary numbers
+    terms: [bit, binary]
+  - id: encoding
+    group: Data
+    idea: Bytes and encodings represent text, images and sound
+    terms: [byte, encoding, pixel]
+  - id: compression
+    group: Data
+    idea: Compression - lossless and lossy - makes data smaller
+    terms: [compression, lossless, lossy]
+    level: intermediate
+  - id: transistors
+    group: Hardware
+    idea: Transistors form logic gates, which build all computation
+    terms: [transistor, logic gate]
+  - id: cpu
+    group: Hardware
+    idea: The processor repeats fetch, decode, execute
+    terms: [processor, fetch, decode, execute]
+    diagram: process
+  - id: memory
+    group: Hardware
+    idea: Memory hierarchy - fast small cache and RAM, slow large storage
+    terms: [ram, storage, cache]
+    diagram: comparison
+  - id: moore
+    group: Hardware
+    idea: Moore's law - transistor counts doubled about every two years
+    terms: [moore]
+    diagram: graph
+  - id: os
+    group: Software
+    idea: The operating system manages hardware and runs programs
+    terms: [operating system]
+  - id: abstraction
+    group: Software
+    idea: Layers of abstraction hide complexity
+    terms: [abstraction]
+  - id: packets
+    group: Networks and the internet
+    idea: Data travels in packets that are routed independently
+    terms: [packet, router]
+  - id: ip
+    group: Networks and the internet
+    idea: IP addresses and protocols (TCP/IP) let any network join the internet
+    terms: [ip address, protocol]
+  - id: dns
+    group: Networks and the internet
+    idea: DNS turns names into addresses
+    terms: [dns, domain name]
+  - id: web
+    group: Networks and the internet
+    idea: The web is one service on the internet - browsers, servers, HTTP
+    terms: [world wide web, http, browser]
+  - id: cloud
+    group: Networks and the internet
+    idea: Servers, data centres and the cloud
+    terms: [server, cloud, data centre]
+  - id: encryption
+    group: Security
+    idea: Encryption protects data; HTTPS and public-key cryptography
+    terms: [encryption, public-key]
+  - id: threats
+    group: Security
+    idea: Phishing, passwords and two-factor authentication
+    terms: [phishing, password, two-factor]

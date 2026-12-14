@@ -1,0 +1,79 @@
+# Reference outline for what-ai-is.md: the key ideas a complete treatment needs.
+# Groups follow AI4K12's Five Big Ideas in AI (2020), Russell and Norvig,
+# Artificial Intelligence: A Modern Approach, 4th ed. (2021), and the Stanford
+# AI Index Report 2025.
+sources:
+  - title: AI4K12, Five Big Ideas in Artificial Intelligence (AAAI and CSTA, 2020)
+    url: https://ai4k12.org/
+  - title: Russell, S., and Norvig, P. Artificial Intelligence - A Modern Approach, 4th ed. (Pearson, 2021)
+  - title: Stanford HAI, AI Index Report 2025
+    url: https://hai.stanford.edu/ai-index/2025-ai-index-report
+ideas:
+  - id: definition
+    group: What AI is
+    idea: AI means machines doing tasks that seem to need intelligence; today's AI is narrow
+    terms: [artificial intelligence, narrow]
+  - id: rules-vs-learning
+    group: What AI is
+    idea: Two approaches - hand-written rules (expert systems) versus learning from data
+    terms: [rule, expert system, machine learning]
+  - id: history
+    group: What AI is
+    idea: A short history - Turing, Dartmouth 1956, AI winters, deep learning from 2012
+    terms: [turing, dartmouth]
+  - id: supervised
+    group: How machines learn
+    idea: Supervised learning from labelled training data
+    terms: [supervised, label, training data]
+  - id: neural-networks
+    group: How machines learn
+    idea: Neural networks adjust many weights to reduce error; deep learning uses many layers
+    terms: [neural network, weight, deep learning]
+  - id: generalisation
+    group: How machines learn
+    idea: Models must generalise to new data; overfitting memorises instead
+    terms: [generalis, overfit]
+    level: intermediate
+  - id: llm
+    group: Language models
+    idea: Large language models predict the next token, trained on huge amounts of text
+    terms: [large language model, token, predict]
+  - id: training-stages
+    group: Language models
+    idea: Pre-training then fine-tuning with human feedback turns a predictor into an assistant
+    terms: [pre-train, fine-tun, human feedback]
+    diagram: process
+  - id: strengths-weaknesses
+    group: Strengths and limits
+    idea: AI is strong at pattern tasks at scale and weak at reliability, common sense and the physical world
+    terms: [strength, weakness]
+    diagram: comparison
+  - id: hallucination
+    group: Strengths and limits
+    idea: Language models can state false things confidently (hallucination)
+    terms: [hallucinat]
+  - id: bias
+    group: Strengths and limits
+    idea: AI can learn bias from its data
+    terms: [bias]
+  - id: understanding
+    group: Strengths and limits
+    idea: Whether AI understands or is conscious is debated; it does not have human-like experience by design
+    terms: [understand, conscious]
+  - id: uses
+    group: Uses and risks
+    idea: Real uses - translation, images, medicine, science (AlphaFold)
+    terms: [alphafold]
+  - id: risks
+    group: Uses and risks
+    idea: Risks - misinformation and deepfakes, jobs, misuse, and keeping AI aligned with human goals
+    terms: [deepfake, alignment]
+  - id: progress
+    group: Uses and risks
+    idea: Progress has come from more compute, data and better methods; general AI is debated
+    terms: [compute, general intelligence]
+    diagram: graph
+  - id: use-well
+    group: Uses and risks
+    idea: Use AI well - give context, check claims, keep human judgement
+    terms: [verify]

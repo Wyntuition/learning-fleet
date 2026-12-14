@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  Learning Fleet: a learning app over a typed Markdown library (library/) with learner progress in learners/<id>/state.yaml.
+  Bun + TypeScript monorepo (packages/*). Web app: packages/web (Bun.serve + one app.html, no framework). No database; files only.
+  Deployed to Railway from main (Dockerfile, railway.json). Only learners/ is on the persistent volume; library/ resets on each deploy.
+  Used on phones as a PWA: every UI change must work at 390px wide with touch, and in the desktop layout.
+  Users: the owner plus invited friends. Keep it simple; no external services unless a change says why.
+  Checks before merge: bun run typecheck && bun test. Guide: docs/openspec.md.
+
+rules:
+  proposal:
+    - 'Say who the change is for (the owner, invited learners, or both) and what is out of scope.'
+  design:
+    - 'Say where data is stored (learners/ volume or library/ in git) and what happens to it on deploy.'
+  tasks:
+    - 'Include a task for phone layout (390px, touch) when the change touches the UI.'
+    - 'After tasks.md, write testing.md (a short manual walk plus acceptance cases), then summary.md last (plain-language summary for the owner). See docs/openspec.md.'

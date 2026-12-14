@@ -1,0 +1,10 @@
+id: history.early-modern-world
+title: The Early Modern World
+one_liner: "Ocean voyages, the Columbian Exchange, the Atlantic slave trade, Asian empires, the Reformation and new science, 1450 to 1750."
+tier: 3
+level: intro
+related:
+  - history.medieval-world
+  - history.modern-world
+discipline: history
+primer_path: library/history/early-modern-world.md

@@ -19,6 +19,7 @@ This `docs/` tree extends those with the **substrate**, **visualization**, and *
 ```
 docs/
 ├── principles.md                         Cross-cutting project values
+├── add-content.md                        Playbook: add a discipline, topic or content, with checks
 ├── architecture/
 │   ├── overview.md                       Three pillars, two modules, one contract
 │   ├── llm-seams.md                      Every LLM seam in the system, with verdicts
@@ -48,7 +49,10 @@ docs/
 │   ├── federation-and-agents.md          Federation use cases for humans and agents
 │   └── public-good.md                    What it would take to open the substrate
 ├── learner/                              The learning side
-│   └── learning-science.md               Evidence behind quiz, review scheduling, and mastery
+│   ├── learning-science.md               Evidence behind quiz, review scheduling, and mastery
+│   ├── bites-and-cards.md                Reading in bites, flash cards, writing a cards file
+│   ├── content-principles.md             How a primer teaches: principles, evidence, how each is checked
+│   └── topic-completeness.md             Shape check, reference outlines, areas and levels
 ├── visualization/                        The graphical layer
 │   └── bookshelf-spec.md                 Floor-to-ceiling library hall + heatmap
 ├── pilot/                                Executable plan

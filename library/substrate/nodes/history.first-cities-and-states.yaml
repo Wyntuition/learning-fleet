@@ -1,0 +1,10 @@
+id: history.first-cities-and-states
+title: First Cities and States
+one_liner: "How the first cities and states grew in river valleys from about 3500 BCE, with rulers, taxes and officials."
+tier: 1
+level: intro
+prerequisites:
+  - history.farming-and-settlement
+related:
+  - history.writing-law-and-belief
+discipline: history

@@ -1,0 +1,10 @@
+id: history.medieval-world
+title: The Medieval World
+one_liner: "A connected world from about 500 to 1450: Islam, Tang and Song China, the Mongols, African states and the Black Death."
+tier: 3
+level: intro
+related:
+  - history.ancient-world
+  - history.early-modern-world
+discipline: history
+primer_path: library/history/medieval-world.md

@@ -1,0 +1,109 @@
+# Flash cards for ecology.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: levels
+    bite: From one animal to the biosphere
+    front: What is the difference between a population, a community and an ecosystem?
+    back: A population is one species in one area. A community is all species in one area. An ecosystem is the community plus its non-living surroundings.
+
+  - id: biomes
+    bite: Biomes
+    front: What two things mostly set which biome a place has?
+    back: Temperature and rainfall.
+
+  - id: roles
+    bite: Who eats whom
+    front: What do producers, consumers and decomposers do?
+    back: Producers make food from sunlight. Consumers eat other living things. Decomposers break down dead matter and return nutrients.
+  - id: web
+    bite: Who eats whom
+    front: Why is a food web sturdier than a single food chain?
+    back: If one prey becomes rare, a predator can switch to another.
+
+  - id: ten-percent
+    bite: The 10% rule
+    front: About how much energy passes from one trophic level to the next?
+    back: About 10% (5–20%). The rest is used to live and is lost as heat.
+  - id: top-predators
+    bite: The 10% rule
+    front: Why are top predators always rare?
+    back: Little energy is left at the top of a food chain after losses at each level.
+
+  - id: nitrogen-fixing
+    bite: Nutrient cycles
+    front: Why can't most living things use the nitrogen in air, and who fixes it?
+    back: N₂ has a very strong triple bond. Nitrogen-fixing bacteria (many on bean and pea roots) turn it into usable forms.
+  - id: haber
+    bite: Nutrient cycles
+    front: How much does factory-made fertiliser matter?
+    back: The Haber-Bosch process fixes about as much nitrogen as all natural processes on land and helps feed about half the world.
+
+  - id: carrying-capacity
+    bite: Growth and its limits
+    front: What is carrying capacity?
+    back: The largest population an environment can support for a long time. Logistic growth levels off near it.
+
+  - id: hare-lynx
+    bite: Predators and prey
+    front: What did the Hudson's Bay fur records show?
+    back: Snowshoe hare and lynx numbers rose and fell in cycles of about 10 years; the hares' food supply also drives the cycle.
+
+  - id: interactions
+    bite: Kinds of interaction
+    front: How do mutualism, parasitism and competition differ?
+    back: Mutualism - both gain. Parasitism - one gains, the host is harmed. Competition - both are harmed.
+
+  - id: niche
+    bite: Niches
+    front: What is the competitive exclusion principle?
+    back: Two species that need exactly the same resources cannot live together for long; one outcompetes the other.
+
+  - id: keystone
+    bite: Keystone species
+    front: What happened when Paine removed starfish from a shore?
+    back: Mussels took over and the number of species fell from 15 to 8. Starfish are a keystone species.
+
+  - id: succession
+    bite: Succession
+    front: What is the usual order of succession on bare rock?
+    back: Lichens and mosses, then grasses, then shrubs and fast-growing trees, then mature forest.
+
+  - id: biodiversity-levels
+    bite: What it is and how much there is
+    front: What are the three levels of biodiversity?
+    back: Genes within a species, species, and ecosystems.
+
+  - id: pollination
+    bite: Why it matters to people
+    front: What share of leading food crops depend on animal pollinators?
+    back: About three quarters, at least in part.
+
+  - id: threats
+    bite: What threatens life
+    front: What is the largest direct driver of biodiversity loss?
+    back: Habitat loss and change of land use, mostly to farming.
+
+  - id: extinction-rate
+    bite: Extinction
+    front: How do current extinction rates compare with the background rate?
+    back: Tens to hundreds of times higher.
+
+  - id: thirty-by-thirty
+    bite: Conservation
+    front: What is the "30 by 30" target?
+    back: Protect 30% of land and sea by 2030, agreed by about 190 countries in 2022.
+
+  - id: island-test
+    bite: VIII. How We Know
+    front: How was island biogeography tested?
+    back: Simberloff and Wilson removed all insects from small mangrove islands and watched species return.
+
+  - id: energy-matter
+    bite: IX. Common Misconceptions
+    front: Are energy and matter both recycled in an ecosystem?
+    back: Matter is recycled. Energy flows through and is lost as heat, so sunlight is needed all the time.
+
+  - id: insect-decline
+    bite: X. Open Questions
+    front: What is uncertain about insect decline?
+    back: How widespread and how large it is.

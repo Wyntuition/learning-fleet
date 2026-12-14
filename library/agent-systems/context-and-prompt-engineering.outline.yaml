@@ -1,0 +1,86 @@
+# Reference outline for context-and-prompt-engineering.md: the key ideas a complete treatment needs.
+# Groups follow Huyen's AI Engineering, chapter 5 (prompt engineering), and Anthropic's context engineering guidance.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Chip Huyen, AI Engineering (O'Reilly, 2025), chapter 5"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+  - title: "Anthropic, Effective context engineering for AI agents (2025)"
+    url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  - title: "Anthropic prompt engineering overview"
+    url: https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
+ideas:
+  - id: context-engineering
+    group: "Basics"
+    idea: "Context engineering: choose all tokens the model sees, not just the prompt"
+    terms: ["context engineering"]
+  - id: system-prompt
+    group: "Structure"
+    idea: "System prompt sections and ordering"
+    terms: ["system prompt"]
+    diagram: structure
+  - id: clarity
+    group: "Instructions"
+    idea: "Be clear and specific"
+    terms: ["specific"]
+  - id: positive
+    group: "Instructions"
+    idea: "Say what to do, not only what not to do"
+    terms: ["positive"]
+  - id: delimiters
+    group: "Instructions"
+    idea: "Delimiters and XML tags mark sections"
+    terms: ["delimit"]
+  - id: role
+    group: "Instructions"
+    idea: "Role and audience"
+    terms: ["role"]
+  - id: few-shot
+    group: "Examples"
+    idea: "Few-shot examples"
+    terms: ["few-shot"]
+  - id: example-selection
+    group: "Examples"
+    idea: "Diverse, high-quality and dynamically chosen examples"
+    terms: ["dynamic"]
+  - id: cot
+    group: "Reasoning"
+    idea: "Chain-of-thought prompting"
+    terms: ["chain-of-thought"]
+  - id: extended-thinking
+    group: "Reasoning"
+    idea: "Extended thinking: when it helps and hurts"
+    terms: ["extended thinking"]
+  - id: structured-output
+    group: "Output"
+    idea: "Structured output: JSON mode and schemas"
+    terms: ["json", "schema"]
+  - id: constrained-decoding
+    group: "Output"
+    idea: "Constrained decoding libraries"
+    terms: ["constrained decoding"]
+    level: intermediate
+  - id: lost-middle
+    group: "Context"
+    idea: "Lost in the middle; put key content at the edges"
+    terms: ["lost in the middle"]
+  - id: context-budget
+    group: "Context"
+    idea: "What to include and exclude; a context budget"
+    terms: ["exclude"]
+  - id: prompt-injection
+    group: "Safety"
+    idea: "Prompt injection and untrusted input in context"
+    terms: ["injection"]
+  - id: versioning
+    group: "Process"
+    idea: "Version prompts and test them with evals"
+    terms: ["version", "eval"]
+  - id: caching
+    group: "Cost"
+    idea: "Prompt caching: stable prefix first"
+    terms: ["cach"]
+  - id: chaining
+    group: "Process"
+    idea: "Prompt chaining into steps"
+    terms: ["chain"]
+    level: intermediate

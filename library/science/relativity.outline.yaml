@@ -1,0 +1,133 @@
+# Reference outline for relativity.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax University Physics volume 3 chapter 5 (special relativity),
+# volume 1 section 13.7 (Einstein's theory of gravity), and Einstein Online.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: OpenStax University Physics Volume 3, chapter 5 Relativity (Rice University, 2016)
+    url: https://openstax.org/details/books/university-physics-volume-3
+  - title: OpenStax University Physics Volume 1, section 13.7 Einstein's Theory of Gravity
+    url: https://openstax.org/details/books/university-physics-volume-1
+  - title: Einstein Online (Max Planck Institute for Gravitational Physics)
+    url: https://www.einstein-online.info/en/
+ideas:
+  - id: postulates
+    group: Special relativity
+    idea: "Two postulates: physics is the same for all inertial observers; light speed is constant"
+    terms: [postulate, speed of light]
+  - id: michelson-morley
+    group: Special relativity
+    idea: Michelson and Morley found no ether wind
+    terms: [michelson, ether]
+  - id: simultaneity
+    group: Special relativity
+    idea: Simultaneity is relative
+    terms: [simultane]
+  - id: causality
+    group: Special relativity
+    idea: Cause and effect order is the same for everyone
+    terms: [cause, effect]
+  - id: time-dilation
+    group: Special relativity
+    idea: Moving clocks run slow (time dilation); the light clock
+    terms: [time dilation, clock]
+    diagram: structure
+  - id: length-contraction
+    group: Special relativity
+    idea: Moving lengths shrink along the motion
+    terms: [length contraction]
+  - id: lorentz-factor
+    group: Special relativity
+    idea: The Lorentz factor γ sets the size of the effects
+    terms: [lorentz]
+    level: intermediate
+  - id: muons
+    group: Special relativity
+    idea: Cosmic-ray muons reach the ground because of time dilation
+    terms: [muon]
+  - id: twin-paradox
+    group: Special relativity
+    idea: The twin paradox and its resolution
+    terms: [twin]
+  - id: spacetime
+    group: Spacetime
+    idea: Space and time join into spacetime (Minkowski)
+    terms: [spacetime, minkowski]
+  - id: interval
+    group: Spacetime
+    idea: The spacetime interval is the same for all observers
+    terms: [interval, invariant]
+    level: intermediate
+  - id: light-cone
+    group: Spacetime
+    idea: The light cone divides past, future and elsewhere
+    terms: [light cone]
+    diagram: structure
+  - id: speed-limit
+    group: Spacetime
+    idea: Nothing with mass reaches light speed
+    terms: [mass, speed of light]
+  - id: velocity-addition
+    group: Spacetime
+    idea: Relativistic velocity addition
+    terms: [velocity addition]
+    level: intermediate
+  - id: mass-energy
+    group: Mass and energy
+    idea: E = mc²; mass is a form of energy
+    terms: [mc²]
+  - id: nuclear-energy
+    group: Mass and energy
+    idea: Nuclear fission and fusion release mass as energy
+    terms: [fission, fusion]
+  - id: equivalence
+    group: General relativity
+    idea: "The equivalence principle: gravity and acceleration look the same"
+    terms: [equivalence principle]
+  - id: curved-spacetime
+    group: General relativity
+    idea: Gravity is curved spacetime; matter tells spacetime how to curve
+    terms: [curv, spacetime]
+    diagram: structure
+  - id: gravitational-time
+    group: General relativity
+    idea: Clocks run slower lower in gravity
+    terms: [clock, gravit]
+  - id: newton-limit
+    group: General relativity
+    idea: Newton's gravity is the weak-field limit
+    terms: [newton, approximation]
+  - id: mercury
+    group: Tests
+    idea: Mercury's orbit precession
+    terms: [mercury]
+  - id: pound-rebka
+    group: Tests
+    idea: Pound and Rebka measured gravitational redshift in a tower
+    terms: [pound, rebka]
+  - id: gps
+    group: Tests
+    idea: GPS must correct for both special and general relativity
+    terms: [gps]
+    diagram: comparison
+  - id: eclipse-1919
+    group: Tests
+    idea: The 1919 eclipse measured light bending
+    terms: [1919, eclipse]
+  - id: black-holes
+    group: Predictions
+    idea: Black holes and the event horizon
+    terms: [black hole, event horizon]
+  - id: gravitational-waves
+    group: Predictions
+    idea: Gravitational waves detected by LIGO in 2015
+    terms: [gravitational wave, ligo]
+  - id: expansion
+    group: Predictions
+    idea: General relativity describes the expanding universe
+    terms: [expan, universe]
+    level: intermediate
+  - id: quantum-gravity
+    group: Open questions
+    idea: Joining relativity with quantum theory is unsolved
+    terms: [quantum gravity]
+    level: advanced

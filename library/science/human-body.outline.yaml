@@ -1,0 +1,92 @@
+# Reference outline for human-body.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax Anatomy and Physiology 2e (units 1-5) and the
+# body-systems strand of the NGSS middle- and high-school life science standards (LS1).
+sources:
+  - title: OpenStax Anatomy and Physiology 2e (Rice University, 2022), units 1-5
+    url: https://openstax.org/books/anatomy-and-physiology-2e/pages/preface
+  - title: Next Generation Science Standards, HS-LS1 From Molecules to Organisms (2013)
+    url: https://www.nextgenscience.org/topic-arrangement/hsstructure-and-function
+ideas:
+  - id: levels
+    group: Organisation
+    idea: The body is organised in levels - cells, tissues, organs, organ systems
+    terms: [tissue, organ, organ system]
+    diagram: hierarchy
+  - id: tissue-types
+    group: Organisation
+    idea: Four basic tissue types (epithelial, connective, muscle, nervous)
+    terms: [epithelial, connective, muscle, nervous]
+  - id: homeostasis
+    group: Control
+    idea: Homeostasis keeps the inside of the body steady with negative feedback
+    terms: [homeostasis, negative feedback]
+    diagram: cycle
+  - id: nervous-endocrine
+    group: Control
+    idea: Nerves send fast signals; hormones send slow, wide signals
+    terms: [nerve, hormone]
+    diagram: comparison
+  - id: blood-sugar
+    group: Control
+    idea: Insulin and glucagon keep blood sugar steady; diabetes is a failure of this control
+    terms: [insulin, glucagon, diabetes]
+  - id: heart
+    group: Circulation
+    idea: The heart pumps blood in two loops, to the lungs and to the body
+    terms: [heart, two loops]
+    diagram: process
+  - id: vessels
+    group: Circulation
+    idea: Arteries, veins and capillaries; exchange happens in capillaries
+    terms: [arter, vein, capillar]
+  - id: blood
+    group: Circulation
+    idea: Blood carries oxygen in red cells, fights infection with white cells, and clots with platelets
+    terms: [red blood cell, white blood cell, platelet]
+  - id: breathing
+    group: Respiration
+    idea: Lungs exchange oxygen and carbon dioxide across thin alveoli
+    terms: [lung, alveol, diaphragm]
+  - id: digestion
+    group: Digestion
+    idea: The digestive system breaks food into small molecules and absorbs them, mostly in the small intestine
+    terms: [digest, small intestine, enzyme]
+    diagram: process
+  - id: liver-kidney
+    group: Excretion
+    idea: The liver processes chemicals; the kidneys filter blood and make urine
+    terms: [liver, kidney]
+  - id: muscles-skeleton
+    group: Movement
+    idea: Bones support and protect; muscles pull on bones to move them
+    terms: [bone, muscle, joint]
+  - id: nervous-system
+    group: Control
+    idea: The brain and spinal cord process signals; nerves connect them to the body
+    terms: [brain, spinal cord]
+  - id: immune
+    group: Defence
+    idea: The immune system defends the body against germs
+    terms: [immune system]
+  - id: reproduction
+    group: Reproduction
+    idea: Reproductive systems make sex cells; a fertilised egg grows into a baby
+    terms: [reproduct, fertili]
+  - id: health-evidence
+    group: Health
+    idea: Medicine tests treatments with randomized controlled trials
+    terms: [randomi, trial]
+  - id: risk-factors
+    group: Health
+    idea: The main causes of death today are chronic diseases with known risk factors
+    terms: [risk factor, chronic]
+  - id: cardiac-cycle
+    group: Circulation
+    idea: The cardiac cycle and blood pressure numbers
+    terms: [systol, diastol]
+    level: intermediate
+  - id: microbiome
+    group: Digestion
+    idea: Gut bacteria help digest food and train the immune system
+    terms: [microbiome]
+    level: intermediate

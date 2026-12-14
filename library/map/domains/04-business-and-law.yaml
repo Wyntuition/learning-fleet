@@ -1,0 +1,71 @@
+code: "04"
+id: business-and-law
+title: Business, administration and law
+description: How organisations make and manage money, and how law governs people and organisations.
+disciplines:
+  - code: "0411"
+    id: accounting
+    title: Accounting and taxation
+    topics:
+      - { id: accounting.financial-statements, title: Reading financial statements, level: intro }
+      - { id: accounting.bookkeeping, title: Bookkeeping and double entry, level: intermediate }
+      - { id: accounting.management-accounting, title: Management accounting, level: intermediate }
+      - { id: accounting.taxation, title: Taxation, level: advanced }
+  - code: "0412"
+    id: finance
+    title: Finance, banking and insurance
+    topics:
+      - { id: finance.personal-finance, title: "Personal finance (saving, debt, investing)", level: intro, foundation: true, node: society.personal-finance }
+      - { id: finance.how-money-and-banks-work, title: How money and banks work, level: intro }
+      - { id: finance.corporate-finance, title: Corporate finance and valuation, level: intermediate }
+      - { id: finance.investing-and-markets, title: Investing and financial markets, level: intermediate }
+      - { id: finance.risk-and-insurance, title: Risk and insurance, level: intermediate }
+      - { id: finance.portfolio-theory, title: Portfolio theory and asset pricing, level: advanced }
+  - code: "0413"
+    id: management
+    title: Management and administration
+    topics:
+      - { id: management.how-organisations-work, title: How organisations work, level: intro, foundation: true, node: society.how-organisations-work }
+      - { id: management.strategy, title: Business strategy, level: intermediate }
+      - { id: management.operations, title: Operations and supply chains, level: intermediate }
+      - { id: management.people-management, title: Managing people and teams, level: intermediate }
+      - { id: management.project-management, title: Project management, level: intermediate }
+      - { id: management.entrepreneurship, title: Entrepreneurship and startups, level: intermediate }
+      - { id: management.organisational-design, title: Organisational design and change, level: advanced }
+  - code: "0414"
+    id: marketing
+    title: Marketing and advertising
+    topics:
+      - { id: marketing.marketing-basics, title: "Marketing basics (customers, product, price)", level: intro }
+      - { id: marketing.branding-and-advertising, title: Branding and advertising, level: intermediate }
+      - { id: marketing.digital-marketing, title: Digital marketing and growth, level: intermediate }
+      - { id: marketing.market-research, title: Market research, level: advanced }
+  - code: "0415"
+    id: office-work
+    title: Secretarial and office work
+    topics:
+      - { id: office-work.office-tools-and-admin, title: Office tools and administration, level: intro }
+  - code: "0416"
+    id: sales
+    title: Wholesale and retail sales
+    topics:
+      - { id: sales.selling, title: Selling and customer service, level: intro }
+      - { id: sales.retail-and-ecommerce, title: Retail and e-commerce, level: intermediate }
+  - code: "0417"
+    id: work-skills
+    title: Work skills
+    topics:
+      - { id: work-skills.professional-skills, title: Professional skills at work, level: intro }
+      - { id: work-skills.meetings-and-presentations, title: Meetings and presentations, level: intermediate }
+  - code: "0421"
+    id: law
+    title: Law
+    topics:
+      - { id: law.how-law-works, title: "How law works (rules, courts, rights)", level: intro, foundation: true, node: society.how-law-works }
+      - { id: law.contracts, title: Contracts, level: intermediate }
+      - { id: law.constitutional-law, title: Constitutional law and rights, level: intermediate }
+      - { id: law.criminal-law, title: Criminal law, level: intermediate }
+      - { id: law.business-law, title: Business and employment law, level: intermediate }
+      - { id: law.intellectual-property, title: Intellectual property, level: intermediate }
+      - { id: law.international-law, title: International law, level: advanced }
+      - { id: law.jurisprudence, title: Jurisprudence (philosophy of law), level: advanced }

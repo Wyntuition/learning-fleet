@@ -1,0 +1,33 @@
+code: "08"
+id: agriculture
+title: Agriculture, forestry, fisheries and veterinary
+description: How food is grown and animals are kept, and how forests and fisheries are managed.
+disciplines:
+  - code: "0811"
+    id: crop-and-livestock
+    title: Crop and livestock production
+    topics:
+      - { id: crop-and-livestock.how-food-is-grown, title: How food is grown, level: intro, foundation: true, node: technology.how-food-is-grown }
+      - { id: crop-and-livestock.soil-science, title: Soil science, level: intermediate }
+      - { id: crop-and-livestock.animal-husbandry, title: Animal husbandry, level: intermediate }
+      - { id: crop-and-livestock.agricultural-systems, title: Agricultural systems and food security, level: advanced }
+  - code: "0812"
+    id: horticulture
+    title: Horticulture
+    topics:
+      - { id: horticulture.gardening, title: Gardening and growing plants, level: intro }
+  - code: "0821"
+    id: forestry
+    title: Forestry
+    topics:
+      - { id: forestry.forests-and-forestry, title: Forests and how they are managed, level: intermediate }
+  - code: "0831"
+    id: fisheries
+    title: Fisheries
+    topics:
+      - { id: fisheries.fisheries-and-aquaculture, title: Fisheries and aquaculture, level: intermediate }
+  - code: "0841"
+    id: veterinary
+    title: Veterinary
+    topics:
+      - { id: veterinary.animal-health, title: Animal health and disease, level: intermediate }

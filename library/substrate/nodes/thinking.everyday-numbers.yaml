@@ -1,0 +1,12 @@
+id: thinking.everyday-numbers
+title: Everyday Numbers, Percentages and Estimates
+one_liner: "The number sense adults use every day: big and small numbers, fractions and percentages, rates, rounding and estimating, and spotting numbers that cannot be right."
+tier: 2
+level: intro
+prerequisites: []
+related:
+  - thinking.reading-charts-and-data
+  - thinking.probability-and-chance
+  - society.personal-finance
+primer_path: library/thinking/everyday-numbers.md
+discipline: thinking

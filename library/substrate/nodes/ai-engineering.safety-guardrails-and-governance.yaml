@@ -2,6 +2,7 @@ id: ai-engineering.safety-guardrails-and-governance
 title: Safety, Guardrails, and Governance
 one_liner: Injection defenses, action gating, and governance frameworks.
 tier: 3
+level: intermediate
 prerequisites:
   - ai-engineering.evaluation-and-testing
   - ai-engineering.agentic-harness-engineering

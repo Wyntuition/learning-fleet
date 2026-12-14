@@ -1,0 +1,54 @@
+id: learn-the-foundations
+title: Learn the foundations
+description: The 50 foundation topics of the knowledge map, a small core across every field like a liberal-arts core. Intro level, one primer per topic.
+target_node_ids:
+  - thinking.clear-writing
+  - thinking.everyday-numbers
+  - thinking.reading-charts-and-data
+  - thinking.how-to-learn
+  - thinking.critical-thinking
+  - thinking.how-to-teach-and-explain
+  - humanities.history-of-art
+  - humanities.how-music-works
+  - humanities.world-religions
+  - history.big-history
+  - history.human-origins
+  - history.ancient-world
+  - history.medieval-world
+  - history.early-modern-world
+  - history.modern-world
+  - humanities.big-questions
+  - humanities.ethics
+  - humanities.great-books
+  - thinking.how-language-works
+  - society.how-markets-work
+  - society.macroeconomics-basics
+  - society.how-government-works
+  - science.brain-and-mind
+  - thinking.thinking-biases
+  - society.how-societies-work
+  - thinking.news-and-media-literacy
+  - society.personal-finance
+  - society.how-organisations-work
+  - society.how-law-works
+  - science.cells-and-molecules
+  - science.genetics-and-evolution
+  - science.ecology
+  - science.climate
+  - science.chemistry
+  - science.earth-systems
+  - society.world-geography
+  - science.motion-forces-and-energy
+  - science.cosmology
+  - thinking.numbers-and-algebra
+  - thinking.probability-and-chance
+  - science.how-science-works
+  - technology.how-computers-work
+  - technology.programming-basics
+  - technology.what-ai-is
+  - technology.how-electricity-reaches-you
+  - technology.how-machines-work
+  - technology.how-food-is-grown
+  - science.human-body
+  - science.disease-and-immunity
+  - technology.nutrition

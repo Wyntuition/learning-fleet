@@ -1,0 +1,12 @@
+id: technology.what-ai-is
+title: What AI Is and Is Not
+one_liner: "What artificial intelligence means, how machine learning and language models work, what they do well and badly, and the risks."
+tier: 3
+level: intro
+prerequisites:
+  - technology.how-computers-work
+related:
+  - ai-foundations.neural-networks-and-learning
+  - thinking.news-and-media-literacy
+discipline: technology
+primer_path: library/technology/what-ai-is.md

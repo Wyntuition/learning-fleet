@@ -1,0 +1,119 @@
+# Flash cards for how-law-works.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: law-vs-rules
+    bite: "Rules backed by the state"
+    front: "What sets law apart from other rules, such as etiquette?"
+    back: "The state can enforce it, through courts, fines, orders and, in the end, force."
+  - id: law-morality
+    bite: "Rules backed by the state"
+    front: "Give an example of an immoral act that is legal and a legal rule with no moral content."
+    back: "Breaking a promise to a friend is legal; which side of the road to drive on has no moral content."
+  - id: precedent
+    bite: "Where law comes from"
+    front: "What is precedent?"
+    back: "The principle that courts follow earlier decisions on the same legal question."
+  - id: donoghue
+    bite: "Where law comes from"
+    front: "What did Donoghue v Stevenson (1932) establish?"
+    back: "Manufacturers owe a duty of care to the people who use their products, the basis of modern negligence law."
+  - id: traditions
+    bite: "Two great legal traditions"
+    front: "What is the main source of law in the common law and civil law traditions?"
+    back: "Common law - statutes plus judges' decisions (precedent). Civil law - comprehensive written codes."
+  - id: interpretation
+    bite: "Reading a statute"
+    front: "What is the difference between literal and purposive interpretation?"
+    back: "Literal reads the words in their plain meaning. Purposive reads them in light of what the legislature was trying to achieve."
+  - id: criminal-private
+    bite: "Criminal and private law"
+    front: "Who brings a criminal case and who brings a private case?"
+    back: "The state (prosecutor) brings a criminal case; the person harmed brings a private case."
+  - id: two-meanings
+    bite: "Criminal and private law"
+    front: "What are the two meanings of \"civil law\"?"
+    back: "The code-based legal tradition, and private law as opposed to criminal law."
+  - id: burden
+    bite: "The burden of proof"
+    front: "What standards of proof apply in criminal and civil cases?"
+    back: "Criminal - beyond reasonable doubt. Civil - balance of probabilities (more likely than not)."
+  - id: blackstone
+    bite: "The burden of proof"
+    front: "What is Blackstone's ratio?"
+    back: "It is better that ten guilty persons escape, than that one innocent suffer."
+  - id: contract
+    bite: "Contracts, torts and property"
+    front: "What does a contract usually need?"
+    back: "An offer, acceptance, something of value given by each side, and an intention to be legally bound."
+  - id: negligence
+    bite: "Contracts, torts and property"
+    front: "What is negligence?"
+    back: "Failing to take reasonable care, causing harm to someone you owed a duty to."
+  - id: public-law
+    bite: "Public law"
+    front: "What does administrative law cover?"
+    back: "How government bodies make decisions, and how people can challenge unlawful or unfair decisions."
+  - id: appeals
+    bite: "Courts and appeals"
+    front: "What do appeal courts usually decide?"
+    back: "Whether the law was correctly applied, not the evidence again."
+  - id: adversarial
+    bite: "How trials work"
+    front: "How do adversarial and inquisitorial trials differ?"
+    back: "Adversarial - two sides present cases, judge referees. Inquisitorial - the judge directs the investigation."
+  - id: jury
+    bite: "How trials work"
+    front: "What does a jury decide, and what does the judge decide?"
+    back: "The jury decides the facts and guilt; the judge decides questions of law and the sentence."
+  - id: due-process
+    bite: "Fair trials"
+    front: "Name three parts of due process."
+    back: "The right to know the charges, to a lawyer, to see the evidence, to an independent judge, and to appeal."
+  - id: eyewitness
+    bite: "Fair trials"
+    front: "In US DNA exonerations, how often did mistaken eyewitness identification play a part?"
+    back: "In about 69% of cases."
+  - id: plea
+    bite: "Most cases never reach trial"
+    front: "In US federal courts in 2022, what share of defendants pleaded guilty?"
+    back: "About 90%; fewer than 1% went to trial and were acquitted."
+  - id: punishment-aims
+    bite: "Why we punish"
+    front: "What are the four main aims of punishment?"
+    back: "Retribution, deterrence, incapacitation and rehabilitation."
+  - id: certainty
+    bite: "Why we punish"
+    front: "What deters crime more, certainty or severity of punishment?"
+    back: "The certainty of being caught (Nagin 2013)."
+  - id: udhr
+    bite: "Human rights"
+    front: "When was the Universal Declaration of Human Rights adopted, and why then?"
+    back: "In 1948, after the horrors of the Second World War."
+  - id: rule-of-law
+    bite: "The rule of law"
+    front: "What is the rule of law?"
+    back: "Everyone, including government, is bound by clear, public, stable law applied equally."
+  - id: judicial-review
+    bite: "Courts checking government"
+    front: "What did Marbury v Madison (1803) establish?"
+    back: "The US Supreme Court's power to strike down laws that conflict with the Constitution."
+  - id: international-law
+    bite: "Law between countries"
+    front: "What are the two main sources of international law?"
+    back: "Treaties (written agreements between states) and long-standing custom."
+  - id: legal-aid
+    bite: "Access to justice"
+    front: "What is legal aid?"
+    back: "Public funding for legal advice and representation for people who cannot afford a lawyer."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "What can legal research not settle?"
+    back: "Whether a rule is just. It can show a rule's effects, but law is also about values."
+  - id: acquittal
+    bite: "VI. Common Misconceptions"
+    front: "Does an acquittal prove the person innocent?"
+    back: "No. It means guilt was not proved beyond reasonable doubt."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name two open questions about law."
+    back: "How law should handle AI and online speech, and how much power courts should have over elected governments."

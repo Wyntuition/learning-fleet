@@ -1,0 +1,74 @@
+# Reference outline for how-machines-work.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax College Physics 2e (chapters 4-9 and 15) and NGSS
+# HS-PS3 Energy, with everyday examples as in Macaulay, The Way Things Work Now (2016).
+sources:
+  - title: OpenStax College Physics 2e (Rice University, 2022), chapters 4-9 and 15
+    url: https://openstax.org/books/college-physics-2e/pages/1-introduction-to-science-and-the-realm-of-physics-physical-quantities-and-units
+  - title: NGSS HS-PS3 Energy (NGSS Lead States, 2013)
+    url: https://www.nextgenscience.org/topic-arrangement/hsenergy
+  - title: Macaulay, D. The Way Things Work Now (Houghton Mifflin Harcourt, 2016)
+ideas:
+  - id: work-energy
+    group: Forces and energy
+    idea: Work is force times distance; machines move energy, they do not create it
+    terms: [work, energy]
+  - id: power
+    group: Forces and energy
+    idea: Power is the rate of doing work
+    terms: [power]
+  - id: friction
+    group: Forces and energy
+    idea: Friction turns useful energy into heat, but is also needed
+    terms: [friction]
+  - id: efficiency
+    group: Forces and energy
+    idea: Efficiency is useful output divided by input; no machine is 100% efficient
+    terms: [efficiency]
+    diagram: graph
+  - id: simple-machines
+    group: Simple machines
+    idea: The six simple machines - lever, wheel and axle, pulley, inclined plane, wedge, screw
+    terms: [lever, pulley, inclined plane, wedge, screw]
+    diagram: comparison
+  - id: mechanical-advantage
+    group: Simple machines
+    idea: Mechanical advantage trades force for distance
+    terms: [mechanical advantage]
+  - id: gears-torque
+    group: Simple machines
+    idea: Gears and torque - trading speed for turning force
+    terms: [gear, torque]
+  - id: hydraulics
+    group: Simple machines
+    idea: Hydraulics multiply force using liquid under pressure (Pascal)
+    terms: [hydraulic, pressure]
+  - id: engines
+    group: Engines and motors
+    idea: Heat engines turn heat into motion; steam engines started the industrial age
+    terms: [heat engine, steam engine]
+  - id: four-stroke
+    group: Engines and motors
+    idea: The four-stroke internal combustion engine
+    terms: [internal combustion, four-stroke]
+    diagram: process
+  - id: electric-motor
+    group: Engines and motors
+    idea: Electric motors turn electricity into motion efficiently
+    terms: [electric motor]
+  - id: regen
+    group: Engines and motors
+    idea: Regenerative braking recovers energy that brakes would waste
+    terms: [regenerative braking]
+  - id: refrigeration
+    group: Engines and motors
+    idea: Refrigerators and heat pumps run an engine backwards to move heat
+    terms: [refrigerat, heat pump]
+  - id: feedback
+    group: Control
+    idea: Feedback control - sensors, controllers and actuators (thermostat, governor)
+    terms: [feedback, sensor, actuator]
+  - id: carnot
+    group: Engines and motors
+    idea: The Carnot limit sets the maximum efficiency of a heat engine
+    terms: [carnot]
+    level: intermediate

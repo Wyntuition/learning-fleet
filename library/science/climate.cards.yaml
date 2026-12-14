@@ -1,0 +1,123 @@
+# Flash cards for climate.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: weather-climate
+    bite: Not the same thing
+    front: What is the difference between weather and climate?
+    back: Weather is the state of the air at one time and place. Climate is the long-run pattern, usually a 30-year average.
+
+  - id: energy-balance
+    bite: The energy balance
+    front: What sets Earth's temperature?
+    back: The balance between sunlight absorbed and infrared heat given off to space.
+  - id: minus-18
+    bite: The energy balance
+    front: What would Earth's average temperature be without the greenhouse effect?
+    back: About −18 °C, instead of about +15 °C.
+
+  - id: greenhouse
+    bite: The greenhouse effect
+    front: How does the greenhouse effect work?
+    back: Gases such as water vapour and CO₂ absorb outgoing infrared and send part of it back down, like a blanket.
+
+  - id: history
+    bite: Known since the 1800s
+    front: Who first showed that CO₂ absorbs heat, and who first calculated warming from doubled CO₂?
+    back: Foote (1856) and Tyndall (1859) showed it; Arrhenius (1896) calculated the warming.
+
+  - id: fossil-carbon
+    bite: The carbon cycle
+    front: What are fossil fuels, in terms of the carbon cycle?
+    back: Carbon taken from the air by plants and plankton over hundreds of millions of years and buried in rock.
+
+  - id: co2-level
+    bite: The rise in CO₂
+    front: How has CO₂ in the air changed since 1750?
+    back: From about 280 ppm to over 420 ppm (by 2024), a rise of about 50%.
+  - id: co2-source
+    bite: The rise in CO₂
+    front: Give two signs that the extra CO₂ comes from fossil fuels.
+    back: The carbon-14 share in the air has fallen (fossil carbon has none), and oxygen is falling at the rate burning would cause.
+
+  - id: keeling
+    bite: The Keeling curve
+    front: Why does the Keeling curve wave up and down each year?
+    back: CO₂ falls each northern summer as plants grow, and rises each winter as they decay.
+
+  - id: methane
+    bite: Other warming gases
+    front: How does methane differ from CO₂ as a warming gas?
+    back: It traps far more heat per molecule but breaks down in about 12 years.
+
+  - id: warming-amount
+    bite: Measured warming
+    front: How much has Earth warmed since the late 1800s?
+    back: About 1.1 °C by 2011–2020. 2024 was the first year more than 1.5 °C above pre-industrial.
+  - id: ocean-heat
+    bite: Measured warming
+    front: Where has most of the extra heat gone?
+    back: Into the oceans, about 90%.
+
+  - id: stratosphere
+    bite: Why we know people did it
+    front: Why does a cooling stratosphere point to greenhouse gases, not the Sun?
+    back: Greenhouse gases trap heat low down, so the upper air cools. A brighter Sun would warm all layers.
+
+  - id: ice-cores
+    bite: Climates of the past
+    front: What do ice cores show about CO₂ over the last 800,000 years?
+    back: It rose and fell with ice ages but never went above about 300 ppm. Today it is over 420 ppm.
+
+  - id: feedbacks
+    bite: Feedbacks
+    front: Name two feedbacks that amplify warming.
+    back: More water vapour in warmer air; melting ice lowers albedo so the surface absorbs more sunlight.
+
+  - id: sensitivity
+    bite: Climate sensitivity
+    front: What is climate sensitivity, and the IPCC best estimate?
+    back: Long-run warming from a doubling of CO₂. Best estimate 3 °C, likely 2.5–4 °C.
+
+  - id: models
+    bite: Climate models
+    front: How well did older climate models predict warming?
+    back: Most models published from 1970 to 2007 predicted later warming well, once actual emissions were allowed for.
+
+  - id: sea-level
+    bite: Effects we can see
+    front: How much has sea level risen since 1901, and why?
+    back: About 20 cm. Water expands as it warms, and glaciers and ice sheets melt.
+  - id: acidification
+    bite: Effects we can see
+    front: What is ocean acidification?
+    back: The ocean becomes more acidic as it absorbs CO₂, which harms corals and shellfish.
+
+  - id: tipping
+    bite: Tipping points
+    front: What is a tipping point? Give an example.
+    back: A threshold beyond which change becomes self-sustaining and hard to reverse, such as loss of the Greenland ice sheet.
+
+  - id: net-zero
+    bite: Futures depend on choices
+    front: What happens to warming when the world reaches net zero CO₂?
+    back: It is expected to stop within a few decades, but not to reverse on its own.
+
+  - id: mitigation-adaptation
+    bite: Mitigation and adaptation
+    front: What is the difference between mitigation and adaptation?
+    back: Mitigation cuts emissions (the cause). Adaptation copes with the change (sea walls, drought-resistant crops).
+
+  - id: satellites-infrared
+    bite: VIII. How We Know
+    front: What do satellites see in the infrared escaping to space?
+    back: Less heat escaping at the wavelengths that CO₂ absorbs.
+
+  - id: volcano-myth
+    bite: IX. Common Misconceptions
+    front: Do volcanoes emit more CO₂ than people?
+    back: No. People emit roughly 100 times more CO₂ than all volcanoes.
+
+  - id: clouds
+    bite: X. Open Questions
+    front: What is the largest uncertainty in climate sensitivity?
+    back: How clouds will change.

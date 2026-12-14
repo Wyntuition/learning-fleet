@@ -1,0 +1,99 @@
+# Flash cards for nutrition.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: energy-balance
+    bite: "Calories and energy balance"
+    front: "What is energy balance?"
+    back: "Energy in from food and drink compared with energy used. More in than out stores energy, mostly as fat."
+  - id: body-defends
+    bite: "Calories and energy balance"
+    front: "Why is energy balance hard in practice?"
+    back: "Appetite, sleep, stress, genes and food environment matter, and the body defends its weight by raising hunger."
+  - id: macros
+    bite: "The macronutrients"
+    front: "How many kcal per gram do carbohydrate, protein, fat and alcohol give?"
+    back: "About 4, 4, 9 and 7."
+  - id: fibre
+    bite: "Fibre and whole grains"
+    front: "What did people eating 25–29 g of fibre a day have, compared with those eating least?"
+    back: "15–30% lower rates of death, heart disease, stroke, type 2 diabetes and bowel cancer."
+  - id: whole-grain
+    bite: "Fibre and whole grains"
+    front: "What does a whole grain keep that refined flour loses?"
+    back: "The bran and germ, with most of the fibre, vitamins and minerals."
+  - id: free-sugar
+    bite: "Sugars"
+    front: "What is the WHO's ideal limit for free sugars?"
+    back: "Below 5% of energy, about 25 g or six teaspoons a day; below 10% at most."
+  - id: fats
+    bite: "Kinds of fat"
+    front: "What does replacing saturated with unsaturated fat do?"
+    back: "Lowers heart disease risk; cutting saturated fat reduced cardiovascular events by about 17% in trials."
+  - id: deficiency
+    bite: "Vitamins and minerals"
+    front: "Name two deficiency diseases and their causes."
+    back: "Scurvy from lack of vitamin C; anaemia from lack of iron (also goitre from lack of iodine)."
+  - id: water
+    bite: "Water"
+    front: "About how much fluid a day do adults need, and from where?"
+    back: "About 2 litres for women and 2.5 for men, from all drinks and food together."
+  - id: microbiome
+    bite: "The gut microbiome"
+    front: "What is the best-supported way to look after the gut microbiome?"
+    back: "Eating plenty of fibre and varied plant foods."
+  - id: pattern
+    bite: "What a healthy pattern looks like"
+    front: "Name four foods to eat more of in a healthy pattern."
+    back: "Vegetables and fruit, whole grains, legumes, nuts, fish and vegetable oils."
+  - id: processed-meat
+    bite: "What a healthy pattern looks like"
+    front: "How much does each 50 g of processed meat a day raise bowel cancer risk?"
+    back: "By about 18%."
+  - id: salt
+    bite: "Salt"
+    front: "What is the WHO salt limit, and what is the world average?"
+    back: "Under 5 g a day; the average is about 11 g."
+  - id: upf
+    bite: "Ultra-processed food"
+    front: "What happened in the Hall et al. (2019) ultra-processed food experiment?"
+    back: "People ate about 500 kcal more a day on ultra-processed meals and gained about 0.9 kg in two weeks."
+  - id: alcohol
+    bite: "Alcohol"
+    front: "Why is the idea that light drinking protects the heart now doubted?"
+    back: "It partly reflected flaws in how studies compared drinkers with non-drinkers."
+  - id: double-burden
+    bite: "Malnutrition in all its forms"
+    front: "What is the double burden of malnutrition?"
+    back: "Undernutrition and obesity in the same country or household."
+  - id: bmi
+    bite: "BMI"
+    front: "What are the limits of BMI?"
+    back: "It does not distinguish fat from muscle or show where fat is stored."
+  - id: diets
+    bite: "Do diets work?"
+    front: "In a year-long trial, how did low-fat and low-carb diets compare?"
+    back: "Almost the same weight loss, about 5–6 kg; adherence matters most."
+  - id: observational
+    bite: "Why nutrition advice seems to change"
+    front: "Why can observational studies mislead?"
+    back: "People who eat differently differ in other ways too, and diet is hard to measure."
+  - id: labels
+    bite: "Reading labels"
+    front: "Why compare foods per 100 g instead of per serving?"
+    back: "Serving sizes chosen by manufacturers differ and are often smaller than real portions."
+  - id: supplements
+    bite: "Supplements"
+    front: "Name two groups who benefit from supplements."
+    back: "People planning pregnancy (folic acid) and strict vegans (vitamin B12); also vitamin D in northern winters."
+  - id: lind
+    bite: "VI. How We Know"
+    front: "What did James Lind's 1747 trial show?"
+    back: "Sailors with scurvy given oranges and lemons recovered quickly."
+  - id: carbs-myth
+    bite: "VII. Common Misconceptions"
+    front: "Do carbohydrates make you fat?"
+    back: "Excess energy from any source does; whole-grain, fibre-rich carbohydrates are healthy."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name two open questions in nutrition."
+    back: "Which features of ultra-processed food drive overeating, and the long-term effects of new weight-loss medicines."

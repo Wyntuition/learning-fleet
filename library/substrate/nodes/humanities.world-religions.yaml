@@ -1,0 +1,11 @@
+id: humanities.world-religions
+title: World Religions
+one_liner: "What religions are, the major traditions and what they teach, how they spread and change, and religion today."
+tier: 2
+level: intro
+prerequisites: []
+related:
+  - humanities.big-questions
+  - humanities.ethics
+discipline: humanities
+primer_path: library/humanities/world-religions.md

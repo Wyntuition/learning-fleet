@@ -1,0 +1,127 @@
+# Flash cards for earth-systems.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: spheres
+    bite: The parts of the system
+    front: Name the four spheres of the Earth system.
+    back: Geosphere (rock), hydrosphere (water), atmosphere (air), biosphere (life).
+
+  - id: layers
+    bite: Crust, mantle and core
+    front: Name Earth's layers from the outside in.
+    back: Crust, mantle, liquid outer core, solid inner core.
+  - id: s-waves
+    bite: Crust, mantle and core
+    front: How do we know the outer core is liquid?
+    back: Seismic S waves cannot pass through liquid, and they do not reach the far side of the Earth.
+
+  - id: magnet
+    bite: Earth's magnet
+    front: What makes Earth's magnetic field?
+    back: Churning liquid iron in the outer core, acting as a dynamo.
+
+  - id: plate-speed
+    bite: Moving plates
+    front: How fast do plates move?
+    back: A few centimetres a year, about as fast as fingernails grow.
+  - id: pangaea
+    bite: Moving plates
+    front: What was Pangaea?
+    back: A supercontinent that joined the continents about 300 million years ago. It broke apart from about 200 million years ago.
+
+  - id: boundaries
+    bite: Where plates meet
+    front: Name the three kinds of plate boundary and how the plates move.
+    back: Divergent (apart), convergent (together), transform (sliding past).
+
+  - id: why-quakes
+    bite: Earthquakes and volcanoes
+    front: Why do most earthquakes happen at plate edges?
+    back: Plate edges lock together, stress builds, and the rock suddenly slips.
+  - id: hot-spot
+    bite: Earthquakes and volcanoes
+    front: Why are the Hawaiian islands older toward the northwest?
+    back: The Pacific plate moves over a fixed hot spot, leaving a line of volcanoes behind.
+
+  - id: himalaya
+    bite: How mountains form
+    front: How did the Himalaya form?
+    back: India collided with Asia. Continental crust is too light to sink, so it crumpled and stacked up.
+
+  - id: stripes
+    bite: How we know the plates move
+    front: What finally proved the seafloor spreads?
+    back: Mirror-image magnetic stripes on both sides of mid-ocean ridges (Vine and Matthews, 1963).
+  - id: wegener-problem
+    bite: How we know the plates move
+    front: Why was Wegener's continental drift rejected at first?
+    back: He had no force strong enough to move continents.
+
+  - id: rock-kinds
+    bite: Three kinds of rock
+    front: How do igneous, sedimentary and metamorphic rocks form?
+    back: Igneous from cooling melted rock; sedimentary from layers pressed together; metamorphic from rock changed by heat and pressure.
+
+  - id: rock-cycle
+    bite: The rock cycle
+    front: What drives the rock cycle?
+    back: Plate tectonics (melting, uplift, burial) and the Sun, through weather that wears rock away.
+
+  - id: weathering-erosion
+    bite: Weathering and erosion
+    front: What is the difference between weathering and erosion?
+    back: Weathering breaks rock where it sits. Erosion moves the pieces away.
+
+  - id: water-cycle
+    bite: The water cycle
+    front: Name the main steps of the water cycle.
+    back: Evaporation, condensation (clouds), precipitation, and runoff or soaking into the ground.
+
+  - id: water-share
+    bite: Where the water is
+    front: About what share of Earth's water is in the oceans, and what share is fresh?
+    back: About 97% is in the oceans; about 3% is fresh, mostly frozen or underground.
+
+  - id: air-mix
+    bite: What the atmosphere is
+    front: What is dry air made of?
+    back: About 78% nitrogen, 21% oxygen, 0.9% argon and 0.04% carbon dioxide.
+  - id: layers-air
+    bite: What the atmosphere is
+    front: Where is the ozone layer, and what does it do?
+    back: In the stratosphere. It absorbs most of the Sun's harmful ultraviolet light.
+
+  - id: weather-climate
+    bite: Weather and climate
+    front: What is the difference between weather and climate?
+    back: Weather is the state of the air now. Climate is the long-run pattern, usually over 30 years.
+
+  - id: uneven
+    bite: Why air and water move
+    front: What drives winds and ocean currents?
+    back: The Sun heats the tropics more than the poles. The differences make air and water move, carrying heat poleward.
+
+  - id: age
+    bite: How old is the Earth?
+    front: How old is the Earth, and how do we know?
+    back: About 4.5 billion years, from radioactive decay in rocks and meteorites (Patterson, 1956).
+
+  - id: quake-deaths
+    bite: Hazards
+    front: What causes most deaths in earthquakes?
+    back: Buildings that fall. Good building codes save many lives.
+
+  - id: lehmann
+    bite: VIII. How We Know
+    front: Who found Earth's solid inner core, and how?
+    back: Inge Lehmann, in 1936, from faint seismic waves that bounced off it.
+
+  - id: mantle-myth
+    bite: IX. Common Misconceptions
+    front: Is the mantle liquid lava?
+    back: No. It is solid rock that flows only over very long times.
+
+  - id: tectonics-start
+    bite: X. Open Questions
+    front: What is unknown about when plate tectonics started?
+    back: Estimates range from over 4 billion to about 1 billion years ago.
