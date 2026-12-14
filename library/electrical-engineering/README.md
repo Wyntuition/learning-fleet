@@ -21,7 +21,7 @@ Each topic is a **concept primer**: the big ideas, how we know them, what people
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 1 | [DC Circuits](dc-circuits.md) | intro | Charge, current, voltage and resistance; Ohm's law, power, series and parallel circuits, Kirchhoff's laws, and how to analyse a circuit. |
+| 1 | [DC Circuits](dc-circuits.md) | intro | Charge, current, voltage and resistance; Ohm's law, power, series and parallel circuits, Kirchhoff's laws, and how to analyze a circuit. |
 | 2 | [AC Circuits](ac-circuits.md) | intermediate | Sine waves, capacitors and inductors, impedance and phasors, resonance, and real, reactive and apparent power. |
 
 ### Tier 2 · Electronics

@@ -166,6 +166,8 @@ In the language of [Signals and Systems](signals-and-systems.md), the closed-loo
 
 Margins protect against model errors. A loop designed with no margin may be stable on paper and unstable in the real world, where the plant differs a little from the model. This is why Harry Nyquist's 1932 stability criterion and Hendrik Bode's frequency methods, both from Bell Labs work on feedback amplifiers, are still taught today.
 
+Engineers read these margins from a **Bode plot**: two graphs of the loop's frequency response against frequency on a log scale, one of gain in decibels and one of phase in degrees. The phase margin is read where the gain curve crosses 0 dB, and the gain margin where the phase curve crosses −180°. Another classic tool, the root locus, plots how the closed-loop poles move as the gain is raised, which shows the gain at which the loop becomes unstable.
+
 ---
 
 ## V. Beyond PID

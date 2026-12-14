@@ -81,6 +81,21 @@ In Boolean algebra, AND is written as multiplication (A·B), OR as addition (A +
 
 NAND is **universal**: any logic function can be built from NAND gates alone. A NAND with its inputs tied together is a NOT, and a NAND followed by a NOT is an AND. De Morgan's law then gives OR. NOR is universal too.
 
+### Karnaugh maps
+
+Algebra can simplify logic, but it is easy to miss a step. A **Karnaugh map** (K-map), introduced by Maurice Karnaugh in 1953, does the same job by picture. It is a truth table drawn as a grid, arranged so that neighboring cells differ in only one input.
+
+**Worked example.** F is 1 for every input except A = 0, B = 0:
+
+| | B = 0 | B = 1 |
+|---|---|---|
+| **A = 0** | 0 | 1 |
+| **A = 1** | 1 | 1 |
+
+Circle groups of 1s in rectangles of 1, 2, 4 or 8 cells, as large as possible. The bottom row (A = 1) is one group and gives the term A. The right column (B = 1) is another and gives B. So F = A + B, a single OR gate, instead of three AND terms.
+
+Maps for three or four inputs label their rows and columns in the order 00, 01, 11, 10 (a Gray code), so that neighbors still differ in one bit, and the map wraps around at its edges. Beyond about four or five inputs, design software does the minimization instead.
+
 ### Combinational circuits
 
 In a **combinational** circuit, the output depends only on the inputs right now. It has no memory.

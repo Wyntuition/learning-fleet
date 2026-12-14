@@ -35,7 +35,7 @@ A residential service electrician's day looks different: three or four calls at 
 
 The US Bureau of Labor Statistics (BLS) reports a **median pay** for electricians of $63,190 a year ($30.38 an hour) in May 2025, with about 821,000 jobs (BLS 2026). Half earned more and half less; experienced electricians, those in large cities and those in specialties such as industrial controls often earn much more. Apprentices start at a share of the journeyman rate, often 40–50%, rising each year.
 
-The **job outlook** is strong. The BLS projects employment to grow 9% from 2025 to 2035, much faster than average, with about 72,700 openings a year from growth and retirements (BLS 2026). Solar, battery storage, electric-vehicle chargers, data centres and building upgrades all need electricians.
+The **job outlook** is strong. The BLS projects employment to grow 9% from 2025 to 2035, much faster than average, with about 72,700 openings a year from growth and retirements (BLS 2026). Solar, battery storage, electric-vehicle chargers, data centers and building upgrades all need electricians.
 
 ---
 
@@ -145,6 +145,17 @@ None of these skills has to be strong on day one. Programs expect to teach them.
 
 Fitness matters too. Electricians lift reels and fixtures, climb ladders all day and work in hot attics and cold sites. Good boots, knee pads and care for your back and hearing help a career last for decades.
 
+### Reading plans
+
+On a commercial job, the work is defined by the construction documents. An apprentice learns to read them early:
+
+- **Drawings.** The electrical sheets (often numbered E-001, E-101 and so on) show floor plans with symbols for receptacles, switches, fixtures and panels. A legend explains each symbol, and the drawing's scale turns distances on paper into feet.
+- **One-line diagram.** A riser or one-line diagram shows the whole distribution system with one line per circuit: service, switchboards, transformers and panels, with their sizes.
+- **Schedules.** Panel schedules list each circuit, its breaker and its load. Fixture schedules list each type of light.
+- **Specifications.** The written specifications say which materials and methods to use. In the CSI MasterFormat system used on most US projects, electrical work is Division 26, communications Division 27, and electronic safety and security (such as fire alarm) Division 28.
+
+When the drawings are unclear or conflict with the code, the contractor sends a request for information (RFI). Changes during the job are recorded, and the final "as-built" drawings show what was really installed.
+
 ---
 
 ## V. How We Know
@@ -170,7 +181,7 @@ Fitness matters too. Electricians lift reels and fixtures, climb ladders all day
 
 ## VII. Open Questions
 
-- **Worker shortage.** Many electricians are near retirement. Whether training programs can grow fast enough for electrification and data centres is uncertain.
+- **Worker shortage.** Many electricians are near retirement. Whether training programs can grow fast enough for electrification and data centers is uncertain.
 - **New technology.** How training should cover batteries, EV chargers, high-voltage DC and smart systems is still being worked out.
 - **Licensing across states.** Whether more states will accept each other's licenses, so electricians can move for work, is debated.
 

@@ -155,6 +155,16 @@ Conductors in a raceway must have room to be pulled without damage and to shed h
 
 Pulling is also limited by bends. Between pull points (boxes or fittings you can pull from), the total of all bends may not exceed 360°, the same as four quarter bends (NEC 358.26 for EMT; similar rules for other raceways).
 
+### Bending conduit
+
+Electricians bend EMT by hand with a bender, so the conduit follows the building. Three basic bends cover most work:
+
+- A **90° stub-up** turns the conduit up a wall. The bender's **take-up** (deduct) is the length it adds in the bend: for a typical ½-inch EMT hand bender, 5 inches. To make a 10-inch stub, mark the conduit 10 − 5 = 5 inches from the end and bend at the mark.
+- An **offset** is two equal bends in opposite directions that move the conduit around an obstacle, such as a beam. The distance between the two marks is the offset depth times a multiplier: 2.0 for 30° bends, 1.4 for 45° bends. A 6-inch offset with 30° bends needs marks 12 inches apart.
+- A saddle is three or four bends that cross over an obstacle, such as a pipe.
+
+Each offset also shortens the run a little (shrink): about ¼ inch per inch of offset depth for 30° bends. Benders are marked with arrows, stars and degree lines, and exact deducts vary by maker, so check the bender. Larger conduit is bent with mechanical, hydraulic or electric benders.
+
 ### Support and protection
 
 Cables and raceways must be **secured** (fastened in place) and **supported** (held up) at set distances, so they do not sag or pull on terminals. Examples (NFPA 70, 2026):

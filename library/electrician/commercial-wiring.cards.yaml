@@ -81,3 +81,11 @@ cards:
     bite: "IX. Open Questions"
     front: "Name one open question in commercial wiring."
     back: "DC distribution in buildings, the best ways to reduce arc-flash energy, or sizing neutrals and transformers for harmonics."
+  - id: lighting
+    bite: "Lighting systems"
+    front: "What do an LED driver and 0-10 V dimming do?"
+    back: "The driver turns 120 or 277 V AC into the DC current the LEDs need; 0-10 V dimming sends a low-voltage control signal on two extra wires."
+  - id: egress
+    bite: "Lighting systems"
+    front: "How long must egress lighting last on battery or emergency power?"
+    back: "At least 1½ hours (NFPA 101)."

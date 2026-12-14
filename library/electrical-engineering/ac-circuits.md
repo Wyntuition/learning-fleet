@@ -264,7 +264,7 @@ AC circuit theory is settled. The open questions are about new kinds of loads:
 
 - **Harmonics.** Electronic loads draw currents that are not sine waves. How much distortion the grid can take, and how to share the cost of fixing it, is still argued.
 - **Inverter-based grids.** As solar, wind and batteries replace spinning generators, grids lose the natural inertia that holds frequency steady. Engineers are still learning how inverters should "form" the grid.
-- **AC or DC?** High-voltage DC links and DC microgrids in data centres and buildings are growing. Where DC should replace AC is an open design question.
+- **AC or DC?** High-voltage DC links and DC microgrids in data centers and buildings are growing. Where DC should replace AC is an open design question.
 
 ---
 

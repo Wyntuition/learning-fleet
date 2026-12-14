@@ -46,9 +46,9 @@ This is why water and electricity are such a dangerous mix, and why outlets near
 
 ### Arc flash and arc blast
 
-An **arc flash** happens when current jumps through the air between conductors, or from a conductor to ground. A dropped tool, a loose part or dust can start it. The arc turns metal into vapour and can reach temperatures of about 35,000 °F (19,000 °C), several times hotter than the surface of the sun (NIOSH 2009). The heat and light can cause severe burns and blindness several feet away, in a fraction of a second.
+An **arc flash** happens when current jumps through the air between conductors, or from a conductor to ground. A dropped tool, a loose part or dust can start it. The arc turns metal into vapor and can reach temperatures of about 35,000 °F (19,000 °C), several times hotter than the surface of the sun (NIOSH 2009). The heat and light can cause severe burns and blindness several feet away, in a fraction of a second.
 
-An **arc blast** follows. The vapourized copper expands to many thousands of times its solid volume. This makes a pressure wave that can throw a worker across a room, rupture eardrums and fire molten metal and parts of the equipment like shrapnel. Arc flash is a danger even when nobody touches a live part, so it has its own boundary and its own protective clothing (see below).
+An **arc blast** follows. The vaporized copper expands to many thousands of times its solid volume. This makes a pressure wave that can throw a worker across a room, rupture eardrums and fire molten metal and parts of the equipment like shrapnel. Arc flash is a danger even when nobody touches a live part, so it has its own boundary and its own protective clothing (see below).
 
 ### Burns and falls
 
@@ -64,7 +64,7 @@ A shock also makes people jerk. A worker on a ladder or a roof who gets even a s
 
 From 2011 to 2024, 2,070 US workers died from contact with electricity. About 44% of them (907) worked in **construction**, the industry with the most electrical deaths (ESFI 2026, from US Bureau of Labor Statistics data). There were also 5,180 non-fatal electrical injuries that caused days away from work in 2023 and 2024 combined.
 
-Many of the dead were not electricians. Workers in other trades, such as roofers, painters, labourers and tree trimmers, are often killed by overhead power lines or by wiring they did not know was live (NIOSH 2009). Electricians face more arc flash and more work near live parts. The same few causes come up again and again: contact with overhead lines, work on equipment that was thought to be off, and missing or wrong protective equipment.
+Many of the dead were not electricians. Workers in other trades, such as roofers, painters, laborers and tree trimmers, are often killed by overhead power lines or by wiring they did not know was live (NIOSH 2009). Electricians face more arc flash and more work near live parts. The same few causes come up again and again: contact with overhead lines, work on equipment that was thought to be off, and missing or wrong protective equipment.
 
 ---
 
@@ -108,7 +108,7 @@ flowchart TD
   S --> G["3. Engineering controls<br/>Remote racking, barriers, faster protection"]
   G --> A["4. Awareness<br/>Signs, labels, barricades"]
   A --> AD["5. Administrative controls<br/>Procedures, permits, training"]
-  AD --> P["6. PPE<br/>Gloves, arc-rated clothing, face shield:<br/>the last line of defence"]
+  AD --> P["6. PPE<br/>Gloves, arc-rated clothing, face shield:<br/>the last line of defense"]
 ```
 
 The order matters. Protective equipment only reduces an injury after something has already gone wrong. Turning the power off removes the hazard.
@@ -167,7 +167,7 @@ Before each use, inspect the gloves and do an air test: trap air inside and roll
 
 ### Arc-rated clothing and PPE categories
 
-Ordinary cotton and polyester can catch fire or melt onto the skin in an arc flash. **Arc-rated** clothing resists this. Its arc rating, in calories per square centimetre (cal/cm²), is the heat energy it can block before the wearer is likely to get a second-degree burn.
+Ordinary cotton and polyester can catch fire or melt onto the skin in an arc flash. **Arc-rated** clothing resists this. Its arc rating, in calories per square centimeter (cal/cm²), is the heat energy it can block before the wearer is likely to get a second-degree burn.
 
 When the incident energy has not been calculated, NFPA 70E tables assign a **PPE category** for common tasks. Each category sets a minimum arc rating (NFPA 2024):
 
@@ -219,11 +219,22 @@ An **AFCI** (arc-fault circuit interrupter) watches the shape of the current for
 Most safety comes from habits that you repeat every day:
 
 - **Overhead lines.** Look up before you raise a ladder, a pole or a boom. OSHA requires at least 10 ft of clearance from overhead lines up to 50 kV, and more for higher voltages (OSHA 1910.333). Treat every overhead line as live.
-- **Ladder** choice. Use fibreglass or wood ladders, never aluminium, near electrical work.
+- **Ladder** choice. Use fiberglass or wood ladders, never aluminum, near electrical work.
 - **Cords and tools.** Inspect extension cords and tools before use. Do not use a cord with a cut jacket or a missing ground pin. Use GFCI protection for tools on construction sites.
 - **One hand.** When you must work near live parts, keep one hand away from the equipment, so that current is less likely to cross your chest.
-- **No jewellery.** Rings, watches and chains are good conductors and can weld to a live part.
+- **No jewelry.** Rings, watches and chains are good conductors and can weld to a live part.
 - **Clean and dry.** Keep the work area dry, and keep the space in front of panels clear.
+
+### Other job-site hazards
+
+Electricians on construction sites face the same hazards as other trades. OSHA's construction rules (29 CFR 1926) cover them:
+
+- **Falls.** Falls are the leading cause of death in US construction (OSHA). On most construction work, a worker at 6 ft or more above a lower level must be protected by guardrails, safety nets or a personal fall arrest system (29 CFR 1926.501).
+- **Ladders.** A portable ladder used to reach an upper level must extend at least 3 ft above the landing (29 CFR 1926.1053). Face the ladder and keep three points of contact.
+- **Trenches.** A trench 5 ft deep or more needs a protective system, such as shoring, sloping or a trench box, unless it is in stable rock (29 CFR 1926.652). Call 811 before digging, so buried utilities are marked.
+- **Confined spaces.** Vaults, manholes and tanks can lack oxygen or hold toxic gas. Entering a permit-required confined space needs testing, a permit and an attendant (29 CFR 1926 Subpart AA).
+
+Falls, struck-by accidents, electrocutions and caught-in or caught-between accidents are OSHA's "Focus Four" construction hazards. Many employers require the OSHA 10-hour or 30-hour construction safety course, which covers them.
 
 ### Helping a shock victim
 

@@ -34,7 +34,7 @@ Insulated hand tools, tested and rated to 1,000 V AC (ASTM F1505), add a layer o
 
 ### Fish tape and conduit benders
 
-A **fish tape** is a long, flat steel or fibreglass tape on a reel. You push it through a conduit or a wall cavity, hook the wires to its end, and pull them back. Fibreglass tapes do not conduct, which is safer near live parts. Wire-pulling lubricant helps on long or bent runs.
+A **fish tape** is a long, flat steel or fiberglass tape on a reel. You push it through a conduit or a wall cavity, hook the wires to its end, and pull them back. Fiberglass tapes do not conduct, which is safer near live parts. Wire-pulling lubricant helps on long or bent runs.
 
 A **conduit bender** is a curved shoe on a long handle, used to bend metal conduit (EMT) to go around corners and obstacles. Common bends are the 90° stub-up, the offset (two equal bends to jog around an obstacle) and the saddle (to cross over a pipe). Bending conduit accurately is a core apprentice skill, because the code limits the total bends between pull points to 360°.
 

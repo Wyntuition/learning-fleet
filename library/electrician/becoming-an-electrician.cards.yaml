@@ -69,3 +69,7 @@ cards:
     bite: "Moving up over a career"
     front: "Name three roles electricians can move into later in a career."
     back: "Any three of: foreman, superintendent, project manager, contractor, inspector, instructor, estimator, engineer."
+  - id: plans
+    bite: "Reading plans"
+    front: "What does a one-line diagram show, and what CSI division is electrical work?"
+    back: "The whole distribution system, one line per circuit, with equipment sizes. Electrical is Division 26."

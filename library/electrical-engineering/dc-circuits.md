@@ -23,7 +23,7 @@ Sister primers: [How Electricity Reaches You](../technology/how-electricity-reac
 
 **Current** is the rate at which charge flows past a point. Its unit is the **ampere** (A, or "amp"): one coulomb per second. In a metal wire, the charge carriers are free electrons. A phone charger cable carries about 1–3 A. An LED indicator light needs only about 0.01–0.02 A, which is 10–20 milliamps (mA).
 
-The electrons themselves move slowly. In a copper wire that carries a few amps, their average drift speed is less than a millimetre per second (OpenStax 2016). But the wire is already full of electrons, so when a source starts to push, all of them start to move almost at once. This is why a lamp lights immediately when you close a switch.
+The electrons themselves move slowly. In a copper wire that carries a few amps, their average drift speed is less than a millimeter per second (OpenStax 2016). But the wire is already full of electrons, so when a source starts to push, all of them start to move almost at once. This is why a lamp lights immediately when you close a switch.
 
 ### Conventional current
 
@@ -201,6 +201,8 @@ Multiply both sides by 12: 3(12 − V_A) = 2V_A + 4V_A, so 36 = 9V_A and V_A = 4
 
 **Worked example:** Take the 12 V divider with R1 = 8 kΩ and R2 = 4 kΩ. With nothing connected, Vout = 4 V, so V_th = 4 V. With the source replaced by a wire, R1 and R2 are in parallel between the terminals: R_th = (8 × 4) ÷ (8 + 4) ≈ 2.67 kΩ. Now connect a 10 kΩ load. The load sees a 4 V source behind 2.67 kΩ, so its voltage is 4 × 10 ÷ (10 + 2.67) ≈ 3.16 V, not 4 V. The Thevenin equivalent shows at once why a divider's output sags under load.
 
+**Norton**'s theorem gives the same circuit as a current source I_N = V_th ÷ R_th in parallel with R_th. For the divider above, I_N = 4 V ÷ 2.67 kΩ = 1.5 mA. The two forms are interchangeable. For larger circuits, engineers write Kirchhoff's current law at each node (nodal analysis) or Kirchhoff's voltage law around each loop (mesh analysis), and solve the equations, often with circuit simulation software such as SPICE.
+
 ### Superposition
 
 The principle of **superposition** says that in a linear circuit with several sources, the voltage or current anywhere is the sum of the effects of each source acting alone. To turn a voltage source off, replace it with a wire.
@@ -242,6 +244,8 @@ xychart-beta
 
 **Worked example:** R = 10 kΩ and C = 100 µF give τ = 10,000 × 0.0001 = 1 s. From a 9 V source, the voltage is 5.7 V after 1 s and 8.9 V after 5 s. In a DC circuit, once a capacitor is full, no more current flows through it: it acts as an open circuit. RC circuits set the timing in blinking lights, smooth the output of power supplies, and filter noise from signals.
 
+An inductor in series with a resistor behaves the same way, but for current. When the voltage is switched on, the current rises toward V ÷ R along the same curve, with a time constant τ = L ÷ R. When the current through an inductor is suddenly interrupted, the inductor makes a high voltage spike to keep the current flowing. This is why relay coils need a flyback diode (see [Diodes and Transistors](semiconductors.md)).
+
 ---
 
 ## VII. Measuring and Drawing Circuits
@@ -267,7 +271,7 @@ A schematic shows connections, not layout. Two parts drawn far apart may sit nex
 - **Experiments.** Georg Ohm measured current against voltage in wires of different lengths and published the law in 1827 (Ohm 1827). It has been confirmed in every lab course since.
 - **Conservation laws.** Kirchhoff's laws follow from conservation of charge and of energy, two of the best-tested laws of physics (Kirchhoff 1845).
 - **Units.** Since 2019 the ampere is defined by fixing the charge of the electron, so current can be measured against a constant of nature (BIPM 2019).
-- **Simulation.** Circuit simulators such as SPICE, built on nodal analysis, predict the behaviour of chips with billions of transistors before they are made (Nagel 1975).
+- **Simulation.** Circuit simulators such as SPICE, built on nodal analysis, predict the behavior of chips with billions of transistors before they are made (Nagel 1975).
 - **Limits.** Ohm's law is a model, not a law of nature. It fails for diodes, transistors, very hot conductors and very small wires where quantum effects matter.
 
 ---
@@ -277,7 +281,7 @@ A schematic shows connections, not layout. Two parts drawn far apart may sit nex
 | Misconception | What is true |
 |---|---|
 | "A lamp uses up current, so less current comes out than goes in." | The same current flows in and out (KCL). The lamp uses energy, not charge. |
-| "Electrons race through the wire at near the speed of light." | Electrons drift at less than a millimetre per second. The push travels fast because the wire is already full of electrons. |
+| "Electrons race through the wire at near the speed of light." | Electrons drift at less than a millimeter per second. The push travels fast because the wire is already full of electrons. |
 | "A battery always gives the same current." | A battery gives a roughly fixed voltage. The current depends on the resistance of the circuit. |
 | "Adding a resistor in parallel increases the total resistance." | It adds another path, so the total resistance falls and the total current rises. |
 | "Voltage flows through a circuit." | Current flows. Voltage is a difference in energy per charge between two points. |

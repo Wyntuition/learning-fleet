@@ -165,7 +165,7 @@ A voice signal covers frequencies up to a few kilohertz. If every radio station 
 - In FM (frequency modulation), the signal changes the carrier's frequency.
 - Digital radio, Wi-Fi and cell phones change the carrier's amplitude and phase in steps to send bits, often over many carriers at once (OFDM).
 
-In the frequency view, modulation shifts the signal's spectrum up to sit around the carrier frequency. Each station uses a different carrier and a limited **bandwidth**, so many signals share the spectrum. A receiver selects one with a band-pass filter and shifts it back down. The antennas that send and receive these signals are explained in [Fields, Waves and Antennas](electromagnetics.md).
+In the frequency view, modulation shifts the signal's spectrum up to sit around the carrier frequency. Each station uses a different carrier and a limited **bandwidth**, so many signals share the spectrum. A receiver selects one with a band-pass filter and shifts it back down. Sharing a channel by giving each signal its own carrier frequency is frequency-division multiplexing. Giving each signal its own short time slots in turn is time-division multiplexing, used by digital telephone and cell networks. The antennas that send and receive these signals are explained in [Fields, Waves and Antennas](electromagnetics.md).
 
 ---
 

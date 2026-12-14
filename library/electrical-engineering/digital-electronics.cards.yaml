@@ -69,3 +69,7 @@ cards:
     bite: "VII. Open Questions"
     front: "Why did clock speeds stop rising around 2005?"
     back: "Power and heat; designers now add more cores and accelerators."
+  - id: kmap
+    bite: "Karnaugh maps"
+    front: "How does a Karnaugh map simplify logic?"
+    back: "It draws the truth table as a grid where neighbors differ in one input; circling the largest groups of 1s gives the simplest terms."

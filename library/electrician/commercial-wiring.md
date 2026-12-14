@@ -142,6 +142,14 @@ When the loads on the three phases are equal, they **balance**: their currents a
 
 Electronic loads, such as computers and LED drivers, draw current in pulses. These harmonic currents do not cancel in the neutral; some of them add. In buildings with many electronic loads, a shared neutral can carry more current than any phase. Many designers give each circuit its own neutral in such buildings.
 
+### Lighting systems
+
+Lighting is a large part of commercial electrical work, and nearly all new lighting is LED. Each LED fixture (luminaire, NEC Article 410) has a **driver**, a small power supply that turns 120 V or 277 V AC into the DC current the LEDs need.
+
+- **Dimming.** Many commercial fixtures dim by a separate low-voltage signal, most often **0-10 V**: two small control wires (usually purple and gray) that run from the dimmer to each driver. They are Class 1 or Class 2 control circuits, and the code limits how they may share raceways and boxes with power wiring.
+- **Controls.** Energy codes, such as ASHRAE 90.1 and the IECC, require automatic lighting controls in most commercial spaces: occupancy or vacancy sensors, time switches, and daylight sensors that dim fixtures near windows.
+- **Egress lighting.** Exit signs and egress lights must stay on when the power fails. They are fed from the emergency system (section VI) or have their own batteries, and the life safety code (NFPA 101) requires them to last at least 1½ hours.
+
 ---
 
 ## V. Working Space
