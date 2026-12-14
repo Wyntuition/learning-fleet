@@ -22,4 +22,4 @@
 - [ ] 2.6 Goal file for each shelf when its primers are written (goals for both shelves are in PR 24)
 
 ## 3. Finish
-- [ ] 3.1 Archive this change
+- [x] 3.1 Archive this change (content-only work no longer uses OpenSpec; remaining primers are the planned nodes on the shelf)
