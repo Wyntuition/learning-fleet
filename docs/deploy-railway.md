@@ -116,6 +116,14 @@ You stay signed in for a year on each device. Updates arrive by themselves: afte
 
 How it works and a reusable checklist: [docs/reference/google-sign-in.md](reference/google-sign-in.md).
 
+## Online voices for Listen
+
+1. In Google Cloud Console, open the project that has the Google sign-in client (or any project with billing).
+2. **APIs & Services > Library**: enable **Cloud Text-to-Speech API**.
+3. **APIs & Services > Credentials > Create credentials > API key**. Edit it: **API restrictions > Restrict key > Cloud Text-to-Speech API**. Save.
+4. In Railway, service > Variables: set `GOOGLE_TTS_API_KEY` to that key. The app redeploys.
+5. On the phone, More > Listen voice shows **Online voices**. With no voice chosen yet, Listen uses the first online voice.
+
 ## Settings
 
 | Variable | Default | Notes |
@@ -128,6 +136,7 @@ How it works and a reusable checklist: [docs/reference/google-sign-in.md](refere
 | `HOST` | `127.0.0.1` (`0.0.0.0` in the image) | Address to listen on. |
 | `PORT` | Railway sets it | Falls back to `WEB_PORT`, then `8788`. |
 | `ANTHROPIC_API_KEY` | none | Turns on **Check with AI** in Teach it back. Without it, learners grade themselves. Each check is one request (about 5 to 10 US cents with the default model). |
+| `GOOGLE_TTS_API_KEY` | none | Turns on Google online voices (Chirp 3 HD) for Listen. They play with the phone screen off. A Google Cloud API key with the Cloud Text-to-Speech API on, restricted to that API. First 1M characters a month free, then US$30 per 1M. Audio is cached in `learners/.tts-cache/`, so each paragraph is paid for once. See "Online voices for Listen" below. |
 | `LEARNING_FLEET_GRADER_MODEL` | `claude-opus-5-5` | Model for Check with AI. |
 | `LEARNING_FLEET_GRADER` | on when a key is set | Set to `off` to hide Check with AI even when a key is set. |
 | `LEARNER_ID` | `default` | Learner used when accounts are off (local use with no users). |

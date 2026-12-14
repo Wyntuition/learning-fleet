@@ -7,8 +7,12 @@
  *   when a provider is configured, so with no provider nothing changes for the learner.
  *
  * To add a cloud voice service, write a TtsProvider and return it from `ttsProvidersFromEnv`
- * when its API key is set. No provider is built in yet.
+ * when its API key is set.
  */
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { googleTts } from "./tts-google";
 
 export type TtsVoice = {
   /** Unique across providers: "<provider id>:<voice id>". */
@@ -45,11 +49,12 @@ export class TtsError extends Error {
 export const MAX_TTS_CHARS = 3000;
 
 /**
- * The providers to use, from environment variables. None yet.
- * Example for later: `if (env.OPENAI_API_KEY) out.push(openAiTts(env.OPENAI_API_KEY));`
+ * The providers to use, from environment variables.
+ * GOOGLE_TTS_API_KEY turns on Google Chirp 3 HD voices (tts-google.ts).
  */
-export function ttsProvidersFromEnv(_env: Record<string, string | undefined>): TtsProvider[] {
+export function ttsProvidersFromEnv(env: Record<string, string | undefined>): TtsProvider[] {
   const out: TtsProvider[] = [];
+  if (env.GOOGLE_TTS_API_KEY) out.push(googleTts(env.GOOGLE_TTS_API_KEY));
   return out;
 }
 
@@ -61,6 +66,8 @@ export class TtsRegistry {
     providers: TtsProvider[] = [],
     /** How many paragraphs of audio to keep in memory, so a replay or a second learner costs nothing. */
     private readonly cacheSize = 200,
+    /** Optional folder that keeps audio across restarts (on the server volume), so each paragraph is paid for once. */
+    private readonly cacheDir?: string,
   ) {
     for (const p of providers) this.add(p);
   }
@@ -103,7 +110,22 @@ export class TtsRegistry {
       this.cache.set(key, hit);
       return hit;
     }
-    const out = await provider.synthesize(clean, voiceId.slice(cut + 1));
+    const file = this.cacheDir && join(this.cacheDir, createHash("sha256").update(key).digest("hex") + ".audio");
+    let out: TtsAudio | undefined;
+    if (file && existsSync(file)) {
+      const buf = readFileSync(file);
+      const nl = buf.indexOf(10);
+      out = { mime: buf.subarray(0, nl).toString(), audio: new Uint8Array(buf.subarray(nl + 1)) };
+    }
+    if (!out) {
+      out = await provider.synthesize(clean, voiceId.slice(cut + 1));
+      if (file) {
+        try {
+          mkdirSync(this.cacheDir!, { recursive: true });
+          writeFileSync(file, Buffer.concat([Buffer.from(out.mime + "\n"), out.audio]));
+        } catch {} // a full disk must not stop Listen
+      }
+    }
     this.cache.set(key, out);
     while (this.cache.size > this.cacheSize) this.cache.delete(this.cache.keys().next().value!);
     return out;

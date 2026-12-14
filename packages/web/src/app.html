@@ -1205,25 +1205,42 @@ const deviceEngine = {
   stop() { if (this.available()) speechSynthesis.cancel(); },
 };
 const cloudEngine = {
-  id: "cloud", label: "Online voices", list: [], audio: null, loading: null,
+  // Online voices come as real audio, so they keep playing with the screen off (web speech stops when the phone locks).
+  // One <audio> element is reused: Android lets an element that is already playing go on to the next src in the background.
+  id: "cloud", label: "Online voices (keep playing with the screen off)", list: [], el: null, loading: null, cache: new Map(),
   available() { return this.list.length > 0; },
   load() { return (this.loading ??= api("/api/tts/voices").then((r) => { this.list = r.voices.map((v) => ({ id: `cloud:${v.id}`, name: v.name, lang: normLang(v.lang), note: v.provider, natural: true, engine: "cloud", remote: v.id })); }).catch(() => {})); },
   voices() { return this.list; },
+  /** The audio for one paragraph, as a blob URL. Kept for the last few paragraphs, so Back and the next paragraph start at once. */
+  fetchAudio(text, voice) {
+    const key = `${voice.remote}\n${text}`;
+    if (!this.cache.has(key)) {
+      const p = fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice: voice.remote }) })
+        .then(async (res) => {
+          if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+          return URL.createObjectURL(await res.blob());
+        });
+      p.catch(() => this.cache.delete(key));
+      this.cache.set(key, p);
+      while (this.cache.size > 12) { const [k, old] = this.cache.entries().next().value; this.cache.delete(k); old.then((u) => URL.revokeObjectURL(u), () => {}); }
+    }
+    return this.cache.get(key);
+  },
   async speak(text, o) {
     try {
-      const res = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice: o.voice.remote }) });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
-      const url = URL.createObjectURL(await res.blob());
-      if (!o.current()) return URL.revokeObjectURL(url);
-      const a = new Audio(url);
-      this.audio = a;
+      const url = await this.fetchAudio(text, o.voice);
+      if (!o.current()) return;
+      const a = (this.el ??= new Audio());
+      a.onended = null; a.onerror = null;
+      a.src = url;
       a.playbackRate = o.rate;
-      a.onended = () => { URL.revokeObjectURL(url); o.onend(); };
+      a.onended = () => o.onend();
       a.onerror = () => o.onerror("the audio did not play");
       await a.play();
+      if (o.next) this.fetchAudio(o.next, o.voice).catch(() => {}); // get the next paragraph ready while this one plays
     } catch (e) { if (o.current()) o.onerror(e.message); }
   },
-  stop() { this.audio?.pause(); this.audio = null; },
+  stop() { if (this.el) { this.el.onended = null; this.el.pause(); } },
 };
 const ENGINES = [deviceEngine, cloudEngine];
 const canListen = () => ENGINES.some((e) => e.available());
@@ -1237,7 +1254,8 @@ function allVoices() {
 /** The learner's chosen voice on this device, or the best one there is. */
 function chosenVoice() {
   const vs = allVoices();
-  return vs.find((v) => v.id === localStorage.getItem("listen:voice")) ?? vs.find((v) => v.engine === "device") ?? vs[0] ?? null;
+  // With no choice saved, an online voice wins when there is one: it is more natural and keeps playing with the screen off.
+  return vs.find((v) => v.id === localStorage.getItem("listen:voice")) ?? vs.find((v) => v.engine === "cloud") ?? vs.find((v) => v.engine === "device") ?? vs[0] ?? null;
 }
 const engineOf = (v) => ENGINES.find((e) => e.id === v?.engine) ?? deviceEngine;
 function stopSpeech() { for (const e of ENGINES) e.stop(); }
@@ -1288,16 +1306,18 @@ function speakFrom(i) {
   renderPlayer();
   if (L.paused) return;
   const el = L.blocks[i];
-  if (!el) { // end of this bite: go on to the next one
-    setTimeout(() => { if (token === L.token && L.on && B && B.phase === "read") biteNext(); }, 600);
+  if (!el) { // end of this bite: go on to the next one (at once when the screen is off: timers are slowed then)
+    const go = () => { if (token === L.token && L.on && B && B.phase === "read") biteNext(); };
+    document.hidden ? go() : setTimeout(go, 600);
     return;
   }
   saveListenPlace(i);
   el.classList.add("speaking");
   el.scrollIntoView({ block: "center", behavior: "smooth" });
   const voice = chosenVoice();
+  setMediaSession();
   engineOf(voice).speak(speechText(el), {
-    voice, rate: L.rate, current: () => token === L.token,
+    voice, rate: L.rate, current: () => token === L.token, next: L.blocks[i + 1] && speechText(L.blocks[i + 1]),
     onend: () => { if (token === L.token) speakFrom(i + 1); },
     onerror: (msg) => { if (token === L.token) { toast("Could not read aloud: " + msg); listen(false); } },
   });
@@ -1309,10 +1329,12 @@ async function listen(on) {
   stopSpeech();
   for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
   if (on) {
-    try { L.lock = await navigator.wakeLock?.request("screen"); } catch {} // the phone stops speech when the screen locks
+    // The phone stops web speech when the screen locks, so keep it on. Online voices are audio and play on with the screen off.
+    if (chosenVoice()?.engine !== "cloud") try { L.lock = await navigator.wakeLock?.request("screen"); } catch {}
     if (B && B.phase === "read") renderBite();
   } else {
     L.lock?.release?.(); L.lock = null;
+    if (navigator.mediaSession) navigator.mediaSession.playbackState = "none";
     if (B && B.phase === "read" && $(".doc.bite")) renderBiteChrome();
   }
 }
@@ -1321,9 +1343,26 @@ function renderBiteChrome() {
   const btn = $(".bitehead button"); if (btn) { btn.innerHTML = listenLabel(); btn.setAttribute("aria-pressed", L.on); }
   const p = $(".player"); if (p && !L.on) p.remove();
 }
+/** Lock screen and notification controls (and headset buttons) while Listen plays. */
+function setMediaSession() {
+  const ms = navigator.mediaSession; if (!ms || !B?.bites?.[B.i]) return;
+  try {
+    ms.metadata = new MediaMetadata({ title: B.bites[B.i].title || B.bites[B.i].section.title, artist: B.title, album: "Learning Fleet", artwork: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] });
+    ms.playbackState = L.paused ? "paused" : "playing";
+    if (!ms._wired) {
+      ms._wired = true;
+      ms.setActionHandler("play", () => { if (L.on && L.paused) listenToggle(); });
+      ms.setActionHandler("pause", () => { if (L.on && !L.paused) listenToggle(); });
+      ms.setActionHandler("nexttrack", () => listenJump(L.idx + 1));
+      ms.setActionHandler("previoustrack", () => listenJump(L.idx - 1));
+      ms.setActionHandler("stop", () => listen(false));
+    }
+  } catch {} // older browsers: no lock screen controls
+}
 function listenToggle() {
   L.paused = !L.paused;
   if (L.paused) { L.token++; stopSpeech(); } else speakFrom(L.idx);
+  if (navigator.mediaSession) navigator.mediaSession.playbackState = L.paused ? "paused" : "playing";
   renderPlayer();
 }
 function listenRate() {
@@ -1355,7 +1394,7 @@ function voiceHelp() {
 function viewVoice() {
   if (!canListen()) return `<h2 style="margin-top:0">Listen voice</h2><div class="card">This browser cannot read aloud.</div>`;
   const vs = allVoices(), cur = chosenVoice();
-  const groups = ENGINES.filter((e) => e.available()).map((e) => [e, vs.filter((v) => v.engine === e.id)]).filter(([, l]) => l.length);
+  const groups = [cloudEngine, deviceEngine].filter((e) => e.available()).map((e) => [e, vs.filter((v) => v.engine === e.id)]).filter(([, l]) => l.length);
   const row = (v) => `<label class="voicerow ${v.id === cur?.id ? "on" : ""}">
     <input type="radio" name="voice" value="${esc(v.id)}" ${v.id === cur?.id ? "checked" : ""} onchange="setVoice(this.value)">
     <span class="grow"><b>${esc(v.name)}</b><br><span class="muted">${esc(v.lang)}${v.note ? ` · ${esc(v.note)}` : ""}</span>

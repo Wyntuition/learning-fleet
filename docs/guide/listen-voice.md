@@ -33,4 +33,11 @@ Chrome on Android shows one voice for each language. Android decides which voice
 
 ## Online voices
 
-The app can also use voices from an online voice service. When the owner sets one up, a group **Online voices** shows in the list. If you do not see it, no online voices are set up.
+When the owner sets them up, the list starts with **Online voices**. These voices sound the most natural.
+
+- They keep playing when the screen is off. The phone's own voices stop when the screen locks, so with those the app keeps the screen on.
+- While an online voice plays, the lock screen and the notification shade show play, pause, and next and previous paragraph. Headset buttons work too.
+- If you never chose a voice, Listen uses an online voice.
+- They need an internet connection. The next paragraph loads while the current one plays.
+
+If you do not see **Online voices**, none are set up.

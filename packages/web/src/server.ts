@@ -153,7 +153,7 @@ if (bootstrapped) console.log(`Created the first admin "${bootstrapped.name}" (p
 // Accounts are on whenever users exist, or when the app is reachable from outside this machine.
 const ACCOUNTS = users.exists() || !isLoopback(HOST);
 /** Online ("cloud") Listen voices. Empty unless a provider is configured, see tts.ts. */
-const tts = new TtsRegistry(ttsProvidersFromEnv(process.env));
+const tts = new TtsRegistry(ttsProvidersFromEnv(process.env), 200, join(LEARNERS_DIR, ".tts-cache"));
 const SECRET = ACCOUNTS ? loadSecret(LEARNERS_DIR) : "";
 // Google sign-in is on when accounts are on and GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set.
 const GOOGLE = ACCOUNTS ? googleConfig() : null;
