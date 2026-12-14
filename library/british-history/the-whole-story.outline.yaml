@@ -1,0 +1,112 @@
+# Reference outline for the-whole-story.md: the key ideas a complete one-primer
+# survey of British history needs. Groups follow the chapters of the Oxford
+# Illustrated History of Britain (Morgan, ed.) and Schama, A History of Britain.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# A person must review this outline.
+sources:
+  - title: Morgan, K. O. (ed.) The Oxford Illustrated History of Britain, rev. ed. (Oxford, 2009)
+  - title: Schama, S. A History of Britain, 3 vols. (BBC, 2000-2002)
+  - title: Davies, N. The Isles - A History (Macmillan, 1999)
+  - title: Jenkins, S. A Short History of England (Profile, 2011)
+ideas:
+  - id: names
+    group: The island and its names
+    idea: Great Britain, the United Kingdom and the British Isles are different things
+    terms: [great britain, united kingdom, british isles]
+  - id: span
+    group: The island and its names
+    idea: Five thousand years in outline - the big turns of the story
+    terms: [5,000 years]
+    diagram: timeline
+  - id: first-farmers
+    group: Prehistory
+    idea: Farmers arrive about 4000 BCE and build monuments such as Stonehenge
+    terms: [neolithic, stonehenge]
+  - id: metal-and-migration
+    group: Prehistory
+    idea: Beaker migrants, bronze and later migrations change the population
+    terms: [beaker, bronze age, ancient DNA]
+  - id: iron-age
+    group: Prehistory
+    idea: Iron Age tribes, hillforts and the word Celtic
+    terms: [iron age, hillfort, celtic]
+  - id: roman
+    group: Roman Britain
+    idea: Roman conquest from 43 CE, Boudica, Hadrian's Wall and the end around 410
+    terms: [roman, boudica, hadrian's wall]
+  - id: anglo-saxons
+    group: Early medieval kingdoms
+    idea: Anglo-Saxon settlement, the English language and conversion to Christianity
+    terms: [anglo-saxons, english, christian]
+  - id: vikings
+    group: Early medieval kingdoms
+    idea: Viking raids and settlement, Alfred, and the first kingdom of England
+    terms: [vikings, alfred, danelaw]
+  - id: scotland-wales
+    group: Early medieval kingdoms
+    idea: Scotland forms as the kingdom of Alba; Wales stays a land of Welsh princes
+    terms: [scotland, alba, wales]
+  - id: conquest
+    group: Medieval Britain
+    idea: The Norman Conquest of 1066 and the Domesday Book
+    terms: [norman conquest, domesday]
+    diagram: cause-effect
+  - id: limits
+    group: Medieval Britain
+    idea: Magna Carta and the first Parliaments limit the king
+    terms: [magna carta, parliament]
+  - id: wars-of-the-island
+    group: Medieval Britain
+    idea: England conquers Wales; Scotland wins its independence
+    terms: [edward i, bannockburn]
+  - id: plague
+    group: Medieval Britain
+    idea: The Black Death, the Peasants' Revolt and the Wars of the Roses
+    terms: [black death, peasants' revolt, wars of the roses]
+  - id: reformation
+    group: Early modern Britain
+    idea: The Reformation - Henry VIII, the Church of England and Protestant Scotland
+    terms: [reformation, church of england]
+  - id: civil-wars
+    group: Early modern Britain
+    idea: Union of the crowns, civil wars in three kingdoms and the execution of a king
+    terms: [civil wars, cromwell]
+    diagram: cause-effect
+  - id: union
+    group: Early modern Britain
+    idea: The Glorious Revolution and the Act of Union of 1707 make Great Britain
+    terms: [glorious revolution, act of union]
+  - id: empire-slavery
+    group: Empire and industry
+    idea: Empire, the Atlantic slave trade and its abolition
+    terms: [british empire, slave trade, abolition]
+  - id: industry
+    group: Empire and industry
+    idea: The Industrial Revolution starts in Britain
+    terms: [industrial revolution, coal]
+    diagram: cause-effect
+  - id: democracy
+    group: Empire and industry
+    idea: Reform Acts and votes for women make Britain a democracy
+    terms: [reform acts, suffrage]
+  - id: ireland
+    group: Empire and industry
+    idea: Ireland joins the union in 1801, suffers famine, and most of it leaves in 1922
+    terms: [ireland, famine, northern ireland]
+  - id: world-wars
+    group: The twentieth century
+    idea: The two world wars and their cost
+    terms: [first world war, second world war]
+  - id: welfare
+    group: The twentieth century
+    idea: The welfare state and NHS; the end of empire
+    terms: [welfare state, nhs, decolonization]
+  - id: europe-devolution
+    group: Britain now
+    idea: Europe, devolution and Brexit
+    terms: [devolution, brexit]
+  - id: today
+    group: Britain now
+    idea: The United Kingdom in 2026 - people, politics and open questions about the union
+    terms: [2026, reform uk]
+    diagram: comparison

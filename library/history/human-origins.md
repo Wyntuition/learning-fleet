@@ -11,7 +11,7 @@ reviews: []
 
 Writing is only about 5,000 years old, but people like us have lived for about 300,000 years, and our ancestors walked upright for millions of years before that. This primer tells that long story: how scientists read it from bones, stones and genes, how early human relatives stood up and made the first tools, how several human species shared the planet, and how our own species began in Africa, spread across the world and mixed with other humans on the way. It ends with the minds and ways of life of the people who lived through the last Ice Age.
 
-Sister primers: [Big History](big-history.md), [Genetics and Evolution](../science/genetics-and-evolution.md), [A Short History of Art](../humanities/history-of-art.md)
+Sister primers: [Big History](big-history.md), [Genetics and Evolution](../science/genetics-and-evolution.md), [A Short History of Art](../humanities/history-of-art.md), [Stonehenge and the Bronze Age](../british-history/stone-and-bronze-age.md)
 
 ---
 

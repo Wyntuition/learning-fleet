@@ -1,0 +1,11 @@
+id: electrician.troubleshooting
+title: Troubleshooting
+one_liner: "A method for finding faults: open circuits, shorts, ground faults and loose connections, step by step and safely."
+tier: 4
+level: intermediate
+prerequisites:
+  - electrician.tools-and-testing
+  - electrician.residential-wiring
+related:
+  - electrician.motors-and-controls
+discipline: electrician

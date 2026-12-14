@@ -1,0 +1,11 @@
+id: electrician.electrical-safety
+title: Electrical Safety
+one_liner: "How electricity injures people, shock and arc flash, safe work practices, lockout/tagout, and protective equipment."
+tier: 1
+level: intro
+prerequisites:
+  - electrical-engineering.dc-circuits
+related:
+  - technology.how-electricity-reaches-you
+discipline: electrician
+primer_path: library/electrician/electrical-safety.md

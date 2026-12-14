@@ -1,0 +1,11 @@
+id: electrical-engineering.power-electronics
+title: Power Electronics
+one_liner: "Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid."
+tier: 4
+level: advanced
+prerequisites:
+  - electrical-engineering.semiconductors
+  - electrical-engineering.power-systems
+related:
+  - electrical-engineering.electric-machines
+discipline: electrical-engineering

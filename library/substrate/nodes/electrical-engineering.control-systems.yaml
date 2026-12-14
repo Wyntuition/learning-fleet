@@ -1,0 +1,10 @@
+id: electrical-engineering.control-systems
+title: Control Systems
+one_liner: "Feedback, stability, PID controllers and how machines hold a speed, a temperature or a position."
+tier: 3
+level: advanced
+prerequisites:
+  - electrical-engineering.signals-and-systems
+related:
+  - technology.how-machines-work
+discipline: electrical-engineering

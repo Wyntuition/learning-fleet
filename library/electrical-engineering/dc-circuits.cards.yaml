@@ -1,0 +1,119 @@
+# Flash cards for dc-circuits.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: ampere
+    bite: "Charge and current"
+    front: "What is current, and what is its unit?"
+    back: "The rate at which charge flows past a point. The unit is the ampere: one coulomb per second."
+  - id: drift
+    bite: "Charge and current"
+    front: "Why does a lamp light at once if electrons drift so slowly?"
+    back: "The wire is already full of electrons, so all of them start to move almost at once when the source pushes."
+  - id: conventional
+    bite: "Conventional current"
+    front: "Which way does conventional current flow, and which way do electrons move in a wire?"
+    back: "Conventional current flows from + to −. Electrons in a metal wire move the other way, from − to +."
+  - id: volt
+    bite: "Voltage"
+    front: "What is a volt?"
+    back: "One joule of energy per coulomb of charge, measured between two points."
+  - id: ground
+    bite: "Voltage"
+    front: "What is ground in a circuit?"
+    back: "The reference point that is given the value 0 V. Other voltages are measured from it."
+  - id: open
+    bite: "A closed loop"
+    front: "What happens to the current when a loop is broken at one point?"
+    back: "It stops everywhere in that loop. The break is an open circuit."
+  - id: resistivity
+    bite: "Resistance"
+    front: "How does a wire's resistance depend on its shape?"
+    back: "R = resistivity × length ÷ cross-sectional area. Longer and thinner wire has more resistance."
+  - id: ohm
+    bite: "Ohm's law"
+    front: "What resistor do you need to run a 2 V, 20 mA LED from 9 V?"
+    back: "The resistor takes 7 V, so R = 7 ÷ 0.02 = 350 Ω. Pick the next standard value, 390 Ω."
+  - id: non-ohmic
+    bite: "Ohm's law"
+    front: "Give two parts that do not obey Ohm's law."
+    back: "An LED (almost no current below about 2 V) and a lamp filament (its resistance rises as it heats)."
+  - id: power
+    bite: "Power"
+    front: "What are the three forms of the power formula?"
+    back: "P = V × I, P = I² × R and P = V² ÷ R."
+  - id: rating
+    bite: "Power"
+    front: "Why must you check a resistor's power rating?"
+    back: "A resistor turns its power into heat. Above its rating it overheats and can burn."
+  - id: internal
+    bite: "Real sources"
+    front: "Why does a battery's terminal voltage fall when it supplies a large current?"
+    back: "Its internal resistance causes a voltage drop inside the battery."
+  - id: series
+    bite: "Series circuits"
+    front: "In a series circuit, what is the same in every part, and how do resistances combine?"
+    back: "The current is the same. The resistances add."
+  - id: divider
+    bite: "Series circuits"
+    front: "What is the voltage divider formula?"
+    back: "Vout = Vin × R2 ÷ (R1 + R2)."
+  - id: parallel
+    bite: "Parallel circuits"
+    front: "What is 'product over sum'?"
+    back: "The equivalent resistance of two parallel resistors: (R1 × R2) ÷ (R1 + R2)."
+  - id: parallel-homes
+    bite: "Parallel circuits"
+    front: "Why are the outlets in a building wired in parallel?"
+    back: "Each device gets the full supply voltage, and one can be switched off without affecting the others."
+  - id: reduce
+    bite: "Reducing a network"
+    front: "How do you find the total current in a series-parallel network?"
+    back: "Replace series or parallel groups with their equivalent resistance until one resistor is left, then divide the voltage by it."
+  - id: short
+    bite: "Short circuits"
+    front: "Why does a short circuit draw a very large current?"
+    back: "It has almost no resistance, and by Ohm's law a tiny resistance means a huge current."
+  - id: kcl
+    bite: "Kirchhoff's current law"
+    front: "What does Kirchhoff's current law say, and why is it true?"
+    back: "Current into a node equals current out, because charge cannot pile up or disappear."
+  - id: kvl
+    bite: "Kirchhoff's voltage law"
+    front: "What does Kirchhoff's voltage law say?"
+    back: "The voltages around any closed loop add to zero (conservation of energy)."
+  - id: nodal
+    bite: "Nodal analysis"
+    front: "What are the steps of nodal analysis?"
+    back: "Choose a ground, name the unknown node voltages, write KCL at each node using Ohm's law, and solve."
+  - id: thevenin
+    bite: "Thevenin equivalents"
+    front: "How do you find a Thevenin equivalent?"
+    back: "V_th is the open-circuit voltage at the terminals. R_th is the resistance between them with each voltage source replaced by a wire."
+  - id: superposition
+    bite: "Superposition"
+    front: "How does superposition work, and what can it not be used for?"
+    back: "Add the effect of each source acting alone, with the other sources replaced by wires. It does not work for power."
+  - id: tau
+    bite: "Capacitors and the RC time constant"
+    front: "What is the RC time constant, and what happens after one and five time constants?"
+    back: "τ = R × C. After one, the capacitor is at about 63% of the source voltage; after five, above 99%."
+  - id: cap-dc
+    bite: "Capacitors and the RC time constant"
+    front: "How does a full capacitor act in a DC circuit?"
+    back: "As an open circuit: no more current flows through it."
+  - id: meters
+    bite: "Meters"
+    front: "How do you connect a voltmeter and an ammeter?"
+    back: "A voltmeter in parallel, across the part. An ammeter in series, in the path of the current."
+  - id: schematic
+    bite: "Schematics"
+    front: "What does a dot mean where two lines cross on a schematic?"
+    back: "The wires join. Lines that cross without a dot do not connect."
+  - id: misconception-used-up
+    bite: "IX. Common Misconceptions"
+    front: "Does a lamp use up current?"
+    back: "No. The same current flows in and out. The lamp uses energy, not charge."
+  - id: open-questions
+    bite: "X. Open Questions"
+    front: "Name two open questions at the edges of DC circuit theory."
+    back: "Room-temperature superconductors, and how current flows in wires only a few atoms wide."

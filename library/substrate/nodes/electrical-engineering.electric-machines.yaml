@@ -1,0 +1,10 @@
+id: electrical-engineering.electric-machines
+title: Motors, Generators and Transformers
+one_liner: "How magnetism turns electricity into motion and back, and how transformers change voltage."
+tier: 4
+level: intermediate
+prerequisites:
+  - electrical-engineering.ac-circuits
+related:
+  - electrician.motors-and-controls
+discipline: electrical-engineering

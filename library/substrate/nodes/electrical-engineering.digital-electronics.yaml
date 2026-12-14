@@ -1,0 +1,10 @@
+id: electrical-engineering.digital-electronics
+title: Digital Electronics
+one_liner: "Binary, logic gates, Boolean algebra, flip-flops, counters and memory, and how gates become a processor."
+tier: 2
+level: intermediate
+prerequisites:
+  - electrical-engineering.semiconductors
+related:
+  - technology.how-computers-work
+discipline: electrical-engineering
