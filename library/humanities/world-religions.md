@@ -4,7 +4,13 @@ title: World Religions
 status: review
 node: humanities.world-religions
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, Pew 2025 shares, 8 quiz answers, cards. 1 fixed, 2 left for
+      a person; see reports/fact-check/world-religions.md."
 ---
 
 # World Religions
@@ -84,7 +90,7 @@ flowchart TD
   A["Abraham:<br/>covenant with one God"] --> J["Judaism:<br/>Torah, the covenant<br/>with Israel"]
   J --> C["Christianity (1st century CE):<br/>Jesus as Messiah<br/>and Son of God"]
   J --> I["Islam (7th century CE):<br/>Muhammad as the<br/>final prophet"]
-  C -. "honours" .-> I
+  I -. "honours Jesus<br/>as a prophet" .-> C
   C --> CB["Catholic, Orthodox,<br/>Protestant and others"]
   I --> IB["Sunni, Shia<br/>and others"]
 ```

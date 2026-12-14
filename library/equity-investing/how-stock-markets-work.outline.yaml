@@ -1,0 +1,115 @@
+# Reference outline for how-stock-markets-work.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I Equity Investments readings "Market Organization
+# and Structure" and "Overview of Equity Securities", Bodie, Kane and Marcus, Investments
+# (ch. 2-3), and the US SEC's investor guides on Investor.gov.
+sources:
+  - title: CFA Institute, Market Organization and Structure (CFA Program Level I refresher reading, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: CFA Institute, Overview of Equity Securities (CFA Program Level I refresher reading, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Bodie, Z., Kane, A. and Marcus, A. Investments, 13th ed. (McGraw Hill, 2024), ch. 2-3
+    url: https://www.mheducation.com/
+  - title: US Securities and Exchange Commission, Investor.gov - Stocks, Types of orders, Initial public offerings
+    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks
+  - title: Dimson, E., Marsh, P. and Staunton, M. UBS Global Investment Returns Yearbook 2026
+    url: https://www.ubs.com/global/en/investment-bank/insights-and-data/articles/global-investment-returns-yearbook-2026.html
+ideas:
+  - id: share
+    group: What a share is
+    idea: A share is part ownership of a company and a residual claim on what is left after creditors are paid
+    terms: [share, residual claim]
+  - id: limited-liability
+    group: What a share is
+    idea: Shareholders can lose what they paid but no more (limited liability), while upside is open-ended
+    terms: [limited liability]
+  - id: share-classes
+    group: What a share is
+    idea: Common and preferred shares differ in voting, dividends and priority; some companies have dual-class shares
+    terms: [common share, preferred share, dual-class]
+    diagram: comparison
+  - id: primary-market
+    group: How companies sell shares
+    idea: In the primary market a company sells new shares for cash, first in an initial public offering with underwriters and a prospectus
+    terms: [primary market, initial public offering, underwriter, prospectus]
+    diagram: process
+  - id: other-listings
+    group: How companies sell shares
+    idea: Follow-on offerings and direct listings are other ways to sell or list shares
+    terms: [follow-on offering, direct listing]
+    level: intermediate
+  - id: secondary-market
+    group: How shares trade
+    idea: In the secondary market investors trade existing shares with each other; the company gets no cash
+    terms: [secondary market, exchange, broker]
+  - id: order-book
+    group: How shares trade
+    idea: The order book holds bids and asks; the gap between the best bid and best ask is the spread, a cost of trading
+    terms: [order book, bid, ask, spread]
+    diagram: comparison
+  - id: order-types
+    group: How shares trade
+    idea: Market, limit and stop orders trade off certainty of execution against certainty of price
+    terms: [market order, limit order, stop order]
+  - id: liquidity
+    group: How shares trade
+    idea: Market makers and many traders make a market liquid; liquidity means trading quickly at low cost
+    terms: [liquidity, market maker]
+  - id: settlement
+    group: How shares trade
+    idea: After a trade, clearing and settlement move cash and shares; US stocks settle one business day later (T+1)
+    terms: [clearing, settlement, T+1]
+    diagram: process
+  - id: market-cap
+    group: Size and value
+    idea: Market capitalization is price times shares outstanding; float is the part that trades freely
+    terms: [market capitalization, shares outstanding, float]
+  - id: total-return
+    group: Size and value
+    idea: Shareholders earn dividends and price change; total return counts both
+    terms: [dividend, total return]
+  - id: splits-buybacks
+    group: Size and value
+    idea: A stock split changes the share count but not the value; a buyback returns cash and reduces the share count
+    terms: [stock split, buyback]
+  - id: indexes
+    group: Indexes and funds
+    idea: An index tracks a basket of shares; price-weighted and market-cap-weighted indexes differ
+    terms: [index, price-weighted, market-cap-weighted]
+    diagram: comparison
+  - id: index-funds
+    group: Indexes and funds
+    idea: Index funds and ETFs let investors own a whole index cheaply
+    terms: [index fund, ETF]
+  - id: participants
+    group: Who is in the market
+    idea: Retail and institutional investors; buy-side firms invest money, sell-side firms trade and publish research
+    terms: [retail investor, institutional investor, buy-side, sell-side]
+    diagram: hierarchy
+  - id: regulation
+    group: Rules
+    idea: The SEC regulates US markets and requires disclosure in 10-K, 10-Q and 8-K filings
+    terms: [SEC, disclosure, 10-K]
+  - id: insider-trading
+    group: Rules
+    idea: Trading on material non-public information is illegal insider trading
+    terms: [insider trading, material non-public information]
+  - id: short-margin
+    group: Rules
+    idea: Buying on margin and short selling borrow money or shares and magnify gains and losses
+    terms: [margin, short selling]
+    level: intermediate
+  - id: circuit-breakers
+    group: Rules
+    idea: Market-wide circuit breakers pause trading after large falls in the S&P 500
+    terms: [circuit breaker]
+    level: intermediate
+  - id: long-run
+    group: What history shows
+    idea: Over long periods shares have beaten bonds and cash, but with deep falls along the way
+    terms: [equity risk premium, drawdown]
+    diagram: comparison
+  - id: global
+    group: What history shows
+    idea: The US is about 60% of world stock market value; markets abroad matter for diversification
+    terms: [home bias]
+    level: intermediate

@@ -4,7 +4,14 @@ title: Probability and Chance
 status: review
 node: thinking.probability-and-chance
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Base-rate trees, micromort and roulette expected values, 8 quiz answers,
+      cards. 0 fixed, 2 left for a person; see
+      reports/fact-check/probability-and-chance.md."
 ---
 # Probability and Chance
 

@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "How Music Works"
+title: How Music Works
 status: review
 node: humanities.how-music-works
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, interval and octave arithmetic, 8 quiz answers, cards. 2
+      fixed, 1 left for a person; see reports/fact-check/how-music-works.md."
 ---
 
 # How Music Works
@@ -43,7 +49,7 @@ xychart-beta
 
 ### Loudness
 
-How loud a sound is depends on the size, or amplitude, of the pressure waves. Loudness is measured in **decibels** (dB), a scale on which each step of 10 dB means ten times more sound energy, and is heard as roughly twice as loud. Quiet conversation is about 60 dB; a rock concert can exceed 110 dB.
+How loud a sound is depends on the size, or amplitude, of the pressure waves. Loudness is measured in **decibels** (dB), a scale on which each step of 10 dB means ten times more sound energy, and is heard as roughly twice as loud. Normal conversation is about 60 dB; a rock concert can exceed 110 dB.
 
 Long or repeated exposure to sound above about 85 dB can permanently damage the tiny hair cells in the inner ear. The World Health Organization warns that more than a billion young people risk hearing loss from unsafe listening, for example through headphones at high volume (WHO 2022).
 
@@ -74,7 +80,7 @@ Rhythm is the pattern of long and short sounds placed over the beat. Some notes 
 
 ### Scales and the octave
 
-When one note has exactly twice the frequency of another, the two sound so similar that they share the same letter name. This distance is an **octave**: A at 220 Hz, 440 Hz and 880 Hz are all called A. Every culture that has been studied treats octaves as related.
+When one note has exactly twice the frequency of another, the two sound so similar that they share the same letter name. This distance is an **octave**: A at 220 Hz, 440 Hz and 880 Hz are all called A. Most cultures that have been studied treat octaves as related, but not all do.
 
 Western music divides the octave into 12 equal steps, each called a **semitone**, the distance between neighbouring keys on a piano. A **scale** is a set of notes chosen from these, in order. The major scale, which sounds bright and familiar, uses a fixed pattern of whole steps (W, two semitones) and half steps (H, one semitone):
 

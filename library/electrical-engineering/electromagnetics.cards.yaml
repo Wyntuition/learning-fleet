@@ -1,0 +1,71 @@
+# Flash cards for electromagnetics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: fields
+    bite: "Electric and magnetic fields"
+    front: "How do electric and magnetic field lines differ?"
+    back: "Electric field lines start on positive charges and end on negative ones; magnetic field lines form closed loops."
+  - id: energy
+    bite: "Electric and magnetic fields"
+    front: "Where does the energy from a battery to a lamp mostly flow?"
+    back: "Through the fields in the space around the wires, guided by them."
+  - id: maxwell
+    bite: "Maxwell's equations"
+    front: "What are Maxwell's four equations in words?"
+    back: "Field lines start and end on charges; no magnetic monopoles; changing B makes E (Faraday); currents and changing E make B (Ampère-Maxwell)."
+  - id: displacement
+    bite: "Maxwell's equations"
+    front: "What is displacement current?"
+    back: "A changing electric field that acts like a current in making a magnetic field, as in a charging capacitor's gap."
+  - id: waves
+    bite: "How an electromagnetic wave forms"
+    front: "How does an electromagnetic wave sustain itself?"
+    back: "A changing electric field makes a changing magnetic field and vice versa, so the pair travels away at the speed of light."
+  - id: wavelength
+    bite: "Wavelength and frequency"
+    front: "What is the wavelength of 2.4 GHz Wi-Fi?"
+    back: "λ = c ÷ f = 3 × 10⁸ ÷ 2.4 × 10⁹ = 12.5 cm."
+  - id: spectrum
+    bite: "The electromagnetic spectrum"
+    front: "Which parts of the electromagnetic spectrum are ionizing?"
+    back: "Ultraviolet and above (X-rays, gamma rays); radio and microwaves are non-ionizing."
+  - id: tline
+    bite: "When wires become transmission lines"
+    front: "When must a wire be treated as a transmission line, and what Z₀ do common coax cables have?"
+    back: "When it is longer than about a tenth of a wavelength. Coax: 50 Ω for radio, 75 Ω for video."
+  - id: reflection
+    bite: "Reflections and matching"
+    front: "What is the reflection coefficient of a 75 Ω load on a 50 Ω line?"
+    back: "Γ = (75 − 50) ÷ (75 + 50) = 0.2, so 4% of the power reflects."
+  - id: skin
+    bite: "The skin effect"
+    front: "What is the skin depth of copper at 60 Hz and at 1 GHz?"
+    back: "About 8.5 mm at 60 Hz and about 2 µm at 1 GHz."
+  - id: dipole
+    bite: "How antennas work"
+    front: "What are the length and impedance of a half-wave dipole?"
+    back: "About half a wavelength (in practice about 5% shorter), with about 73 Ω input impedance."
+  - id: gain
+    bite: "Gain and directivity"
+    front: "Does a high-gain antenna add power?"
+    back: "No. It focuses power into a narrower beam; a dipole has about 2.15 dBi."
+  - id: path-loss
+    bite: "How far a signal reaches"
+    front: "How much does free-space signal drop when distance doubles, and when it grows tenfold?"
+    back: "6 dB for double; 20 dB for tenfold (inverse square law)."
+  - id: emc
+    bite: "Shielding and interference"
+    front: "How does a Faraday cage block fields?"
+    back: "A closed conductive enclosure, or a mesh with holes much smaller than the wavelength, stops fields from passing."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Who confirmed electromagnetic waves experimentally, and when?"
+    back: "Heinrich Hertz, in 1887."
+  - id: misconceptions
+    bite: "VII. Common Misconceptions"
+    front: "Do signals in cable travel at the speed of light?"
+    back: "No. They travel slower, often about two thirds as fast."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Name one open question in electromagnetics."
+    back: "Sharing crowded spectrum, practical metamaterials, or long-term low-level radio exposure research."

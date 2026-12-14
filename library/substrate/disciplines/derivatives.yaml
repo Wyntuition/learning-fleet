@@ -1,0 +1,15 @@
+id: derivatives
+title: Options, Futures and Swaps
+description: >-
+  What derivatives are and how professionals price and use them: forwards and
+  futures, swaps, options and option strategies, option pricing and the
+  Greeks, hedging, and the risks and rules of derivatives trading. Topics
+  follow the CFA Institute's Derivatives readings, Hull's standard text, and
+  the options parts of FINRA's Series 7 outline. These primers teach; they are
+  not investment advice. Derivatives can lose more than the money put in.
+library_dir: library/derivatives
+tiers:
+  1: Foundations
+  2: Forwards, Futures and Swaps
+  3: Options
+  4: Using Derivatives Safely

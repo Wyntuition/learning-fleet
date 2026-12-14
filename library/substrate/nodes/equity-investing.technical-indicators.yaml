@@ -1,0 +1,10 @@
+id: equity-investing.technical-indicators
+title: "Technical Indicators, Breadth and Sentiment"
+one_liner: "Moving averages, momentum and oscillators, market breadth, sentiment and flows, and how to test a trading rule."
+tier: 1
+level: intermediate
+prerequisites:
+  - equity-investing.technical-analysis
+related:
+  - equity-investing.market-efficiency
+discipline: equity-investing

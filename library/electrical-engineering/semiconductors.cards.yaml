@@ -1,0 +1,71 @@
+# Flash cards for semiconductors.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: band-gap
+    bite: "Between a conductor and an insulator"
+    front: "What is a band gap, and how large is it in silicon?"
+    back: "The energy an electron needs to jump from the valence band to the conduction band; about 1.1 eV in silicon."
+  - id: doping
+    bite: "Doping: n-type and p-type"
+    front: "What makes silicon n-type, and what makes it p-type?"
+    back: "n-type: doped with phosphorus (five outer electrons), extra free electrons. p-type: doped with boron (three), holes."
+  - id: depletion
+    bite: "The pn junction"
+    front: "What is the depletion region of a pn junction?"
+    back: "A thin layer at the boundary with no free carriers, whose fixed charges make a field that acts as a barrier."
+  - id: bias
+    bite: "Forward and reverse bias"
+    front: "What is the simple model of a silicon diode?"
+    back: "Forward biased: a closed switch with a 0.7 V drop. Reverse biased: an open switch."
+  - id: rectifier
+    bite: "Rectifiers"
+    front: "What does a bridge rectifier with a smoothing capacitor do?"
+    back: "Four diodes flip the negative half cycles so current flows one way; the capacitor fills the gaps, giving DC with small ripple."
+  - id: rectifier-peak
+    bite: "Rectifiers"
+    front: "What DC voltage does a bridge with 12 V RMS in charge its capacitor to?"
+    back: "About 12 × 1.414 − 1.4 ≈ 15.6 V."
+  - id: special
+    bite: "LEDs, solar cells and Zener diodes"
+    front: "What do an LED, a solar cell and a Zener diode each do?"
+    back: "LED: light from current. Solar cell: current from light. Zener: holds a set voltage in reverse breakdown."
+  - id: led-resistor
+    bite: "Sizing an LED's resistor"
+    front: "What resistor does a 2.0 V LED at 10 mA need on a 5 V supply?"
+    back: "(5 − 2.0) ÷ 0.010 = 300 Ω; use 330 Ω."
+  - id: bjt
+    bite: "The bipolar junction transistor"
+    front: "How does an NPN BJT's base current control its collector current?"
+    back: "I_C = β × I_B, with β often about 100; the base must be about 0.7 V above the emitter."
+  - id: mosfet
+    bite: "The MOSFET"
+    front: "Why does a MOSFET need almost no power to stay on?"
+    back: "Its gate is insulated by oxide, so it is controlled by voltage and draws almost no gate current."
+  - id: switch
+    bite: "The transistor as a switch"
+    front: "Why does a transistor switch waste little power?"
+    back: "Fully on it has a small voltage across it; fully off almost no current flows."
+  - id: flyback
+    bite: "The transistor as a switch"
+    front: "What does a flyback diode across a relay coil do?"
+    back: "Gives the coil's current a safe path at turn-off, so its voltage spike does not destroy the transistor."
+  - id: amplifier
+    bite: "The transistor as an amplifier"
+    front: "What does biasing an amplifier do?"
+    back: "Sets a steady operating point in the middle of the active region so the signal can swing both ways."
+  - id: history
+    bite: "From one transistor to billions"
+    front: "What is CMOS, and why do almost all chips use it?"
+    back: "Paired N- and P-channel MOSFETs, one always off, so the pair draws almost no current except while switching."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Who won the 1956 Nobel Prize in Physics, and for what?"
+    back: "Bardeen, Brattain and Shockley, for the transistor."
+  - id: misconceptions
+    bite: "VI. Common Misconceptions"
+    front: "Does a transistor amplifier create energy?"
+    back: "No. It controls energy from the power supply; the signal only steers it."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question about semiconductors."
+    back: "Which materials follow silicon, how far shrinking can go, or which new devices could replace CMOS."

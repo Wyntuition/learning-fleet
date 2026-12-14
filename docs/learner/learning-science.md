@@ -85,15 +85,23 @@ Learning signals also expose doc problems, so they feed back into `learn check` 
 - **Confusion notes** (`learner.confusion`): select a passage in the reader and press "I don't get this", or use `learn notes add`. Notes stay open until resolved.
 - **Edited since learned:** when you recall a topic well, the app stores a hash of each primer section. If a section later changes, `status`, `review` and Today list the edited sections so you can skim them before the next check.
 
+## Teach It Back
+
+Free recall of a whole idea, in your own words, is one of the strongest study methods: it is self-explanation and retrieval practice together, and it shows gaps that short questions miss (Chi et al. 1994; Karpicke & Blunt 2011; Fiorella & Mayer 2016 on learning by teaching). The **Teach it back** screen (`#teach=<topic>`, or `learn teachback`) asks for it:
+
+- You pick one part of a topic (an outline group, usually 2 to 6 ideas) or the whole topic, and write an explanation from memory. The ideas stay hidden while you write.
+- Then you rate each outline idea: missed, partly, or got it. The score and the ideas to review, with a link to the bite to reread, come next.
+- **Model grading (optional):** when the server has an Anthropic API key, Claude rates each idea, lists errors and gives short feedback. You can change any rating. This is the answer to lenient self-grading above.
+- Teach-backs do not move review dates yet; the plan is to let a weak teach-back bring a review forward (Linear TOD-33).
+
 ---
 
 ## Not Built Yet (Ranked By Expected Value)
 
-1. **Explain-back grading.** You write a one-paragraph explanation, and a model grades it against the answer key and the primer, pointing at the missing idea. This tackles self-grading bias and is the strongest form of self-explanation. It needs an LLM seam ([`../architecture/llm-seams.md`](../architecture/llm-seams.md)).
-2. **Cross-topic synthesis questions.** Questions on an index or goal that need two primers at once (e.g. "why does the sky's color follow from the same physics as a thermal camera?"). Integration is where understanding of "the world" actually forms.
-3. **Delayed confidence ratings at review time.** Judgments of learning made after a delay are far more accurate than immediate ones (Nelson & Dunlosky 1991). Asking "how well do you know X?" before a review starts would give a cheap calibration signal for the whole topic.
-4. **Worked examples and diagrams in primers.** Dual coding and worked examples help most for novices; this is a writing guideline, not code.
-5. **FSRS scheduling** once there is enough review history (see above).
+1. **Cross-topic synthesis questions.** Questions on an index or goal that need two primers at once (e.g. "why does the sky's color follow from the same physics as a thermal camera?"). Integration is where understanding of "the world" actually forms.
+2. **Delayed confidence ratings at review time.** Judgments of learning made after a delay are far more accurate than immediate ones (Nelson & Dunlosky 1991). Asking "how well do you know X?" before a review starts would give a cheap calibration signal for the whole topic.
+3. **Worked examples and diagrams in primers.** Dual coding and worked examples help most for novices; this is a writing guideline, not code.
+4. **FSRS scheduling** once there is enough review history (see above).
 
 ---
 

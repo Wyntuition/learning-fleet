@@ -126,6 +126,33 @@ export const TopicCheckSchema = z.object({
 });
 export type TopicCheck = z.infer<typeof TopicCheckSchema>;
 
+/** 0 missed · 1 partly · 2 got it: how well a teach-back covered one outline idea. */
+export const IdeaRatingSchema = z.number().int().min(0).max(2);
+
+/**
+ * One "teach it back" attempt: the learner explains a topic (or one part of it)
+ * from memory, then the explanation is rated idea by idea against the topic's
+ * reference outline, by the learner or by a model. It does not move the review
+ * schedule.
+ */
+export const TeachbackSchema = z.object({
+  date: z.string(),
+  /** Outline group slug the attempt covered, or null for the whole topic. */
+  part: z.string().nullable().default(null),
+  /** What the learner wrote. */
+  text: z.string(),
+  /** Outline idea id → rating. Ideas left out were not rated. */
+  ratings: z.record(IdeaRatingSchema).default({}),
+  /** Share of available points earned, 0-1. */
+  score: z.number().min(0).max(1),
+  graded_by: z.enum(["self", "model"]).default("self"),
+  /** Model only: what was wrong or unclear in the explanation. */
+  feedback: z.string().optional(),
+  /** Model only: the model id that graded. */
+  model: z.string().optional(),
+});
+export type Teachback = z.infer<typeof TeachbackSchema>;
+
 export const TopicStateSchema = z.object({
   status: TopicStatusSchema.default("unread"),
   last_read: z.string().nullable().default(null),
@@ -145,6 +172,8 @@ export const TopicStateSchema = z.object({
   sections_read: z.array(z.string()).default([]),
   /** Bite ids (`<section-slug>/<n>`) read in the bite reader. */
   bites_read: z.array(z.string()).default([]),
+  /** "Teach it back" attempts, oldest first. */
+  teachbacks: z.array(TeachbackSchema).default([]),
 });
 
 /** "I don't get this" note left on a library doc; open notes surface as doc findings. */

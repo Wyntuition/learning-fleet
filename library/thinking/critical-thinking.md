@@ -4,7 +4,13 @@ title: Critical Thinking and Reasoning
 status: review
 node: thinking.critical-thinking
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, quotes, 8 quiz answers, cards. 1 fixed, 2 left for a person;
+      see reports/fact-check/critical-thinking.md."
 ---
 # Critical Thinking and Reasoning
 
@@ -168,7 +174,7 @@ Real cases are subtler. "Evolution is only a theory" uses "theory" in the everyd
 
 The **principle of charity** says: when you assess an argument, take it in its strongest reasonable form. If someone's words can be read in a sensible way or a silly way, assume the sensible one. Some people call building the best version of an opposing view **steelmanning**, the opposite of a straw man.
 
-There are two reasons. It is fair to the other person. And it tests your own view: if you can only beat a weak version of the other side, you have not shown much. The philosopher Daniel Dennett suggested a rule: before you criticise a view, state it so well that its holder says, "Thanks, I wish I had put it that way" (Dennett 2013).
+There are two reasons. It is fair to the other person. And it tests your own view: if you can only beat a weak version of the other side, you have not shown much. The philosopher Daniel Dennett gave a rule from the game theorist Anatol Rapoport: before you criticise a view, state it so well that its holder says, "Thanks, I wish I'd thought of putting it that way" (Dennett 2013).
 
 ### Confidence that matches the evidence
 

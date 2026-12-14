@@ -1,0 +1,57 @@
+# Reference outline for signals-and-systems.md: the key ideas a complete treatment needs.
+# Groups follow Oppenheim and Willsky, Signals and Systems (2nd ed.), Lathi and Green,
+# Linear Systems and Signals (3rd ed.), and Smith, The Scientist and Engineer's Guide
+# to Digital Signal Processing.
+sources:
+  - title: Oppenheim, A. V. and Willsky, A. S. with Nawab, S. H. Signals and Systems, 2nd ed. (Prentice Hall, 1997)
+  - title: Lathi, B. P. and Green, R. A. Linear Systems and Signals, 3rd ed. (Oxford University Press, 2018)
+  - title: Smith, S. W. The Scientist and Engineer's Guide to Digital Signal Processing (California Technical Publishing, 1997)
+    url: https://www.dspguide.com/
+ideas:
+  - id: signals
+    group: Signals and systems
+    idea: Signals carry information; continuous-time and discrete-time signals
+    terms: [signal, continuous-time, discrete-time]
+  - id: lti
+    group: Signals and systems
+    idea: Linear time-invariant systems obey superposition and do not change over time
+    terms: [linear, time-invariant, superposition]
+    diagram: structure
+  - id: convolution
+    group: Signals and systems
+    idea: An LTI system is fully described by its impulse response; output is input convolved with it
+    terms: [impulse response, convolution]
+  - id: fourier-series
+    group: Frequency
+    idea: Any periodic signal is a sum of sine waves - Fourier series and harmonics
+    terms: [Fourier series, harmonics, fundamental]
+    diagram: graph
+  - id: fourier-transform
+    group: Frequency
+    idea: The Fourier transform gives the spectrum of any signal; the FFT computes it fast
+    terms: [Fourier transform, spectrum, FFT]
+  - id: freq-response
+    group: Frequency
+    idea: Frequency response and transfer function - an LTI system scales and shifts each sine wave
+    terms: [frequency response, transfer function]
+  - id: laplace
+    group: Frequency
+    idea: Laplace and z-transforms, poles and zeros describe systems and their stability
+    terms: [Laplace transform, z-transform, poles]
+  - id: sampling
+    group: Sampling
+    idea: The sampling theorem - sample faster than twice the highest frequency or aliasing occurs
+    terms: [sampling theorem, Nyquist, aliasing]
+    diagram: process
+  - id: quantization
+    group: Sampling
+    idea: Quantization adds noise; each bit adds about 6 dB of signal-to-noise ratio
+    terms: [quantization, signal-to-noise ratio]
+  - id: digital-filters
+    group: Digital processing
+    idea: Digital filters - FIR (moving average) and IIR (feedback)
+    terms: [FIR, IIR, moving average]
+  - id: modulation
+    group: Digital processing
+    idea: Modulation shifts a signal to a carrier frequency so many signals share the spectrum
+    terms: [modulation, carrier, bandwidth]

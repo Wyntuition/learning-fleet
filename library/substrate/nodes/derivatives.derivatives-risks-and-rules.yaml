@@ -1,0 +1,11 @@
+id: derivatives.derivatives-risks-and-rules
+title: "Derivative Risks, Margin and Rules"
+one_liner: "Leverage, counterparty and liquidity risk, options account approval and the ODD, futures and options margin, and famous losses."
+tier: 4
+level: intermediate
+prerequisites:
+  - derivatives.option-strategies
+  - derivatives.forwards-and-futures
+related:
+  - securities-practice.margin-accounts
+discipline: derivatives

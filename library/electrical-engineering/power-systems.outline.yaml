@@ -1,0 +1,58 @@
+# Reference outline for power-systems.md: the key ideas a complete treatment needs.
+# Groups follow Glover, Overbye and Sarma, Power System Analysis and Design (6th ed.),
+# von Meier, Electric Power Systems: A Conceptual Introduction, and NERC
+# reliability standards and event reports.
+sources:
+  - title: Glover, J. D., Overbye, T. J. and Sarma, M. S. Power System Analysis and Design, 6th ed. (Cengage, 2017)
+  - title: von Meier, A. Electric Power Systems - A Conceptual Introduction (Wiley-IEEE Press, 2006)
+  - title: NERC Reliability Standards
+    url: https://www.nerc.com/pa/Stand/Pages/default.aspx
+ideas:
+  - id: structure
+    group: The grid
+    idea: A grid has generation, transmission, substations and distribution
+    terms: [generation, transmission, substation, distribution]
+    diagram: process
+  - id: three-phase
+    group: The grid
+    idea: Why grids use three-phase AC - steady power, fewer conductors, rotating fields
+    terms: [three-phase, balanced]
+  - id: high-voltage
+    group: The grid
+    idea: High voltage cuts transmission losses because losses grow with current squared
+    terms: [transmission voltage, losses]
+  - id: balance
+    group: Keeping balance
+    idea: Supply must match demand every instant; frequency shows the balance
+    terms: [frequency, inertia, demand]
+    diagram: graph
+  - id: reserves
+    group: Keeping balance
+    idea: Primary, secondary and tertiary control restore frequency after a loss
+    terms: [primary response, automatic generation control, reserves]
+  - id: dispatch
+    group: Keeping balance
+    idea: Operators dispatch plants in merit order to meet demand at least cost
+    terms: [dispatch, merit order]
+  - id: power-flow
+    group: Power flow and voltage
+    idea: Real power flows by phase angle across line reactance; reactive power supports voltage
+    terms: [power flow, phase angle, reactive power, voltage]
+    level: advanced
+  - id: protection
+    group: Protection and reliability
+    idea: Protection - relays detect faults and breakers clear them in a fraction of a second
+    terms: [fault, relay, circuit breaker]
+    diagram: process
+  - id: n-1
+    group: Protection and reliability
+    idea: Reliability rules - the N-1 criterion and the role of NERC and system operators
+    terms: [N-1, contingency, NERC]
+  - id: blackouts
+    group: Protection and reliability
+    idea: Blackouts happen when failures cascade - 2003 Northeast blackout, 2021 Texas
+    terms: [blackout, cascading]
+  - id: renewables
+    group: The changing grid
+    idea: Wind, solar and batteries connect through inverters, which changes inertia and control
+    terms: [inverter-based, storage]

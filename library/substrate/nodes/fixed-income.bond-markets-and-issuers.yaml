@@ -1,0 +1,8 @@
+id: fixed-income.bond-markets-and-issuers
+title: "Bond Markets and Issuers"
+one_liner: "Who issues bonds and how they trade: Treasuries, agencies, corporates, municipals and foreign bonds, dealers, and price transparency."
+tier: 1
+level: intro
+prerequisites:
+  - fixed-income.how-bonds-work
+discipline: fixed-income

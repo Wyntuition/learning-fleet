@@ -1,0 +1,11 @@
+id: equity-investing.financial-statements
+title: Reading Financial Statements
+one_liner: "The income statement, balance sheet and cash flow statement, how they link, accrual accounting, and where to find them in a company's filings."
+tier: 2
+level: intro
+prerequisites:
+  - equity-investing.how-stock-markets-work
+related:
+  - society.how-organisations-work
+discipline: equity-investing
+primer_path: library/equity-investing/financial-statements.md

@@ -1,0 +1,61 @@
+# Reference outline for commercial-wiring.md: the key ideas a complete treatment needs.
+# Groups follow NEC (NFPA 70, 2026) Articles 110, 210, 230, 250, 450, 500-505, 517 and 700,
+# Mullin and Simmons, Electrical Wiring Commercial (Cengage), and the NCCER Electrical
+# Level 3-4 modules on services, transformers and hazardous locations.
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: Mullin, R. C. and Simmons, P. Electrical Wiring Commercial, 18th ed. (Cengage, 2023)
+  - title: NCCER, Electrical Level 3 and Level 4 Trainee Guides, 11th ed. (Pearson, 2023)
+    url: https://www.nccer.org/craft-catalog/electrical/
+ideas:
+  - id: systems
+    group: Three-phase systems
+    idea: Commercial and industrial buildings use three-phase 208Y/120 V or 480Y/277 V systems
+    terms: [208Y/120, 480Y/277]
+    diagram: comparison
+  - id: why480
+    group: Three-phase systems
+    idea: Why large buildings use 480 V - less current, lighting at 277 V, step-down transformers for receptacles
+    terms: [277 V, step-down]
+  - id: distribution
+    group: Distribution
+    idea: Switchboards, panelboards and feeders form a distribution hierarchy
+    terms: [switchboard, panelboard, feeder]
+    diagram: hierarchy
+  - id: gfp
+    group: Distribution
+    idea: Ground-fault protection of equipment for large 480Y/277 V services
+    terms: [ground-fault protection of equipment]
+  - id: transformers
+    group: Transformers
+    idea: Sizing a dry-type transformer and calculating three-phase current
+    terms: [kVA, dry-type]
+  - id: sds
+    group: Transformers
+    idea: A transformer secondary is a separately derived system with its own system bonding jumper
+    terms: [separately derived system, system bonding jumper]
+  - id: methods
+    group: Wiring methods
+    idea: Commercial wiring methods - EMT, MC cable, cable tray and busway
+    terms: [cable tray, busway]
+  - id: mwbc
+    group: Wiring methods
+    idea: Multiwire branch circuits, handle ties, and phase balancing
+    terms: [multiwire branch circuit, balance]
+  - id: working-space
+    group: Working space
+    idea: Working space in front of equipment - depth, width, headroom and exits
+    terms: [working space, 3 ft]
+  - id: hazardous
+    group: Special locations
+    idea: Hazardous (classified) locations - classes, divisions and zones, explosionproof equipment and seals
+    terms: [classified, Class I, explosionproof]
+  - id: emergency
+    group: Special locations
+    idea: Emergency systems - egress lighting, generators, transfer switches and the 10-second rule
+    terms: [emergency system, transfer switch]
+  - id: healthcare
+    group: Special locations
+    idea: Health care facilities have essential electrical systems and extra grounding rules
+    terms: [health care, essential electrical system]

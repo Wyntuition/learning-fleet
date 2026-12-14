@@ -4,7 +4,13 @@ title: Ecology and Ecosystems
 status: review
 node: science.ecology
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 10% rule arithmetic, 8 quiz answers, cards. 1
+      fixed, 0 left for a person; see reports/fact-check/ecology.md."
 ---
 # Ecology and Ecosystems
 
@@ -126,7 +132,7 @@ flowchart LR
 
 ### Growth and its limits
 
-With plenty of food and space, a population shows **exponential** growth: it doubles again and again in a fixed time. Bacteria can double every 20 minutes. Even elephants, which breed slowly, would cover the Earth in a few thousand years if nothing stopped them. Darwin made this calculation in the *Origin*.
+With plenty of food and space, a population shows **exponential** growth: it doubles again and again in a fixed time. Bacteria can double every 20 minutes. Even elephants breed fast enough to explode: Darwin calculated in the *Origin* that one pair could have about 19 million descendants after 750 years, if nothing stopped them.
 
 Something always stops them. As a population grows, food runs short, disease spreads, and predators gather. Growth slows and levels off near the **carrying capacity**: the largest population the environment can support for a long time. This S-shaped pattern is called logistic growth.
 
@@ -333,6 +339,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 
    An invasive species. Island species often evolved without such predators, so they have no defences, and they have nowhere to escape to.
    </details>
+
+9. [apply] Wolves were brought back to Yellowstone National Park in 1995. Elk numbers fell, and willow trees along the rivers grew again. What idea does this show?
+   <details><summary>Answer</summary>
+
+   It shows a trophic cascade. A top predator changes the level below it (fewer elk, and elk that move more and stay less in one place), and that change affects the plants two levels down (less browsing on young willows). Wolves act as a keystone species. Scientists still discuss how large the wolves' effect was compared with other causes, such as drought and hunting by people.
+   </details>
+
+10. [apply] Bare rock left behind by a melting glacier is first covered by lichens and mosses. Centuries later, a forest grows there. What is this process called, and why do the small plants come first?
+    <details><summary>Answer</summary>
+
+    It is primary succession. At first there is no soil, so only tough pioneer species such as lichens and mosses can live there. They break down the rock and add dead material, and this slowly makes soil. The soil lets grasses and shrubs grow, and later trees, which shade out many of the first species.
+    </details>
 
 ---
 

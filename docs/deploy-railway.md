@@ -127,6 +127,9 @@ How it works and a reusable checklist: [docs/reference/google-sign-in.md](refere
 | `SESSION_SECRET` | random, saved in `learners/.session-secret` | Signs session cookies. Changing it signs everyone out. |
 | `HOST` | `127.0.0.1` (`0.0.0.0` in the image) | Address to listen on. |
 | `PORT` | Railway sets it | Falls back to `WEB_PORT`, then `8788`. |
+| `ANTHROPIC_API_KEY` | none | Turns on **Check with AI** in Teach it back. Without it, learners grade themselves. Each check is one request (about 5 to 10 US cents with the default model). |
+| `LEARNING_FLEET_GRADER_MODEL` | `claude-opus-5-5` | Model for Check with AI. |
+| `LEARNING_FLEET_GRADER` | on when a key is set | Set to `off` to hide Check with AI even when a key is set. |
 | `LEARNER_ID` | `default` | Learner used when accounts are off (local use with no users). |
 
 `/healthz` answers `ok` without sign-in. Railway uses it to know the deploy is healthy.

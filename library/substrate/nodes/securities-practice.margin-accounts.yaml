@@ -1,0 +1,8 @@
+id: securities-practice.margin-accounts
+title: "Margin Accounts"
+one_liner: "Regulation T, initial and maintenance margin, long and short margin calculations, SMA and buying power, and pattern day trading."
+tier: 4
+level: intermediate
+prerequisites:
+  - securities-practice.orders-and-execution
+discipline: securities-practice

@@ -1,0 +1,59 @@
+# Reference outline for troubleshooting.md: the key ideas a complete treatment needs.
+# Groups follow the NCCER Electrical Level 2-4 troubleshooting modules, NFPA 70E (2024)
+# for testing live circuits, NFPA 70B (2023) for maintenance, and the Fluke application
+# notes on testing methods.
+sources:
+  - title: NFPA 70E, Standard for Electrical Safety in the Workplace, 2024 edition
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e
+  - title: NFPA 70B, Standard for Electrical Equipment Maintenance, 2023 edition
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70b-standard-development/70b
+  - title: NCCER, Electrical Level 2 to Level 4 Trainee Guides, 11th ed. (Pearson, 2023)
+    url: https://www.nccer.org/craft-catalog/electrical/
+ideas:
+  - id: method
+    group: The method
+    idea: A step-by-step method - gather symptoms, form a hypothesis, test, fix, verify
+    terms: [symptom, hypothesis, verify]
+    diagram: process
+  - id: safety
+    group: The method
+    idea: Troubleshooting live circuits is energized work - qualified person, PPE, rated meter, de-energize to repair
+    terms: [qualified, de-energize]
+  - id: half-split
+    group: The method
+    idea: Half-splitting finds a fault in a long chain with few tests
+    terms: [half-splitting]
+  - id: faults
+    group: Kinds of faults
+    idea: Open circuits, short circuits and ground faults and how each shows up
+    terms: [open circuit, short circuit, ground fault]
+    diagram: comparison
+  - id: high-resistance
+    group: Kinds of faults
+    idea: High-resistance connections heat up; find them with a voltage drop test under load or a thermal camera
+    terms: [high-resistance connection, voltage drop test]
+  - id: open-neutral
+    group: Kinds of faults
+    idea: An open neutral puts 120 V loads in series across 240 V, so some lights go dim and others bright
+    terms: [open neutral, in series]
+    diagram: cause-effect
+  - id: ghost
+    group: Testing
+    idea: Ghost voltage on open conductors fools high-impedance meters; low-impedance mode or a load clears it
+    terms: [ghost voltage, low-impedance]
+  - id: trips
+    group: Testing
+    idea: Diagnosing a tripped breaker from when it trips - at once, after a while, or a GFCI or AFCI trip
+    terms: [trips at once, trips after]
+  - id: insulation
+    group: Testing
+    idea: Insulation resistance testing with a megohmmeter finds failing insulation before it shorts
+    terms: [insulation resistance, megohmmeter]
+  - id: motor-faults
+    group: Motors and maintenance
+    idea: Common motor faults - single phasing, bad bearings, failed windings, control faults
+    terms: [single phasing, windings]
+  - id: maintenance
+    group: Motors and maintenance
+    idea: Preventive maintenance and records stop faults before they happen
+    terms: [preventive maintenance, records]

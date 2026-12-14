@@ -4,14 +4,20 @@ title: How Organisations Work
 status: review
 node: society.how-organisations-work
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, citations, 8 quiz answers, cards. 1 fixed, 2 left for a
+      person; see reports/fact-check/how-organisations-work.md."
 ---
 
 # How Organisations Work
 
 Most adults spend much of their waking life inside organisations: companies, hospitals, schools, government departments, charities. Organisations let thousands of people work together toward goals that no one could reach alone, such as building an aircraft or running a health service. They also frustrate people with rules, meetings, politics and bad incentives. This primer explains why organisations exist, how they are owned and governed, how they are structured, what managers do, how incentives and motivation work, and why culture and teams matter.
 
-Sister primers: [How Markets Work](how-markets-work.md), [How Societies Work](how-societies-work.md), [Clear Writing](../thinking/clear-writing.md)
+Sister primers: [How Markets Work](how-markets-work.md), [How Societies Work](how-societies-work.md), [Clear Writing](../thinking/clear-writing.md), [Reading Financial Statements](../equity-investing/financial-statements.md)
 
 ---
 
@@ -145,7 +151,7 @@ Culture shapes behaviour where rules cannot reach: whether people admit mistakes
 
 Much work is done in a **team**: a small group with a shared goal and shared responsibility for the result. Good teams can solve problems that no individual could. Bad teams waste time, avoid conflict or are dominated by one voice.
 
-Amy Edmondson found that the best hospital teams reported more errors, not fewer. They were not making more mistakes; they felt safe enough to report them. She called this **psychological safety**: a shared belief that the team is safe for taking risks, such as speaking up, asking questions or admitting mistakes (Edmondson 1999). A large Google study of its own teams found psychological safety was the most important factor in team effectiveness (Google re:Work 2016).
+Amy Edmondson found that the best hospital teams reported more errors, not fewer. They were not making more mistakes; they felt safe enough to report them (Edmondson 1996). She called this **psychological safety**: a shared belief that the team is safe for taking risks, such as speaking up, asking questions or admitting mistakes (Edmondson 1999). A large Google study of its own teams found psychological safety was the most important factor in team effectiveness (Google re:Work 2016).
 
 ### Change
 
@@ -259,6 +265,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz soci
 - **US Department of Justice.** "Wells Fargo Agrees to Pay $3 Billion to Resolve Criminal and Civil Investigations into Sales Practices." 2020. https://www.justice.gov/opa/pr/wells-fargo-agrees-pay-3-billion-resolve-criminal-and-civil-investigations-sales-practices
 - **Ryan, R. M., & Deci, E. L.** "Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being." *American Psychologist* 55, 2000. https://doi.org/10.1037/0003-066X.55.1.68
 - **Schein, E. H.** *Organizational Culture and Leadership.* Jossey-Bass, 1985.
+- **Edmondson, A. C.** "Learning from Mistakes Is Easier Said Than Done: Group and Organizational Influences on the Detection and Correction of Human Error." *Journal of Applied Behavioral Science* 32, 1996. https://doi.org/10.1177/0021886396321001
 - **Edmondson, A.** "Psychological Safety and Learning Behavior in Work Teams." *Administrative Science Quarterly* 44, 1999. https://doi.org/10.2307/2666999
 - **Google re:Work.** "Guide: Understand Team Effectiveness." 2016. https://rework.withgoogle.com/guides/understanding-team-effectiveness/
 - **Brooks, F. P.** *The Mythical Man-Month.* Addison-Wesley, 1975.
