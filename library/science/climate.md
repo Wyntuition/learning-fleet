@@ -300,6 +300,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
    The long-run warming after a doubling of CO₂. The best estimate is 3 °C, with a likely range of 2.5–4 °C (IPCC 2021).
    </details>
 
+9. [apply] All the floating sea ice in the Arctic melts. Does that raise sea level much? What if the same mass of ice melts from the Greenland ice sheet?
+   <details><summary>Answer</summary>
+
+   Floating ice already pushes aside its own weight of water, so when it melts, sea level changes almost not at all. Greenland's ice sits on land. When it melts or slides into the sea, it adds new water to the ocean and sea level rises. Greenland holds enough ice to raise global sea level by about 7 meters. Melting sea ice still matters, but for a different reason: dark open water absorbs more sunlight than white ice, which causes more warming.
+   </details>
+
+10. [apply] A city has a heat wave that is hotter than any in its records. Someone says, "It's just weather." How can scientists tell if climate change made it more likely?
+    <details><summary>Answer</summary>
+
+    One event is weather, but scientists can compare how often such an event happens in today's climate with how often it would happen in a climate without human warming. They use long records and climate models for this (attribution studies). If the heat wave is, for example, ten times more likely now, warming made a large contribution. A small rise in average temperature causes a much larger rise in the number of extreme hot days.
+    </details>
+
 ---
 
 ## Key References

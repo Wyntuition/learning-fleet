@@ -301,6 +301,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
    Weather is chaotic: tiny uncertainties in today's conditions grow exponentially, so detailed forecasts lose skill after about a week to ten days, even with perfect physics. Climate concerns long-term averages and their response to things like greenhouse gases, and averages can be predictable even when individual days are not.
    </details>
 
+9. [apply] You drop a ball from a height of 20 meters. If you ignore air resistance, about how long does it take to land, and how fast is it moving when it hits the ground?
+   <details><summary>Answer</summary>
+
+   About 2 seconds, and about 20 meters per second (about 70 km/h). An object that falls freely covers a distance of one half × g × t², with g about 9.8 m/s². So t² = 2 × 20 ÷ 9.8 ≈ 4, and t ≈ 2 s. Its speed increases by about 9.8 m/s each second, so after 2 seconds it moves at about 20 m/s.
+   </details>
+
+10. [apply] A figure skater spins with her arms out. When she pulls her arms in, she spins much faster. Why?
+    <details><summary>Answer</summary>
+
+    Angular momentum is conserved when no outside twisting force acts. Angular momentum depends on how fast she spins and on how far her mass is from the axis of rotation. When she pulls her arms in, her mass is closer to the axis, so she must spin faster to keep the same angular momentum. Her kinetic energy increases, and the extra energy comes from the work her muscles do to pull her arms in.
+    </details>
+
 ---
 
 ## Key References

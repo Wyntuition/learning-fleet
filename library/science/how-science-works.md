@@ -341,6 +341,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
    That consensus moves with evidence. Wegener proposed drift in 1912 without a workable mechanism; the forces he suggested were far too weak to move continents. In the 1950s and 1960s, seafloor maps revealed mid-ocean ridges and symmetric magnetic stripes recording new crust forming, and the field changed its view within about a decade. That is self-correction working, not fashion.
    </details>
 
+9. [apply] A news story says, "People who drink a glass of red wine each day live longer." Name a possible confounder, and say what kind of study would test the claim better.
+   <details><summary>Answer</summary>
+
+   Possible confounders include income and general diet, because people who drink wine moderately are often richer and eat better. Another is the "sick quitter" problem: some people who do not drink stopped because they were already ill, which makes non-drinkers look less healthy. A randomized controlled trial would test the claim better, because random assignment balances these factors. When a trial is not possible, studies must measure and adjust for confounders, and compare like with like.
+   </details>
+
+10. [apply] Two labs measure the same quantity. Lab A gets 9.81 ± 0.01. Lab B gets 9.70 ± 0.20. Do their results disagree?
+    <details><summary>Answer</summary>
+
+    Not clearly. Lab B's range (9.50 to 9.90) includes Lab A's value, so the results agree within their uncertainties. Lab A's result is more precise, but that does not make Lab B wrong. Two results really disagree only when the difference between them is large compared with their combined uncertainty.
+    </details>
+
 ---
 
 ## Key References

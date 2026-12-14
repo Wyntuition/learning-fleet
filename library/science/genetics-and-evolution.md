@@ -300,6 +300,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
    Humans did not come from living monkeys or apes. Humans and other apes share common ancestors, and the different lines all kept evolving. One branch of a tree does not need the other branches to disappear.
    </details>
 
+9. [apply] In industrial England in the 1800s, dark peppered moths became common in areas where soot made tree bark black, while pale moths stayed common in clean areas. Explain this with natural selection.
+   <details><summary>Answer</summary>
+
+   The moths varied in color, and color is inherited. On dark bark, birds saw and ate more pale moths, so more dark moths lived long enough to reproduce and pass on their color. Over many generations, the dark form became common. When the air became cleaner in the 1900s, the pale form became common again. The environment did not cause the color changes: it selected among colors that already existed.
+   </details>
+
+10. [apply] A rare, harmless allele is found in half the people on a small island, but it is rare on the mainland nearby. If it gives no advantage, what could explain this?
+    <details><summary>Answer</summary>
+
+    Chance, through the founder effect, which is a kind of genetic drift. If the island was settled by a small number of people, and one or more of them carried the allele, it started at a high frequency. In a small population, random differences in who has children can then push the frequency up or down a lot. Selection is not needed to explain it.
+    </details>
+
 ---
 
 ## Key References

@@ -293,6 +293,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
    Both hemispheres work together on almost every task. Some functions lean to one side (language to the left in most people), but scans find no evidence that some people use one side more than the other.
    </details>
 
+9. [apply] A drug blocks the reuptake of serotonin at synapses. What happens to the signal at those synapses, and why?
+   <details><summary>Answer</summary>
+
+   After a neuron releases serotonin, pumps normally take it back into the sending neuron, and that ends the signal. If reuptake is blocked, serotonin stays in the gap longer and at a higher level, so it keeps acting on the receptors of the next neuron. This is how SSRI antidepressants work. Their effect on mood takes weeks, so the brain's slower changes in response matter more than the first chemical change.
+   </details>
+
+10. [apply] Two students study the same chapter. One reads it three times in one night. The other tests herself on it on three different days, with sleep between them. Who remembers more a week later, and why?
+    <details><summary>Answer</summary>
+
+    The second student. Recalling information makes a memory stronger than reading it again, and spreading practice over days works better than doing it all at once. Sleep also helps: during sleep the brain replays new memories and makes them more stable. Rereading feels easy, so it seems to work, but it builds weaker memories.
+    </details>
+
 ---
 
 ## Key References

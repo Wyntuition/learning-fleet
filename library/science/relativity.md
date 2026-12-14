@@ -355,6 +355,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
    About 5 years. At 87% of light speed the Lorentz factor is about 2, so her clock (and her body) runs at half the rate of Earth's clocks for the whole trip, ignoring the brief turnaround. The situation is not symmetric: she turns around, switching from one inertial frame to another, and feels the acceleration, while the home twin stays in a single inertial frame. In spacetime terms, the straight, unaccelerated path between departure and reunion records the most proper time, and hers is the bent path. When they meet again, both agree she is younger, so there is no contradiction.
    </details>
 
+9. [apply] A spaceship passes Earth at 60% of the speed of light and sends a pulse of light forward. How fast does the light travel, as measured on the ship and as measured on Earth?
+   <details><summary>Answer</summary>
+
+   At the speed of light, c, for both. The second postulate says that light in a vacuum has the same speed for every inertial observer. Speeds do not simply add (0.6c + c), because the observers measure time and distance differently. Experiments with light from fast-moving sources confirm this.
+   </details>
+
+10. [apply] Why can a spacecraft never reach the speed of light, even if its engine fires for a very long time?
+    <details><summary>Answer</summary>
+
+    As the spacecraft goes faster, each extra push adds less speed, as measured from Earth. The energy needed to go faster grows without limit as the speed comes near c: the kinetic energy is (γ − 1)mc², and γ becomes infinitely large at the speed of light. So reaching c would need an infinite amount of energy. Particle accelerators show this: protons get more and more energy but only come very close to c.
+    </details>
+
 ---
 
 ## Key References

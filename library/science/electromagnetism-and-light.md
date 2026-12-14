@@ -307,6 +307,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
    Each element absorbs and emits light only at specific wavelengths, a unique pattern of spectral lines. Matching a star's lines to lab spectra identifies its elements. Helium was found this way in the Sun's spectrum in 1868, decades before it was found on Earth in 1895.
    </details>
 
+9. [apply] A 2,000-watt kettle runs on a 230-volt supply. About what current does it use, and why is a thin extension cord dangerous for it?
+   <details><summary>Answer</summary>
+
+   About 8.7 amperes, because power = voltage × current, so current = 2,000 ÷ 230. A wire turns some energy into heat, and that heat increases with the square of the current multiplied by the wire's resistance. A thin cord has more resistance than a thick one, so with a high current it can become hot enough to melt its insulation and start a fire.
+   </details>
+
+10. [apply] A straw in a glass of water looks bent where it goes into the water. Why?
+    <details><summary>Answer</summary>
+
+    Light travels more slowly in water than in air (about three quarters of its speed in air), so it changes direction when it goes from water into air. This is refraction. Your brain assumes that light travels in straight lines, so it sees the part of the straw under the water in a different position from where it really is, and the straw looks broken at the surface.
+    </details>
+
 ---
 
 ## Key References
