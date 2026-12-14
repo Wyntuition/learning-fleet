@@ -11,7 +11,7 @@ reviews: []
 
 Motors use more of the world's electricity than any other kind of load. They turn the fans, pumps, compressors and conveyors in every commercial and industrial building. An electrician who works with motors must do two things: size the circuit that feeds the motor so that it starts and runs without tripping or overheating, and wire the controls that start, stop and protect it.
 
-This primer explains how a three-phase induction motor works, how to read its nameplate, how NEC Article 430 sizes a motor circuit, how starters and ladder diagrams control a motor, and how variable frequency drives change its speed. The physics of motors is in [Electric Machines](../electrical-engineering/electric-machines.md).
+This primer explains how a three-phase induction motor works, how to read its nameplate, how NEC Article 430 sizes a motor circuit, how starters and ladder diagrams control a motor, and how variable frequency drives change its speed. The physics of motors is in Electric Machines (Electrical Engineering shelf).
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC (NFPA 70). Always use the code edition and the local rules where you work, and lock out a motor before you work on it (see [Electrical Safety](electrical-safety.md)).
 
@@ -157,7 +157,7 @@ Good practice uses both. Push-button interlocks, where the Forward button also o
 
 ### Variable frequency drives
 
-Synchronous speed depends on frequency, so you can change a motor's speed by changing the frequency of its supply. A **variable frequency drive** (VFD) does this: it rectifies the AC supply to DC, then uses fast transistor switches to make a new AC output at any frequency, usually 0 to 60 Hz or more (see [Power Electronics](../electrical-engineering/power-electronics.md)). It also starts the motor softly, with a low current.
+Synchronous speed depends on frequency, so you can change a motor's speed by changing the frequency of its supply. A **variable frequency drive** (VFD) does this: it rectifies the AC supply to DC, then uses fast transistor switches to make a new AC output at any frequency, usually 0 to 60 Hz or more (see Power Electronics on the Electrical Engineering shelf). It also starts the motor softly, with a low current.
 
 Drives save the most energy on fans and pumps, because of the **affinity laws**:
 

@@ -59,11 +59,8 @@ Power in a commercial building flows down a tree. Each level splits the power in
 flowchart TD
   U["Utility transformer"] --> S["Service entrance"]
   S --> SB["Main switchboard<br/>480Y/277 V"]
-  SB --> F1["Feeder"]
-  SB --> F2["Feeder"]
-  F1 --> MCC["Motor control center"]
-  F2 --> LP["277 V lighting<br/>panelboard"]
-  F2 --> T["Step-down transformer<br/>480 to 208Y/120 V"]
+  SB --> F["Feeders to motor control<br/>centers, 277 V lighting<br/>panelboards and transformers"]
+  F --> T["Step-down transformer<br/>480 to 208Y/120 V"]
   T --> RP["120 V receptacle<br/>panelboard"]
   RP --> BC["Branch circuits"]
 ```

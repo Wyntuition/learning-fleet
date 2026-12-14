@@ -88,8 +88,8 @@ flowchart TD
   A["Shared neutral opens"] --> B["120 V loads on the two legs<br/>are now in series across 240 V"]
   B --> C["Voltage divides by<br/>each side's resistance"]
   C --> D["Lightly loaded side gets more<br/>than 120 V: lights get bright"]
-  C --> E["Heavily loaded side gets less<br/>than 120 V: lights get dim"]
-  D --> F["Electronics on the high<br/>side can be damaged"]
+  D --> E["At the same time, the heavily<br/>loaded side gets less than<br/>120 V: lights get dim"]
+  E --> F["Electronics on the high<br/>side can be damaged"]
 ```
 
 With the neutral gone, the loads on leg A and the loads on leg B are connected **in series** across 240 V. The voltage divides by their resistance: the side with fewer loads has higher resistance and gets more of the 240 V. So lights on one side get bright while lights on the other get dim, and the brightness changes when something on the other side turns on.
