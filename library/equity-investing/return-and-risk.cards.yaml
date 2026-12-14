@@ -1,0 +1,95 @@
+# Flash cards for return-and-risk.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: hpr
+    bite: "Holding period return"
+    front: "What is the formula for holding period return?"
+    back: "(End value − start value + income) ÷ start value."
+  - id: compounding
+    bite: "Compounding and annualized returns"
+    front: "Why does $100 at 10% a year become $121, not $120, after two years?"
+    back: "Compounding: the second year's 10% is earned on $110, including the first year's gain."
+  - id: annualize
+    bite: "Compounding and annualized returns"
+    front: "How do you annualize a holding period return R over n years?"
+    back: "(1 + R)^(1/n) − 1."
+  - id: rule-72
+    bite: "The rule of 72"
+    front: "At 8% a year, about how long does money take to double?"
+    back: "About 72 ÷ 8 = 9 years (the rule of 72)."
+  - id: geometric
+    bite: "Arithmetic and geometric mean returns"
+    front: "+50% then −50%: what are the arithmetic and geometric means?"
+    back: "Arithmetic 0%. Geometric −13.4% a year: $100 becomes $75."
+  - id: which-mean
+    bite: "Arithmetic and geometric mean returns"
+    front: "Which mean shows what a buy-and-hold investor earned over many years?"
+    back: "The geometric mean: the compound rate."
+  - id: real
+    bite: "Nominal and real returns"
+    front: "How do you turn a nominal return into a real return?"
+    back: "(1 + nominal) ÷ (1 + inflation) − 1, roughly nominal minus inflation."
+  - id: twr-mwr
+    bite: "Time-weighted and money-weighted returns"
+    front: "Which return judges a fund manager, and which shows the investor's own experience?"
+    back: "Time-weighted judges the manager. Money-weighted (an internal rate of return) shows the investor's experience, including timing."
+  - id: pv
+    bite: "Future value, present value and the discount rate"
+    front: "What is the formula for present value?"
+    back: "Future value ÷ (1 + r)^n, where r is the discount rate."
+  - id: rates-up
+    bite: "Future value, present value and the discount rate"
+    front: "What happens to a present value when the discount rate rises?"
+    back: "It falls, more so for payments further in the future."
+  - id: perpetuity
+    bite: "Annuities and perpetuities"
+    front: "What is the present value of a perpetuity?"
+    back: "Payment ÷ discount rate."
+  - id: npv
+    bite: "Net present value"
+    front: "What does a positive NPV mean?"
+    back: "The investment earns more than the discount rate, so it adds value."
+  - id: sd
+    bite: "Volatility and standard deviation"
+    front: "US shares 1928–2025: about what average yearly return and standard deviation?"
+    back: "About 12% average yearly return, with a standard deviation of about 20%."
+  - id: fat-tails
+    bite: "Fat tails and downside risk"
+    front: "What are fat tails?"
+    back: "Very large moves that happen much more often than a normal distribution predicts, such as the 22.6% fall of 19 October 1987."
+  - id: history
+    bite: "What history shows about the trade-off"
+    front: "1928–2025, which US asset had the highest return and the highest volatility?"
+    back: "Shares: about 10% a year (geometric) with about 20% standard deviation. Bills earned least, about 3.4%."
+  - id: premium
+    bite: "Risk aversion and the risk premium"
+    front: "What is a risk premium?"
+    back: "The extra expected return that risk-averse investors demand for holding a riskier asset."
+  - id: diversify
+    bite: "Correlation and diversification"
+    front: "About how many shares remove most of the risk that diversification can remove?"
+    back: "About 20 to 30. The first few shares remove most of it; the curve never reaches zero."
+  - id: systematic
+    bite: "Systematic and unsystematic risk"
+    front: "Which kind of risk earns a premium, and why?"
+    back: "Systematic (market) risk. Unsystematic risk can be removed for free by diversifying, so it is not rewarded."
+  - id: sharpe
+    bite: "Risk-adjusted return and the Sharpe ratio"
+    front: "What is the Sharpe ratio?"
+    back: "(Portfolio return − risk-free rate) ÷ standard deviation: excess return per unit of risk."
+  - id: horizon
+    bite: "Time horizon"
+    front: "What does a longer time horizon narrow, and what does it not?"
+    back: "It narrows the range of average yearly returns, but not the dollar gap between good and bad outcomes."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "Why can long return histories mislead?"
+    back: "They are one path out of many, and they include survivors: markets that closed are often left out."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Does higher risk mean higher returns?"
+    back: "It means higher expected returns. Actual returns can be lower, sometimes for many years."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question about risk and return."
+    back: "The size of today's equity risk premium, whether volatility is the right risk measure, or whether correlations hold in a crisis."
