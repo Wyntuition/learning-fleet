@@ -4,7 +4,13 @@ title: How Government Works
 status: review
 node: society.how-government-works
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, quotes, 8 quiz answers, cards. 1 fixed, 0 left for a person;
+      see reports/fact-check/how-government-works.md."
 ---
 
 # How Government Works

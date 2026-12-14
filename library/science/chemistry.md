@@ -4,7 +4,14 @@ title: Atoms, Bonds, and Reactions
 status: review
 node: science.chemistry
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, Mendeleev predictions, gas-law figures, 8 quiz
+      answers, cards. 4 fixed, 0 left for a person; see
+      reports/fact-check/chemistry.md."
 ---
 # Atoms, Bonds, and Reactions
 

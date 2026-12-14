@@ -4,7 +4,14 @@ title: Reading Charts and Data
 status: review
 node: thinking.reading-charts-and-data
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Chart arithmetic, margin of error, normal curve, 8 quiz answers, cards. 3
+      fixed, 0 left for a person; see
+      reports/fact-check/reading-charts-and-data.md."
 ---
 # Reading Charts and Data
 

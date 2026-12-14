@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "The Medieval World"
+title: The Medieval World
 status: review
 node: history.medieval-world
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 1 fixed, 2 left for a
+      person; see reports/fact-check/medieval-world.md."
 ---
 
 # The Medieval World

@@ -4,7 +4,13 @@ title: News and Media Literacy
 status: review
 node: thinking.news-and-media-literacy
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 1 fixed, 0 left for a
+      person; see reports/fact-check/news-and-media-literacy.md."
 ---
 # News and Media Literacy
 

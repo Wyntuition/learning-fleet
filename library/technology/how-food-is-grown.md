@@ -4,7 +4,13 @@ title: How Food Is Grown
 status: review
 node: technology.how-food-is-grown
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 3 fixed, 3 left for a
+      person; see reports/fact-check/how-food-is-grown.md."
 ---
 
 # How Food Is Grown

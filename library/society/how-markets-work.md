@@ -4,7 +4,14 @@ title: How Markets Work
 status: review
 node: society.how-markets-work
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, comparative-advantage and surplus arithmetic, 8 quiz
+      answers, cards. 1 fixed, 0 left for a person; see
+      reports/fact-check/how-markets-work.md."
 ---
 
 # How Markets Work

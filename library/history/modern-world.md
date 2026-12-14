@@ -1,10 +1,17 @@
 ---
 type: concept-primer
-title: "The Modern World"
+title: The Modern World
 status: review
 node: history.modern-world
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, population and life-expectancy charts, 8 quiz
+      answers, cards. 1 fixed, 1 left for a person; see
+      reports/fact-check/modern-world.md."
 ---
 
 # The Modern World

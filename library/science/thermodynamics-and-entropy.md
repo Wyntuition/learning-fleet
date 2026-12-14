@@ -4,7 +4,14 @@ title: Thermodynamics and Entropy
 status: review
 node: science.thermodynamics-and-entropy
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, Carnot and COP arithmetic, 8 quiz answers. 1 fixed,
+      0 left for a person; see
+      reports/fact-check/thermodynamics-and-entropy.md."
 ---
 # Thermodynamics and Entropy
 

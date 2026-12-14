@@ -4,7 +4,13 @@ title: The Big Questions of Philosophy
 status: review
 node: humanities.big-questions
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, quotes, 8 quiz answers, cards. 1 fixed, 1 left for a person;
+      see reports/fact-check/big-questions.md."
 ---
 
 # The Big Questions of Philosophy

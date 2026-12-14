@@ -4,7 +4,13 @@ title: How Electricity Reaches You
 status: review
 node: technology.how-electricity-reaches-you
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked: kWh
+      and kettle arithmetic, numbers, 8 quiz answers, cards. 2 fixed, 0 left for
+      a person; see reports/fact-check/how-electricity-reaches-you.md."
 ---
 
 # How Electricity Reaches You

@@ -4,7 +4,13 @@ title: Climate Science
 status: review
 node: science.climate
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, CO2 and warming figures, 8 quiz answers, cards. 3
+      fixed, 0 left for a person; see reports/fact-check/climate.md."
 ---
 # Climate Science
 

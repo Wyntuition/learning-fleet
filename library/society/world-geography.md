@@ -4,7 +4,13 @@ title: World Geography
 status: review
 node: society.world-geography
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, continents table, 8 quiz answers, cards. 3 fixed, 1
+      left for a person; see reports/fact-check/world-geography.md."
 ---
 
 # World Geography

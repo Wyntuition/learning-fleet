@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "Human Origins and Prehistory"
+title: Human Origins and Prehistory
 status: review
 node: history.human-origins
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 7-million-years scale, 8 quiz answers, cards. 1
+      fixed, 0 left for a person; see reports/fact-check/human-origins.md."
 ---
 
 # Human Origins and Prehistory

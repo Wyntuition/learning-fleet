@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "How Music Works"
+title: How Music Works
 status: review
 node: humanities.how-music-works
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, interval and octave arithmetic, 8 quiz answers, cards. 2
+      fixed, 1 left for a person; see reports/fact-check/how-music-works.md."
 ---
 
 # How Music Works

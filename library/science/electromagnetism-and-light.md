@@ -4,7 +4,13 @@ title: Electromagnetism and Light
 status: review
 node: science.electromagnetism-and-light
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, spectrum table, 8 quiz answers. 3 fixed, 0 left for
+      a person; see reports/fact-check/electromagnetism-and-light.md."
 ---
 # Electromagnetism and Light
 

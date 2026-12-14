@@ -4,7 +4,13 @@ title: The Quantum World
 status: review
 node: science.quantum-physics
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, Nobel years, numbers, 8 quiz answers. 1 fixed, 0 left for a
+      person; see reports/fact-check/quantum-physics.md."
 ---
 # The Quantum World
 

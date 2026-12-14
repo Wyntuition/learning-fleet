@@ -4,7 +4,13 @@ title: "How We Think: Heuristics and Biases"
 status: review
 node: thinking.thinking-biases
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, citations, 8 quiz answers, cards. 2 fixed, 0 left for a
+      person; see reports/fact-check/thinking-biases.md."
 ---
 # How We Think: Heuristics and Biases
 

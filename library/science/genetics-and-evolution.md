@@ -4,7 +4,13 @@ title: Genetics and Evolution
 status: review
 node: science.genetics-and-evolution
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, Punnett arithmetic, 8 quiz answers, cards. 0 fixed,
+      1 left for a person; see reports/fact-check/genetics-and-evolution.md."
 ---
 # Genetics and Evolution
 

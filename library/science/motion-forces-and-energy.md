@@ -4,7 +4,13 @@ title: Motion, Forces, and Energy
 status: review
 node: science.motion-forces-and-energy
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, worked examples, 8 quiz answers. 3 fixed, 0 left
+      for a person; see reports/fact-check/motion-forces-and-energy.md."
 ---
 # Motion, Forces, and Energy
 

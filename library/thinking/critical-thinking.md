@@ -4,7 +4,13 @@ title: Critical Thinking and Reasoning
 status: review
 node: thinking.critical-thinking
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, quotes, 8 quiz answers, cards. 1 fixed, 2 left for a person;
+      see reports/fact-check/critical-thinking.md."
 ---
 # Critical Thinking and Reasoning
 

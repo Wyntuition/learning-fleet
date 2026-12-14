@@ -4,7 +4,13 @@ title: How Computers and the Internet Work
 status: review
 node: technology.how-computers-work
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Binary arithmetic, dates, numbers, 8 quiz answers, cards. 2 fixed, 1 left
+      for a person; see reports/fact-check/how-computers-work.md."
 ---
 
 # How Computers and the Internet Work

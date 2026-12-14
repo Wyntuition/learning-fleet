@@ -4,7 +4,13 @@ title: The Brain and Mind
 status: review
 node: science.brain-and-mind
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 1 fixed, 0 left for a
+      person; see reports/fact-check/brain-and-mind.md."
 ---
 # The Brain and Mind
 
