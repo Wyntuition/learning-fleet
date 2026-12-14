@@ -35,6 +35,8 @@ bun run learn -- viz                 # map coloured by mastery
 
 **On your phone:** deploy it to Railway and add it to your home screen. See [Deploy to Railway](docs/deploy-railway.md): run `scripts/deploy.sh setup` once, then `scripts/deploy.sh up` (or merge to `main`). All scripts: [scripts/README.md](scripts/README.md).
 
+**How to use the app:** the [user guide](docs/guide/getting-started.md) (also in the app under More > Help).
+
 Why quiz instead of just marking read: see [the learning science behind quiz and review](docs/learner/learning-science.md).
 
 Seed curriculum: [AI Engineering Primer Library](library/agent-systems/README.md) · [How Models Work](library/ai-foundations/README.md) · [Science Library](library/science/README.md)

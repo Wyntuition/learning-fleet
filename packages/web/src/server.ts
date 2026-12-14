@@ -106,6 +106,7 @@ import {
   sessionValue,
   startupProblem,
 } from "./auth";
+import { loadGuide, screenPages } from "./guide";
 import { clearFlowCookie, FLOW_COOKIE, finishFlow, GoogleError, googleConfig, startFlow } from "./google";
 import { toPublic, UserError, UserStore, type Role, type User } from "./users";
 
@@ -797,6 +798,19 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const findings = learnerFindings(loadOrCreateState(learner(), root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
     return Response.json({ ...report, learner: findings });
   }
+  if (p === "/api/guide") {
+    const { pages } = loadGuide(root);
+    const slug = url.searchParams.get("page");
+    if (!slug) {
+      return Response.json({
+        pages: pages.map(({ slug, title, summary }) => ({ slug, title, summary })),
+        screens: screenPages(pages),
+      });
+    }
+    const page = pages.find((x) => x.slug === slug);
+    if (!page) throw new HttpError(404, "No such help page");
+    return Response.json({ slug: page.slug, title: page.title, html: await renderGuide(page.body) });
+  }
   if (p === "/api/schema") {
     const t = url.searchParams.get("type");
     return Response.json({ text: describeSchema(t ? DocTypeSchema.parse(t) : undefined), types: DocTypeSchema.options });
@@ -901,6 +915,11 @@ async function renderDoc(markdown: string, abs: string): Promise<string> {
       return `href="#doc=${encodeURIComponent(rel)}${hash ? `&at=${hash.slice(1)}` : ""}" data-doc="${rel}"`;
     },
   );
+}
+
+/** Guide page markdown to HTML: links to other guide pages open in Help (the guide check allows no other relative links). */
+async function renderGuide(markdown: string): Promise<string> {
+  return anchorHeadings(await marked.parse(markdown)).replace(/href="([^"#:/]+)\.md(#[^"]*)?"/g, (_m, slug: string) => `href="#help=${encodeURIComponent(slug)}"`);
 }
 
 async function docView(abs: string) {

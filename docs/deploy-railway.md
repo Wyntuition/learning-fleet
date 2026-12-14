@@ -8,8 +8,8 @@ On your phone, open the URL and add it to your home screen. It then opens full s
 | Way | When | What runs |
 |---|---|---|
 | **Agent, after merge** | An agent merges a PR into `main` | The agent deploys `main` through the Railway API. See [Deploy after a merge (agents)](#deploy-after-a-merge-agents). This is the way in use now: the service has no GitHub trigger, so a push to `main` does not deploy by itself. |
-| **CI/CD** (not set up) | You merge to `main` | GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, tests and a Docker build. Railway would build and deploy `main` only after the Railway GitHub app has access to the repo and the service has a deploy trigger. |
-| **Local** | Any time, without CI | `scripts/deploy.sh up` runs typecheck and tests, then `railway up` uploads this folder. Railway builds it with the same `Dockerfile` and `railway.json`. |
+| **CI/CD** (not set up) | You merge to `main` | GitHub Actions (`.github/workflows/ci.yml`) runs `scripts/check.sh` (typecheck, tests, user guide) and a Docker build. Railway would build and deploy `main` only after the Railway GitHub app has access to the repo and the service has a deploy trigger. |
+| **Local** | Any time, without CI | `scripts/deploy.sh up` runs `scripts/check.sh` (typecheck, tests, user guide), then `railway up` uploads this folder. Railway builds it with the same `Dockerfile` and `railway.json`. |
 | **Local, no Railway** | To try the production image | `scripts/deploy.sh docker` builds the image and runs it on http://localhost:8788 with `./learners` as the volume. |
 
 This is the same model as the stocks repo: Dockerfile builder, `railway.json` in the repo and a health check path.
@@ -17,6 +17,8 @@ This is the same model as the stocks repo: Dockerfile builder, `railway.json` in
 ## Deploy after a merge (agents)
 
 Rule: when an agent merges a PR into `main`, it deploys `main` to production right after, then checks that the deploy is healthy. No extra approval is needed for this deploy. Any other production change still needs the owner's go-ahead.
+
+First run `scripts/check.sh` on the merged `main` (`git fetch origin main && git checkout --detach origin/main`). The API deploy does not run any checks, so this is the only check of the merged result. Deploy only if it passes.
 
 From a cloud session, the Railway token is added by the network proxy, so `Authorization` can hold any dummy value:
 
@@ -56,7 +58,7 @@ To only install the tools (for example on a second computer), run `scripts/deplo
 
 ```bash
 scripts/deploy.sh up                 # checks, then deploy what is in this folder (also uncommitted changes)
-scripts/deploy.sh up --skip-checks   # deploy without typecheck and tests
+scripts/deploy.sh up --skip-checks   # deploy without scripts/check.sh
 scripts/deploy.sh logs               # follow the logs
 scripts/deploy.sh open               # open the Railway dashboard
 scripts/deploy.sh docker             # run the production image locally

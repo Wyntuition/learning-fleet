@@ -32,7 +32,7 @@ Run these commands from the repo root. Each one tells you what is wrong. Fix it 
 | `bun run learn -- check <path> --citations` | The cited papers exist, with these titles and years (Crossref, DataCite). | No errors for your file |
 | `bun run learn -- coverage <primer>` | The topic is complete: every bite has a card, every glossary term is taught, every required outline idea is covered, every diagram is there. | `complete` |
 | `bun run learn -- verify <path> --scope facts --by agent:<name> --notes "..."` | Records a fact check that you did. | – |
-| `bun run typecheck && bun test` | Code and tests. Some tests read the library. | All pass |
+| `scripts/check.sh` | Typecheck, tests (some read the library) and the user guide check. | All pass |
 
 Rules for `verify`:
 
@@ -167,7 +167,7 @@ Copy this list into your PR description and tick each item. Leave out the items 
 - [ ] `bun run learn -- check` shows 0 errors, and no new warnings for your files (except `node.planned`).
 - [ ] `bun run learn -- check <primer> --citations` shows no errors.
 - [ ] `bun run learn -- coverage <primer>` says `complete`, or the PR says which gaps are left and why.
-- [ ] `bun run typecheck && bun test` pass.
+- [ ] `scripts/check.sh` passes. Content alone (`library/`) needs no user guide change. If you also changed a screen or a CLI command, update its page in `docs/guide/`.
 - [ ] If you checked facts, you recorded it with `learn verify --by agent:<name>`. The status is still `review`.
 
 **PR**

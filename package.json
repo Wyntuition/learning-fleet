@@ -9,6 +9,7 @@
     "bookshelf": "bun run packages/bookshelf/src/serve.ts",
     "web": "bun run packages/web/src/server.ts",
     "test": "bun test",
+    "check": "scripts/check.sh",
     "typecheck": "bun run --filter '*' typecheck",
     "deploy": "scripts/deploy.sh up",
     "preview": "scripts/preview.sh up",
