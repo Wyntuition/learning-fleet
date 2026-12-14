@@ -17,7 +17,8 @@ When you read a bite that has cards, you see them once at once (**quick recall**
 ## Review cards
 
 1. Open **Cards**, or tap **Start cards** on Today.
-   - **Start cards** on Today opens only the cards of your goal (**Cards for** your goal). When cards from other topics are due too, Today shows a link to them, and the end of the session offers **Cards from other topics**.
+   - **Start cards** on Today opens only the cards of your goal (**Cards for** your goal). If no goal cards are due, it opens all due cards.
+   - Under it, Today lists each shelf with cards due. Tap a shelf to review only its cards, or **All cards**. At the end, **All cards due** opens the rest.
    - The **Cards** tab opens every due card, from all topics that are on.
 2. Think of the answer. Then tap **Show answer**.
 3. Grade yourself:

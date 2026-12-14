@@ -222,4 +222,15 @@ describe("changing the review plan", () => {
     expect(dueCards(cards, "2026-12-13", 30, new Set(["hist.c"]), new Set(["hist.b", "hist.c"])).total).toBe(1);
     expect(dueCards(cards, "2026-12-13", 30).total).toBe(3);
   });
+
+  test("with only, new cards come from the same capped list, so the parts add up to the total", () => {
+    const deck: Record<string, never> = {};
+    for (let i = 0; i < NEW_CARDS_PER_DAY + 5; i++) deck[`${i < 10 ? "a.x" : "b.y"}:c${i}`] = { due: "2026-12-01", reps: 0, added: `2026-11-${String(10 + i).padStart(2, "0")}`, suspended: false } as never;
+    const cards = { deck, own: [] };
+    const all = dueCards(cards, "2026-12-13", 100).total;
+    const a = dueCards(cards, "2026-12-13", 100, new Set(), new Set(["a.x"])).total;
+    const b = dueCards(cards, "2026-12-13", 100, new Set(), new Set(["b.y"])).total;
+    expect(all).toBe(NEW_CARDS_PER_DAY);
+    expect(a + b).toBe(all);
+  });
 });

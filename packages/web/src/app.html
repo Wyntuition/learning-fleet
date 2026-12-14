@@ -204,6 +204,9 @@
   .kc.out { opacity:.4; }
   .kc .g { font-size:.95rem; }
   .kc .lv { font-size:.72rem; color:var(--muted); }
+  .duelist { margin-top:.6rem; border-top:1px solid var(--line); }
+  .duelist a { display:flex; justify-content:space-between; align-items:center; min-height:44px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit; }
+  .duelist a:last-child { border-bottom:0; }
   .kbar { display:flex; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
   .kbar i { display:block; height:100%; } .kbar .r { background:var(--good); } .kbar .w { background:var(--accent); opacity:.35; }
   .knext li { margin:.4rem 0; }
@@ -437,20 +440,19 @@ function viewToday() {
     <div id="goalChange" hidden style="margin-top:.6rem"><div class="muted">Pick a new goal. Your progress on each topic is kept.</div>${goalPicker()}</div></div>`;
   if (O.due.length) {
     h += `<div class="card"><div class="row"><div class="grow"><b>${O.due.length} review${O.due.length > 1 ? "s" : ""} due</b>
-      <div class="muted">${O.due.map((d) => esc(d.title) + (d.overdue_days ? ` (${d.overdue_days}d late)` : "")).join(" · ")}</div></div>
-      <a class="btn primary" href="#review">Start review</a></div></div>`;
+      <div class="muted">${O.due.length > 1 ? "Start review mixes them all, or tap one topic." : esc(O.due[0].title)}</div></div>
+      <a class="btn primary" href="#review">Start review</a></div>
+      ${O.due.length > 1 ? `<div class="duelist">${O.due.map((d) => `<a href="#review=${encodeURIComponent(d.id)}"><span>${esc(d.title)}</span>${d.overdue_days ? `<span class="pill warn">${d.overdue_days}d late</span>` : ""}</a>`).join("")}</div>` : ""}</div>`;
   }
   if (O.cards_due) {
-    // Cards of the goal come first; cards from other topics you read are one tap away.
-    const g = O.goal_cards_due ?? 0, other = O.cards_due - g;
+    // Goal cards first (Start cards); every shelf with cards due is one tap away.
+    const g = O.goal_cards_due ?? 0, all = O.cards_due;
     const mins = (n) => Math.max(1, Math.round(n * 8 / 60));
-    h += g
-      ? `<div class="card"><div class="row"><div class="grow"><b>${g} card${g > 1 ? "s" : ""} due for your goal</b>
-      <div class="muted">Flash cards from what you read on this goal. About ${mins(g)} min.${other ? ` <a href="#cards">${other} more from other topics</a>` : ""}</div></div>
-      <a class="btn primary" href="#cards=goal">Start cards</a></div></div>`
-      : `<div class="card"><div class="row"><div class="grow"><b>${other} card${other > 1 ? "s" : ""} due from other topics</b>
-      <div class="muted">None from your goal today. These are from topics you read before. About ${mins(other)} min.</div></div>
-      <a class="btn" href="#cards">Start cards</a></div></div>`;
+    const shelves = O.cards_by_shelf ?? [];
+    h += `<div class="card"><div class="row"><div class="grow"><b>${all} card${all > 1 ? "s" : ""} due</b>
+      <div class="muted">${g ? `${g} for your goal. About ${mins(g)} min.` : `None from your goal today. About ${mins(all)} min.`}</div></div>
+      <a class="btn primary" href="${g ? "#cards=goal" : "#cards"}">Start cards</a></div>
+      ${shelves.length > 1 || (g && g < all) ? `<div class="duelist">${shelves.map((x) => `<a href="#cards=shelf:${encodeURIComponent(x.id)}"><span>${esc(x.title)}</span><span class="pill">${x.due}</span></a>`).join("")}<a href="#cards"><span>All cards</span><span class="pill">${all}</span></a></div>` : ""}</div>`;
   }
   if (n) h += nextUpCard(n);
   else if (O.path_off_left) h += `<div class="card"><b>The rest of this goal is turned off.</b>
@@ -724,10 +726,11 @@ async function startPlacement() {
   Q = { ...d, mode: "placement", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Placement: ${d.topics} topic(s), mixed` };
   renderQuiz();
 }
-async function startReview() {
-  const d = await api("/api/review");
+async function startReview(topic = "") {
+  const d = await api(`/api/review${topic ? `?topic=${encodeURIComponent(topic)}` : ""}`);
   if (!d.items.length) { $("#main").innerHTML = `<div class="card">Nothing due.</div>`; return; }
-  Q = { ...d, mode: "quiz", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Review: ${d.topics} topic(s), mixed` };
+  const one = topic && O.due.find((x) => x.id === topic);
+  Q = { ...d, mode: "quiz", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: one ? `Review: ${one.title}` : `Review: ${d.topics} topic(s), mixed` };
   renderQuiz();
 }
 function renderQuiz() {
@@ -1380,15 +1383,15 @@ function tryVoice(id) {
 /* ---------- Flash card review ---------- */
 let C = null;
 async function viewCards(scope = C?.scope ?? "") {
-  const d = await api(`/api/cards/due${scope === "goal" ? "?scope=goal" : ""}`);
-  if (scope === "goal") d.scope = "goal";
+  const d = await api(`/api/cards/due${scope ? `?scope=${encodeURIComponent(scope)}` : ""}`);
+  d.scope = scope;
   C = { ...d, i: 0, show: false, tally: { again: 0, good: 0, easy: 0 }, missed: [] };
   renderCards();
 }
 function renderCards() {
   const m = $("#main");
-  if (!C.items.length && C.scope === "goal") {
-    m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due for your goal</h2>
+  if (!C.items.length && C.scope) {
+    m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due ${C.shelf ? `in ${esc(C.shelf.title)}` : "for your goal"}</h2>
       <p class="muted">Cards from other topics you read may still be due.</p>
       <a class="btn primary" href="#cards">All cards</a> <a class="btn" href="#today">Today</a></div>`;
     return;
@@ -1403,7 +1406,7 @@ function renderCards() {
   if (C.i >= C.items.length) return renderCardsDone(m);
   const c = C.items[C.i];
   const from = c.bite ? `<a href="${bitesHref(c.bite.path, c.bite.id)}">${esc(c.bite.title)}</a>` : "";
-  m.innerHTML = `<div class="muted">${C.scope === "goal" && C.goal ? `Cards for ${esc(C.goal.title)}` : "Cards"} · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
+  m.innerHTML = `<div class="muted">${C.goal ? `Cards for ${esc(C.goal.title)}` : C.shelf ? `Cards: ${esc(C.shelf.title)}` : "Cards"} · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
     <div class="bar" style="margin:.4rem 0"><i style="width:${100 * C.i / C.items.length}%"></i></div>
     <div class="card fcard"><div class="row"><span class="pill blue">${esc(c.topic)}</span>${c.updated ? `<span class="pill warn">Updated</span>` : ""}
       <span class="pill">${{ glossary: "term", check: "question", authored: "card", mine: "your card" }[c.source] ?? c.source}</span></div>
@@ -1443,7 +1446,7 @@ function renderCardsDone(m) {
     ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
       <p class="muted">${reviewPlan().mode === "fixed" ? `Your plan starts again for these: they come back ${firstReviewText()}.` : "They come back tomorrow."}</p>`
       : `<p class="muted">${reviewPlan().mode === "fixed" ? "Each card you recalled moves on to its next review, or is done after the last one." : "Each card you recalled now waits longer before it comes back."}</p>`}
-    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}${C.scope === "goal" && C.total <= C.items.length ? `<a class="btn" href="#cards">Cards from other topics</a> ` : ""}<a class="btn" href="#today">Today</a></div>`;
+    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}${C.scope && C.total <= C.items.length ? `<a class="btn" href="#cards">All cards due</a> ` : ""}<a class="btn" href="#today">Today</a></div>`;
   refresh();
 }
 
@@ -1893,11 +1896,11 @@ async function route() {
       const [p, ...q] = arg.split("&");
       await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
     }
-    else if (name === "cards") await viewCards(arg === "goal" ? "goal" : "");
+    else if (name === "cards") await viewCards(decodeURIComponent(arg));
     else if (name === "teach") { const [id, ...q] = arg.split("&"); const part = new URLSearchParams(q.join("&")).get("part"); await viewTeach(id, part ?? undefined); }
     else if (name === "schedule") { main.innerHTML = viewSchedule(); renderSchedule(); }
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
-    else if (name === "review") { await refresh(); await startReview(); }
+    else if (name === "review") { await refresh(); await startReview(decodeURIComponent(arg)); }
     else if (name === "placement") { await refresh(); await startPlacement(); }
     else if (name === "quiz") { const p = new URLSearchParams(arg.replace("&", "&")); const id = arg.split("&")[0]; await startQuiz(id, p.get("mode") || "quiz"); }
     else main.innerHTML = viewToday();

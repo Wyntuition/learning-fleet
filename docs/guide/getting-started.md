@@ -20,7 +20,9 @@ Reading alone feels like learning, but recall is what makes you keep it. That is
 **Today** shows, in this order:
 
 - **Your goal**: the set of topics you are working toward, and how many you have read. Tap **Change** to pick a different goal. Your progress on each topic stays.
-- **Reviews due** and **cards due for your goal**: do these first. A review that waits too long is harder. **Start cards** opens the cards of your goal. Cards from other topics you read show as a link under it. See [Flash cards](flash-cards.md).
+- **Reviews due** and **cards due**: do these first. A review that waits too long is harder. They come from everything you read, not only your goal.
+  - **Start review** mixes all due topics. When more than one topic is due, Today lists them: tap one to review only that topic.
+  - **Start cards** opens the cards of your goal. Today also lists the shelves that have cards due: tap one to review only its cards, or **All cards**. See [Flash cards](flash-cards.md).
 - **Next topic**: tap **Start reading** (or **Continue reading**). When you have read every section, the button changes to **Self-check**. You can also **Guess first** (a short pretest before you read) or **Self-check now** if you already know the topic.
 - **Already know some of this?**: tap **Test out** to skip topics you know. See [Self-checks and reviews](checks-and-reviews.md).
 - **Edited since you learned it**: a topic you learned has changed. Skim the sections it names, then self-check.

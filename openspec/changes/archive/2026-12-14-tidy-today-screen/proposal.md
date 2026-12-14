@@ -8,7 +8,8 @@ wyn looked at Today with a goal set and found three problems:
 
 ## What Changes
 
-- Today counts cards due for the goal on their own. **Start cards** opens only the goal's cards (`#cards=goal`). Cards due from other topics show as a link ("N more from other topics"), or as their own card when the goal has none due. The Cards tab still opens every due card.
+- Today counts cards due, and how many are for the goal. **Start cards** opens only the goal's cards (`#cards=goal`), or all when the goal has none. Today lists due cards per shelf; a row opens only that shelf's cards (`#cards=shelf:<id>`). The Cards tab still opens every due card.
+- When more than one topic review is due, Today lists the topics; a row starts a review of only that topic (`#review=<id>`). Start review still mixes them (wyn: due things from everything are fine, but each must be easy to open).
 - The Knowledge map card leaves Today. The Knowledge screen (More > Knowledge) is unchanged.
 - The Review schedule line leaves Today. The setting stays at More > Review schedule.
 
