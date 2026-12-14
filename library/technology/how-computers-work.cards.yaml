@@ -91,7 +91,7 @@ cards:
     back: "Unique long passwords in a manager, two-factor authentication, and software updates."
   - id: human-element
     bite: "Staying safe"
-    front: "In 2024, in what share of breaches was a human element involved?"
+    front: "In the breaches studied for Verizon's 2024 report, what share involved a human element?"
     back: "About 68%."
   - id: how-we-know
     bite: "VI. How We Know"

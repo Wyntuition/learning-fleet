@@ -167,7 +167,7 @@ Computers, and then the **internet** and mobile phones, connected billions of pe
 
 Since 1950, human population, energy use, economic output and pollution have all grown faster than ever before, a change scientists call the **Great Acceleration** (Steffen et al. 2015). World population grew from 2.5 billion in 1950 to 8 billion in 2022.
 
-Burning fossil fuels has raised the carbon dioxide in the air from about 280 parts per million before industry to over 420 today, causing **climate change**: global temperatures have risen by over 1.1 °C. How the world meets its energy needs while limiting climate change, and how it shares the costs, is one of the main challenges of the twenty-first century (McNeill 2000).
+Burning fossil fuels has raised the carbon dioxide in the air from about 280 parts per million before industry to over 420 today, causing **climate change**: global temperatures have risen by about 1.3 to 1.4 °C. How the world meets its energy needs while limiting climate change, and how it shares the costs, is one of the main challenges of the twenty-first century (McNeill 2000).
 
 ---
 

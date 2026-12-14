@@ -134,7 +134,7 @@ The astronomer Carl Sagan made the scale of time easier to grasp with a **cosmic
 |---|---|---|
 | Big Bang | 13.8 billion | 1 January, midnight |
 | First stars and galaxies | About 13.6 billion | Early January |
-| Sun and Earth form | 4.5 billion | About 2 September |
+| Sun and Earth form | 4.5 billion | About 3 September |
 | First life | About 3.8 billion | About 22 September |
 | Oxygen builds up in the air | 2.4 billion | About 29 October |
 | Cambrian explosion | 538 million | 17 December |

@@ -64,7 +64,7 @@ Humans evolved in Africa over about 7 million years, and many human species live
 - Svante Pääbo, *Neanderthal Man: In Search of Lost Genomes* (2014). How the Neanderthal genome was read. Pääbo got the 2022 Nobel Prize for this work.
 - Rebecca Wragg Sykes, *Kindred: Neanderthal Life, Love, Death and Art* (2020). The best modern book on Neanderthals as people.
 - Hublin et al., "New fossils from Jebel Irhoud, Morocco and the pan-African origin of *Homo sapiens*", *Nature* 546 (2017). [PubMed](https://pubmed.ncbi.nlm.nih.gov/28593953/), [NHM summary](https://www.nhm.ac.uk/discover/news/2017/june/oldest-known-homo-sapiens-fossils-discovered-in-morocco.html).
-- Iasi, Sümer et al., Neanderthal mixing timeline, *Science* (December 2024). [ScienceDaily summary](https://www.sciencedaily.com/releases/2024/12/241212145726.htm): mixing from about 50,500 years ago for about 7,000 years.
+- Iasi et al., Neanderthal mixing timeline, *Science* (December 2024). [ScienceDaily summary](https://www.sciencedaily.com/releases/2024/12/241212145726.htm): mixing from about 50,500 years ago for about 7,000 years.
 - Fu et al., the Harbin skull identified as Denisovan by protein and DNA, *Science* and *Cell* (June 2025). [National Geographic summary](https://www.nationalgeographic.com/history/article/controversial-dragon-man-skull-confirmed-to-be-a-denisovan).
 
 ### Watch for

@@ -102,7 +102,7 @@ In a famous problem (Tversky & Kahneman 1981), people choose between two program
 
 ### Loss aversion
 
-Losing $100 feels worse than winning $100 feels good. This is **loss aversion**. Studies suggest losses weigh about twice as much as equal gains (Kahneman & Tversky 1979), though the ratio varies across studies and situations. It is a core part of **prospect theory**, the model of choice for which Kahneman received the 2002 Nobel Prize in economics.
+Losing $100 feels worse than winning $100 feels good. This is **loss aversion**. Studies suggest losses weigh about twice as much as equal gains (Tversky & Kahneman 1992), though the ratio varies across studies and situations. It is a core part of **prospect theory**, the model of choice for which Kahneman received the 2002 Nobel Prize in economics.
 
 ```mermaid
 ---
@@ -145,7 +145,7 @@ Some effects that were popular in books did not survive:
 - **Priming** of behaviour: a well-known study found that reading words about old age made people walk more slowly. Careful repeats did not find the effect (Doyen et al. 2012).
 - Ego depletion: the idea that willpower is a resource that runs out after use. A large, coordinated repeat across 23 labs found an effect close to zero (Hagger et al. 2016).
 
-But the core findings on heuristics and biases have mostly held up well. In large replication projects across many countries, anchoring, framing effects, the Linda problem and many others were reproduced (Klein et al. 2014). The lesson is not that psychology is wrong. It is to trust findings that have been repeated, with large samples, by independent teams.
+But the core findings on heuristics and biases have mostly held up well. In large replication projects across many countries, anchoring, framing effects, sunk costs and many others were reproduced (Klein et al. 2014). The lesson is not that psychology is wrong. It is to trust findings that have been repeated, with large samples, by independent teams.
 
 ### Heuristics can be smart
 
@@ -256,7 +256,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz thin
 8. [misconception] "Psychology's replication crisis shows that biases are not real." What does the evidence say?
    <details><summary>Answer</summary>
 
-   Some findings, such as behavioural priming and ego depletion, failed to replicate. But core findings such as anchoring, framing and the Linda problem were reproduced in large, multi-lab studies.
+   Some findings, such as behavioural priming and ego depletion, failed to replicate. But core findings such as anchoring, framing and sunk costs were reproduced in large, multi-lab studies.
    </details>
 
 ---
@@ -268,6 +268,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz thin
 - **Tversky, A., & Kahneman, D.** "The Framing of Decisions and the Psychology of Choice." *Science* 211, 1981. https://doi.org/10.1126/science.7455683
 - **Tversky, A., & Kahneman, D.** "Extensional versus Intuitive Reasoning: The Conjunction Fallacy in Probability Judgment." *Psychological Review* 90, 1983. https://doi.org/10.1037/0033-295X.90.4.293
 - **Kahneman, D., & Tversky, A.** "Prospect Theory: An Analysis of Decision under Risk." *Econometrica* 47, 1979. https://doi.org/10.2307/1914185
+- **Tversky, A., & Kahneman, D.** "Advances in Prospect Theory: Cumulative Representation of Uncertainty." *Journal of Risk and Uncertainty* 5, 1992. https://doi.org/10.1007/BF00122574
 - **Frederick, S.** "Cognitive Reflection and Decision Making." *Journal of Economic Perspectives* 19, 2005. https://doi.org/10.1257/089533005775196732
 - **Wason, P. C.** "On the Failure to Eliminate Hypotheses in a Conceptual Task." *Quarterly Journal of Experimental Psychology* 12, 1960. https://doi.org/10.1080/17470216008416717
 - **Lord, C. G., Ross, L., & Lepper, M. R.** "Biased Assimilation and Attitude Polarization." *Journal of Personality and Social Psychology* 37, 1979. https://doi.org/10.1037/0022-3514.37.11.2098

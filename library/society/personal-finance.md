@@ -174,7 +174,7 @@ So insure against disasters, such as illness, disability, liability, a house fir
 
 ### Scams
 
-A **scam** is a trick to take your money. Common kinds include fake investment schemes, messages that pretend to be from your bank, romance scams, and calls that say you owe money to the tax office. In 2023, people in the US reported losing over $10 billion to fraud, the largest amount on record (Federal Trade Commission 2024).
+A **scam** is a trick to take your money. Common kinds include fake investment schemes, messages that pretend to be from your bank, romance scams, and calls that say you owe money to the tax office. In 2023, people in the US reported losing over $10 billion to fraud, the largest amount on record at that time (Federal Trade Commission 2024).
 
 Most scams share warning signs: pressure to act now, a promise of high returns with no risk, a request to pay by gift card, cryptocurrency or wire transfer, and a request to keep it secret. No genuine investment offers high returns with no risk. If someone contacts you, hang up and contact the organisation yourself using a number you find independently.
 

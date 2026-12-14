@@ -157,7 +157,7 @@ The evidence is more mixed than the popular story. Most people's news diets onli
 
 Several methods have been tested in experiments.
 
-- **Prebunking:** warning people in advance about the tricks used to mislead (fake experts, false dilemmas, emotional language) works like a vaccine. Short videos about such tricks, shown as YouTube adverts to about a million people, improved their ability to spot them (Roozenbeek et al. 2022).
+- **Prebunking:** warning people in advance about the tricks used to mislead (fake experts, false dilemmas, emotional language) works like a vaccine. Short videos about such tricks, shown as YouTube adverts to about 5.4 million people, improved their ability to spot them (Roozenbeek et al. 2022).
 - **Accuracy** prompts: simply asking people to think about whether a headline is true, before they decide what to share, reduces sharing of false news (Pennycook et al. 2021). Many people share false news not because they believe it, but because they were not thinking about truth at that moment.
 - **Lateral reading** training: short lessons in fact-checkers' methods improved students' judgement of online sources (Wineburg et al. 2022).
 

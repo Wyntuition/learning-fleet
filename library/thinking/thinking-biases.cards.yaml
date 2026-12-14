@@ -78,7 +78,7 @@ cards:
   - id: replication
     bite: "Not every famous finding replicated"
     front: "Which famous effects failed to replicate, and which held up?"
-    back: "Behavioural priming and ego depletion failed. Anchoring, framing and the Linda problem held up."
+    back: "Behavioural priming and ego depletion failed. Anchoring, framing and sunk costs held up."
 
   - id: fast-frugal
     bite: "Heuristics can be smart"
