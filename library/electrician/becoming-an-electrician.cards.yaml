@@ -1,0 +1,71 @@
+# Flash cards for becoming-an-electrician.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: work
+    bite: "What electricians do"
+    front: "Name four tasks of an electrician."
+    back: "Any four of: read plans, lay out circuits, install boxes and conduit, pull wire, mount panels, make connections, test, find and fix faults."
+  - id: pay
+    bite: "Pay and outlook"
+    front: "What were BLS median pay and projected growth for electricians?"
+    back: "$63,190 a year in May 2025; 9% growth from 2025 to 2035."
+  - id: apprenticeship
+    bite: "Apprenticeship"
+    front: "What does a typical apprenticeship combine, and for how long?"
+    back: "About 2,000 hours a year of paid on-the-job training plus classes, for 4 or 5 years."
+  - id: classroom
+    bite: "Apprenticeship"
+    front: "How many classroom hours a year do registered apprenticeships recommend?"
+    back: "At least 144."
+  - id: paths
+    bite: "Union and non-union paths"
+    front: "Who runs union electrical apprenticeships?"
+    back: "Joint committees of the IBEW and NECA, through the electrical training ALLIANCE."
+  - id: trade-school
+    bite: "Union and non-union paths"
+    front: "Does trade school replace on-the-job hours?"
+    back: "No. It may count toward classroom hours, but most states still require on-the-job hours."
+  - id: ladder
+    bite: "License levels"
+    front: "What is the usual license ladder?"
+    back: "Apprentice, journeyman, master, and electrical contractor."
+  - id: texas
+    bite: "License levels"
+    front: "What hours does Texas require for journeyman and master licenses?"
+    back: "8,000 hours for journeyman; 12,000 hours and two years as a journeyman for master."
+  - id: exam
+    bite: "The exam"
+    front: "What do license exams usually test?"
+    back: "The NEC (often open-book), theory, calculations such as load, voltage drop and conduit fill, and state laws."
+  - id: specialties
+    bite: "Specialties"
+    front: "Name four electrical specialties."
+    back: "Any four of: residential, commercial, industrial, lineworker, low voltage, solar, controls, estimating."
+  - id: skills
+    bite: "Skills that matter"
+    front: "Why does color vision matter for electricians?"
+    back: "Conductors and many components are identified by color."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "Where do electrician pay and job projections come from?"
+    back: "The US Bureau of Labor Statistics."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Does an electrician's license work in every state?"
+    back: "No. Licenses are state or city based; some states have reciprocity."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question about the electrician trade."
+    back: "Whether training can grow fast enough as many electricians retire, or how to train for batteries and EV chargers."
+  - id: day
+    bite: "A day on a job site"
+    front: "How does a commercial apprentice's day differ from a residential service electrician's?"
+    back: "The apprentice works with a crew from drawings on one site; the service electrician visits several homes, troubleshoots and explains prices to customers."
+  - id: pre-apprenticeship
+    bite: "Before you apply"
+    front: "What is a pre-apprenticeship program?"
+    back: "A short course that teaches tool use, safety, math and job-site habits to prepare people to apply for an apprenticeship."
+  - id: career
+    bite: "Moving up over a career"
+    front: "Name three roles electricians can move into later in a career."
+    back: "Any three of: foreman, superintendent, project manager, contractor, inspector, instructor, estimator, engineer."

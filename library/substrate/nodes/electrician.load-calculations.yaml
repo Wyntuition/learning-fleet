@@ -8,3 +8,4 @@ prerequisites:
 related:
   - electrician.commercial-wiring
 discipline: electrician
+primer_path: library/electrician/load-calculations.md
