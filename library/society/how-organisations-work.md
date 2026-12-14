@@ -145,7 +145,7 @@ Culture shapes behaviour where rules cannot reach: whether people admit mistakes
 
 Much work is done in a **team**: a small group with a shared goal and shared responsibility for the result. Good teams can solve problems that no individual could. Bad teams waste time, avoid conflict or are dominated by one voice.
 
-Amy Edmondson found that the best hospital teams reported more errors, not fewer. They were not making more mistakes; they felt safe enough to report them. She called this **psychological safety**: a shared belief that the team is safe for taking risks, such as speaking up, asking questions or admitting mistakes (Edmondson 1999). A large Google study of its own teams found psychological safety was the most important factor in team effectiveness (Google re:Work 2016).
+Amy Edmondson found that the best hospital teams reported more errors, not fewer. They were not making more mistakes; they felt safe enough to report them (Edmondson 1996). She called this **psychological safety**: a shared belief that the team is safe for taking risks, such as speaking up, asking questions or admitting mistakes (Edmondson 1999). A large Google study of its own teams found psychological safety was the most important factor in team effectiveness (Google re:Work 2016).
 
 ### Change
 
@@ -259,6 +259,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz soci
 - **US Department of Justice.** "Wells Fargo Agrees to Pay $3 Billion to Resolve Criminal and Civil Investigations into Sales Practices." 2020. https://www.justice.gov/opa/pr/wells-fargo-agrees-pay-3-billion-resolve-criminal-and-civil-investigations-sales-practices
 - **Ryan, R. M., & Deci, E. L.** "Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being." *American Psychologist* 55, 2000. https://doi.org/10.1037/0003-066X.55.1.68
 - **Schein, E. H.** *Organizational Culture and Leadership.* Jossey-Bass, 1985.
+- **Edmondson, A. C.** "Learning from Mistakes Is Easier Said Than Done: Group and Organizational Influences on the Detection and Correction of Human Error." *Journal of Applied Behavioral Science* 32, 1996. https://doi.org/10.1177/0021886396321001
 - **Edmondson, A.** "Psychological Safety and Learning Behavior in Work Teams." *Administrative Science Quarterly* 44, 1999. https://doi.org/10.2307/2666999
 - **Google re:Work.** "Guide: Understand Team Effectiveness." 2016. https://rework.withgoogle.com/guides/understanding-team-effectiveness/
 - **Brooks, F. P.** *The Mythical Man-Month.* Addison-Wesley, 1975.

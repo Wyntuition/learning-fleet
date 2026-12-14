@@ -68,7 +68,7 @@ cards:
   - id: megacity
     bite: "Cities"
     front: "What is a megacity, and which is the largest?"
-    back: "A city of more than 10 million people. Tokyo, with about 37 million."
+    back: "A city of more than 10 million people. Jakarta, with about 42 million, by the UN's 2025 estimates (Tokyo led in the 2018 figures)."
   - id: fertility
     bite: "Population change"
     front: "What fertility rate keeps a population stable in the long run?"

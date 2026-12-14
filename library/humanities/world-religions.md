@@ -84,7 +84,7 @@ flowchart TD
   A["Abraham:<br/>covenant with one God"] --> J["Judaism:<br/>Torah, the covenant<br/>with Israel"]
   J --> C["Christianity (1st century CE):<br/>Jesus as Messiah<br/>and Son of God"]
   J --> I["Islam (7th century CE):<br/>Muhammad as the<br/>final prophet"]
-  C -. "honours" .-> I
+  I -. "honours Jesus<br/>as a prophet" .-> C
   C --> CB["Catholic, Orthodox,<br/>Protestant and others"]
   I --> IB["Sunni, Shia<br/>and others"]
 ```

@@ -139,7 +139,7 @@ People crossed the sea to reach Australia, which needed boats. They reached the 
 
 ### Mixing with other humans
 
-When Homo sapiens left Africa, they met Neanderthals and Denisovans and sometimes had children with them. Ancient DNA shows that they did **interbreed**: almost all people outside Africa today carry about 1 to 2 percent **Neanderthal DNA**, from mixing that took place mainly between about 50,500 and 43,500 years ago (Iasi, Sümer et al. 2024). Many people in Oceania and parts of Asia also carry Denisovan DNA, up to about 4 to 6 percent in Papua New Guinea.
+When Homo sapiens left Africa, they met Neanderthals and Denisovans and sometimes had children with them. Ancient DNA shows that they did **interbreed**: almost all people outside Africa today carry about 1 to 2 percent **Neanderthal DNA**, from mixing that took place mainly between about 50,500 and 43,500 years ago (Iasi et al. 2024). Many people in Oceania and parts of Asia also carry Denisovan DNA, up to about 4 to 6 percent in Papua New Guinea.
 
 Some of these inherited genes still matter. A Denisovan gene helps Tibetans live at high altitude, and some Neanderthal genes affect immune responses. Svante Pääbo won the 2022 Nobel Prize for reading the Neanderthal genome (Pääbo 2014).
 
@@ -275,7 +275,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz hist
 - **Wragg Sykes, R.** *Kindred: Neanderthal Life, Love, Death and Art.* Bloomsbury Sigma, 2020.
 - **Wrangham, R.** *Catching Fire: How Cooking Made Us Human.* Basic Books, 2009.
 - **Hublin, J.-J., et al.** "New Fossils from Jebel Irhoud, Morocco and the Pan-African Origin of Homo sapiens." *Nature* 546 (2017): 289–292. https://doi.org/10.1038/nature22336
-- **Iasi, L. N. M., Sümer, A. P., et al.** "Neanderthal Ancestry through Time: Insights from Genomes of Ancient and Present-Day Humans." *Science* 386 (2024). https://doi.org/10.1126/science.adq3010
+- **Iasi, L. N. M., Chintalapati, M., et al.** "Neanderthal Ancestry through Time: Insights from Genomes of Ancient and Present-Day Humans." *Science* 386 (2024). https://doi.org/10.1126/science.adq3010
 - **Fu, Q., et al.** Two studies of proteins and mitochondrial DNA from the Harbin cranium. *Science* and *Cell*, June 2025. Summary: https://www.nationalgeographic.com/history/article/controversial-dragon-man-skull-confirmed-to-be-a-denisovan
 - **Oktaviana, A. A., et al.** "Narrative Cave Art in Indonesia by 51,200 Years Ago." *Nature* 631 (2024): 814–818. https://doi.org/10.1038/s41586-024-07541-7
 - **OpenStax.** *World History, Volume 1: to 1500.* Rice University, 2023. https://openstax.org/books/world-history-volume-1/pages/3-section-summary

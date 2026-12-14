@@ -99,7 +99,7 @@ flowchart LR
 
 ### Alternating current
 
-The grid uses **alternating current** (AC): the current reverses direction many times a second, 50 times in Europe and most of the world and 60 times in the Americas. Batteries and solar panels produce direct current (DC), which flows one way.
+The grid uses **alternating current** (AC): the current reverses direction many times a second, 50 times in Europe and most of the world and 60 times in North America and some other countries. Batteries and solar panels produce direct current (DC), which flows one way.
 
 In the 1880s, Thomas Edison promoted DC and George Westinghouse, using Nikola Tesla's inventions, promoted AC. AC won mainly because transformers work only with AC, which made it easy to step voltages up for transmission and down for homes. Today, modern electronics make high-voltage DC practical too, and it is used for some very long lines and undersea cables. Your phone charger converts AC from the wall back into DC.
 
@@ -145,7 +145,7 @@ Your electricity **bill** charges mainly for energy in kilowatt-hours, often plu
 |---|---|---|---|
 | LED bulb | 10 W | 5 hours a day | 0.05 kWh a day |
 | Phone charging | 10 W | 2 hours a day | 0.02 kWh a day |
-| Fridge-freezer | 100–200 W average | always on | about 1 kWh a day |
+| Fridge-freezer | about 40 W average | always on | about 1 kWh a day |
 | Kettle | 3,000 W | 10 minutes a day | 0.5 kWh a day |
 | Electric oven | 2,000–3,000 W | 1 hour | 2–3 kWh |
 | Electric heater | 2,000 W | 5 hours a day | 10 kWh a day |

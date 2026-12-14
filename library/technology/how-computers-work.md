@@ -27,7 +27,7 @@ Bits are combined to represent numbers in **binary**, the base-2 system. In ever
 
 Bits are grouped into **bytes** of 8 bits. Sizes are counted in kilobytes (about a thousand bytes), megabytes (a million), gigabytes (a billion) and terabytes (a trillion). A page of plain text is a few kilobytes; a phone photo a few megabytes; an hour of HD video a few gigabytes.
 
-An **encoding** is an agreed rule for representing something as bits. For text, the ASCII code of 1963 gave each English letter, digit and symbol a number: "A" is 65. Today, Unicode covers about 150,000 characters from almost every writing system, plus emoji. An image is a grid of **pixels**, each stored as numbers for its red, green and blue brightness. Sound is stored as thousands of measurements of air pressure each second. The same bits mean different things depending on the encoding used to read them.
+An **encoding** is an agreed rule for representing something as bits. For text, the ASCII code of 1963 gave each English letter, digit and symbol a number: "A" is 65. Today, Unicode covers about 160,000 characters from almost every writing system, plus emoji. An image is a grid of **pixels**, each stored as numbers for its red, green and blue brightness. Sound is stored as thousands of measurements of air pressure each second. The same bits mean different things depending on the encoding used to read them.
 
 ### Compression
 
@@ -154,7 +154,7 @@ A key idea is **public-key** cryptography, published in the 1970s. Each party ha
 
 ### Staying safe
 
-Most attacks on ordinary people target human behaviour, not code. In 2024, a human element, such as error, stolen passwords or being tricked, was involved in about 68% of data breaches studied (Verizon 2024). **Phishing** is the most common trick: messages that pretend to come from a bank, delivery firm or colleague, asking you to click a link, enter a **password** or pay money.
+Most attacks on ordinary people target human behaviour, not code. In the breaches studied for a 2024 report, a human element, such as error, stolen passwords or being tricked, was involved in about 68% (Verizon 2024). **Phishing** is the most common trick: messages that pretend to come from a bank, delivery firm or colleague, asking you to click a link, enter a **password** or pay money.
 
 Three habits give most of the protection. Use a different, long password for every important account, stored in a password manager. Turn on **two-factor** authentication, which asks for a second proof, such as a code from an app, so a stolen password is not enough. Google found that even an SMS code blocked all automated bot attacks and 96% of bulk phishing attacks in its study (Google 2019). And keep software updated, because updates fix known security holes.
 

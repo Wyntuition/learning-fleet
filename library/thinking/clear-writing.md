@@ -147,7 +147,7 @@ Many sentences carry words that add nothing. **Cut** them. Common examples:
 - Empty openings: "It is important to note that", "It should be pointed out that". Just say the thing.
 - Hedges stacked on hedges: "It may possibly be the case that it could" → "It may".
 
-Mark Twain gave the advice in one line, in a letter of 1880: "As to the adjective: when in doubt, strike it out."
+Mark Twain gave the advice in one line, in *Pudd'nhead Wilson* (1894): "As to the adjective: when in doubt, strike it out."
 
 ### Same thing, same word
 

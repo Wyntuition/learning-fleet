@@ -58,7 +58,7 @@ Thought experiments cannot prove facts about the world, but they can show what o
 
 What is the difference between knowing something and just believing it? A traditional answer, going back to Plato, is that knowledge is **justified true belief**: you know something if you believe it, it is true, and you have good reasons for believing it. A lucky guess that turns out true is not knowledge, because it lacks justification.
 
-In 1963, Edmund **Gettier** published a three-page paper showing that this definition is not enough. Suppose you look at a clock that says 2:00, and you believe it is 2:00. It is 2:00. But the clock stopped exactly twelve hours ago. Your belief is true and justified, yet it seems wrong to say you know the time: you were lucky (Gettier 1963). Philosophers are still debating what must be added to fix the definition.
+In 1963, Edmund **Gettier** published a three-page paper showing that this definition is not enough. His cases are complex, but an older example from Bertrand Russell shows the same idea. Suppose you look at a clock that says 2:00, and you believe it is 2:00. It is 2:00. But the clock stopped exactly twelve hours ago. Your belief is true and justified, yet it seems wrong to say you know the time: you were lucky (Russell 1948; Gettier 1963). Philosophers are still debating what must be added to fix the definition.
 
 ### Can we be certain of anything?
 
@@ -160,7 +160,7 @@ Rawls argued that people behind the veil would choose equal basic liberties for 
 ## V. How We Know
 
 - **Argument.** Philosophers set out premises and conclusions explicitly and test whether conclusions really follow (see the critical thinking primer).
-- **Thought experiments.** Imagined cases, such as Gettier's clock or the veil of ignorance, test theories against our considered judgements.
+- **Thought experiments.** Imagined cases, such as Russell's stopped clock or the veil of ignorance, test theories against our considered judgements.
 - **Dialogue and criticism.** Ideas are tested over centuries by critics; good arguments survive objections.
 - **Links to science.** Evidence from physics, neuroscience and psychology constrains theories about mind, free will and knowledge.
 - **Experimental philosophy.** Some philosophers now survey how people actually judge cases, to test claims about shared intuitions.
@@ -254,6 +254,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz huma
 - **Hume, D.** *An Enquiry Concerning Human Understanding.* 1748.
 - **Kant, I.** *Critique of Pure Reason.* 1781.
 - **Gettier, E. L.** "Is Justified True Belief Knowledge?" *Analysis* 23, 1963. https://doi.org/10.1093/analys/23.6.121
+- **Russell, B.** *Human Knowledge: Its Scope and Limits.* Allen & Unwin, 1948.
 - **Nagel, T.** "What Is It Like to Be a Bat?" *The Philosophical Review* 83, 1974. https://doi.org/10.2307/2183914
 - **Chalmers, D. J.** "Facing Up to the Problem of Consciousness." *Journal of Consciousness Studies* 2, 1995.
 - **Popper, K.** *The Logic of Scientific Discovery.* Hutchinson, 1959.

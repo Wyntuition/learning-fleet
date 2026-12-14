@@ -118,7 +118,7 @@ A **price floor** is a minimum price, such as a minimum wage or a guaranteed pri
 
 ### Division of labour
 
-In 1776 Adam Smith described a pin factory. One worker alone could make perhaps 20 pins a day. In a factory where ten workers each did one step, such as drawing the wire, cutting it or making the head, they made about 48,000 pins a day (Smith 1776). This is the **division of labour**: splitting work into specialised tasks.
+In 1776 Adam Smith described a pin factory. One worker alone could perhaps not make even one pin a day, and certainly not 20. In a factory where ten workers each did one step, such as drawing the wire, cutting it or making the head, they made about 48,000 pins a day (Smith 1776). This is the **division of labour**: splitting work into specialised tasks.
 
 **Specialisation** raises output because people get better at what they do repeatedly, waste less time switching tasks, and can use specialised tools. Modern economies take this very far. Almost nobody makes their own food, clothes and tools. Instead, each person does one kind of work and trades for the rest.
 
