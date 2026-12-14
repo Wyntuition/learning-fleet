@@ -69,6 +69,14 @@ cards:
     bite: "Globalisation and technology"
     front: "Name two drivers of globalisation since the 1950s."
     back: "Shipping containers, jet travel, lower trade barriers, and computers and the internet (any two)."
+  - id: since-2020-wars
+    bite: "The world since 2020"
+    front: "What war began in Europe in February 2022?"
+    back: "Russia invaded all of Ukraine, starting the largest war in Europe since 1945; it still continued at the end of 2026."
+  - id: since-2020-pandemic
+    bite: "The world since 2020"
+    front: "What is a pandemic, and what pandemic began the 2020s?"
+    back: "A disease that spreads across the whole world; COVID-19, with more than 7 million reported deaths."
   - id: acceleration
     bite: "The Great Acceleration"
     front: "What is the Great Acceleration?"
