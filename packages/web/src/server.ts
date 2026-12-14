@@ -274,6 +274,7 @@ function teachbackView(nodeId: string) {
       graded_by: a.graded_by,
     })),
   };
+}
 
 /**
  * A goal's path starts with the topics it builds on, which can sit on other
