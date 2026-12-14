@@ -24,7 +24,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 1 | [How Stock Markets Work](how-stock-markets-work.md) | intro | What a share is, how companies list and sell shares, how exchanges, brokers and orders work, indexes, and who regulates the market. |
-| 2 | Return, Risk and the Time Value of Money *(planned)* | intro | Measuring return, compounding and discounting, volatility, the trade-off between risk and return, and diversification. |
+| 2 | [Return, Risk and the Time Value of Money](return-and-risk.md) | intro | Measuring return, compounding and discounting, volatility, the trade-off between risk and return, and diversification. |
 | 3 | Market Efficiency and Investor Behavior *(planned)* | intermediate | How fast prices take in news, the efficient market hypothesis, anomalies, behavioral finance, and active versus passive investing. |
 | 4 | Technical Analysis: Charts, Trends and Patterns *(planned)* | intermediate | Reading price and volume charts: Dow theory, trends, support and resistance, chart patterns, and what the evidence says. |
 | 5 | Technical Indicators, Breadth and Sentiment *(planned)* | intermediate | Moving averages, momentum and oscillators, market breadth, sentiment and flows, and how to test a trading rule. |
@@ -34,7 +34,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 6 | [Reading Financial Statements](financial-statements.md) | intro | The income statement, balance sheet and cash flow statement, how they link, accrual accounting, and where to find them in a company's filings. |
-| 7 | Financial Ratios and Analysis *(planned)* | intermediate | Profitability, efficiency, liquidity and leverage ratios, the DuPont breakdown of return on equity, and comparing a company with its peers. |
+| 7 | [Financial Ratios and Analysis](ratio-analysis.md) | intermediate | Profitability, efficiency, liquidity and leverage ratios, the DuPont breakdown of return on equity, and comparing a company with its peers. |
 | 8 | Business and Industry Analysis *(planned)* | intermediate | How a business makes money, its industry structure, competitive advantage, the industry life cycle, and management and governance. |
 | 9 | Earnings Quality and Accounting Red Flags *(planned)* | advanced | How reported earnings can mislead: accruals, revenue recognition, one-off items, non-GAAP measures, and warning signs in the notes. |
 
@@ -51,7 +51,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 14 | The Analyst's Workflow *(planned)* | intro | How a professional analyst works from idea to decision: screening, research, the model, the thesis, earnings seasons, and monitoring a position. |
+| 14 | [The Analyst's Workflow](analyst-workflow.md) | intro | How a professional analyst works from idea to decision: screening, research, the model, the thesis, earnings seasons, and monitoring a position. |
 | 15 | Forecasting and Financial Models *(planned)* | intermediate | Building a three-statement model: revenue drivers, margins, working capital, capital spending, scenarios and checks. |
 | 16 | Building an Investment Thesis *(planned)* | intermediate | Why a share is mispriced and what will correct it: the thesis, catalysts, target price, risks, and the structure of a research report. |
 | 17 | Building an Equity Portfolio *(planned)* | intermediate | Position sizing, diversification, benchmarks, factor exposure, rebalancing, and measuring performance and risk. |

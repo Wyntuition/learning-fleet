@@ -6,3 +6,4 @@ level: intermediate
 prerequisites:
   - equity-investing.financial-statements
 discipline: equity-investing
+primer_path: library/equity-investing/ratio-analysis.md

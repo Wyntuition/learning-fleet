@@ -1,0 +1,99 @@
+# Flash cards for ratio-analysis.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: benchmark
+    bite: "Scaling numbers to compare them"
+    front: "Why does a ratio need a benchmark?"
+    back: "Alone it means little. It must be compared with the company's past, peers, an industry average, a covenant or a forecast."
+  - id: common-size
+    bite: "Common-size statements"
+    front: "What is a common-size income statement?"
+    back: "Each line shown as a percentage of revenue."
+  - id: peer
+    bite: "Trends and peers"
+    front: "What two comparisons give a ratio its meaning?"
+    back: "Trend analysis (the company over time) and a peer group (similar companies)."
+  - id: margins
+    bite: "Margins"
+    front: "What do gross, operating and net margin each show?"
+    back: "Gross: pricing power and production cost. Operating: the whole business before financing and tax. Net: what is left for shareholders."
+  - id: roe
+    bite: "Return on assets and return on equity"
+    front: "What is ROE, and why can a high ROE mislead?"
+    back: "Net income ÷ average equity. It can be raised by borrowing."
+  - id: roic
+    bite: "Return on invested capital"
+    front: "What is ROIC compared with, and why?"
+    back: "The cost of capital. Above it, growth creates value; below it, growth destroys value."
+  - id: nopat
+    bite: "Return on invested capital"
+    front: "What is NOPAT?"
+    back: "Net operating profit after tax: operating income × (1 − tax rate)."
+  - id: dupont
+    bite: "DuPont analysis"
+    front: "What are the three DuPont parts of ROE?"
+    back: "Net margin × asset turnover × equity multiplier."
+  - id: dupont-debt
+    bite: "DuPont analysis"
+    front: "Which DuPont part of ROE comes from debt?"
+    back: "The equity multiplier (assets ÷ equity)."
+  - id: dupont-5
+    bite: "The five-part DuPont"
+    front: "What do tax burden and interest burden measure?"
+    back: "Tax burden = net income ÷ pre-tax income. Interest burden = pre-tax income ÷ EBIT."
+  - id: dso
+    bite: "Turnover and days"
+    front: "How do you calculate days sales outstanding?"
+    back: "365 ÷ (revenue ÷ average receivables)."
+  - id: dso-warning
+    bite: "Turnover and days"
+    front: "DSO rises sharply while sales grow. What might it mean?"
+    back: "Customers pay more slowly, or the company books sales too early."
+  - id: ccc
+    bite: "The cash conversion cycle"
+    front: "What is the cash conversion cycle?"
+    back: "Days inventory + days sales outstanding − days payables outstanding: days cash is tied up in operations."
+  - id: current
+    bite: "Liquidity: paying near-term bills"
+    front: "How does the quick ratio differ from the current ratio?"
+    back: "It leaves out inventory, which may be hard to sell fast."
+  - id: coverage
+    bite: "Solvency: carrying debt"
+    front: "What is interest coverage?"
+    back: "EBIT ÷ interest expense: how many times operating profit covers the interest."
+  - id: nd-ebitda
+    bite: "Net debt to EBITDA"
+    front: "What does net debt ÷ EBITDA measure, and what does EBITDA leave out?"
+    back: "Leverage: years of EBITDA to repay the debt. EBITDA ignores capex, interest and tax."
+  - id: cfo-ni
+    bite: "Is profit turning into cash?"
+    front: "Cash from operations stays well below net income for years. What can that mean?"
+    back: "Profit is not turning into cash, which can be a sign of aggressive accounting."
+  - id: sgr
+    bite: "Payout and sustainable growth"
+    front: "What is the sustainable growth rate?"
+    back: "ROE × retention ratio (1 − payout ratio)."
+  - id: pe
+    bite: "Per-share and valuation ratios"
+    front: "Share price $20, EPS $1.35. What is the P/E?"
+    back: "About 14.8: investors pay $14.80 for each dollar of this year's earnings."
+  - id: kpi
+    bite: "Industry key performance indicators"
+    front: "What do same-store sales measure?"
+    back: "Sales growth at stores open more than a year, separate from growth by opening new stores."
+  - id: window
+    bite: "The limits of ratios"
+    front: "What is window dressing?"
+    back: "Actions that make year-end ratios look better, such as repaying a loan just before year end and borrowing again just after."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "What does research by Koller et al. show about value?"
+    back: "ROIC and growth together drive value."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Is EBITDA cash flow?"
+    back: "No. It ignores capex, working capital, interest and tax."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Why do ratios mislead for intangible-heavy companies?"
+    back: "Research, software and brands are expensed, so assets and equity are understated and ROE and ROIC look very high."

@@ -1,0 +1,103 @@
+# Flash cards for analyst-workflow.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: sides
+    bite: "Sell-side and buy-side analysts"
+    front: "Who is the customer of a sell-side analyst, and of a buy-side analyst?"
+    back: "Sell side: investing clients, mostly institutions. Buy side: their own firm's portfolio manager."
+  - id: pm
+    bite: "Sell-side and buy-side analysts"
+    front: "Who makes the final buy or sell decision on the buy side?"
+    back: "The portfolio manager."
+  - id: five-steps
+    bite: "A cycle, not a line"
+    front: "What are the CFA Institute's five valuation steps?"
+    back: "Understand the business, forecast, select a model, convert forecasts to a valuation, apply the result as a recommendation."
+  - id: screen
+    bite: "Finding ideas"
+    front: "What does a stock screen do, and what can it not tell you?"
+    back: "It filters a database to a short list of companies that look good on numbers. It does not tell you why."
+  - id: coverage
+    bite: "The coverage universe"
+    front: "What is a coverage universe?"
+    back: "The companies an analyst follows, often 10 to 20 in one industry on the sell side."
+  - id: channel
+    bite: "Filings, calls and primary research"
+    front: "What is a channel check?"
+    back: "Talking to a company's customers, suppliers, distributors or competitors to see how its business is doing before results."
+  - id: mosaic
+    bite: "The mosaic theory and Regulation FD"
+    front: "What does the mosaic theory allow?"
+    back: "Combining public and non-material non-public information into a conclusion, even a material one."
+  - id: reg-fd
+    bite: "The mosaic theory and Regulation FD"
+    front: "What does Regulation FD ban?"
+    back: "Companies giving material information to selected analysts or investors before the public."
+  - id: consensus
+    bite: "The model and the consensus"
+    front: "Why compare a forecast with consensus?"
+    back: "Prices reflect consensus expectations. A forecast in line with consensus gives no edge."
+  - id: target
+    bite: "Valuation and the target price"
+    front: "Why give a valuation range as well as a target price?"
+    back: "Every input is uncertain. A range and a sensitivity table show how the value changes with the key assumptions."
+  - id: thesis
+    bite: "The thesis, variant perception and catalysts"
+    front: "What are the three parts of an investment thesis?"
+    back: "Variant perception, evidence, and a catalyst."
+  - id: catalyst
+    bite: "The thesis, variant perception and catalysts"
+    front: "Why does a thesis need a catalyst?"
+    back: "Without an event that makes the market see the view, a cheap share can stay cheap for years."
+  - id: cases
+    bite: "Bull, base and bear cases"
+    front: "What is a pre-mortem?"
+    back: "Imagining that the investment has failed badly a year later and writing down why, to find missed risks."
+  - id: initiation
+    bite: "Reports, initiations and ratings"
+    front: "What is an initiation of coverage?"
+    back: "The first full report on a company: business, industry, thesis, model, valuation and risks, often 30–60 pages."
+  - id: pitch
+    bite: "The pitch and the investment committee"
+    front: "What does a buy-side pitch answer?"
+    back: "What the company is, the thesis, what the market misses, the value and upside, the risks, and what would prove it wrong."
+  - id: earnings
+    bite: "Earnings season"
+    front: "What is the key question for an analyst each earnings season?"
+    back: "Whether the result supports or weakens the thesis, not only whether it beat consensus."
+  - id: drift
+    bite: "Monitoring and the sell discipline"
+    front: "What is thesis drift?"
+    back: "Keeping a position for new reasons after the original thesis has failed."
+  - id: sell
+    bite: "Monitoring and the sell discipline"
+    front: "What does a sell discipline set in advance?"
+    back: "When to exit: at the value, when the thesis is proven wrong, or when a better idea needs the money."
+  - id: journal
+    bite: "The decision journal"
+    front: "Why keep a decision journal?"
+    back: "To judge the reasoning apart from the outcome, which mixes skill and luck, and to find biases."
+  - id: reg-ac
+    bite: "Regulation AC and conflicts of interest"
+    front: "What does Regulation AC require?"
+    back: "Analysts certify that each report's views are their own and disclose payment for specific views."
+  - id: mifid
+    bite: "How research is paid for"
+    front: "What did MiFID II unbundling require from 2018?"
+    back: "EU asset managers had to pay for research separately from trading commissions."
+  - id: tools
+    bite: "Data, spreadsheets and AI"
+    front: "What must an analyst do with AI summaries of filings?"
+    back: "Check every fact, because AI tools can state wrong numbers with confidence."
+  - id: how-know
+    bite: "X. How We Know"
+    front: "What do studies show about analysts' forecasts and ratings?"
+    back: "Forecasts lean optimistic (Hong and Kubik 2003), and buy ratings far outnumber sells (Barber et al. 2006)."
+  - id: misconception
+    bite: "XI. Common Misconceptions"
+    front: "Is a good company always a good investment?"
+    back: "No. The question is whether the price already reflects how good it is."
+  - id: open-questions
+    bite: "XII. Open Questions"
+    front: "Name an open question about the analyst's job."
+    back: "Who will research small companies, how AI will change the job, or whether alternative data is fair."
