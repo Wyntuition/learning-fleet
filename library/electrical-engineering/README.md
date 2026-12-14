@@ -40,17 +40,18 @@ Each topic is a **concept primer**: the big ideas, how we know them, what people
 | 7 | [Signals and Systems](signals-and-systems.md) | advanced | Signals in time and frequency, sampling, the Fourier transform, filters and linear systems. |
 | 8 | [Control Systems](control-systems.md) | advanced | Feedback, stability, PID controllers and how machines hold a speed, a temperature or a position. |
 | 9 | [Fields, Waves and Antennas](electromagnetics.md) | advanced | Electric and magnetic fields, Maxwell's equations in practice, transmission lines, radio waves and antennas. |
+| 10 | [Communication Systems](communication-systems.md) | advanced | How information travels by wire and radio: AM and FM, digital modulation, noise, channel capacity, error correction and sharing the spectrum. |
 
 ### Tier 4 · Power and Machines
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 10 | [Motors, Generators and Transformers](electric-machines.md) | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
-| 11 | [Power Systems and Grids](power-systems.md) | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
-| 12 | [Power Electronics](power-electronics.md) | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
+| 11 | [Motors, Generators and Transformers](electric-machines.md) | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
+| 12 | [Power Systems and Grids](power-systems.md) | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
+| 13 | [Power Electronics](power-electronics.md) | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
 
 ---
 
 ## Reading Order
 
-Start with **DC Circuits**, then **AC Circuits**. After that, follow your interest: electronics (Diodes and Transistors → Amplifiers and Op-Amps → Digital Electronics → Microcontrollers), signals and control (Signals and Systems → Control Systems), or power (Motors, Generators and Transformers → Power Systems and Grids → Power Electronics).
+Start with **DC Circuits**, then **AC Circuits**. After that, follow your interest: electronics (Diodes and Transistors → Amplifiers and Op-Amps → Digital Electronics → Microcontrollers), signals, control and communication (Signals and Systems → Control Systems; Fields, Waves and Antennas → Communication Systems), or power (Motors, Generators and Transformers → Power Systems and Grids → Power Electronics).

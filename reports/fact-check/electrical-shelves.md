@@ -58,3 +58,16 @@ ESFI 2,070 deaths (2011–2024); 70E boundaries and PPE categories; OSHA 1910.33
 - **NEC article numbers.** The 2026 NEC renumbered many articles. The primers cite the 2026 numbers where the change summaries confirm them, and section numbers that did not move.
 - **Pay and job data** change each year (BLS updates around September).
 - **Citations not machine-checked.** `learn check --citations` cannot run from cloud sessions (Crossref is blocked).
+
+## 4. Second pass (2026-12-14, later): topics 25 and 26, and fixes the first pass missed
+
+wyn chose "Add both". New primers, fact-checked and recorded: **Communication Systems** (engineering, tier 3) and **Solar, Batteries, EV Chargers and Pools** (electrician, tier 3). Each shelf now has 13 topics.
+
+While researching the 2026 NEC for the new electrician topic, two errors were found in primers that the first pass had marked correct:
+
+| # | Primer | Was | Now | Why |
+|---|---|---|---|---|
+| 4 | Load Calculations (text, diagram, table, quiz, cards, glossary, outline) | 3 VA per sq ft; optional method first 10 kVA at 100%; EVSE at nameplate or 7,200 W, whichever is larger; 12 months of data plus 25% | 2 VA per sq ft for services and feeders (120.41; 3 VA only to count branch circuits, 120.13); first 8 kVA (120.82); EVSE at 100% of nameplate (120.57); 12 months of data "under set conditions". Standard example now 27,925 VA, 116 A, 125 A service; optional 22,200 VA, 93 A, 100 A minimum | 2026 NEC changes (EC&M "Top 25 Changes" and "Changes to Dwelling Unit Calculations in the 2026 NEC"). The first pass checked these values against the 2023 edition. |
+| 5 | Wiring a House | Outdoor emergency disconnect under 230.85 | Adds that in 2026 the service disconnect itself must be outdoors and marked "EMERGENCY DISCONNECT" (230.70) | 2026 NEC change (ECM, "Break the connection"). |
+
+Lesson: for code numbers, check each value against a 2026 change summary, not only against what the code said before.

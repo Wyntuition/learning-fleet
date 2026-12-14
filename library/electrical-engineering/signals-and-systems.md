@@ -18,7 +18,7 @@ A voice on a phone call, a heartbeat on a monitor, a radio broadcast and the vib
 
 Its central idea is that a signal can be seen in two ways: as a function of time, or as a sum of sine waves of different frequencies. Many problems that are hard in one view are easy in the other. This primer explains linear time-invariant systems, convolution, the Fourier series and transform, frequency response, the Laplace and z-transforms, sampling and aliasing, quantization, digital filters and modulation. It builds on [AC Circuits](ac-circuits.md). Some ideas use calculus, but each is explained in words first.
 
-Sister primers: [AC Circuits](ac-circuits.md), [Control Systems](control-systems.md), [Amplifiers and Op-Amps](analog-electronics.md), [Microcontrollers and Embedded Systems](microcontrollers.md), [Fields, Waves and Antennas](electromagnetics.md), [Digital Electronics](digital-electronics.md)
+Sister primers: [AC Circuits](ac-circuits.md), [Control Systems](control-systems.md), [Amplifiers and Op-Amps](analog-electronics.md), [Microcontrollers and Embedded Systems](microcontrollers.md), [Fields, Waves and Antennas](electromagnetics.md), [Digital Electronics](digital-electronics.md), [Communication Systems](communication-systems.md)
 
 ---
 

@@ -12,6 +12,13 @@ reviews:
       percent fixed appliances, optional method 40 percent, EVSE 7200 W, Article
       130 EMS, 310.12 83 percent and all worked math. Fixed NCCER reference to
       Level 3.
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: "Re-check: earlier check missed 2026 NEC changes. Fixed to 2 VA per sq ft
+      (120.41; 3 VA only for branch-circuit count, 120.13), optional method
+      first 8 kVA (120.82), EVSE at 100 percent nameplate (120.57), recomputed
+      all examples and quiz."
 ---
 
 # Load Calculations
@@ -20,7 +27,7 @@ How big should a house's service be: 100 A, 150 A or 200 A? Adding up every appl
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC, which moved load calculations from Article 220 to a new Article 120. Earlier editions use the same methods under Article 220. Always work from the code edition your inspector enforces.
 
-Sister primers: [Wiring a House](residential-wiring.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Commercial and Industrial Wiring](commercial-wiring.md)
+Sister primers: [Wiring a House](residential-wiring.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Commercial and Industrial Wiring](commercial-wiring.md), [Solar, Batteries, EV Chargers and Pools](special-equipment.md)
 
 ---
 
@@ -50,11 +57,11 @@ For example, 24,000 VA ÷ 240 V = 100 A.
 
 The standard method starts with three fixed allowances (NFPA 70, 2026, Article 120):
 
-- General lighting and general-use receptacles: **3 VA per square foot** of the dwelling's floor area, measured from the outside dimensions, not counting open porches, garages or unfinished spaces not adaptable for future use.
+- General lighting and general-use receptacles: **2 VA per square foot** of the dwelling's floor area, measured from the outside dimensions, not counting open porches, garages or unfinished spaces not adaptable for future use. The 2026 NEC lowered this from 3 VA (NEC 120.41). The old 3 VA value is still used, but only to find how many general-purpose branch circuits the house needs (NEC 120.13).
 - Each small-appliance circuit (at least two): **1,500 VA**.
 - The laundry circuit: 1,500 VA.
 
-Notice that you do not count the general receptacles one by one. The 3 VA per square foot covers them.
+Notice that you do not count the general receptacles one by one. The 2 VA per square foot covers them.
 
 ### Lighting demand factors
 
@@ -64,7 +71,7 @@ The three allowances above are added, and then reduced by the dwelling lighting 
 - From 3,001 to 120,000 VA at **35 percent**.
 - Above 120,000 VA at 25%.
 
-**Example:** 10,500 VA of lighting and small-appliance load becomes 3,000 + (7,500 × 0.35) = 3,000 + 2,625 = 5,625 VA.
+**Example:** 8,500 VA of lighting and small-appliance load becomes 3,000 + (5,500 × 0.35) = 3,000 + 1,925 = 4,925 VA.
 
 ### Appliances
 
@@ -86,21 +93,21 @@ A 2,000 square foot house has a 12 kW electric range, a 5 kW dryer, a 4,500 W wa
 
 ```mermaid
 flowchart TD
-  A["1. Lighting: 3 VA × 2,000 sq ft<br/>+ 2 small-appliance + laundry<br/>= 10,500 VA"] --> B["2. Lighting demand:<br/>3,000 + 35% of 7,500<br/>= 5,625 VA"]
+  A["1. Lighting: 2 VA × 2,000 sq ft<br/>+ 2 small-appliance + laundry<br/>= 8,500 VA"] --> B["2. Lighting demand:<br/>3,000 + 35% of 5,500<br/>= 4,925 VA"]
   B --> C["3. Range 8,000 VA<br/>+ dryer 5,000 VA"]
   C --> D["4. Four fixed appliances:<br/>8,000 × 75% = 6,000 VA"]
   D --> E["5. Larger of heat (600)<br/>or AC (4,000): 4,000 VA"]
-  E --> F["6. Total 28,625 VA<br/>÷ 240 V ≈ 119 A"]
+  E --> F["6. Total 27,925 VA<br/>÷ 240 V ≈ 116 A"]
 ```
 
-1. General lighting: 2,000 × 3 = 6,000 VA. Two small-appliance circuits: 3,000 VA. Laundry: 1,500 VA. Total 10,500 VA.
-2. Apply demand factors: 3,000 + (7,500 × 0.35) = 5,625 VA.
+1. General lighting: 2,000 × 2 = 4,000 VA. Two small-appliance circuits: 3,000 VA. Laundry: 1,500 VA. Total 8,500 VA.
+2. Apply demand factors: 3,000 + (5,500 × 0.35) = 4,925 VA.
 3. Range: 8,000 VA. Dryer: 5,000 VA.
 4. Fixed appliances (water heater, dishwasher, disposal, microwave): 4,500 + 1,200 + 800 + 1,500 = 8,000 VA. Four or more, so 75%: 6,000 VA.
 5. Heating (600 VA blower) or cooling (4,000 VA): take the larger, 4,000 VA.
-6. Total: 5,625 + 8,000 + 5,000 + 6,000 + 4,000 = 28,625 VA. Current: 28,625 ÷ 240 ≈ 119 A.
+6. Total: 4,925 + 8,000 + 5,000 + 6,000 + 4,000 = 27,925 VA. Current: 27,925 ÷ 240 ≈ 116 A.
 
-The minimum **service size** is the next standard size above 119 A: 125 A. Most electricians would install 150 A or 200 A to leave room for future loads such as an EV charger or a heat pump, but the calculation sets the minimum.
+The minimum **service size** is the next standard size above 116 A: 125 A. Most electricians would install 150 A or 200 A to leave room for future loads such as an EV charger or a heat pump, but the calculation sets the minimum.
 
 ---
 
@@ -110,21 +117,21 @@ The minimum **service size** is the next standard size above 119 A: 125 A. Most 
 
 For a single dwelling, the code offers an **optional method** that is shorter and often gives a smaller result (NFPA 70, 2026, Article 120):
 
-1. Add the "general loads" at their full value: 3 VA per square foot, 1,500 VA for each small-appliance and laundry circuit, and the nameplate rating of all fixed appliances, the range, the dryer and the water heater.
-2. Take the first 10 kVA at 100% and the rest at **40 percent**.
+1. Add the "general loads" at their full value: 2 VA per square foot, 1,500 VA for each small-appliance and laundry circuit, and the nameplate rating of all fixed appliances, the range, the dryer and the water heater.
+2. Take the first 8 kVA at 100% and the rest at **40 percent**. (Before 2026 the first 10 kVA was at 100%.)
 3. Add heating or air conditioning, using the largest of several choices listed in the code (for central air conditioning, 100% of its rating).
 
 **Worked example:** The same house.
 
-1. General loads: 6,000 + 3,000 + 1,500 + 12,000 (range) + 5,000 (dryer) + 8,000 (fixed appliances) = 35,500 VA.
-2. 10,000 + (25,500 × 0.40) = 10,000 + 10,200 = 20,200 VA.
-3. Add air conditioning: 20,200 + 4,000 = 24,200 VA.
-4. Current: 24,200 ÷ 240 ≈ 101 A.
+1. General loads: 4,000 + 3,000 + 1,500 + 12,000 (range) + 5,000 (dryer) + 8,000 (fixed appliances) = 33,500 VA.
+2. 8,000 + (25,500 × 0.40) = 8,000 + 10,200 = 18,200 VA.
+3. Add air conditioning: 18,200 + 4,000 = 22,200 VA.
+4. Current: 22,200 ÷ 240 ≈ 93 A. The optional method may be used only for a service of 100 A or more, so the minimum is 100 A.
 
 | Method | Calculated load | Current | Minimum service |
 |---|---|---|---|
-| Standard | 28,625 VA | 119 A | 125 A |
-| Optional | 24,200 VA | 101 A | 110 A |
+| Standard | 27,925 VA | 116 A | 125 A |
+| Optional | 22,200 VA | 93 A | 100 A |
 
 Both methods are allowed for a single dwelling. The optional method's 40% factor reflects long experience that houses with many electric appliances still use only part of them at once. An inspector may ask which method you used, so show your work.
 
@@ -136,11 +143,11 @@ Both methods are allowed for a single dwelling. The optional method's 40% factor
 
 New loads are changing house calculations:
 
-- An **EV** charger (electric vehicle supply equipment) is counted at its nameplate rating or 7,200 W, whichever is larger (NFPA 70, 2026, Article 120). A 48 A charger at 240 V is 11,520 VA, which can push a 100 A or 150 A service over its limit.
+- An **EV** charger (electric vehicle supply equipment) is counted at 100% of its nameplate rating (NEC 120.57). A 48 A charger at 240 V is 11,520 VA, which can push a 100 A or 150 A service over its limit.
 - Heat pumps can replace both a furnace and an air conditioner, often with electric backup heat strips that are a large load.
 - An **energy management** system (EMS) can watch the total load and switch off or reduce some loads, such as an EV charger, when the total is high. The 2026 NEC moved these rules into a new Article 130. When an EMS limits a load, the calculation can use the limited value instead of the full nameplate, so an older house may add an EV charger without a service upgrade (NFPA 70, 2026, Article 130).
 
-Utilities and electricians increasingly use a year of metered data instead of a calculation for existing houses: the code allows the maximum demand from 12 months of utility data, plus 25%, as the existing load when adding new loads (NFPA 70, 2026, Article 120).
+Utilities and electricians increasingly use a year of metered data instead of a calculation for existing houses: the code allows the maximum demand from 12 months of utility data, under set conditions, as the existing load when adding new loads (NFPA 70, 2026, Article 120).
 
 ---
 
@@ -170,7 +177,7 @@ The neutral can sometimes be smaller than the hots, because 240 V loads such as 
 | Misconception | What is true |
 |---|---|
 | "Add up every nameplate to size the service." | Demand factors reduce loads that do not all run at once. |
-| "Count every receptacle in the house." | General receptacles are covered by 3 VA per square foot. |
+| "Count every receptacle in the house." | General receptacles are covered by 2 VA per square foot. |
 | "Add both the furnace and the air conditioner." | They are noncoincident; count only the larger. |
 | "The calculated minimum is the best size." | It is the minimum. Many electricians add room for future loads. |
 | "A 200 A service needs 200 A conductors." | For a dwelling service, conductors may be 83% of the rating (166 A). |
@@ -180,7 +187,7 @@ The neutral can sometimes be smaller than the hots, because 240 V loads such as 
 
 ## VIII. Open Questions
 
-- **Updating demand factors.** Efficient lighting and appliances use less than the 3 VA per square foot assumed. Whether to lower it, while EVs and heat pumps add new load, is debated in each cycle.
+- **Updating demand factors.** The 2026 NEC lowered the lighting load from 3 to 2 VA per square foot, based on a Lawrence Berkeley National Laboratory survey of 896 homes (median about 2.3 W per square foot). Whether the other factors fit homes with EVs, heat pumps and batteries is still debated in each cycle.
 - **Load management.** How far energy management systems can safely replace bigger services is new, and inspectors are still learning to review them.
 - **Home batteries and solar.** How to count stored energy and on-site generation in a service calculation is still developing.
 
@@ -199,7 +206,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 2. [apply] A 1,500 square foot house has two small-appliance circuits and a laundry circuit. What is the lighting load after demand factors?
    <details><summary>Answer</summary>
 
-   4,500 + 3,000 + 1,500 = 9,000 VA. Demand: 3,000 + (6,000 × 0.35) = 5,100 VA.
+   3,000 + 3,000 + 1,500 = 7,500 VA. Demand: 3,000 + (4,500 × 0.35) = 4,575 VA.
    </details>
 
 3. [recall] How is a single 12 kW range counted in the standard method?
@@ -239,6 +246,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 - **NFPA.** *NFPA 70: National Electrical Code*, 2026 edition, Articles 120, 130 and 310, and Annex D. National Fire Protection Association, 2025. https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
 - **Holt, M.** *Understanding the National Electrical Code, Volume 1*, 2026 edition. Mike Holt Enterprises, 2025. https://www.mikeholt.com/
 - **NCCER.** *Electrical Level 3 Trainee Guide*, 11th ed., module "Load Calculations – Branch and Feeder Circuits". Pearson, 2023. https://www.nccer.org/craft-catalog/electrical/
+- **EC&M.** "Changes to Dwelling Unit Calculations in the 2026 NEC." *EC&M*, 2025. https://www.ecmweb.com/national-electrical-code/article/55371139/changes-to-dwelling-unit-calculations-in-the-2026-nec
 - **EC&M.** "Top 25 Changes to the 2026 National Electrical Code." *EC&M*, 2025. https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code
 - **Mullin, R. C., and Simmons, P.** *Electrical Wiring Residential*, 21st ed. Cengage, 2024.
 
@@ -251,7 +259,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Load calculation** | A code method to find the current a service or feeder must carry. |
 | **Demand factor** | A percentage that reduces a load to its realistic share. |
 | **Volt-amperes** | Voltage times current, the unit loads are added in. |
-| **3 VA per square foot** | The general lighting and receptacle allowance for dwellings. |
+| **2 VA per square foot** | The general lighting and receptacle allowance for dwelling services and feeders (2026 NEC; 3 VA before). |
 | **1,500 VA** | The allowance for each small-appliance and laundry circuit. |
 | **35 percent** | The demand factor for dwelling lighting load from 3,001 to 120,000 VA. |
 | **Fixed appliances** | Appliances fastened in place, at 75% when four or more. |
@@ -259,8 +267,8 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Range** | Counted from a demand table; 8 kW for one range up to 12 kW. |
 | **Noncoincident** | Loads that do not run at the same time, such as heat and air conditioning. |
 | **Service size** | The standard ampere rating chosen for a service. |
-| **Optional method** | A simpler dwelling method: first 10 kVA at 100%, the rest at 40%. |
-| **40 percent** | The optional-method factor for general loads above 10 kVA. |
-| **EV** | An electric vehicle charger, counted at nameplate or 7,200 W. |
+| **Optional method** | A simpler dwelling method: first 8 kVA at 100%, the rest at 40%. |
+| **40 percent** | The optional-method factor for general loads above 8 kVA. |
+| **EV** | An electric vehicle charger, counted at 100% of its nameplate rating. |
 | **Energy management** | A system that limits loads so the total stays within a set value. |
 | **83 percent** | The share of a dwelling service rating that its conductors may have. |

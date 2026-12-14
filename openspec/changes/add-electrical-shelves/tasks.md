@@ -18,6 +18,7 @@
 - [x] 2.3 Wiring a House, Load Calculations, Becoming an Electrician
 - [x] 2.4 Commercial and Industrial Wiring, Motors and Motor Controls, Troubleshooting (electrician shelf complete)
 - [x] 2.5 The 10 remaining Electrical Engineering topics (Diodes and Transistors through Power Electronics); all 24 primers coverage complete
+- [x] 2.7 Topics 25 and 26 (owner chose "Add both", 2026-12-14): Communication Systems and Solar, Batteries, EV Chargers and Pools; nodes, map topics, primers, cards, coverage complete
 - [ ] 2.6 Goal file for each shelf when its primers are written (goals for both shelves are in PR 24)
 
 ## 3. Finish

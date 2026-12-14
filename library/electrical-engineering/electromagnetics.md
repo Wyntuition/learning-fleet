@@ -18,7 +18,7 @@ Circuit theory treats a wire as a perfect path and a voltage as the same everywh
 
 This primer explains electric and magnetic fields, Maxwell's equations in words, how electromagnetic waves form and travel, the spectrum, transmission lines and reflections, the skin effect, how antennas work, how far a radio signal can reach, and how engineers keep devices from interfering with each other. It builds on [AC Circuits](ac-circuits.md) and [Electromagnetism and Light](../science/electromagnetism-and-light.md). It describes the equations in words; the full versions use vector calculus.
 
-Sister primers: [Electromagnetism and Light](../science/electromagnetism-and-light.md), [AC Circuits](ac-circuits.md), [Signals and Systems](signals-and-systems.md), [Motors, Generators and Transformers](electric-machines.md)
+Sister primers: [Electromagnetism and Light](../science/electromagnetism-and-light.md), [AC Circuits](ac-circuits.md), [Signals and Systems](signals-and-systems.md), [Motors, Generators and Transformers](electric-machines.md), [Communication Systems](communication-systems.md)
 
 ---
 
