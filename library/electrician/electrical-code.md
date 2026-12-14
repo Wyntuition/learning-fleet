@@ -13,7 +13,7 @@ Every wire, box and breaker in a US building is there because a rule says how it
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC. Your area may use an earlier edition with local changes, so always check which code applies where you work.
 
-Sister primers: [Electrical Safety](electrical-safety.md), [Tools, Meters and Testing](tools-and-testing.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Becoming an Electrician](becoming-an-electrician.md)
+Sister primers: [Electrical Safety](electrical-safety.md), [Tools, Meters and Testing](tools-and-testing.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md)
 
 ---
 
