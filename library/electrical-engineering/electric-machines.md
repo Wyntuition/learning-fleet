@@ -13,7 +13,7 @@ Almost all the electricity you use was made by a generator, passed through sever
 
 This primer explains the two principles, how a transformer changes voltage, how DC, induction, synchronous and brushless motors work, how generators make AC at the right frequency, and how stepper motors move to an exact position. It builds on [AC Circuits](ac-circuits.md). For the trade work of wiring and protecting motors, see [Motors and Motor Controls](../electrician/motors-and-controls.md).
 
-Sister primers: [AC Circuits](ac-circuits.md), [Motors and Motor Controls](../electrician/motors-and-controls.md), [Power Systems and Grids](power-systems.md), Power Electronics, [Electromagnetism and Light](../science/electromagnetism-and-light.md)
+Sister primers: [AC Circuits](ac-circuits.md), [Motors and Motor Controls](../electrician/motors-and-controls.md), [Power Systems and Grids](power-systems.md), [Power Electronics](power-electronics.md), [Electromagnetism and Light](../science/electromagnetism-and-light.md), [Fields, Waves and Antennas](electromagnetics.md)
 
 ---
 
@@ -158,14 +158,14 @@ A car's alternator is a small three-phase generator with a built-in diode rectif
 
 A **brushless** DC motor (BLDC) turns the DC motor inside out. **Permanent magnet** poles sit on the rotor, and the coils sit on the stator, where they are easy to cool. An electronic controller switches the current in the coils in sequence, using the rotor position from sensors or from the back EMF. The electronics do the job of the commutator, so there are no brushes to wear.
 
-These motors are efficient, light and powerful for their size, and they are controlled by Power Electronics. They drive computer fans, drones, power tools, heat pump compressors and most electric cars. Most EVs use permanent magnet synchronous motors, which are the same idea driven with smooth sine-wave currents; some use induction motors. Strong magnets use rare-earth metals such as neodymium, whose supply is a concern.
+These motors are efficient, light and powerful for their size, and they are controlled by [Power Electronics](power-electronics.md). They drive computer fans, drones, power tools, heat pump compressors and most electric cars. Most EVs use permanent magnet synchronous motors, which are the same idea driven with smooth sine-wave currents; some use induction motors. Strong magnets use rare-earth metals such as neodymium, whose supply is a concern.
 
 ### Stepper motors and servos
 
 Some machines need an exact position rather than a speed:
 
 - A **stepper motor** moves in fixed steps, often 200 per turn (1.8° each), each time its controller switches the coils to the next pattern. Count the steps and you know the position without a sensor. 3D printers and small machine tools use steppers. If the load is too great, a stepper can skip steps without knowing it.
-- A **servo** is any motor with a position sensor and a feedback controller that corrects errors (see Control Systems). Industrial servos, usually brushless motors with encoders, position robot arms and machine tools to thousandths of a millimeter.
+- A **servo** is any motor with a position sensor and a feedback controller that corrects errors (see [Control Systems](control-systems.md)). Industrial servos, usually brushless motors with encoders, position robot arms and machine tools to thousandths of a millimeter.
 
 ---
 
@@ -254,6 +254,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 - **Hughes, A., and Drury, B.** *Electric Motors and Drives*, 5th ed. Newnes, 2019.
 - **OpenStax.** *University Physics Volume 2*, chapters 11, 13 and 14. Rice University, 2016. https://openstax.org/books/university-physics-volume-2/pages/13-introduction
 - **US Department of Energy.** Electric motors and distribution transformers efficiency standards. https://www.energy.gov/eere/buildings/appliance-and-equipment-standards-program
+- **Umans, S. D.** *Fitzgerald and Kingsley's Electric Machinery*, 7th ed. McGraw-Hill, 2014.
 
 ---
 
@@ -262,16 +263,11 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | Term | Definition |
 |------|------------|
 | **Magnetic field** | The region around a magnet or current where magnetic forces act, measured in teslas. |
-| **Force** | A push or pull; on a current in a field, F = BIL. |
 | **BIL** | Field times current times length: the force on a wire at right angles to a field. |
 | **Faraday's law** | A changing magnetic flux through a coil induces a voltage. |
-| **Flux** | The amount of magnetic field passing through a loop. |
 | **Lenz's law** | An induced current opposes the change that caused it. |
 | **Torque** | Turning force, in newton-meters. |
-| **Energy conversion** | Changing energy from electrical to mechanical form, or back. |
 | **Transformer** | Two coils on a core that change AC voltage by magnetic coupling. |
-| **Primary** | The transformer coil connected to the source. |
-| **Secondary** | The transformer coil connected to the load. |
 | **Turns ratio** | The ratio of secondary to primary turns, equal to the voltage ratio. |
 | **Core loss** | Power lost in a transformer's iron from hysteresis and eddy currents. |
 | **Copper loss** | Power lost as heat in the coils' resistance. |
@@ -287,7 +283,6 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Poles** | The number of magnetic poles in a machine, which sets its speed for a frequency. |
 | **Generator** | A machine that turns mechanical energy into electrical energy. |
 | **Alternator** | An AC generator. |
-| **Frequency** | Cycles per second of AC, set by a generator's speed and poles. |
 | **Brushless** | A motor with electronic switching instead of brushes. |
 | **Permanent magnet** | A magnet that keeps its field without current, used in efficient motors. |
 | **Stepper motor** | A motor that moves in fixed steps. |

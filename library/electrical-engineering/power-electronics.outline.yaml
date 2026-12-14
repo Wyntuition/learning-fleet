@@ -1,0 +1,57 @@
+# Reference outline for power-electronics.md: the key ideas a complete treatment needs.
+# Groups follow Erickson and Maksimovic, Fundamentals of Power Electronics (3rd ed.),
+# Mohan, Undeland and Robbins, Power Electronics (3rd ed.), and IEEE 1547-2018 for
+# grid-connected inverters.
+sources:
+  - title: Erickson, R. W. and Maksimovic, D. Fundamentals of Power Electronics, 3rd ed. (Springer, 2020)
+  - title: Mohan, N., Undeland, T. M. and Robbins, W. P. Power Electronics - Converters, Applications and Design, 3rd ed. (Wiley, 2003)
+  - title: IEEE 1547-2018, Standard for Interconnection and Interoperability of Distributed Energy Resources
+    url: https://standards.ieee.org/ieee/1547/5915/
+ideas:
+  - id: switching
+    group: Why switch
+    idea: Switching converters waste far less power than linear regulators
+    terms: [linear regulator, switching, efficiency]
+    diagram: graph
+  - id: devices
+    group: Why switch
+    idea: Power semiconductor switches - MOSFETs, IGBTs and diodes
+    terms: [power MOSFET, IGBT]
+  - id: losses
+    group: Why switch
+    idea: Conduction and switching losses, and heat sinks
+    terms: [conduction loss, switching loss, heat sink]
+  - id: buck
+    group: DC-DC converters
+    idea: The buck converter steps voltage down with a switch, diode or second switch, inductor and capacitor
+    terms: [buck converter, inductor, duty cycle]
+    diagram: structure
+  - id: boost
+    group: DC-DC converters
+    idea: The boost converter steps voltage up
+    terms: [boost converter]
+  - id: isolated
+    group: DC-DC converters
+    idea: Isolated converters - a flyback in every phone charger uses a high-frequency transformer
+    terms: [flyback, isolation]
+  - id: rectifier-pfc
+    group: AC to DC
+    idea: Rectifiers and power factor correction make supplies draw clean sine-wave current
+    terms: [power factor correction, harmonics]
+  - id: inverter
+    group: DC to AC
+    idea: Inverters make AC from DC with an H-bridge and sine-wave PWM
+    terms: [inverter, H-bridge, sine-wave PWM]
+    diagram: process
+  - id: drives
+    group: Applications
+    idea: Motor drives and electric vehicles - variable frequency drives, traction inverters, chargers
+    terms: [traction inverter, fast charging]
+  - id: solar
+    group: Applications
+    idea: Solar and wind connect through grid-tied inverters with MPPT and grid rules
+    terms: [maximum power point tracking, grid-tied, IEEE 1547]
+  - id: wide-bandgap
+    group: Applications
+    idea: Silicon carbide and gallium nitride switches make converters smaller and more efficient
+    terms: [silicon carbide, gallium nitride]

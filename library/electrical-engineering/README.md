@@ -13,8 +13,6 @@ For how the grid reaches your home, start with [How Electricity Reaches You](../
 
 Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Each primer ends with **Check Your Understanding** questions. Take them with `bun run learn -- quiz` after reading. Then `bun run learn -- review` brings each topic back at growing intervals until it sticks.
 
-Topics marked *planned* are on the shelf plan but not written yet.
-
 ---
 
 ## Topics
@@ -39,9 +37,9 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Signals and Systems *(planned)* | advanced | Signals in time and frequency, sampling, the Fourier transform, filters and linear systems. |
-| 8 | Control Systems *(planned)* | advanced | Feedback, stability, PID controllers and how machines hold a speed, a temperature or a position. |
-| 9 | Fields, Waves and Antennas *(planned)* | advanced | Electric and magnetic fields, Maxwell's equations in practice, transmission lines, radio waves and antennas. |
+| 7 | [Signals and Systems](signals-and-systems.md) | advanced | Signals in time and frequency, sampling, the Fourier transform, filters and linear systems. |
+| 8 | [Control Systems](control-systems.md) | advanced | Feedback, stability, PID controllers and how machines hold a speed, a temperature or a position. |
+| 9 | [Fields, Waves and Antennas](electromagnetics.md) | advanced | Electric and magnetic fields, Maxwell's equations in practice, transmission lines, radio waves and antennas. |
 
 ### Tier 4 · Power and Machines
 
@@ -49,7 +47,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 10 | [Motors, Generators and Transformers](electric-machines.md) | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
 | 11 | [Power Systems and Grids](power-systems.md) | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
-| 12 | Power Electronics *(planned)* | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
+| 12 | [Power Electronics](power-electronics.md) | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
 
 ---
 

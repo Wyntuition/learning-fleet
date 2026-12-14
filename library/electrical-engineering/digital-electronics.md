@@ -13,7 +13,7 @@ A digital circuit treats every signal as one of two values, 0 or 1. This sounds 
 
 This primer explains binary numbers and logic levels, logic gates and Boolean algebra, circuits that combine signals (adders and multiplexers), circuits that remember (flip-flops, registers and counters), state machines, memory chips, and how all of this becomes a processor. It builds on [Diodes and Transistors](semiconductors.md), and the big picture of a computer is in [How Computers Work](../technology/how-computers-work.md).
 
-Sister primers: [Diodes and Transistors](semiconductors.md), [Microcontrollers and Embedded Systems](microcontrollers.md), [How Computers Work](../technology/how-computers-work.md), Signals and Systems
+Sister primers: [Diodes and Transistors](semiconductors.md), [Microcontrollers and Embedded Systems](microcontrollers.md), [How Computers Work](../technology/how-computers-work.md), [Signals and Systems](signals-and-systems.md)
 
 ---
 
@@ -275,12 +275,10 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | Term | Definition |
 |------|------------|
 | **Binary** | Base-2 numbers, using only 0 and 1. |
-| **Bit** | One binary digit. |
 | **Hexadecimal** | Base-16 numbers, one digit per four bits. |
 | **Two's complement** | The usual way to store negative binary numbers: flip the bits and add 1. |
 | **Logic level** | The voltage range that counts as 0 or 1. |
 | **Noise margin** | The gap between output and input levels that noise cannot cross. |
-| **Logic gate** | A circuit that gives an output bit from input bits. |
 | **Truth table** | A table of a circuit's output for every input combination. |
 | **NAND** | NOT AND: 0 only when all inputs are 1. |
 | **XOR** | Exclusive OR: 1 when the inputs differ. |
@@ -288,21 +286,16 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **De Morgan** | The laws (A·B)' = A' + B' and (A + B)' = A'·B'. |
 | **Universal** | A gate type that can build any logic function by itself, such as NAND. |
 | **Combinational** | A circuit whose output depends only on its current inputs. |
-| **Adder** | A circuit that adds binary numbers. |
 | **Multiplexer** | A circuit that selects one of several inputs. |
-| **Sequential** | A circuit with memory, whose output depends on past inputs. |
 | **Flip-flop** | A one-bit memory that changes at a clock edge. |
-| **Clock** | A steady square wave that keeps a circuit in step. |
 | **Register** | A row of flip-flops that stores a binary number. |
 | **Counter** | A register that adds 1 at each clock tick. |
 | **Shift register** | A register that moves its bits one place each tick. |
 | **State machine** | A circuit that moves between a fixed set of states. |
-| **Transition** | A move from one state to another. |
 | **Propagation delay** | The time a gate takes to respond to an input change. |
 | **Critical path** | The slowest path between flip-flops, which limits the clock. |
 | **SRAM** | Fast static memory made of latches, used for caches. |
 | **DRAM** | Dense dynamic memory made of capacitors that must be refreshed. |
-| **Flash** | Memory that keeps data without power. |
 | **ALU** | The arithmetic logic unit of a processor. |
 | **Hardware description language** | A language such as Verilog or VHDL for describing circuits. |
 | **FPGA** | A chip whose logic can be configured to be any digital circuit. |

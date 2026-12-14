@@ -11,7 +11,7 @@ reviews: []
 
 A machine is any device that helps us do work: a bottle opener, a bicycle, a crane, a car engine, a washing machine. All of them follow the same few rules. They cannot create energy; they move it and change its form. They can make a force bigger, but only by moving it a longer distance. And they always lose some energy as heat. Once you understand these rules and a handful of basic parts, such as levers, gears, pistons and motors, most machines become understandable. This primer explains forces and energy in machines, the simple machines, engines and motors, and how machines control themselves.
 
-Sister primers: [Motion, Forces, and Energy](../science/motion-forces-and-energy.md), [How Electricity Reaches You](how-electricity-reaches-you.md), [Thermodynamics and Entropy](../science/thermodynamics-and-entropy.md)
+Sister primers: [Motion, Forces, and Energy](../science/motion-forces-and-energy.md), [How Electricity Reaches You](how-electricity-reaches-you.md), [Thermodynamics and Entropy](../science/thermodynamics-and-entropy.md), [Control Systems](../electrical-engineering/control-systems.md)
 
 ---
 
