@@ -97,7 +97,9 @@
   .bitebar > button { flex:1; min-height:48px; font-size:1rem; }
   .player { flex-basis:100%; display:flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.35rem .5rem; }
   .player .grow { min-width:0; flex:1 1 auto !important; font-size:.82rem; }
-  .player button { flex:none; min-height:40px !important; min-width:4.2rem; }
+  .player { gap:.35rem; }
+  .player button { flex:none; min-height:44px !important; min-width:44px; padding:0 .55rem; }
+  .player .ctl { font-size:1.05rem; line-height:1; }
   .player .btn { flex:none; min-height:40px; display:inline-flex; align-items:center; }
   @media (max-width: 480px) { .player .wide { display:none; } }
   .voicelist { margin-top:.5rem; display:grid; gap:.4rem; }
@@ -1082,7 +1084,8 @@ async function drawDiagrams(el) {
 let B = null; // primer being read in bites
 async function viewBites(path, at) {
   const d = await api(`/api/bites?path=${encodeURIComponent(path)}`);
-  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : d.start;
+  const saved = listenPlace(d.path), si = saved ? d.bites.findIndex((b) => b.id === saved.bite) : -1;
+  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : si >= 0 ? si : d.start;
   B = { ...d, i, phase: "read", ci: 0, show: false, added: 0 };
   D = { path: d.path, nodeId: d.nodeId, notes: [], sections: [] };
   renderBite();
@@ -1092,7 +1095,7 @@ function renderBite() {
   if (B.phase === "done") return renderBitesDone(m);
   const read = B.bites.filter((x) => x.read).length;
   const top = `<div class="bitehead"><div style="flex:1;min-width:0"><b>${esc(B.title)}</b><div class="muted">${B.i + 1} of ${n} · ${esc(b.section.title)}</div></div>
-    ${canListen() ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${L.on ? "Stop" : `${SPEAKER} Listen`}</button>` : ""}
+    ${canListen() ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${listenLabel()}</button>` : ""}
     <a class="btn" href="${docHref(B.path, b.section.slug)}">Full page</a></div>${bar(read, n)}`;
   if (B.phase === "cards") {
     const c = b.cards[B.ci];
@@ -1117,7 +1120,7 @@ function renderBite() {
   drawDiagrams($(".doc.bite"));
   history.replaceState(null, "", bitesHref(B.path, b.id));
   scrollTo(0, 0);
-  if (L.on) speakBite(0);
+  if (L.on) speakBite(resumeIdx());
 }
 const gradeButtons = (fn) => `<div class="grades">
   <button class="again" onclick="${fn}('again')">Again<small>missed it</small></button>
@@ -1150,7 +1153,7 @@ async function biteNext() {
 }
 function nextBite() {
   B.phase = "read";
-  if (B.i + 1 >= B.bites.length) B.phase = "done"; else B.i++;
+  if (B.i + 1 >= B.bites.length) { B.phase = "done"; localStorage.removeItem(`listen:place:${B.path}`); } else B.i++;
   renderBite();
 }
 async function recallBite(grade) {
@@ -1243,8 +1246,11 @@ if (deviceEngine.available()) {
   speechSynthesis.addEventListener?.("voiceschanged", () => { if (location.hash === "#voice" && !V.trying) route(); });
 }
 const playerBar = () => `<div class="player" role="group" aria-label="Listening">
-  <button onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶ Play" : "❚❚ Pause"}</button>
-  <span class="muted grow">${L.paused ? "Paused" : "Reading"}<span class="wide"> aloud</span><span class="wide"> · next bite plays by itself</span></span>
+  <button class="ctl" onclick="listenJump(0)" aria-label="Start this bite again" title="Start this bite again">↺</button>
+  <button class="ctl" onclick="listenJump(L.idx - 1)" aria-label="Previous paragraph" title="Previous paragraph" ${L.idx <= 0 ? "disabled" : ""}>⏮</button>
+  <button class="ctl" onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}" title="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶" : "❚❚"}</button>
+  <button class="ctl" onclick="listenJump(L.idx + 1)" aria-label="Next paragraph" title="Next paragraph">⏭</button>
+  <span class="muted grow">${L.blocks.length ? `<span class="wide">${L.paused ? "Paused · " : ""}paragraph </span>${Math.min(L.idx + 1, L.blocks.length)}/${L.blocks.length}` : ""}</span>
   <a class="btn" href="#voice" aria-label="Choose a voice">Voice</a>
   <button onclick="listenRate()" aria-label="Speed">${L.rate}×</button></div>`;
 function renderPlayer() { const p = $(".player"); if (p) p.outerHTML = playerBar(); }
@@ -1253,24 +1259,40 @@ function speechText(el) {
   if (el.tagName === "TR") return [...el.children].map((td) => (td.dataset.label && td !== el.firstElementChild ? `${td.dataset.label}: ` : "") + td.textContent.trim()).join(". ");
   return el.textContent.replace(/(✓ read|mark read)$/, "").trim();
 }
+/** Where Listen stopped in a topic: { bite, idx }. Kept on this device until the topic is finished. */
+function listenPlace(path) { try { return JSON.parse(localStorage.getItem(`listen:place:${path}`) ?? "null"); } catch { return null; } }
+function saveListenPlace(idx) { if (B?.bites?.[B.i]) localStorage.setItem(`listen:place:${B.path}`, JSON.stringify({ bite: B.bites[B.i].id, idx })); }
+/** The paragraph to start from in this bite: the saved place if it is in this bite, else the top. */
+function resumeIdx() { const p = B && listenPlace(B.path); return p && p.bite === B.bites[B.i]?.id ? p.idx : 0; }
+const listenLabel = () => (L.on ? "Stop" : resumeIdx() > 0 ? "▶ Resume" : `${SPEAKER} Listen`);
 function speakBite(from) {
   const doc = $(".doc.bite"); if (!doc) return;
   const all = [...doc.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,tbody tr,dt,dd")]
     .filter((el) => !el.closest(".diagram,pre") && !el.querySelector("p,li,blockquote"));
   L.blocks = all.filter((el) => speechText(el));
-  speakFrom(from);
+  // While listening, tap a paragraph to read from there.
+  L.blocks.forEach((el, i) => { el.onclick = (e) => { if (L.on && !e.target.closest("a,button") && !getSelection()?.toString().trim()) listenJump(i); }; });
+  speakFrom(Math.min(from, Math.max(0, L.blocks.length - 1)));
+}
+/** Go to paragraph i of this bite and read from there (past the last one goes on to the next bite). */
+function listenJump(i) {
+  if (!L.on) return;
+  L.paused = false;
+  speakFrom(Math.max(0, i));
 }
 function speakFrom(i) {
   const token = ++L.token;
   stopSpeech();
   for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
   L.idx = i;
+  renderPlayer();
   if (L.paused) return;
   const el = L.blocks[i];
   if (!el) { // end of this bite: go on to the next one
     setTimeout(() => { if (token === L.token && L.on && B && B.phase === "read") biteNext(); }, 600);
     return;
   }
+  saveListenPlace(i);
   el.classList.add("speaking");
   el.scrollIntoView({ block: "center", behavior: "smooth" });
   const voice = chosenVoice();
@@ -1296,7 +1318,7 @@ async function listen(on) {
 }
 /** Update the head and the bottom bar without re-rendering (and re-scrolling) the bite. */
 function renderBiteChrome() {
-  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = L.on ? "Stop" : `${SPEAKER} Listen`; btn.setAttribute("aria-pressed", L.on); }
+  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = listenLabel(); btn.setAttribute("aria-pressed", L.on); }
   const p = $(".player"); if (p && !L.on) p.remove();
 }
 function listenToggle() {
