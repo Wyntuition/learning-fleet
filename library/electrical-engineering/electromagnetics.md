@@ -4,7 +4,12 @@ title: Fields, Waves and Antennas
 status: review
 node: electrical-engineering.electromagnetics
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked wavelengths, bands, skin depths, dipole 73 ohm and 2.15 dBi,
+      reflection math, Hertz 1887, c defined 1983. No errors.
 ---
 
 # Fields, Waves and Antennas

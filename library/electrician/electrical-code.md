@@ -4,7 +4,12 @@ title: How the Electrical Code Works
 status: review
 node: electrician.electrical-code
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked every code article, number and date against the 2026 NEC change
+      summaries (ECM, EC&M, IEC, UL). Fixed Chapter 5-8 structure.
 ---
 
 # How the Electrical Code Works

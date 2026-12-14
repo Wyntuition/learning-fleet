@@ -4,7 +4,12 @@ title: Signals and Systems
 status: review
 node: electrical-engineering.signals-and-systems
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked convolution, Fourier 1807, FFT 1965, Nyquist and Shannon,
+      aliasing and SNR math. No errors.
 ---
 
 # Signals and Systems

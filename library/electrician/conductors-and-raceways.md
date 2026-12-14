@@ -4,7 +4,13 @@ title: Wires, Cables and Conduit
 status: review
 node: electrician.conductors-and-raceways
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked Table 310.16 ampacities, adjustment and correction factors, cmil,
+      voltage drop, fill and box fill, and conduit bending deducts and
+      multipliers. No errors.
 ---
 
 # Wires, Cables and Conduit

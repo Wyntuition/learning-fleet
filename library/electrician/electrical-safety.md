@@ -4,7 +4,13 @@ title: Electrical Safety
 status: review
 node: electrician.electrical-safety
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked ESFI death and injury counts, OSHA shock table, NFPA 70E 2024
+      boundaries, PPE categories, glove classes, OSHA 1910.333 and 1926 fall,
+      ladder and trench rules. No errors.
 ---
 
 # Electrical Safety

@@ -4,7 +4,14 @@ title: Load Calculations
 status: review
 node: electrician.load-calculations
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked 3 VA per sq ft, 35 percent demand, range Column C, dryer, 75
+      percent fixed appliances, optional method 40 percent, EVSE 7200 W, Article
+      130 EMS, 310.12 83 percent and all worked math. Fixed NCCER reference to
+      Level 3.
 ---
 
 # Load Calculations

@@ -4,7 +4,12 @@ title: Commercial and Industrial Wiring
 status: review
 node: electrician.commercial-wiring
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked 110.26 working space, GFPE 1200 A and 1 s, transformer currents,
+      700.12 10 s, 517.13, NFPA 101 1.5 h, 210.4. No errors.
 ---
 
 # Commercial and Industrial Wiring

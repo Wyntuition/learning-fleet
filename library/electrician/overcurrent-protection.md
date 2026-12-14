@@ -4,7 +4,12 @@ title: Breakers, Fuses, GFCI and AFCI
 status: review
 node: electrician.overcurrent-protection
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked standard sizes, 240.4(B), 210.12 AFCI history, GFCI trip level
+      and NCCER Level 2 module. No errors.
 ---
 
 # Breakers, Fuses, GFCI and AFCI

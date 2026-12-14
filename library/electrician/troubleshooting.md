@@ -4,7 +4,12 @@ title: Troubleshooting
 status: review
 node: electrician.troubleshooting
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked open-neutral reasoning, megohmmeter voltages, NEMA 1 percent
+      unbalance derating. No errors.
 ---
 
 # Troubleshooting

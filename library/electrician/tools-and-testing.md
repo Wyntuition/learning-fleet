@@ -4,7 +4,12 @@ title: Tools, Meters and Testing
 status: review
 node: electrician.tools-and-testing
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked meter categories, test-before-touch steps and NCCER references.
+      No errors.
 ---
 
 # Tools, Meters and Testing

@@ -4,7 +4,12 @@ title: Motors and Motor Controls
 status: review
 node: electrician.motors-and-controls
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked Table 430.250 value, 430.22, Table 430.52 percentages, 430.32, 50
+      ft in sight, slip, affinity law math. No errors.
 ---
 
 # Motors and Motor Controls

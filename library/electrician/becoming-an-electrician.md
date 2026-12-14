@@ -4,7 +4,12 @@ title: Becoming an Electrician
 status: review
 node: electrician.becoming-an-electrician
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked BLS pay, jobs, growth and openings against the BLS OOH page (May
+      2025 data), 29 CFR 29.5, Texas TDLR hours, CSI divisions. No errors.
 ---
 
 # Becoming an Electrician

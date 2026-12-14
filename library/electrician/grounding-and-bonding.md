@@ -4,7 +4,12 @@ title: Grounding and Bonding
 status: review
 node: electrician.grounding-and-bonding
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked 250.66 and 250.122 sizes, electrode rules and bonding terms. No
+      errors.
 ---
 
 # Grounding and Bonding

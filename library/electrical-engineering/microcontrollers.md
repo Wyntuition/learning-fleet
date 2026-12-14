@@ -4,7 +4,12 @@ title: Microcontrollers and Embedded Systems
 status: review
 node: electrical-engineering.microcontrollers
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked ATmega328P specs, ADC, timer and battery math, bus speeds. No
+      errors.
 ---
 
 # Microcontrollers and Embedded Systems

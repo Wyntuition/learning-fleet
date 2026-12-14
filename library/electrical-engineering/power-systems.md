@@ -4,7 +4,12 @@ title: Power Systems and Grids
 status: review
 node: electrical-engineering.power-systems
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked voltage levels, loss math, EIA 5 percent, ERCOT 59.3 Hz, 2003
+      blackout and NERC 2007, Uri 20 GW. No errors.
 ---
 
 # Power Systems and Grids

@@ -4,7 +4,12 @@ title: Motors, Generators and Transformers
 status: review
 node: electrical-engineering.electric-machines
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked worked examples, Faraday 1831, Tesla 1888, Niagara 1895, torque
+      curve, pole and speed math. No errors.
 ---
 
 # Motors, Generators and Transformers

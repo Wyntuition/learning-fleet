@@ -4,7 +4,12 @@ title: AC Circuits
 status: review
 node: electrical-engineering.ac-circuits
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked all worked examples, ANSI C84.1, IEEE 1459, Steinmetz 1893. No
+      errors.
 ---
 
 # AC Circuits

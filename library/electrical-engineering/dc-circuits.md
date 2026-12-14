@@ -4,7 +4,12 @@ title: DC Circuits
 status: review
 node: electrical-engineering.dc-circuits
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked constants, all worked examples, Ohm 1827, Kirchhoff 1845,
+      Thevenin 1883, SI 2019, SPICE. No errors.
 ---
 
 # DC Circuits

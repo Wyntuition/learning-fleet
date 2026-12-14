@@ -4,7 +4,12 @@ title: Control Systems
 status: review
 node: electrical-engineering.control-systems
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked Watt 1788, Maxwell 1868, Ziegler-Nichols 1942 rules, margins,
+      first-order math. No errors.
 ---
 
 # Control Systems

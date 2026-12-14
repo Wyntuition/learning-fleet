@@ -4,7 +4,12 @@ title: Power Electronics
 status: review
 node: electrical-engineering.power-electronics
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked converter math, charger rectified voltage, EV and fast-charging
+      ranges, IEEE 1547 and UL 1741. No errors.
 ---
 
 # Power Electronics

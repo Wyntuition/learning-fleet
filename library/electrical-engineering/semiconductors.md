@@ -4,7 +4,12 @@ title: Diodes and Transistors
 status: review
 node: electrical-engineering.semiconductors
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: "Checked diode, LED and transistor numbers and history. Fixed: first 1947
+      transistor was point-contact; Bardeen and Brattain in Shockley's group."
 ---
 
 # Diodes and Transistors

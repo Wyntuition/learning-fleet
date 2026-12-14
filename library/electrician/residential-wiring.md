@@ -4,7 +4,12 @@ title: Wiring a House
 status: review
 node: electrician.residential-wiring
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked 230.79(C), 230.85, 230.67, 210.11(C), 210.52, 406.12, 404.2(C),
+      250.140 and 300.14. No errors.
 ---
 
 # Wiring a House

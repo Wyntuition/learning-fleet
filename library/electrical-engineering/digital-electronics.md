@@ -4,7 +4,12 @@ title: Digital Electronics
 status: review
 node: electrical-engineering.digital-electronics
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked TTL levels, Boole 1854, Shannon 1937, Karnaugh 1953, DRAM 64 ms.
+      No errors.
 ---
 
 # Digital Electronics

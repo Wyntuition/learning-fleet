@@ -4,7 +4,12 @@ title: Amplifiers and Op-Amps
 status: review
 node: electrical-engineering.analog-electronics
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked Black 1927, Nyquist 1932, 741 (1968, 0.5 V/us), GBW and slew
+      math. No errors.
 ---
 
 # Amplifiers and Op-Amps
