@@ -1,0 +1,79 @@
+# Flash cards for overcurrent-protection.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: kinds
+    bite: "Three kinds of overcurrent"
+    front: "What are the three kinds of overcurrent?"
+    back: "Overload (too much current in the normal path), short circuit (fault between conductors), and ground fault (fault to grounded metal or earth)."
+  - id: elements
+    bite: "How a breaker trips"
+    front: "What do the thermal and magnetic elements of a breaker do?"
+    back: "The thermal (bimetal) element trips slowly on overloads; the magnetic element trips at once on short circuits."
+  - id: inverse
+    bite: "How a breaker trips"
+    front: "What does inverse time mean?"
+    back: "The larger the current, the faster the device trips."
+  - id: fuse-types
+    bite: "Fuses"
+    front: "What is a time-delay fuse for, and what does a current-limiting fuse do?"
+    back: "A time-delay fuse tolerates short overloads like motor starting. A current-limiting fuse opens before a fault current reaches its peak."
+  - id: ratings
+    bite: "The three ratings"
+    front: "What three ratings must every breaker and fuse have right?"
+    back: "Ampere rating, voltage rating and interrupting rating."
+  - id: aic
+    bite: "The three ratings"
+    front: "What does NEC 110.9 require of interrupting ratings?"
+    back: "At least equal to the available fault current at the device's line terminals."
+  - id: fault-calc
+    bite: "Estimating available fault current"
+    front: "How do you estimate fault current from a transformer?"
+    back: "Full-load current ÷ (impedance % ÷ 100). For 25 kVA, 240 V, 2%: 104 ÷ 0.02 ≈ 5,200 A."
+  - id: next-size
+    bite: "Protect the conductor"
+    front: "When is the next size up breaker allowed?"
+    back: "When the conductor's ampacity falls between standard sizes, the device is 800 A or less, and the circuit does not feed multiple receptacles for cord-and-plug loads."
+  - id: continuous
+    bite: "Continuous loads"
+    front: "What is a continuous load, and how is the breaker sized for it?"
+    back: "A load at maximum current for 3 hours or more. The breaker must be at least 125% of it."
+  - id: ev
+    bite: "Continuous loads"
+    front: "What breaker does a 32 A continuous EV charger need?"
+    back: "At least 40 A (32 × 1.25)."
+  - id: gfci
+    bite: "GFCI protection"
+    front: "How does a GFCI work?"
+    back: "It compares current out on the hot with current back on the neutral and opens if about 5 mA is missing."
+  - id: gfci-where
+    bite: "GFCI protection"
+    front: "Name five dwelling locations where 210.8 requires GFCI receptacles."
+    back: "Any five of: bathrooms, kitchens, garages, outdoors, crawl spaces, basements, laundry areas, near sinks, bathtubs and showers, boathouses."
+  - id: arcs
+    bite: "AFCI protection"
+    front: "What is the difference between a series arc and a parallel arc?"
+    back: "A series arc is in the current path, as at a loose connection. A parallel arc jumps between two conductors through damaged insulation."
+  - id: afci-where
+    bite: "AFCI protection"
+    front: "When were AFCIs first required, and for what rooms today?"
+    back: "First in the 1999 NEC for bedrooms (effective 2002). Today most 15 and 20 A, 120 V dwelling circuits: kitchens, living areas, bedrooms, closets, hallways, laundry."
+  - id: coordination
+    bite: "Selective coordination"
+    front: "Which systems must be selectively coordinated by code?"
+    back: "Elevators, emergency systems, legally required standby systems, and hospital essential electrical systems."
+  - id: nuisance
+    bite: "Nuisance tripping"
+    front: "Why must you never upsize a breaker to stop tripping?"
+    back: "The wire could then carry more than its rating and overheat. Find and fix the cause."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "Which UL standards cover breakers, GFCIs and AFCIs?"
+    back: "UL 489 (breakers), UL 943 (GFCIs), UL 1699 (AFCIs)."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Can a 20 A breaker carry 20 A of continuous load?"
+    back: "No. A continuous load may be only 80% of the rating, 16 A."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about circuit protection."
+    back: "How much AFCIs cut fires compared with their cost, or how to test and list electronic smart breakers."

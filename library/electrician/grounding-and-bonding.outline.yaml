@@ -1,0 +1,65 @@
+# Reference outline for grounding-and-bonding.md: the key ideas a complete treatment needs.
+# Groups follow NEC (NFPA 70, 2026) Article 250, the NCCER Electrical Level 2 module
+# on grounding and bonding, Holt, Understanding NEC Requirements for Grounding and
+# Bonding (2026), and IAEI's Soares Book on Grounding and Bonding.
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition, Article 250
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: Holt, M. Understanding NEC Requirements for Grounding and Bonding, 2026 edition (Mike Holt Enterprises)
+    url: https://www.mikeholt.com/
+  - title: IAEI, Soares Book on Grounding and Bonding (International Association of Electrical Inspectors)
+    url: https://www.iaei.org/
+ideas:
+  - id: terms
+    group: Words
+    idea: Grounding versus bonding, and the grounded conductor versus the grounding conductor
+    terms: [grounding, bonding, grounded conductor]
+  - id: purposes
+    group: Why we ground and bond
+    idea: The purposes - limit voltage from lightning and surges, and give fault current an effective path
+    terms: [lightning, effective ground-fault current path]
+  - id: fault-path
+    group: Why we ground and bond
+    idea: How a ground fault clears - fault current returns through the EGC and main bonding jumper so the breaker trips
+    terms: [ground fault, fault current]
+    diagram: process
+  - id: earth-not-path
+    group: Why we ground and bond
+    idea: The earth is not an effective fault path - a worked example with a ground rod
+    terms: [earth, ground rod]
+  - id: service
+    group: At the service
+    idea: The main bonding jumper connects neutral and ground at the service only
+    terms: [main bonding jumper, service]
+    diagram: structure
+  - id: subpanel
+    group: At the service
+    idea: Neutrals and grounds are kept apart downstream of the service; why parallel paths are dangerous
+    terms: [subpanel, objectionable current]
+  - id: electrodes
+    group: Grounding electrode system
+    idea: Grounding electrodes - water pipe, concrete-encased electrode, ground ring and rods - bonded together
+    terms: [grounding electrode, concrete-encased]
+  - id: rods
+    group: Grounding electrode system
+    idea: Rod requirements - 8 ft long, a second rod at least 6 ft away unless one rod is 25 ohms or less
+    terms: [25 ohms, supplemental]
+  - id: gec
+    group: Grounding electrode system
+    idea: The grounding electrode conductor and its sizing
+    terms: [grounding electrode conductor]
+    level: intermediate
+  - id: egc
+    group: Equipment grounding
+    idea: Equipment grounding conductors - types and sizing from Table 250.122
+    terms: [Table 250.122]
+    diagram: comparison
+  - id: bonding-metal
+    group: Bonding
+    idea: Bonding metal piping, structural steel and other systems; intersystem bonding termination
+    terms: [metal piping, intersystem bonding]
+  - id: pools
+    group: Bonding
+    idea: Equipotential bonding at pools keeps all metal at the same voltage
+    terms: [equipotential]
+    level: intermediate

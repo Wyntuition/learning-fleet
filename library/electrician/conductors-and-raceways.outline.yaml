@@ -1,0 +1,68 @@
+# Reference outline for conductors-and-raceways.md: the key ideas a complete treatment needs.
+# Groups follow NEC (NFPA 70, 2026) Articles 110, 200, 300, 310, 314, 334, 358 and
+# Chapter 9, the NCCER Electrical Level 1-2 modules on conductors, raceways and boxes,
+# and Holt, Understanding the National Electrical Code (2026).
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition (Articles 110, 200, 300, 310, 314, 334, 358; Chapter 9)
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: NCCER, Electrical Level 1 and Level 2 Trainee Guides, 11th ed. (Pearson, 2023)
+    url: https://www.nccer.org/craft-catalog/electrical/
+  - title: Holt, M. Understanding the National Electrical Code, Volume 1, 2026 edition (Mike Holt Enterprises)
+    url: https://www.mikeholt.com/
+ideas:
+  - id: materials
+    group: Conductors
+    idea: Copper and aluminum conductors, solid and stranded, and how aluminum terminations differ
+    terms: [copper, aluminum, stranded]
+  - id: awg
+    group: Conductors
+    idea: Wire sizes - AWG, where a smaller number is a larger wire, and kcmil above 4/0
+    terms: [AWG, kcmil]
+    diagram: comparison
+  - id: insulation
+    group: Conductors
+    idea: Insulation types and temperature ratings - THHN, THWN-2, XHHW, NM-B
+    terms: [THHN, temperature rating]
+  - id: colors
+    group: Conductors
+    idea: Conductor colors - white or gray for the grounded conductor, green or bare for grounding
+    terms: [grounded conductor, equipment grounding conductor]
+  - id: ampacity
+    group: Ampacity
+    idea: Ampacity from Table 310.16, and the small-conductor limits on overcurrent protection
+    terms: [ampacity, Table 310.16]
+    diagram: comparison
+  - id: terminations
+    group: Ampacity
+    idea: Termination temperature limits - 60 C or 75 C column at the terminals
+    terms: [termination]
+  - id: derating
+    group: Ampacity
+    idea: Adjustment for more than three current-carrying conductors and correction for hot ambient temperature
+    terms: [adjustment, correction, current-carrying]
+    level: intermediate
+  - id: voltage-drop
+    group: Voltage drop
+    idea: Voltage drop - the 3 percent and 5 percent recommendation, with a worked calculation
+    terms: [voltage drop, circular mils]
+  - id: cables
+    group: Wiring methods
+    idea: Cable types - NM-B, MC, UF and SE, and where each is allowed
+    terms: [NM-B, MC cable, UF]
+    diagram: comparison
+  - id: raceways
+    group: Wiring methods
+    idea: Raceways - EMT, rigid metal, PVC and flexible conduit
+    terms: [raceway, EMT, PVC]
+  - id: conduit-fill
+    group: Wiring methods
+    idea: Conduit fill limits from Chapter 9 - 53, 31 and 40 percent - and bends between pull points
+    terms: [conduit fill, 40 percent]
+  - id: support
+    group: Wiring methods
+    idea: Securing and supporting cables and raceways, and protecting them from damage
+    terms: [secured, supported]
+  - id: boxes
+    group: Boxes
+    idea: Boxes and box fill - counting conductors, devices and grounds against box volume
+    terms: [box fill, cubic inches]
