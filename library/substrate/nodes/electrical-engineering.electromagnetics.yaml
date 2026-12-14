@@ -1,0 +1,10 @@
+id: electrical-engineering.electromagnetics
+title: Fields, Waves and Antennas
+one_liner: "Electric and magnetic fields, Maxwell's equations in practice, transmission lines, radio waves and antennas."
+tier: 3
+level: advanced
+prerequisites:
+  - electrical-engineering.ac-circuits
+related:
+  - science.electromagnetism-and-light
+discipline: electrical-engineering

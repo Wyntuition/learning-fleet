@@ -1,0 +1,10 @@
+id: electrical-engineering.semiconductors
+title: Diodes and Transistors
+one_liner: "How doped silicon makes diodes, LEDs, solar cells and transistors, and how a transistor works as a switch and an amplifier."
+tier: 2
+level: intermediate
+prerequisites:
+  - electrical-engineering.dc-circuits
+related:
+  - electrical-engineering.digital-electronics
+discipline: electrical-engineering

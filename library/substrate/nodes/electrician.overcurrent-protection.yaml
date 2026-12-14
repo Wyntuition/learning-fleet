@@ -1,0 +1,10 @@
+id: electrician.overcurrent-protection
+title: Breakers, Fuses, GFCI and AFCI
+one_liner: "Overloads and short circuits, breakers and fuses, ground-fault and arc-fault protection, and coordination."
+tier: 2
+level: intermediate
+prerequisites:
+  - electrician.conductors-and-raceways
+related:
+  - electrician.grounding-and-bonding
+discipline: electrician

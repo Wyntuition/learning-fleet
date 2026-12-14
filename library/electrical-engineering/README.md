@@ -1,0 +1,58 @@
+---
+type: index
+title: Electrical Engineering
+status: review
+written: 2026-12-13
+reviews: []
+---
+# Electrical Engineering
+
+How engineers design with electricity: circuits, electronic parts and chips, signals and control, and the machines and grids that make and use power. It assumes school algebra. Calculus helps in tier 3, and each primer explains what it uses.
+
+For how the grid reaches your home, start with [How Electricity Reaches You](../technology/how-electricity-reaches-you.md). For the trade of wiring buildings safely, see the [Electrician Trade](../electrician/README.md) shelf.
+
+Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Each primer ends with **Check Your Understanding** questions. Take them with `bun run learn -- quiz` after reading. Then `bun run learn -- review` brings each topic back at growing intervals until it sticks.
+
+Topics marked *planned* are on the shelf plan but not written yet.
+
+---
+
+## Topics
+
+### Tier 1 · Circuits
+
+| # | Primer | Level | What it covers |
+|---|--------|-------|----------------|
+| 1 | [DC Circuits](dc-circuits.md) | intro | Charge, current, voltage and resistance; Ohm's law, power, series and parallel circuits, Kirchhoff's laws, and how to analyse a circuit. |
+| 2 | [AC Circuits](ac-circuits.md) | intermediate | Sine waves, capacitors and inductors, impedance and phasors, resonance, and real, reactive and apparent power. |
+
+### Tier 2 · Electronics
+
+| # | Primer | Level | What it covers |
+|---|--------|-------|----------------|
+| 3 | Diodes and Transistors *(planned)* | intermediate | How doped silicon makes diodes, LEDs, solar cells and transistors, and how a transistor works as a switch and an amplifier. |
+| 4 | Amplifiers and Op-Amps *(planned)* | intermediate | Gain, feedback, operational amplifiers, filters, and how sensors are connected to the rest of a circuit. |
+| 5 | Digital Electronics *(planned)* | intermediate | Binary, logic gates, Boolean algebra, flip-flops, counters and memory, and how gates become a processor. |
+| 6 | Microcontrollers and Embedded Systems *(planned)* | intermediate | Small computers inside devices: inputs and outputs, sensors, timers, interrupts and programming hardware. |
+
+### Tier 3 · Signals, Control and Waves
+
+| # | Primer | Level | What it covers |
+|---|--------|-------|----------------|
+| 7 | Signals and Systems *(planned)* | advanced | Signals in time and frequency, sampling, the Fourier transform, filters and linear systems. |
+| 8 | Control Systems *(planned)* | advanced | Feedback, stability, PID controllers and how machines hold a speed, a temperature or a position. |
+| 9 | Fields, Waves and Antennas *(planned)* | advanced | Electric and magnetic fields, Maxwell's equations in practice, transmission lines, radio waves and antennas. |
+
+### Tier 4 · Power and Machines
+
+| # | Primer | Level | What it covers |
+|---|--------|-------|----------------|
+| 10 | Motors, Generators and Transformers *(planned)* | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
+| 11 | Power Systems and Grids *(planned)* | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
+| 12 | Power Electronics *(planned)* | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
+
+---
+
+## Reading Order
+
+Start with **DC Circuits**, then **AC Circuits**. After that, follow your interest: electronics (Diodes and Transistors → Amplifiers and Op-Amps → Digital Electronics → Microcontrollers), signals and control (Signals and Systems → Control Systems), or power (Motors, Generators and Transformers → Power Systems and Grids → Power Electronics).

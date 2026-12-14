@@ -1,0 +1,12 @@
+id: electrical-engineering.dc-circuits
+title: DC Circuits
+one_liner: "Charge, current, voltage and resistance; Ohm's law, power, series and parallel circuits, Kirchhoff's laws, and how to analyse a circuit."
+tier: 1
+level: intro
+prerequisites:
+  - science.electromagnetism-and-light
+related:
+  - technology.how-electricity-reaches-you
+  - electrician.electrical-safety
+discipline: electrical-engineering
+primer_path: library/electrical-engineering/dc-circuits.md
