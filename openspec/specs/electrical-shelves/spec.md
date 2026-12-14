@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-electrical-shelves. Update Purpose after archive.
+Give the library two shelves for electricity: Electrical Engineering (circuits to grids, following the NCEES FE exam and ABET) and the Electrician Trade (US rules: NEC 2026, OSHA, NFPA 70E), each with 13 complete, fact-checked primers. The electrician primers teach; they do not qualify anyone to do electrical work.
 
 ## Requirements
 
