@@ -130,7 +130,7 @@ Two things that rise and fall together are **correlated**. That does not mean on
 
 ### Getting from correlation to cause
 
-Sometimes randomized experiments are impossible or unethical, yet we still reach firm causal conclusions. Smoking and lung cancer is the landmark case: Richard Doll and Austin Bradford Hill's 1950 study, followed by many others, built a case no single study could make alone. In 1965 Bradford Hill summarized the considerations that make a causal reading more convincing:
+Sometimes randomized experiments are impossible or unethical, yet we still reach firm causal conclusions. Smoking and lung cancer is the landmark case: Richard Doll and Austin Bradford Hill's 1950 study, followed by many others, built a case no single study could make alone. In 1965 Bradford Hill listed nine considerations that make a causal reading more convincing. Six of the most used are:
 
 | Consideration | Question it asks |
 |---------------|------------------|

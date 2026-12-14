@@ -90,7 +90,7 @@ If electricity can make magnetism, can magnetism make electricity? In 1831 Farad
 
 | Device | How induction is used |
 |--------|------------------------|
-| **Generator** | Spin a coil in a magnetic field (driven by steam, water, or wind) to produce current. Nearly all grid electricity is made this way. |
+| **Generator** | Spin a coil in a magnetic field (driven by steam, water, or wind) to produce current. Most grid electricity is made this way; solar panels are the main exception. |
 | **Transformer** | Alternating current in one coil induces current in another; the ratio of turns changes the voltage. |
 | **Induction cooktop** | A rapidly changing field induces currents in the metal pan, which heat it directly. |
 | **Wireless charger** | A coil in the pad induces current in a coil in the phone. |
@@ -204,7 +204,7 @@ Outside of gravity and nuclear processes, almost everything you experience is el
 
 ### The puzzle that led to relativity
 
-Maxwell's equations predicted a single speed for light — but a speed relative to *what*? Physicists assumed light waves traveled through an invisible medium, the "ether," and that Earth's motion through it should change the measured speed of light. In 1887 Albert Michelson and Edward Morley measured very carefully and found no change at all. In 1905 Albert Einstein took the result at face value: the speed of light is the same for all observers. Reconciling that with mechanics produced special relativity — the subject of [Relativity](relativity.md).
+Maxwell's equations predicted a single speed for light — but a speed relative to *what*? Physicists assumed light waves traveled through an invisible medium, the "ether," and that Earth's motion through it should change the measured speed of light. In 1887 Albert Michelson and Edward Morley measured very carefully and found no change at all. In 1905 Albert Einstein made the constancy of light's speed a starting principle: the speed of light is the same for all observers. Reconciling that with mechanics produced special relativity — the subject of [Relativity](relativity.md).
 
 ---
 
@@ -244,7 +244,7 @@ Classical electromagnetism is complete within its domain, but its edges connect 
 - **Magnetic monopoles.** Maxwell's equations would become perfectly symmetric if isolated magnetic poles existed, and Paul Dirac showed in 1931 that even one would explain why electric charge comes in fixed units. Searches have found none.
 - **Unification.** In the 1960s and 1970s, electromagnetism and the weak nuclear force were shown to be two faces of one "electroweak" interaction. Whether the strong force (and gravity) join a single grand theory remains unknown.
 - **High-temperature superconductivity.** Some materials conduct electricity with zero resistance when cold. Certain ceramics, discovered in 1986, do it at much higher temperatures than theory then allowed, and the mechanism is still not fully understood.
-- **Precision tests.** Measurements of the muon's magnetic strength have been compared against theory for decades, and an apparent mismatch prompted hopes of new physics. Improved theoretical calculations have narrowed the gap; such comparisons remain one of the sharpest probes for physics beyond current theories.
+- **Precision tests.** Measurements of the muon's magnetic strength have been compared against theory for decades, and an apparent mismatch prompted hopes of new physics. Fermilab's final measurement in 2025 now agrees closely with the updated theoretical prediction, which weakens the case for new physics, though some tension remains between different methods of calculating the theory. Such comparisons remain one of the sharpest probes for physics beyond current theories.
 - **Why the speed of light has the value it does.** Since 1983 we define the meter by it, but why nature's constants take their particular values is not explained by any current theory.
 
 ---

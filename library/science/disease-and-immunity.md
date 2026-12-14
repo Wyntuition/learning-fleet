@@ -32,7 +32,7 @@ A germ that causes disease is a **pathogen**. There are five main kinds.
 | **Viruses** | Genes in a protein coat; copy only inside cells | About 0.02–0.3 micrometres | Flu, measles, HIV, COVID-19 |
 | **Fungi** | Yeasts and moulds | Cells or threads | Thrush, athlete's foot |
 | **Parasites** | Single-cell protozoa and worms | From cells to metres long | Malaria, tapeworm |
-| **Prions** | Misfolded proteins that make other proteins misfold | Single molecules | Mad cow disease (CJD in people) |
+| **Prions** | Misfolded proteins that make other proteins misfold | Single molecules | Mad cow disease (BSE); variant CJD in people |
 
 Most microbes are not pathogens. Your gut holds trillions of bacteria that help you digest food, and many bacteria in soil and water are essential to life on Earth.
 

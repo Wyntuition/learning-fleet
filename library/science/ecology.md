@@ -126,7 +126,7 @@ flowchart LR
 
 ### Growth and its limits
 
-With plenty of food and space, a population shows **exponential** growth: it doubles again and again in a fixed time. Bacteria can double every 20 minutes. Even elephants, which breed slowly, would cover the Earth in a few thousand years if nothing stopped them. Darwin made this calculation in the *Origin*.
+With plenty of food and space, a population shows **exponential** growth: it doubles again and again in a fixed time. Bacteria can double every 20 minutes. Even elephants breed fast enough to explode: Darwin calculated in the *Origin* that one pair could have about 19 million descendants after 750 years, if nothing stopped them.
 
 Something always stops them. As a population grows, food runs short, disease spreads, and predators gather. Growth slows and levels off near the **carrying capacity**: the largest population the environment can support for a long time. This S-shaped pattern is called logistic growth.
 

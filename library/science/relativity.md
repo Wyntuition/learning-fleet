@@ -188,7 +188,7 @@ In weak gravity and at low speeds, general relativity's predictions reduce to Ne
 
 In 1959 Robert Pound and his graduate student Glen Rebka set out to measure gravitational time dilation on Earth, and they reported the result in 1960. They sent gamma rays 22.5 meters up and down an enclosed tower at Harvard's Jefferson Laboratory and detected the tiny frequency change — a few parts in a thousand trillion — that gravity produces over that height. Their first result matched Einstein's prediction within about 10%; by 1964, Pound and J. L. Snider had narrowed it to about 1%.
 
-Later tests went further. In 1976 Robert Vessot and Martin Levine's Gravity Probe A carried a hydrogen-maser clock on a rocket to about 10,000 km altitude and confirmed the prediction to about 0.02%. In 2010 C. W. Chou and colleagues at the U.S. National Institute of Standards and Technology (NIST) used two optical atomic clocks to detect the difference when one was raised just 33 centimeters. Your head ages slightly faster than your feet.
+Later tests went further. In 1976 Robert Vessot and Martin Levine's Gravity Probe A carried a hydrogen-maser clock on a rocket to about 10,000 km altitude and confirmed the prediction to better than 0.01%. In 2010 C. W. Chou and colleagues at the U.S. National Institute of Standards and Technology (NIST) used two optical atomic clocks to detect the difference when one was raised just 33 centimeters. Your head ages slightly faster than your feet.
 
 ### Clocks around the world
 
@@ -357,7 +357,7 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
 - **Einstein, A.** *Relativity: The Special and the General Theory.* German original 1917; English translation by Robert W. Lawson, 1920. Einstein's own popular account, with the train-and-lightning thought experiment. Free: https://www.gutenberg.org/ebooks/5001
 - **Dyson, F. W., Eddington, A. S. & Davidson, C.** "A Determination of the Deflection of Light by the Sun's Gravitational Field, from Observations Made at the Total Eclipse of May 29, 1919." *Philosophical Transactions of the Royal Society A* 220, 291–333, 1920. https://doi.org/10.1098/rsta.1920.0009
 - **Pound, R. V. & Rebka, G. A.** "Apparent Weight of Photons." *Physical Review Letters* 4, 337, 1960. https://doi.org/10.1103/PhysRevLett.4.337
-- **Hafele, J. C. & Keating, R. E.** "Around-the-World Atomic Clocks: Predicted Relativistic Time Gains" and "... Observed Relativistic Time Gains." *Science* 177, 166–170, 1972. https://doi.org/10.1126/science.177.4044.168
+- **Hafele, J. C. & Keating, R. E.** "Around-the-World Atomic Clocks: Predicted Relativistic Time Gains" and "... Observed Relativistic Time Gains." *Science* 177, 166–170, 1972. https://doi.org/10.1126/science.177.4044.166 and https://doi.org/10.1126/science.177.4044.168
 - **Ashby, N.** "Relativity in the Global Positioning System." *Living Reviews in Relativity* 6, 1, 2003. https://doi.org/10.12942/lrr-2003-1
 - **Abbott, B. P. et al. (LIGO Scientific Collaboration and Virgo Collaboration).** "Observation of Gravitational Waves from a Binary Black Hole Merger." *Physical Review Letters* 116, 061102, 2016. https://doi.org/10.1103/PhysRevLett.116.061102
 - **Event Horizon Telescope Collaboration.** "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole." *The Astrophysical Journal Letters* 875, L1, 2019. https://doi.org/10.3847/2041-8213/ab0ec7
