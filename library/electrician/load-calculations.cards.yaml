@@ -12,7 +12,7 @@ cards:
   - id: allowances
     bite: "Lighting and general receptacles"
     front: "What are the three fixed allowances of the standard method?"
-    back: "3 VA per square foot for lighting and receptacles, 1,500 VA per small-appliance circuit, 1,500 VA for laundry."
+    back: "2 VA per square foot for lighting and receptacles (3 VA before 2026), 1,500 VA per small-appliance circuit, 1,500 VA for laundry."
   - id: lighting-demand
     bite: "Lighting demand factors"
     front: "What are the dwelling lighting demand factors?"
@@ -28,19 +28,19 @@ cards:
   - id: worked
     bite: "A worked example"
     front: "In the worked example, what total and service size did the standard method give?"
-    back: "28,625 VA, about 119 A, so a 125 A minimum service."
+    back: "27,925 VA, about 116 A, so a 125 A minimum service."
   - id: optional
     bite: "A simpler calculation for dwellings"
     front: "How does the optional method treat general loads?"
-    back: "Add them at full value, then take the first 10 kVA at 100% and the rest at 40%, and add heating or AC."
+    back: "Add them at full value, then take the first 8 kVA at 100% and the rest at 40%, and add heating or AC."
   - id: ev
     bite: "EV chargers, heat pumps and energy management"
     front: "How is an EV charger counted in a load calculation?"
-    back: "At its nameplate rating or 7,200 W, whichever is larger."
+    back: "At 100% of its nameplate rating (NEC 120.57)."
   - id: ems
     bite: "EV chargers, heat pumps and energy management"
     front: "How can existing load be found from utility data?"
-    back: "Use the maximum demand from 12 months of utility data, plus 25%."
+    back: "Use the maximum demand from 12 months of utility data, under the code's conditions."
   - id: 83
     bite: "Choosing service conductors"
     front: "What is the dwelling 83 percent rule?"
@@ -52,8 +52,8 @@ cards:
   - id: misconception
     bite: "VII. Common Misconceptions"
     front: "Do you count each general receptacle in a load calculation?"
-    back: "No. 3 VA per square foot covers them."
+    back: "No. 2 VA per square foot covers them."
   - id: open-questions
     bite: "VIII. Open Questions"
     front: "Name an open question about load calculations."
-    back: "Whether to lower 3 VA per square foot for efficient homes, or how to count batteries and solar."
+    back: "Whether the demand factors fit homes with EVs, heat pumps and batteries, after 2026 lowered lighting to 2 VA per square foot."

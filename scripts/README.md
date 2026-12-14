@@ -2,6 +2,15 @@
 
 Shell scripts for tasks outside the app itself. Run them from anywhere; each one moves to the repo root first.
 
+## check.sh
+
+All checks before a merge or a deploy: typecheck, tests and the user guide check (`scripts/check-guide.ts`, rules in [docs/guide/README.md](../docs/guide/README.md)). CI runs this script, `scripts/deploy.sh up` runs it, and agents run it. Alias: `bun run check`.
+
+| Option | What it does |
+|---|---|
+| `--base REF` | Compare the guide check with another branch. Default `origin/main`. |
+| `--no-guide` | Skip only the rule "this change edits what learners see, so it must change `docs/guide/`". Same as the `no-guide` PR label in CI. The rule "every screen has a guide page" always runs. |
+
 ## deploy.sh
 
 Deploys the web app to Railway from your computer (no CI needed), or runs the production image locally.
@@ -11,7 +20,7 @@ Full guide: [docs/deploy-railway.md](../docs/deploy-railway.md).
 |---|---|---|
 | `scripts/deploy.sh install` | `deploy:install` | Installs Bun if it is missing (asks first), installs the Railway CLI (Homebrew, else npm, else Bun), runs `bun install`, and signs you in to Railway. Skips each step that is already done. |
 | `scripts/deploy.sh setup` | `deploy:setup` | One time. Runs `install`, links this folder to a Railway project, creates the service, adds a volume at `/app/learners`, and sets `LEARNING_FLEET_PASSWORD`. |
-| `scripts/deploy.sh up` | `deploy` | Runs typecheck and tests, then uploads this folder with `railway up`. Railway builds it with the `Dockerfile`. |
+| `scripts/deploy.sh up` | `deploy` | Runs `scripts/check.sh`, then uploads this folder with `railway up`. Railway builds it with the `Dockerfile`. |
 | `scripts/deploy.sh logs` | `deploy:logs` | Follows the Railway logs. |
 | `scripts/deploy.sh open` | none | Opens the Railway dashboard for the project. |
 | `scripts/deploy.sh docker` | `docker` | Builds the production image and runs it on http://localhost:8788, with `./learners` as the volume. |
@@ -19,7 +28,7 @@ Full guide: [docs/deploy-railway.md](../docs/deploy-railway.md).
 
 Options:
 
-- `--skip-checks` (with `up`): deploy without typecheck and tests.
+- `--skip-checks` (with `up`): deploy without `scripts/check.sh`.
 - `--service NAME`: use another Railway service. Default `learning-fleet`, or `$RAILWAY_SERVICE`.
 
 Environment:

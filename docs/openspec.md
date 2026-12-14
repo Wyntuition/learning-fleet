@@ -13,7 +13,7 @@ The Claude skills are in `.agents/skills/` and linked into `.claude/skills/` (sa
    - `specs/<capability>/spec.md`: requirements with scenarios (ADDED / MODIFIED / REMOVED)
    - `tasks.md`: checklist to build it
    - `testing.md`: a manual walk and acceptance cases (this repo's extra)
-   - `summary.md`: a plain-language summary for the owner, written last (this repo's extra)
+   - `summary.md`: a plain-language summary for the owner, written last (this repo's extra). When learners can see the change, it is also the first draft of the user guide page in `docs/guide/` (see docs/guide/README.md).
 2. **Check:** `openspec validate <name> --strict`.
 3. **Build:** `/openspec-apply-change <name>`. Tick tasks as they are done. Run `bun run typecheck && bun test`.
 4. **Archive** after merge: `/openspec-archive-change <name>`. The spec deltas move into `openspec/specs/`, which then describe how the app works now.

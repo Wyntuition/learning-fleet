@@ -3,12 +3,12 @@
 #
 #   scripts/deploy.sh install  install what deploys need (Bun, the Railway CLI, packages) and sign in to Railway
 #   scripts/deploy.sh setup    one time: install, link this folder to a Railway project, add the volume, set the password
-#   scripts/deploy.sh up       check, then upload this folder to Railway and deploy it (same build as CI)
+#   scripts/deploy.sh up       run scripts/check.sh, then upload this folder to Railway and deploy it (same build as CI)
 #   scripts/deploy.sh logs     follow the Railway deploy logs
 #   scripts/deploy.sh open     open the deployed app
 #   scripts/deploy.sh docker   build the production image and run it on http://localhost:8788
 #
-# Options: --skip-checks (up) skips typecheck and tests. --service NAME picks the Railway service (default: learning-fleet).
+# Options: --skip-checks (up) skips scripts/check.sh (typecheck, tests, user guide). --service NAME picks the Railway service (default: learning-fleet).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -74,11 +74,10 @@ need_railway() {
 
 checks() {
   [[ $SKIP_CHECKS == 1 ]] && { echo "Skipping checks."; return; }
-  echo "Running typecheck and tests (use --skip-checks to skip)..."
+  echo "Running scripts/check.sh: typecheck, tests, user guide (use --skip-checks to skip)..."
   ensure_bun
   bun install --frozen-lockfile >/dev/null
-  bun run typecheck
-  bun test
+  scripts/check.sh
 }
 
 case "$cmd" in

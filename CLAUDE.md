@@ -1,6 +1,7 @@
 # Learning Fleet
 
-- Bun + TypeScript monorepo. Checks: `bun run typecheck && bun test`.
+- Bun + TypeScript monorepo. Checks: `scripts/check.sh` (or `bun run check`): typecheck, tests and the user guide check. CI runs the same script. Run it before you say work is done, and before any deploy that skips CI.
+- User guide: `docs/guide/` (shown in the app under More > Help). A PR that changes what a learner sees or does (a screen, a button, a rule such as when reviews come back, a CLI command) must update its guide page in the same PR. A new screen needs a page that lists it in `screens`. Rules and page format: docs/guide/README.md. Only if learners cannot see the change, use the PR label `no-guide` (locally: `scripts/check.sh --no-guide`).
 - Web app: `bun run web` (packages/web). It is used on phones as a PWA: keep every screen working at 390px with touch.
 - Deploy: Railway does not deploy on push. After you merge a PR into `main`, deploy `main` to production right away (Railway API from a cloud session, or `scripts/deploy.sh up`) and check `/healthz`. Steps: docs/deploy-railway.md, "Deploy after a merge (agents)".
 - Planning: bigger changes go through OpenSpec in `openspec/changes/`. See docs/openspec.md and openspec/config.yaml.

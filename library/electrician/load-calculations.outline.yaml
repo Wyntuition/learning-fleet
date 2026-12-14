@@ -19,8 +19,8 @@ ideas:
     terms: [volt-amperes]
   - id: lighting
     group: Standard method
-    idea: General lighting at 3 VA per square foot, plus small-appliance and laundry circuits at 1,500 VA each
-    terms: [3 VA per square foot, 1,500 VA]
+    idea: General lighting at 2 VA per square foot (3 VA before 2026), plus small-appliance and laundry circuits at 1,500 VA each
+    terms: [2 VA per square foot, 1,500 VA]
   - id: lighting-demand
     group: Standard method
     idea: Dwelling lighting demand - first 3,000 VA at 100 percent, next 117,000 at 35 percent
@@ -40,7 +40,7 @@ ideas:
     diagram: process
   - id: optional
     group: Optional method
-    idea: The optional method for dwellings - first 10 kVA at 100 percent, rest at 40 percent
+    idea: The optional method for dwellings - first 8 kVA at 100 percent, rest at 40 percent
     terms: [optional method, 40 percent]
     diagram: comparison
   - id: ev-ems

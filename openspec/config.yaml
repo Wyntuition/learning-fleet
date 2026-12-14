@@ -15,4 +15,5 @@ rules:
     - 'Say where data is stored (learners/ volume or library/ in git) and what happens to it on deploy.'
   tasks:
     - 'Include a task for phone layout (390px, touch) when the change touches the UI.'
+    - 'Include a task to update the user guide (docs/guide/, see docs/guide/README.md) when learners can see the change. Use summary.md as the first draft of the guide page.'
     - 'After tasks.md, write testing.md (a short manual walk plus acceptance cases), then summary.md last (plain-language summary for the owner). See docs/openspec.md.'

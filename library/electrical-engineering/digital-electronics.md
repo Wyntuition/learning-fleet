@@ -18,7 +18,7 @@ A digital circuit treats every signal as one of two values, 0 or 1. This sounds 
 
 This primer explains binary numbers and logic levels, logic gates and Boolean algebra, circuits that combine signals (adders and multiplexers), circuits that remember (flip-flops, registers and counters), state machines, memory chips, and how all of this becomes a processor. It builds on [Diodes and Transistors](semiconductors.md), and the big picture of a computer is in [How Computers Work](../technology/how-computers-work.md).
 
-Sister primers: [Diodes and Transistors](semiconductors.md), [Microcontrollers and Embedded Systems](microcontrollers.md), [How Computers Work](../technology/how-computers-work.md), [Signals and Systems](signals-and-systems.md)
+Sister primers: [Diodes and Transistors](semiconductors.md), [Microcontrollers and Embedded Systems](microcontrollers.md), [How Computers Work](../technology/how-computers-work.md), [Signals and Systems](signals-and-systems.md), [Communication Systems](communication-systems.md)
 
 ---
 

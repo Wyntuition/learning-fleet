@@ -1,0 +1,14 @@
+id: electrician.special-equipment
+title: "Solar, Batteries, EV Chargers and Pools"
+one_liner: "Wiring the special equipment of modern homes: solar PV, battery storage, standby generators, EV chargers, and swimming pools and spas."
+tier: 3
+level: intermediate
+prerequisites:
+  - electrician.residential-wiring
+  - electrician.grounding-and-bonding
+  - electrician.overcurrent-protection
+related:
+  - electrician.load-calculations
+  - electrical-engineering.power-electronics
+discipline: electrician
+primer_path: library/electrician/special-equipment.md

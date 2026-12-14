@@ -1,0 +1,68 @@
+# Reference outline for communication-systems.md: the key ideas a complete treatment needs.
+# Groups follow the NCEES FE Electrical and Computer specification (Communications),
+# Haykin and Moher, Introduction to Analog and Digital Communications (2nd ed.),
+# and Lathi and Ding, Modern Digital and Analog Communication Systems (5th ed.).
+sources:
+  - title: NCEES. FE Electrical and Computer exam specification (Communications)
+    url: https://ncees.org/exams/fe-exam/
+  - title: Haykin, S. and Moher, M. Introduction to Analog and Digital Communications, 2nd ed. (Wiley, 2007)
+  - title: Lathi, B. P. and Ding, Z. Modern Digital and Analog Communication Systems, 5th ed. (Oxford University Press, 2019)
+ideas:
+  - id: system-model
+    group: The communication system
+    idea: Every link has a source, transmitter, channel, receiver and destination; the channel adds noise and distortion
+    terms: [transmitter, channel, receiver]
+    diagram: structure
+    level: intro
+  - id: decibels
+    group: The communication system
+    idea: Power ratios in decibels and dBm, and the signal-to-noise ratio
+    terms: [decibel, dBm, signal-to-noise ratio]
+    level: intro
+  - id: noise
+    group: The communication system
+    idea: Thermal noise kTB sets a floor; wider bandwidth lets in more noise
+    terms: [thermal noise, noise figure]
+  - id: am
+    group: Analog modulation
+    idea: Amplitude modulation varies the carrier's amplitude; its bandwidth is twice the message bandwidth
+    terms: [amplitude modulation, sidebands]
+    level: intro
+  - id: fm
+    group: Analog modulation
+    idea: Frequency modulation varies the carrier's frequency; Carson's rule gives its bandwidth; it trades bandwidth for noise immunity
+    terms: [frequency modulation, Carson's rule, frequency deviation]
+  - id: superhet
+    group: Analog modulation
+    idea: The superheterodyne receiver mixes every station down to one intermediate frequency
+    terms: [superheterodyne, intermediate frequency, mixer]
+  - id: pcm
+    group: Digital transmission
+    idea: Pulse-code modulation turns an analog signal into bits; a phone call is 8,000 samples of 8 bits a second, 64 kbit/s
+    terms: [pulse-code modulation, bit rate]
+  - id: digital-mod
+    group: Digital transmission
+    idea: Digital modulation - ASK, FSK, PSK and QAM; more bits per symbol need a cleaner signal
+    terms: [symbol, phase-shift keying, QAM, constellation]
+    diagram: comparison
+  - id: ber
+    group: Digital transmission
+    idea: Bit error rate depends on energy per bit over noise; matched filters and eye diagrams
+    terms: [bit error rate, intersymbol interference]
+    level: advanced
+  - id: shannon
+    group: Limits and coding
+    idea: Shannon's capacity C = B log2(1 + SNR) sets the highest error-free rate for a channel
+    terms: [channel capacity, Shannon]
+  - id: coding
+    group: Limits and coding
+    idea: Error-detecting and error-correcting codes add redundancy to find and fix errors
+    terms: [parity, error-correcting code, redundancy]
+  - id: multiplexing
+    group: Sharing the channel
+    idea: FDM, TDM, CDMA and OFDM let many signals share one channel
+    terms: [multiplexing, OFDM]
+  - id: spectrum
+    group: Sharing the channel
+    idea: Radio spectrum is shared and licensed; cellular reuse, Wi-Fi and fiber carry most traffic
+    terms: [spectrum, cellular, fiber]

@@ -18,7 +18,7 @@ Almost every electrical device needs power in a different form from the one the 
 
 The key idea is to switch, not to resist. Transistors are turned fully on and fully off thousands or millions of times a second, and inductors and capacitors smooth the result. This primer explains why switching is efficient, the power switches and their losses, the buck, boost and flyback converters, power factor correction, inverters, and how power electronics runs motor drives, electric cars, solar panels and the grid. It builds on [Diodes and Transistors](semiconductors.md) and [Power Systems and Grids](power-systems.md).
 
-Sister primers: [Diodes and Transistors](semiconductors.md), [Power Systems and Grids](power-systems.md), [Motors, Generators and Transformers](electric-machines.md), [Motors and Motor Controls](../electrician/motors-and-controls.md), [AC Circuits](ac-circuits.md)
+Sister primers: [Diodes and Transistors](semiconductors.md), [Power Systems and Grids](power-systems.md), [Motors, Generators and Transformers](electric-machines.md), [Motors and Motor Controls](../electrician/motors-and-controls.md), [AC Circuits](ac-circuits.md), [Solar, Batteries, EV Chargers and Pools](../electrician/special-equipment.md)
 
 ---
 

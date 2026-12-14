@@ -1,0 +1,60 @@
+# Reference outline for special-equipment.md: the key ideas a complete treatment needs.
+# Groups follow NEC Chapter 6 (Articles 625, 680, 690, 702, 705, 706; 2026 edition),
+# the PSI journeyman exam outline (Special Equipment), NCCER Electrical Level 4
+# (Standby and Emergency Systems), and the NABCEP PV Installation Professional job task analysis.
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 ed. (Articles 625, 680, 690, 702, 705, 706)
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: NABCEP PV Installation Professional Job Task Analysis
+    url: https://www.nabcep.org/
+  - title: Holt, M. Understanding the National Electrical Code, Volume 2, 2026 ed. (Mike Holt Enterprises)
+ideas:
+  - id: pv-parts
+    group: Solar PV
+    idea: A PV system - modules in strings, DC circuits, an inverter (string or micro), and the AC connection
+    terms: [module, string, inverter]
+    diagram: structure
+    level: intro
+  - id: pv-sizing
+    group: Solar PV
+    idea: PV circuits are sized from short-circuit current times 125 percent twice; cold raises open-circuit voltage; 600 V limit at dwellings
+    terms: [short-circuit current, open-circuit voltage]
+  - id: rapid-shutdown
+    group: Solar PV
+    idea: Rapid shutdown lowers rooftop conductors to safe voltages within 30 seconds for firefighters
+    terms: [rapid shutdown, array boundary]
+  - id: interconnection
+    group: Solar PV
+    idea: Connecting to the grid - the 120 percent busbar rule, supply-side connections, and anti-islanding
+    terms: [120 percent rule, anti-islanding]
+  - id: ess
+    group: Batteries and backup
+    idea: Battery energy storage systems - listing (UL 9540), size and location limits, Article 706
+    terms: [energy storage system, UL 9540]
+  - id: standby
+    group: Batteries and backup
+    idea: Standby generators need transfer equipment so they cannot backfeed the utility
+    terms: [transfer switch, backfeed, interlock]
+    diagram: process
+  - id: ev-levels
+    group: EV chargers
+    idea: Level 1, Level 2 and DC fast charging; the charger is in the car or the station
+    terms: [EVSE, Level 2, DC fast charging]
+    diagram: comparison
+    level: intro
+  - id: ev-circuit
+    group: EV chargers
+    idea: EVSE is a continuous load - 125 percent sizing, individual branch circuit, disconnect, GFCI, power control
+    terms: [continuous load, power control system]
+  - id: pool-hazard
+    group: Pools and spas
+    idea: Water and wet skin make small currents deadly; electric shock drowning
+    terms: [electric shock drowning]
+  - id: pool-bonding
+    group: Pools and spas
+    idea: Equipotential bonding ties all metal and the water together so no voltage difference exists
+    terms: [equipotential bonding, perimeter surface]
+  - id: pool-gfci
+    group: Pools and spas
+    idea: GFCI protection and receptacle distances around pools, and spa disconnects
+    terms: [GFCI, hot tub]

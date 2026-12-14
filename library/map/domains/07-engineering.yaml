@@ -36,6 +36,7 @@ disciplines:
       - { id: electricity-and-energy.motors-and-controls, title: "Motors and motor controls", level: intermediate, node: electrician.motors-and-controls }
       - { id: electricity-and-energy.electrical-troubleshooting, title: "Electrical troubleshooting", level: intermediate, node: electrician.troubleshooting }
       - { id: electricity-and-energy.becoming-an-electrician, title: "Becoming an electrician", level: intro, node: electrician.becoming-an-electrician }
+      - { id: electricity-and-energy.special-equipment, title: "Solar, batteries, EV chargers and pools (wiring)", level: intermediate, node: electrician.special-equipment }
   - code: "0714"
     id: electronics-and-automation
     title: Electronics and automation
@@ -50,6 +51,7 @@ disciplines:
       - { id: electronics-and-automation.control-systems, title: Control systems, level: advanced, node: electrical-engineering.control-systems }
       - { id: electronics-and-automation.robotics, title: Robotics, level: advanced }
       - { id: electronics-and-automation.signal-processing, title: Signal processing, level: advanced, node: electrical-engineering.signals-and-systems }
+      - { id: electronics-and-automation.communication-systems, title: "Communication systems", level: advanced, node: electrical-engineering.communication-systems }
   - code: "0715"
     id: mechanical-engineering
     title: Mechanics and metal trades

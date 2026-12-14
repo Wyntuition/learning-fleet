@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { marked } from "marked";
+import { TtsError, TtsRegistry, ttsProvidersFromEnv } from "./tts";
 import {
   DocStatusSchema,
   DocTypeSchema,
@@ -121,6 +122,7 @@ import {
   sessionValue,
   startupProblem,
 } from "./auth";
+import { loadGuide, screenPages } from "./guide";
 import { clearFlowCookie, FLOW_COOKIE, finishFlow, GoogleError, googleConfig, startFlow } from "./google";
 import { toPublic, UserError, UserStore, type Role, type User } from "./users";
 
@@ -150,6 +152,8 @@ const bootstrapped = await users.bootstrap(process.env.LEARNING_FLEET_ADMIN ?? "
 if (bootstrapped) console.log(`Created the first admin "${bootstrapped.name}" (progress: learners/default). Sign in with LEARNING_FLEET_PASSWORD.`);
 // Accounts are on whenever users exist, or when the app is reachable from outside this machine.
 const ACCOUNTS = users.exists() || !isLoopback(HOST);
+/** Online ("cloud") Listen voices. Empty unless a provider is configured, see tts.ts. */
+const tts = new TtsRegistry(ttsProvidersFromEnv(process.env));
 const SECRET = ACCOUNTS ? loadSecret(LEARNERS_DIR) : "";
 // Google sign-in is on when accounts are on and GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set.
 const GOOGLE = ACCOUNTS ? googleConfig() : null;
@@ -641,6 +645,17 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     // Keep this device signed in with the new session version; other devices are signed out.
     return Response.json({ ok: true }, { headers: { "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
   }
+  if (p === "/api/tts/voices") return Response.json({ voices: await tts.voices() });
+  if (p === "/api/tts" && req.method === "POST") {
+    const b = await body<{ text?: string; voice?: string }>();
+    try {
+      const out = await tts.synthesize(String(b.text ?? ""), String(b.voice ?? ""));
+      return new Response(out.audio, { headers: { "content-type": out.mime, "cache-control": "private, max-age=86400" } });
+    } catch (e) {
+      if (e instanceof TtsError) throw new HttpError(e.status, e.message);
+      throw new HttpError(502, `The voice service failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
   if (p.startsWith("/api/users")) {
     requireAdmin();
     if (!ACCOUNTS) throw new HttpError(400, "Accounts are off. Set LEARNING_FLEET_PASSWORD or add a user with scripts/users.sh.");
@@ -945,6 +960,19 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const findings = learnerFindings(loadOrCreateState(learner(), root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
     return Response.json({ ...report, learner: findings });
   }
+  if (p === "/api/guide") {
+    const { pages } = loadGuide(root);
+    const slug = url.searchParams.get("page");
+    if (!slug) {
+      return Response.json({
+        pages: pages.map(({ slug, title, summary }) => ({ slug, title, summary })),
+        screens: screenPages(pages),
+      });
+    }
+    const page = pages.find((x) => x.slug === slug);
+    if (!page) throw new HttpError(404, "No such help page");
+    return Response.json({ slug: page.slug, title: page.title, html: await renderGuide(page.body) });
+  }
   if (p === "/api/schema") {
     const t = url.searchParams.get("type");
     return Response.json({ text: describeSchema(t ? DocTypeSchema.parse(t) : undefined), types: DocTypeSchema.options });
@@ -1049,6 +1077,11 @@ async function renderDoc(markdown: string, abs: string): Promise<string> {
       return `href="#doc=${encodeURIComponent(rel)}${hash ? `&at=${hash.slice(1)}` : ""}" data-doc="${rel}"`;
     },
   );
+}
+
+/** Guide page markdown to HTML: links to other guide pages open in Help (the guide check allows no other relative links). */
+async function renderGuide(markdown: string): Promise<string> {
+  return anchorHeadings(await marked.parse(markdown)).replace(/href="([^"#:/]+)\.md(#[^"]*)?"/g, (_m, slug: string) => `href="#help=${encodeURIComponent(slug)}"`);
 }
 
 async function docView(abs: string) {
