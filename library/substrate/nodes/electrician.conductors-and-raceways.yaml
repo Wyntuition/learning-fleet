@@ -1,0 +1,10 @@
+id: electrician.conductors-and-raceways
+title: Wires, Cables and Conduit
+one_liner: "Conductor materials and insulation, ampacity, wire sizes, voltage drop, cable types, conduit and boxes."
+tier: 2
+level: intermediate
+prerequisites:
+  - electrician.electrical-code
+related:
+  - electrician.overcurrent-protection
+discipline: electrician

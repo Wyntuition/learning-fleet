@@ -1,0 +1,11 @@
+id: electrician.motors-and-controls
+title: Motors and Motor Controls
+one_liner: "Three-phase motors, starters, overload protection, ladder diagrams, relays and variable-frequency drives."
+tier: 4
+level: intermediate
+prerequisites:
+  - electrician.overcurrent-protection
+  - electrical-engineering.ac-circuits
+related:
+  - electrical-engineering.electric-machines
+discipline: electrician

@@ -1,0 +1,14 @@
+id: electrician
+title: Electrician Trade
+description: >-
+  What an electrician knows and does: working safely, testing, the electrical
+  code, wires and protection, wiring homes and larger buildings, motors and
+  controls, finding faults, and how to enter the trade. Examples follow the US
+  National Electrical Code (NEC). These primers teach; they do not qualify
+  anyone to do electrical work. Follow your local code and licensing rules.
+library_dir: library/electrician
+tiers:
+  1: Safety and Basics
+  2: Code, Wires and Protection
+  3: Wiring Buildings
+  4: Motors, Faults and Career

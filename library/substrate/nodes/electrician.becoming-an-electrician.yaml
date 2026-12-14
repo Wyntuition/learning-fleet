@@ -1,0 +1,10 @@
+id: electrician.becoming-an-electrician
+title: Becoming an Electrician
+one_liner: "Apprenticeship, classroom and on-the-job hours, journeyman and master licenses, specialties, and the day-to-day work."
+tier: 4
+level: intro
+prerequisites:
+  - electrician.electrical-safety
+related:
+  - electrician.electrical-code
+discipline: electrician

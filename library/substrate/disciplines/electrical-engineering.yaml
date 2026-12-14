@@ -1,0 +1,13 @@
+id: electrical-engineering
+title: Electrical Engineering
+description: >-
+  How engineers design with electricity: circuits, electronic parts and chips,
+  signals and control, and the machines and grids that make and use power.
+  It assumes school algebra; calculus helps in tier 3 but each primer explains
+  what it uses.
+library_dir: library/electrical-engineering
+tiers:
+  1: Circuits
+  2: Electronics
+  3: Signals, Control and Waves
+  4: Power and Machines

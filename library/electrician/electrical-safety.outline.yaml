@@ -1,0 +1,106 @@
+# Reference outline for electrical-safety.md: the key ideas a complete treatment needs.
+# Groups follow NFPA 70E (2024), the OSHA electrical standards (29 CFR 1910
+# Subpart S and 1910.147), OSHA 3075 "Controlling Electrical Hazards", and the
+# NIOSH student manual "Electrical Safety: Safety and Health for Electrical Trades".
+sources:
+  - title: NFPA 70E, Standard for Electrical Safety in the Workplace, 2024 edition (National Fire Protection Association)
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e
+  - title: OSHA 29 CFR 1910 Subpart S (Electrical) and 1910.147 (Control of hazardous energy)
+    url: https://www.osha.gov/electrical/standards
+  - title: OSHA 3075, Controlling Electrical Hazards (2002)
+    url: https://www.osha.gov/sites/default/files/publications/osha3075.pdf
+  - title: NIOSH 2009-113, Electrical Safety - Safety and Health for Electrical Trades, Student Manual
+    url: https://www.cdc.gov/niosh/docs/2009-113/default.html
+ideas:
+  - id: shock
+    group: How electricity hurts people
+    idea: Current through the body causes harm; effects rise from tingling to let-go failure to fibrillation
+    terms: [shock, let-go, fibrillation]
+    diagram: comparison
+  - id: body-resistance
+    group: How electricity hurts people
+    idea: Body resistance falls sharply when skin is wet, so ordinary voltages can drive a lethal current
+    terms: [body resistance]
+  - id: arc-flash
+    group: How electricity hurts people
+    idea: An arc flash releases intense heat and light; an arc blast adds pressure, sound and flying metal
+    terms: [arc flash, arc blast]
+  - id: secondary
+    group: How electricity hurts people
+    idea: Burns and falls cause many electrical injuries, not only the shock itself
+    terms: [burn, fall]
+  - id: statistics
+    group: The numbers
+    idea: Workplace electrical deaths in the US, and which trades are most at risk
+    terms: [construction]
+  - id: standards
+    group: Rules and standards
+    idea: OSHA rules are law; NFPA 70E says how to meet them; the NEC covers installations
+    terms: [OSHA, NFPA 70E]
+  - id: qualified
+    group: Rules and standards
+    idea: Only a qualified person, trained to recognize and avoid the hazards, works near exposed live parts
+    terms: [qualified person]
+  - id: boundaries
+    group: Rules and standards
+    idea: Shock approach boundaries and the arc flash boundary around exposed live parts
+    terms: [limited approach boundary, restricted approach boundary, arc flash boundary]
+    diagram: comparison
+  - id: hierarchy
+    group: Rules and standards
+    idea: Risk assessment and the hierarchy of risk controls - elimination first, PPE last
+    terms: [risk assessment, hierarchy of controls]
+    diagram: hierarchy
+  - id: eswc
+    group: Working de-energized
+    idea: The electrically safe work condition is the default; live work only when justified
+    terms: [electrically safe work condition, energized work]
+    diagram: process
+  - id: loto
+    group: Working de-energized
+    idea: Lockout/tagout - each worker puts a personal lock on each energy source
+    terms: [lockout, tagout]
+  - id: live-dead-live
+    group: Working de-energized
+    idea: Test before touch - verify the tester on a known live source, test, verify again
+    terms: [live-dead-live, test before touch]
+  - id: stored-energy
+    group: Working de-energized
+    idea: Release stored energy - capacitors, springs, and backfeed from generators and solar
+    terms: [stored energy, backfeed]
+    level: intermediate
+  - id: gloves
+    group: Protective equipment
+    idea: Insulating rubber gloves by voltage class with leather protectors, inspected before each use
+    terms: [rubber insulating gloves, voltage class]
+  - id: arc-ppe
+    group: Protective equipment
+    idea: Arc-rated clothing and PPE categories rated in cal/cm2
+    terms: [arc-rated, PPE category, cal/cm]
+    diagram: comparison
+  - id: meters
+    group: Protective equipment
+    idea: Rated test instruments - meter category ratings and why a cheap meter can explode
+    terms: [CAT rating]
+    level: intermediate
+  - id: gfci
+    group: Protection built into the system
+    idea: GFCI devices trip at about 5 mA of leakage and protect people from shock
+    terms: [GFCI]
+  - id: ocpd
+    group: Protection built into the system
+    idea: Breakers and fuses protect wiring; grounding gives fault current a path so they trip
+    terms: [overcurrent, equipment grounding]
+  - id: afci
+    group: Protection built into the system
+    idea: AFCI devices detect arcing faults that start fires
+    terms: [AFCI]
+  - id: habits
+    group: Everyday practice
+    idea: Daily habits - overhead lines, ladders, extension cords, one hand, no jewelry
+    terms: [overhead lines, ladder]
+  - id: first-response
+    group: Everyday practice
+    idea: Responding to a shock victim - do not touch, cut the power, call for help, CPR and AED
+    terms: [CPR, AED]
+    diagram: process
