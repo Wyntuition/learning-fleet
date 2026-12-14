@@ -1,0 +1,8 @@
+id: securities-practice.operations
+title: "Settlement, Records and Complaints"
+one_liner: "Settlement dates, ex-dividend dates, confirmations and statements, account transfers, records, complaints and arbitration."
+tier: 4
+level: intermediate
+prerequisites:
+  - securities-practice.orders-and-execution
+discipline: securities-practice

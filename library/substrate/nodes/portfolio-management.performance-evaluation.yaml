@@ -1,0 +1,9 @@
+id: portfolio-management.performance-evaluation
+title: "Performance Measurement, Attribution and GIPS"
+one_liner: "Time-weighted and money-weighted returns, benchmarks, risk-adjusted measures, return attribution, and the Global Investment Performance Standards."
+tier: 4
+level: intermediate
+prerequisites:
+  - portfolio-management.investment-policy
+  - equity-investing.return-and-risk
+discipline: portfolio-management

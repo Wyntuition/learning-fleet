@@ -1,0 +1,9 @@
+id: portfolio-management.portfolio-theory
+title: "Portfolio Theory and Asset Pricing"
+one_liner: "Modern portfolio theory, correlation and the efficient frontier, the capital market line, CAPM and beta, and arbitrage pricing theory."
+tier: 2
+level: advanced
+prerequisites:
+  - equity-investing.return-and-risk
+  - equity-investing.cost-of-capital
+discipline: portfolio-management

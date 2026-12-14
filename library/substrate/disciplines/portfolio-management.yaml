@@ -1,0 +1,18 @@
+id: portfolio-management
+title: Portfolio Management
+description: >-
+  How professionals manage money for clients: understanding the client and
+  writing an investment policy, portfolio theory and factors, capital market
+  expectations, asset allocation, alternative and private investments, global
+  and sustainable investing, trading and rebalancing, risk management,
+  performance measurement, and selecting managers. Topics follow CFA Program
+  Level III (core and the three pathways), the CIPM and CAIA programs, and
+  NASAA's Series 65 outline. Examples use US rules. These primers teach; they
+  are not investment advice and do not qualify anyone to manage money for
+  others.
+library_dir: library/portfolio-management
+tiers:
+  1: Clients and Objectives
+  2: Theory and Expectations
+  3: Building the Portfolio
+  4: Running the Portfolio

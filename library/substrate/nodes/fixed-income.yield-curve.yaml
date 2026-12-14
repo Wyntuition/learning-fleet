@@ -1,0 +1,9 @@
+id: fixed-income.yield-curve
+title: "The Yield Curve and Interest Rates"
+one_liner: "Spot and forward rates, the shape of the yield curve and what moves it, central banks, inflation and real yields."
+tier: 2
+level: intermediate
+prerequisites:
+  - fixed-income.bond-pricing-and-yield
+  - society.macroeconomics-basics
+discipline: fixed-income

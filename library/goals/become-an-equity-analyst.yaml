@@ -1,0 +1,12 @@
+id: become-an-equity-analyst
+title: "Become an equity analyst"
+description: "The Equity Investing and Analysis shelf: markets, technical analysis, reading and valuing companies, the analyst's workflow, the investment thesis, portfolios and ethics. Most primers are still planned."
+target_node_ids:
+  - equity-investing.investment-thesis
+  - equity-investing.analyst-workflow
+  - equity-investing.financial-modeling
+  - equity-investing.earnings-quality
+  - equity-investing.dividend-and-residual-income
+  - equity-investing.technical-indicators
+  - equity-investing.portfolio-construction
+  - equity-investing.professional-ethics

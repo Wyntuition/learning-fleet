@@ -1,0 +1,10 @@
+id: fixed-income.how-bonds-work
+title: "How Bonds Work"
+one_liner: "What a bond is: principal, coupon, maturity, the indenture, call and put features, and why bond prices move against interest rates."
+tier: 1
+level: intro
+prerequisites:
+  - society.personal-finance
+related:
+  - equity-investing.how-stock-markets-work
+discipline: fixed-income

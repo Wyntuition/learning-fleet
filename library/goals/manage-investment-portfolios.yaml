@@ -1,0 +1,14 @@
+id: manage-investment-portfolios
+title: "Manage investment portfolios professionally"
+description: "The Portfolio Management shelf, built on the other investing shelves: clients and the investment policy, portfolio theory, asset allocation, alternatives and private markets, trading, risk, performance and manager selection. Most primers are still planned."
+target_node_ids:
+  - portfolio-management.private-wealth
+  - portfolio-management.institutional-investors
+  - portfolio-management.portfolio-theory
+  - portfolio-management.factor-investing
+  - portfolio-management.global-investing
+  - portfolio-management.sustainable-investing
+  - portfolio-management.private-markets
+  - portfolio-management.trading-and-rebalancing
+  - portfolio-management.risk-management
+  - portfolio-management.manager-selection

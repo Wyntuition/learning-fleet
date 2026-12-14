@@ -1,0 +1,9 @@
+id: understand-bonds
+title: "Understand bonds and fixed income"
+description: "The Bonds and Fixed Income shelf: bond basics, money markets, yields, the yield curve, duration, credit, municipal bonds, MBS and bond portfolios. Most primers are still planned."
+target_node_ids:
+  - fixed-income.money-markets
+  - fixed-income.yield-curve
+  - fixed-income.municipal-bonds
+  - fixed-income.securitized-products
+  - fixed-income.bond-portfolios
