@@ -20,7 +20,7 @@ disciplines:
       - { id: finance.corporate-finance, title: Corporate finance and valuation, level: intermediate }
       - { id: finance.investing-and-markets, title: Investing and financial markets, level: intermediate }
       - { id: finance.risk-and-insurance, title: Risk and insurance, level: intermediate }
-      - { id: finance.portfolio-theory, title: Portfolio theory and asset pricing, level: advanced }
+      - { id: finance.portfolio-theory, title: Portfolio theory and asset pricing, level: advanced, node: portfolio-management.portfolio-theory }
       - { id: finance.how-stock-markets-work, title: "How stock markets work", level: intro, node: equity-investing.how-stock-markets-work }
       - { id: finance.return-and-risk, title: "Return, risk and the time value of money", level: intro, node: equity-investing.return-and-risk }
       - { id: finance.market-efficiency, title: "Market efficiency and investor behavior", level: intermediate, node: equity-investing.market-efficiency }
@@ -68,6 +68,21 @@ disciplines:
       - { id: finance.orders-and-execution, title: "Quotes, orders and execution", level: intermediate, node: securities-practice.orders-and-execution }
       - { id: finance.margin-accounts, title: "Margin accounts", level: intermediate, node: securities-practice.margin-accounts }
       - { id: finance.operations, title: "Settlement, records and complaints", level: intermediate, node: securities-practice.operations }
+      - { id: finance.investment-policy, title: "Clients, objectives and the investment policy statement", level: intro, node: portfolio-management.investment-policy }
+      - { id: finance.private-wealth, title: "Managing private wealth", level: intermediate, node: portfolio-management.private-wealth }
+      - { id: finance.institutional-investors, title: "Institutional investors and liability-driven investing", level: intermediate, node: portfolio-management.institutional-investors }
+      - { id: finance.factor-investing, title: "Factor investing and investment styles", level: intermediate, node: portfolio-management.factor-investing }
+      - { id: finance.capital-market-expectations, title: "Capital market expectations", level: intermediate, node: portfolio-management.capital-market-expectations }
+      - { id: finance.asset-allocation, title: "Asset allocation", level: intermediate, node: portfolio-management.asset-allocation }
+      - { id: finance.alternative-investments, title: "Alternative investments", level: intermediate, node: portfolio-management.alternative-investments }
+      - { id: finance.private-markets, title: "Private equity, private credit and private markets", level: advanced, node: portfolio-management.private-markets }
+      - { id: finance.global-investing, title: "Global investing and currency management", level: intermediate, node: portfolio-management.global-investing }
+      - { id: finance.sustainable-investing, title: "Sustainable and ESG investing", level: intermediate, node: portfolio-management.sustainable-investing }
+      - { id: finance.trading-and-rebalancing, title: "Trading, rebalancing and tax management", level: intermediate, node: portfolio-management.trading-and-rebalancing }
+      - { id: finance.risk-management, title: "Portfolio risk management", level: advanced, node: portfolio-management.risk-management }
+      - { id: finance.performance-evaluation, title: "Performance measurement, attribution and GIPS", level: intermediate, node: portfolio-management.performance-evaluation }
+      - { id: finance.manager-selection, title: "Selecting investment managers", level: intermediate, node: portfolio-management.manager-selection }
+      - { id: finance.investment-advisers, title: "Investment advisers and fiduciary duty", level: intermediate, node: securities-practice.investment-advisers }
   - code: "0413"
     id: management
     title: Management and administration

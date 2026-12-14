@@ -9,7 +9,7 @@ reviews: []
 
 How bonds and other debt work, as a professional investor and a securities representative must know them: bond features and issuers, money markets, prices and yields, the yield curve, duration and convexity, credit analysis, municipal bonds, mortgage- and asset-backed securities, and bond portfolios. Topics follow the CFA Institute's Fixed Income readings and the debt and municipal parts of FINRA's SIE and Series 7 outlines. Examples use US markets.
 
-**These primers teach. They are not investment advice.** Sister shelves: [Equity Investing and Analysis](../equity-investing/README.md), [Options, Futures and Swaps](../derivatives/README.md), [Securities Industry Practice](../securities-practice/README.md).
+**These primers teach. They are not investment advice.** Sister shelves: [Equity Investing and Analysis](../equity-investing/README.md), [Options, Futures and Swaps](../derivatives/README.md), [Securities Industry Practice](../securities-practice/README.md), [Portfolio Management](../portfolio-management/README.md).
 
 Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Each primer ends with **Check Your Understanding** questions. Take them with `bun run learn -- quiz` after reading. Then `bun run learn -- review` brings each topic back at growing intervals until it sticks.
 

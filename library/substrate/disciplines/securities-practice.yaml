@@ -2,12 +2,14 @@ id: securities-practice
 title: Securities Industry Practice
 description: >-
   How the US securities industry works and what a registered representative
-  must know: regulators and rules, registration and conduct, communications,
+  and an investment adviser must know: regulators and rules, investment
+  advisers and fiduciary duty, registration and conduct, communications,
   packaged products, new issues, customer accounts, suitability and best
   interest, retirement accounts, taxes, orders, margin and operations. Topics
   follow FINRA's Securities Industry Essentials (SIE) and Series 7 content
-  outlines. These primers teach; they do not qualify anyone. The Series 7
-  needs sponsorship by a FINRA member firm.
+  outlines and the rules part of NASAA's Series 65 outline. These primers
+  teach; they do not qualify anyone. The Series 7 needs sponsorship by a FINRA
+  member firm.
 library_dir: library/securities-practice
 tiers:
   1: The Industry and Its Rules

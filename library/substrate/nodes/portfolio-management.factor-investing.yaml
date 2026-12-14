@@ -1,0 +1,11 @@
+id: portfolio-management.factor-investing
+title: "Factor Investing and Investment Styles"
+one_liner: "Value, size, momentum, quality and low volatility; growth versus value styles; smart beta; and how factor exposures explain returns."
+tier: 2
+level: intermediate
+prerequisites:
+  - equity-investing.market-efficiency
+  - equity-investing.cost-of-capital
+related:
+  - equity-investing.portfolio-construction
+discipline: portfolio-management

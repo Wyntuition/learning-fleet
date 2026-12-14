@@ -1,8 +1,9 @@
 id: learn-securities-industry-practice
-title: "Learn securities industry practice (SIE and Series 7)"
-description: "The Securities Industry Practice shelf: the rules, products, customer accounts, best interest, retirement accounts, taxes, orders, margin and operations that FINRA's SIE and Series 7 test. Teaches; does not qualify. Most primers are still planned."
+title: "Learn securities industry practice (SIE, Series 7 and 65)"
+description: "The Securities Industry Practice shelf: the rules, products, customer accounts, best interest, retirement accounts, taxes, orders, margin and operations that FINRA's SIE and Series 7 test, and the adviser rules of the Series 65. Teaches; does not qualify. Most primers are still planned."
 target_node_ids:
   - securities-practice.communications
+  - securities-practice.investment-advisers
   - securities-practice.new-issues
   - securities-practice.best-interest
   - securities-practice.retirement-accounts

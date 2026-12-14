@@ -9,7 +9,7 @@ reviews: []
 
 What derivatives are and how professionals price and use them: forwards and futures, swaps, options and option strategies, option pricing and the Greeks, hedging, and the risks and rules of derivatives trading. Topics follow the CFA Institute's Derivatives readings, Hull's *Options, Futures, and Other Derivatives*, and the options parts of FINRA's Series 7 outline.
 
-**These primers teach. They are not investment advice.** Derivatives use leverage, and some positions can lose more than the money put in. Sister shelves: [Equity Investing and Analysis](../equity-investing/README.md), [Bonds and Fixed Income](../fixed-income/README.md), [Securities Industry Practice](../securities-practice/README.md).
+**These primers teach. They are not investment advice.** Derivatives use leverage, and some positions can lose more than the money put in. Sister shelves: [Equity Investing and Analysis](../equity-investing/README.md), [Bonds and Fixed Income](../fixed-income/README.md), [Securities Industry Practice](../securities-practice/README.md), [Portfolio Management](../portfolio-management/README.md).
 
 Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Each primer ends with **Check Your Understanding** questions. Take them with `bun run learn -- quiz` after reading. Then `bun run learn -- review` brings each topic back at growing intervals until it sticks.
 

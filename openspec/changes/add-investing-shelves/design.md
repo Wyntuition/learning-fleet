@@ -6,7 +6,9 @@
 - **Technical analysis** studies prices, volume and flows. The CFA Program removed its technical analysis reading in 2024. The profession's standard is the CMT Association's Chartered Market Technician program (domains: theory and history, classical techniques, advanced techniques, application, ethics).
 - A **registered representative** (stockbroker) must pass FINRA's **SIE** (anyone 18+; 75 questions: capital markets 16%, products and risks 44%, trading, accounts and prohibited activities 31%, regulation 9%) and the **Series 7** (125 questions, needs firm sponsorship: seeks business 7%, opens accounts 9%, information, recommendations and records 73%, orders, settlement and margin 11%).
 
-So "professional practitioner" spans three bodies of knowledge. Four shelves keep each path clear, and prerequisites cross between them.
+- **Managing a portfolio** for clients is CFA Program Level III (asset allocation, portfolio construction, performance measurement, derivatives and risk management, and the Portfolio Management, Private Wealth and Private Markets pathways), with the CIPM (performance) and CAIA (alternatives) programs as specialist standards. In the US, a person who manages money for clients for pay must usually register as an investment adviser representative, which normally needs NASAA's **Series 65** (economics 15%, investment vehicles 25%, client recommendations and strategies 30%, laws, regulations and ethics 30%) or the Series 66 with the Series 7.
+
+So "professional practitioner" spans five bodies of knowledge. Five shelves keep each path clear, and prerequisites cross between them.
 
 ## Shelves and topics
 
@@ -65,11 +67,12 @@ The Analyst's Workflow maps the job end to end: idea generation and screening, t
 | 4 Using Derivatives Safely | Hedging with Derivatives (`hedging`) | intermediate | forwards-and-futures, option-strategies |
 | 4 | Derivative Risks, Margin and Rules (`derivatives-risks-and-rules`) | intermediate | option-strategies, forwards-and-futures |
 
-### Securities Industry Practice (`securities-practice`, 12)
+### Securities Industry Practice (`securities-practice`, 13)
 
 | Tier | Topic (slug) | Level | Prerequisites |
 |---|---|---|---|
 | 1 The Industry and Its Rules | How Securities Are Regulated (`securities-regulation`) | intro | equity-investing.how-stock-markets-work |
+| 1 | Investment Advisers and Fiduciary Duty (`investment-advisers`) | intermediate | securities-regulation |
 | 1 | Registration, Conduct and Prohibited Practices (`professional-conduct`) | intro | securities-regulation |
 | 1 | Communications with the Public (`communications`) | intro | professional-conduct |
 | 2 Products and Offerings | Funds, Annuities and Other Packaged Products (`packaged-products`) | intermediate | equity-investing.how-stock-markets-work, fixed-income.how-bonds-work |
@@ -82,6 +85,26 @@ The Analyst's Workflow maps the job end to end: idea generation and screening, t
 | 4 | Margin Accounts (`margin-accounts`) | intermediate | orders-and-execution |
 | 4 | Settlement, Records and Complaints (`operations`) | intermediate | orders-and-execution |
 
+### Portfolio Management (`portfolio-management`, 15)
+
+| Tier | Topic (slug) | Level | Prerequisites |
+|---|---|---|---|
+| 1 Clients and Objectives | Clients, Objectives and the Investment Policy Statement (`investment-policy`) | intro | equity-investing.return-and-risk, society.personal-finance |
+| 1 | Managing Private Wealth (`private-wealth`) | intermediate | investment-policy, securities-practice.investment-taxation, securities-practice.retirement-accounts |
+| 1 | Institutional Investors and Liability-Driven Investing (`institutional-investors`) | intermediate | investment-policy, fixed-income.interest-rate-risk |
+| 2 Theory and Expectations | Portfolio Theory and Asset Pricing (`portfolio-theory`) | advanced | equity-investing.return-and-risk, equity-investing.cost-of-capital |
+| 2 | Factor Investing and Investment Styles (`factor-investing`) | intermediate | equity-investing.market-efficiency, equity-investing.cost-of-capital |
+| 2 | Capital Market Expectations (`capital-market-expectations`) | intermediate | equity-investing.return-and-risk, fixed-income.yield-curve, society.macroeconomics-basics |
+| 3 Building the Portfolio | Asset Allocation (`asset-allocation`) | intermediate | investment-policy, capital-market-expectations |
+| 3 | Alternative Investments (`alternative-investments`) | intermediate | investment-policy, equity-investing.return-and-risk |
+| 3 | Private Equity, Private Credit and Private Markets (`private-markets`) | advanced | alternative-investments, equity-investing.discounted-cash-flow |
+| 3 | Global Investing and Currency Management (`global-investing`) | intermediate | asset-allocation, derivatives.forwards-and-futures |
+| 3 | Sustainable and ESG Investing (`sustainable-investing`) | intermediate | investment-policy, equity-investing.business-and-industry-analysis |
+| 4 Running the Portfolio | Trading, Rebalancing and Tax Management (`trading-and-rebalancing`) | intermediate | asset-allocation, securities-practice.orders-and-execution |
+| 4 | Portfolio Risk Management (`risk-management`) | advanced | asset-allocation, derivatives.hedging, thinking.probability-and-chance |
+| 4 | Performance Measurement, Attribution and GIPS (`performance-evaluation`) | intermediate | investment-policy, equity-investing.return-and-risk |
+| 4 | Selecting Investment Managers (`manager-selection`) | intermediate | performance-evaluation |
+
 ### Series 7 coverage
 
 | Series 7 area | Where it is taught |
@@ -91,9 +114,33 @@ The Analyst's Workflow maps the job end to end: idea generation and screening, t
 | F3 Products and recommendations: portfolio analysis, fundamental and technical analysis, equities, packaged products, options, debt, municipals, taxes, costs, account maintenance | equity-investing (return-and-risk, financial-statements, ratio-analysis, technical-analysis, technical-indicators, portfolio-construction), packaged-products, derivatives (options-basics, option-strategies), fixed-income, investment-taxation, operations |
 | F4 Orders, settlement, margin: quotes and orders, short sales, trade reporting, settlement, complaints, margin | orders-and-execution, margin-accounts, operations |
 
+
+### Cross-check: managing a portfolio professionally (2026-12-14)
+
+The owner asked for a check that the shelves hold everything needed to manage an investment portfolio professionally. Each area of the relevant standards maps to topics:
+
+| Standard and area | Where it is taught |
+|---|---|
+| CFA L3 Asset Allocation: capital market expectations, principles of asset allocation, allocation to alternatives, real-world constraints | portfolio-management: capital-market-expectations, asset-allocation, alternative-investments, private-wealth, institutional-investors |
+| CFA L3 Portfolio Construction: equity, fixed income and private wealth portfolio management | equity-investing.portfolio-construction, portfolio-management.factor-investing, fixed-income.bond-portfolios, portfolio-management.private-wealth |
+| CFA L3 Performance Measurement: performance evaluation, manager selection, GIPS | portfolio-management: performance-evaluation, manager-selection |
+| CFA L3 Derivatives and Risk Management: option strategies, swaps/forwards/futures strategies, currency management | derivatives: option-strategies, hedging; portfolio-management: global-investing, risk-management |
+| CFA L3 Portfolio Management pathway: index and active equity, LDI, yield curve and credit strategies, trade strategy and execution | portfolio-management: factor-investing, institutional-investors, trading-and-rebalancing; fixed-income.bond-portfolios; equity-investing.portfolio-construction |
+| CFA L3 Private Wealth pathway: working with and advising the wealthy, wealth and investment planning | portfolio-management.private-wealth, investment-policy; securities-practice: retirement-accounts, investment-taxation |
+| CFA L3 Private Markets pathway: private equity, private debt, real estate, infrastructure, GP/LP | portfolio-management: private-markets, alternative-investments |
+| CFA ethics, including the Asset Manager Code | equity-investing.professional-ethics, securities-practice.investment-advisers |
+| CIPM: return calculation, attribution, risk-adjusted appraisal, GIPS, manager selection | portfolio-management: performance-evaluation, manager-selection, risk-management |
+| CAIA: real assets, hedge funds, private equity and credit, commodities, digital assets | portfolio-management: alternative-investments, private-markets |
+| Series 65 I Economics and business information | society.macroeconomics-basics, fixed-income.yield-curve, equity-investing: financial-statements, ratio-analysis, return-and-risk |
+| Series 65 II Investment vehicles | equity-investing, fixed-income, derivatives, securities-practice.packaged-products, portfolio-management.alternative-investments |
+| Series 65 III Client recommendations and strategies | portfolio-management: investment-policy, portfolio-theory, asset-allocation, private-wealth, performance-evaluation; equity-investing.market-efficiency; securities-practice: retirement-accounts, investment-taxation, orders-and-execution |
+| Series 65 IV Laws, regulations and ethics (advisers, fiduciary duty, fees, custody, conflicts) | securities-practice: investment-advisers, securities-regulation, professional-conduct, communications |
+
+Gaps that remain on purpose: state-by-state rules (Series 63), supervision (Series 24), insurance licensing for annuities, and full financial planning (CFP: insurance, estate law, education funding). Private wealth covers the investment side of these.
+
 ## Sources for outlines
 
-CFA Institute CFA Program refresher readings (equity, financial statement analysis, corporate issuers, fixed income, derivatives, portfolio management, ethics) and *Equity Research Report Essentials*; CMT Association CMT Program; FINRA SIE and Series 7 content outlines and FINRA rules (2111, 2210, 3110, 4210, 4512), SEC Regulation Best Interest, MSRB rules; Bodie, Kane and Marcus, *Investments*; Koller, Goedhart and Wessels, *Valuation*; Damodaran, *Investment Valuation*; Penman; Graham and Dodd; Fabozzi, *Bond Markets, Analysis, and Strategies*; Hull, *Options, Futures, and Other Derivatives*; Murphy, *Technical Analysis of the Financial Markets*; IRS publications 550 and 590.
+CFA Institute CFA Program refresher readings (equity, financial statement analysis, corporate issuers, fixed income, derivatives, portfolio management, ethics) and *Equity Research Report Essentials*; CMT Association CMT Program; FINRA SIE and Series 7 content outlines and FINRA rules (2111, 2210, 3110, 4210, 4512), SEC Regulation Best Interest, MSRB rules; Bodie, Kane and Marcus, *Investments*; Koller, Goedhart and Wessels, *Valuation*; Damodaran, *Investment Valuation*; Penman; Maginn et al., *Managing Investment Portfolios*; CFA Institute Level III readings, CIPM and GIPS (2020); CAIA Association curriculum; NASAA Series 65 outline; Graham and Dodd; Fabozzi, *Bond Markets, Analysis, and Strategies*; Hull, *Options, Futures, and Other Derivatives*; Murphy, *Technical Analysis of the Financial Markets*; IRS publications 550 and 590.
 
 ## What each topic gets
 
@@ -109,13 +156,14 @@ All data is in `library/` in git. Nothing is stored on the learners/ volume. A d
 
 ## Map
 
-Every node must be on the knowledge map (`learn map` fails otherwise). `accounting.financial-statements` links `equity-investing.financial-statements`. 47 new map topics `finance.<slug>` under 0412 link the rest. The broader existing map topics (corporate finance, investing and markets, portfolio theory) stay unlinked. Map level equals node level.
+Every node must be on the knowledge map (`learn map` fails otherwise). `accounting.financial-statements` links `equity-investing.financial-statements`. `finance.portfolio-theory` links `portfolio-management.portfolio-theory`. 62 new map topics `finance.<slug>` under 0412 link the rest. The broader existing map topics (corporate finance, investing and markets) stay unlinked. Map level equals node level.
 
 ## Batches
 
-1. This PR: plan, 4 shelves, 48 planned nodes, How Stock Markets Work, Reading Financial Statements.
+1. This PR: plan, 5 shelves, 64 nodes, How Stock Markets Work, Reading Financial Statements.
 2. The Analyst's Workflow, Return/Risk/Time Value, Financial Ratios.
 3. How Bonds Work, What Derivatives Are, How Securities Are Regulated (one opener per new shelf).
+3a. Clients, Objectives and the Investment Policy Statement, Asset Allocation, Performance Measurement.
 4. Business and Industry Analysis, Cost of Capital, Discounted Cash Flow.
 5. How Options Work, Option Strategies, Bond Prices and Yields.
 6. Technical Analysis, Technical Indicators, Valuation with Multiples.
@@ -123,6 +171,6 @@ Every node must be on the knowledge map (`learn map` fails otherwise). `accounti
 
 ## Trade-offs
 
-- **Four shelves, not one.** One shelf of 48 topics would mix analysis, bond math and broker rules. Four keep each path clear.
+- **Five shelves, not one.** One shelf of 64 topics would mix analysis, bond math, broker rules and portfolio practice. Five keep each path clear.
 - **Not advice, not a license.** The primers teach methods and rules. They never recommend a security, and they cannot replace firm sponsorship and the exams.
 - **Numbers and rules that age.** Return figures, fund scorecards, contribution limits and rule numbers change. Each is dated and cited, and should be refreshed at review.
