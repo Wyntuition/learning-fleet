@@ -13,7 +13,7 @@ Wiring a house brings together everything on this shelf: safety, tools, the code
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC (NFPA 70). Many places allow only licensed electricians to wire houses; check the rules and the code edition where you are.
 
-Sister primers: [Load Calculations](load-calculations.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md)
+Sister primers: [Load Calculations](load-calculations.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Commercial and Industrial Wiring](commercial-wiring.md), [Troubleshooting](troubleshooting.md)
 
 ---
 

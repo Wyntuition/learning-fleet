@@ -13,7 +13,7 @@ Grounding and bonding are the least visible parts of an electrical system and am
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows Article 250 of the 2026 NEC (NFPA 70). Check the edition and local amendments your inspector enforces.
 
-Sister primers: [Wires, Cables and Conduit](conductors-and-raceways.md), [Electrical Safety](electrical-safety.md), [How the Electrical Code Works](electrical-code.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Wiring a House](residential-wiring.md)
+Sister primers: [Wires, Cables and Conduit](conductors-and-raceways.md), [Electrical Safety](electrical-safety.md), [How the Electrical Code Works](electrical-code.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Wiring a House](residential-wiring.md), [Commercial and Industrial Wiring](commercial-wiring.md)
 
 ---
 

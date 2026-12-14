@@ -9,3 +9,4 @@ prerequisites:
 related:
   - electrician.motors-and-controls
 discipline: electrician
+primer_path: library/electrician/troubleshooting.md

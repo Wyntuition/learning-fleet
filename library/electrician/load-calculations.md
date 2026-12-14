@@ -13,7 +13,7 @@ How big should a house's service be: 100 A, 150 A or 200 A? Adding up every appl
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC, which moved load calculations from Article 220 to a new Article 120. Earlier editions use the same methods under Article 220. Always work from the code edition your inspector enforces.
 
-Sister primers: [Wiring a House](residential-wiring.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md)
+Sister primers: [Wiring a House](residential-wiring.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Commercial and Industrial Wiring](commercial-wiring.md)
 
 ---
 
