@@ -237,6 +237,19 @@ function knowledge(profileId?: string) {
   return knowledgeView(state, loadMap(root), loadProfiles(root), loadNodes(root), profileId ?? state.map_profile);
 }
 
+/**
+ * A goal's path starts with the topics it builds on, which can sit on other
+ * shelves (the electrician goal starts with How Science Works). Say so, so the
+ * next topic does not look like the wrong goal.
+ */
+function groundwork(next: Node, goal: { target_node_ids: string[] }, path: Node[], state: State, disciplines: { id: string; title: string }[]) {
+  const shelves = new Set(goal.target_node_ids.map((id) => path.find((n) => n.id === id)?.discipline));
+  if (shelves.has(next.discipline)) return null;
+  const left = path.filter((n) => !shelves.has(n.discipline) && !isComplete(topicStatus(state, n.id))).length;
+  const goalShelf = disciplines.find((d) => shelves.has(d.id))?.title ?? null;
+  return { shelf: disciplines.find((d) => d.id === next.discipline)?.title ?? next.discipline, left, goal_shelf: goalShelf };
+}
+
 function overview() {
   const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
@@ -263,6 +276,7 @@ function overview() {
     path: allViews,
     path_off_left: allViews.filter((v) => !v.on && !isComplete(v.status)).length,
     next: next ? nodeView(next, state, nodes) : null,
+    groundwork: next && goal ? groundwork(next, goal, path, state, disciplines) : null,
     due: dueTopics(state, nodes, today).map((d) => ({
       id: d.node.id,
       title: d.node.title,

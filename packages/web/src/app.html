@@ -68,7 +68,8 @@
   .finding { font-size:.88rem; padding:.15rem 0; } .finding code { color:var(--muted); }
   pre.schema { white-space:pre-wrap; font-size:.85rem; }
   details.f > summary { cursor:pointer; padding:.3rem 0; }
-  .toast { position:fixed; bottom:1rem; right:1rem; background:var(--ink); color:var(--bg); padding:.6rem 1rem; border-radius:8px; z-index:9; }
+  .toast { position:fixed; bottom:1rem; right:1rem; background:var(--card); color:var(--ink); padding:.6rem 1rem .6rem .8rem; border-radius:8px; z-index:9;
+           border:1px solid var(--line); border-left:4px solid var(--good); box-shadow:0 4px 16px rgba(0,0,0,.25); pointer-events:none; font-size:.92rem; }
   .doc h1, .doc h2, .doc h3, .doc h4 { scroll-margin-top:4.5rem; }
   .doc h2 .sec { font-size:.75rem; font-weight:normal; margin-left:.6rem; vertical-align:middle; padding:.1rem .5rem; }
   .doc h2 .sec.done { background:var(--good); border-color:var(--good); color:var(--on-good); }
@@ -264,7 +265,7 @@
     .bitehead .btn { padding:.25rem .7rem; font-size:.85rem; min-height:36px; }
     .split { gap:.6rem; }
     .panel { top:auto; }
-    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:center; } /* clear of Back / Next and the player */
+    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:left; } /* clear of Back / Next and the player */
     .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
                  bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
     .bitebar { bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding:.5rem 0; }
@@ -322,7 +323,7 @@ async function api(path, body) {
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
 }
-function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 async function act(fn) { try { return await fn(); } catch (e) { toast(e.message); } }
 async function refresh() { O = await api("/api/overview"); $("#who").textContent = O.user ? O.user : `learner: ${O.learner}`; }
 
@@ -382,7 +383,7 @@ function goalPicker() {
 }
 async function setGoal() {
   const id = $("#goalSel").value; if (!id || id === O.goal?.id) return;
-  await act(async () => { O = await api("/api/goal", { id }); toast("Goal set"); route(); });
+  await act(async () => { O = await api("/api/goal", { id }); toast(`Goal set: ${O.goal?.title ?? ""}`); route(); });
 }
 /** One main action for a topic (the step that fits where the learner is), and the rest in a "⋯" menu. */
 function topicActions(t) {
@@ -544,7 +545,9 @@ const shortOnTime = () => `<div class="shorttime"><div class="muted">Short on ti
 /** The next topic on the path, with one main action that fits where the learner is. */
 function nextUpCard(n) {
   const total = n.sections_total, done = n.sections_read;
-  let h = `<div class="card nextup"><div class="eyebrow">Next topic</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+  const gw = O.groundwork;
+  let h = `<div class="card nextup"><div class="eyebrow">Next topic${gw ? ` · groundwork from ${esc(gw.shelf)}` : ""}</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+    ${gw ? `<p class="muted" style="margin:.2rem 0">Your goal builds on this. ${gw.left} groundwork topic${gw.left > 1 ? "s come" : " comes"} first${gw.goal_shelf ? `, then ${esc(gw.goal_shelf)}` : ""}. See the order on <a href="#path">Path</a>.</p>` : ""}
     ${n.one_liner ? `<p class="muted" style="margin:.2rem 0 .7rem">${esc(n.one_liner)}</p>` : ""}
     ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}`;
   if (n.planned) return h + `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p></div>`;
