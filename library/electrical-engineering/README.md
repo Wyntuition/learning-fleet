@@ -47,8 +47,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 10 | Motors, Generators and Transformers *(planned)* | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
-| 11 | Power Systems and Grids *(planned)* | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
+| 10 | [Motors, Generators and Transformers](electric-machines.md) | intermediate | How magnetism turns electricity into motion and back, and how transformers change voltage. |
+| 11 | [Power Systems and Grids](power-systems.md) | intermediate | Three-phase power, generation, transmission, protection and keeping a grid stable. |
 | 12 | Power Electronics *(planned)* | advanced | Converters and inverters that drive motors, charge batteries and connect solar and wind to the grid. |
 
 ---
