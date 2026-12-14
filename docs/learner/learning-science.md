@@ -50,6 +50,23 @@ Per topic: `stability_days` (how long the topic should stay recallable) and `due
 
 - Marking a topic read without a quiz schedules a first review for tomorrow.
 - Using *days since last check* as the base means a success after a long, overdue gap earns more growth. This is FSRS's finding that reviews near forgetting raise stability most.
+### Fixed review plan (a setting)
+
+The scheduler above is the default ("growing gaps", like Anki and SuperMemo): gaps grow with each success and never end. A learner can switch to a **fixed plan** on the Review schedule screen (More > Review schedule, or Change on Today; CLI: `learn review-plan fixed 5,14`). It applies to topics and flash cards:
+
+- Review after each gap in a list, in order. The preset is **5 days, then 2 weeks** (`gaps_days: [5, 14]`); the learner can type their own gaps (1 to 10 gaps, each 1 to 365 days).
+- Pass (≥85% on a topic, Good or Easy on a card): go on to the next gap. Pass the last review and the item is **done**: nothing more is scheduled. A done topic shows as `durable`.
+- Partly (60–84%, topics only): the same review again after the first gap.
+- Miss (<60%, or Again on a card): the plan starts again; the next review is after the first gap.
+- The self-check right after reading, or one before the review is due, is not a plan review: it starts the plan if none is running, and only a miss restarts it.
+- Passing a placement check counts as the first review.
+- A done card whose bite is edited comes back once. A done topic that you self-check again and do not pass goes back into the plan.
+- Switching applies from each item's next review. Changing the gaps keeps progress. Switching back to growing gaps brings done items back: the next review is 2.5 × their last gap after the day they were done.
+
+Evidence: a fixed plan trades the open-ended maintenance of growing gaps for a clear finish line. Two spaced reviews at expanding gaps give good retention over weeks to a few months (Cepeda et al. 2008; Rawson & Dunlosky 2011 found most of the gain of successive relearning in the first few sessions), but memory still decays after "done". For things you need for years, growing gaps are the safer default.
+
+Stored in `learners/<id>/state.yaml` as `review_plan: { mode: growing | fixed, gaps_days: [...] }`, and per topic and card as `review_step` and `done`.
+
 - `review` asks up to 4 questions per topic: last-missed first, then never-asked, then partly right, then known, oldest first within each band.
 
 ### Known limits

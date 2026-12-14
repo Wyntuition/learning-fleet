@@ -1,0 +1,10 @@
+id: understand-economy-society-and-law
+title: Understand economy, society and law
+description: "The Economy, Society and Law shelf: your own money, markets and the economy, government and law, geography, societies and organisations."
+target_node_ids:
+  - society.personal-finance
+  - society.macroeconomics-basics
+  - society.how-law-works
+  - society.world-geography
+  - society.how-societies-work
+  - society.how-organisations-work

@@ -1,4 +1,5 @@
-import type { CheckAnswer, LearnerState, Node, TopicCheck, TopicState } from "@learning-fleet/contract";
+import type { CheckAnswer, LearnerState, Node, ReviewPlan, TopicCheck, TopicState } from "@learning-fleet/contract";
+import { isTopicOn } from "./visibility";
 
 /**
  * Spaced retrieval for whole topics. Each topic has a stability (days it should
@@ -7,6 +8,10 @@ import type { CheckAnswer, LearnerState, Node, TopicCheck, TopicState } from "@l
  * Successful recall after a long gap earns more growth than recall after a short
  * one (the gap, not the old stability, becomes the base). See
  * docs/learner/learning-science.md for the evidence behind the numbers.
+ *
+ * That is the default ("growing") plan. A learner can choose a "fixed" plan
+ * instead: review after each gap in a list (default 5 days, then 14), and once
+ * the last review is passed the topic or card is done. See `fixedStep`.
  */
 
 /** Score at or above which a topic counts as recalled. */
@@ -18,6 +23,9 @@ export const GROWTH_PARTIAL = 1.2;
 export const MAX_STABILITY_DAYS = 365;
 /** Recalled well with stability this long: retained, not just recently read. */
 export const DURABLE_DAYS = 30;
+/** The fixed plan's preset: 5 days after you learn it, then 2 weeks after that, then done. */
+export const FIXED_PRESET_DAYS = [5, 14];
+export const DEFAULT_PLAN: ReviewPlan = { mode: "growing", gaps_days: FIXED_PRESET_DAYS };
 /** Confidence minus score above this is flagged as overconfidence. */
 export const CALIBRATION_TOLERANCE = 0.2;
 
@@ -46,6 +54,8 @@ export function emptyTopic(): TopicState {
     checks: [],
     stability_days: null,
     due: null,
+    review_step: 0,
+    done: null,
     fingerprint: null,
     sections_read: [],
     bites_read: [],
@@ -75,11 +85,52 @@ export function scoreAnswers(answers: CheckAnswer[]): { score: number; confidenc
   return { score: round(points / (2 * answers.length)), confidence: round(conf / answers.length) };
 }
 
-/** First review after reading: tomorrow. */
-export function scheduleFirstReview(ts: TopicState, today: string): void {
-  if (ts.due !== null) return;
-  ts.stability_days = 1;
-  ts.due = addDays(today, 1);
+export type Recall = "pass" | "partial" | "miss";
+
+export interface PlanItem {
+  due: string | null;
+  stability_days: number | null;
+  review_step: number;
+  done: string | null;
+}
+
+/**
+ * One review on a fixed plan. Pass: on to the next gap, or done after the last
+ * one. Partial: this review again after the first gap. Miss: back to the start
+ * (relearn it; the next review is after the first gap). A done item that is
+ * checked again and not passed goes back into the plan.
+ */
+export function fixedStep(item: PlanItem, gaps: number[], recall: Recall, today: string): void {
+  const last = gaps.length - 1;
+  const step = Math.min(item.review_step ?? 0, last);
+  if (recall === "pass") {
+    if (item.done || step >= last) {
+      item.review_step = gaps.length;
+      item.done ??= today;
+      item.due = null;
+      return;
+    }
+    item.review_step = step + 1;
+  } else {
+    item.review_step = recall === "partial" ? step : 0;
+  }
+  item.done = null;
+  const gap = recall === "pass" ? gaps[item.review_step] : gaps[0];
+  item.stability_days = gap;
+  item.due = addDays(today, gap);
+}
+
+/** Days to the first review after learning something: tomorrow, or the first gap of a fixed plan. */
+export function firstGap(plan: ReviewPlan = DEFAULT_PLAN): number {
+  return plan.mode === "fixed" ? plan.gaps_days[0] : 1;
+}
+
+/** First review after reading. Does nothing when a review is already planned or the topic is done. */
+export function scheduleFirstReview(ts: TopicState, today: string, plan: ReviewPlan = DEFAULT_PLAN): void {
+  if (ts.due !== null || ts.done) return;
+  ts.stability_days = firstGap(plan);
+  ts.review_step = 0;
+  ts.due = addDays(today, firstGap(plan));
 }
 
 /**
@@ -102,9 +153,25 @@ export function recordCheck(
   const check: TopicCheck = { date: today, kind, score, confidence, answers };
 
   if (kind === "quiz" || (kind === "placement" && score >= PASS)) {
-    const since = lastQuiz(ts)?.date ?? ts.last_read ?? today;
-    ts.stability_days = nextStability(ts.stability_days, daysBetween(since, today), score);
-    ts.due = addDays(today, Math.max(1, Math.round(ts.stability_days)));
+    const plan = state.review_plan ?? DEFAULT_PLAN;
+    if (plan.mode === "fixed") {
+      const recall: Recall = score >= PASS ? "pass" : score >= PARTIAL ? "partial" : "miss";
+      if (kind === "placement") fixedStep(ts, plan.gaps_days, "pass", today); // tested out: counts as review 1
+      else if (!ts.done && (ts.due === null || today < ts.due)) {
+        // Not a plan review: the check right after reading, or an early one. It
+        // starts the plan if none is running; only a miss restarts it.
+        if (ts.due === null || recall === "miss") {
+          ts.review_step = 0;
+          ts.stability_days = plan.gaps_days[0];
+          ts.due = addDays(today, plan.gaps_days[0]);
+        }
+      } else fixedStep(ts, plan.gaps_days, recall, today);
+    } else {
+      const since = lastQuiz(ts)?.date ?? ts.last_read ?? today;
+      ts.stability_days = nextStability(ts.stability_days, daysBetween(since, today), score);
+      ts.due = addDays(today, Math.max(1, Math.round(ts.stability_days)));
+      ts.done = null;
+    }
     if (ts.status === "unread" || ts.status === "reading") {
       ts.status = "read";
       ts.last_read = today;
@@ -165,7 +232,7 @@ export function mastery(ts: TopicState | undefined): Mastery {
   if (!q || (q.kind === "placement" && q.score < PASS)) return ts && (ts.status === "read" || ts.status === "practiced") ? "unchecked" : "unread";
   if (q.score < PARTIAL) return "gap";
   if (q.score < PASS) return "shaky";
-  return (ts!.stability_days ?? 0) >= DURABLE_DAYS ? "durable" : "solid";
+  return ts!.done || (ts!.stability_days ?? 0) >= DURABLE_DAYS ? "durable" : "solid";
 }
 
 /** What maps and shelves colour by: mastery, plus "reading" for a topic in progress. */
@@ -178,7 +245,7 @@ export const MASTERY_STYLE: Record<MasteryView, { color: string; glyph: string; 
   gap: { color: "#dc2626", glyph: "✕", label: "gap (<60%)" },
   shaky: { color: "#d97706", glyph: "◑", label: "shaky (60–85%)" },
   solid: { color: "#16a34a", glyph: "●", label: "solid (≥85%)" },
-  durable: { color: "#166534", glyph: "◆", label: "durable (30+ day interval)" },
+  durable: { color: "#166534", glyph: "◆", label: "durable (30+ day gap, or review plan done)" },
 };
 
 export function masteryView(ts: TopicState | undefined): MasteryView {
@@ -209,6 +276,7 @@ export interface DueTopic {
 export function dueTopics(state: LearnerState, nodes: Node[], today = localToday()): DueTopic[] {
   return nodes
     .flatMap((node) => {
+      if (!isTopicOn(state, node)) return [];
       const topic = state.topics[node.id];
       if (!topic?.due || topic.due > today) return [];
       return [{ node, topic, overdueDays: daysBetween(topic.due, today) }];

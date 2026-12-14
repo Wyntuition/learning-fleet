@@ -1,5 +1,6 @@
 import type { ConfusionNote, LearnerState, Node } from "@learning-fleet/contract";
 import { dueTopics, lastQuiz, localToday, troubleQuestions } from "./retention";
+import { isTopicOn } from "./visibility";
 
 /** Minutes per self-check question: answer, rate, read the key, grade. */
 export const MINUTES_PER_QUESTION = 1.5;
@@ -97,7 +98,7 @@ export function placementQuestions<Q extends { kind: string | null }>(questions:
 
 /** Topics on a path worth placing: written, with questions, never checked after reading. */
 export function placementCandidates(state: LearnerState, path: Node[]): Node[] {
-  return path.filter((n) => n.primer_path && !lastQuiz(state.topics[n.id]));
+  return path.filter((n) => n.primer_path && isTopicOn(state, n) && !lastQuiz(state.topics[n.id]));
 }
 
 export function markSectionRead(state: LearnerState, nodeId: string, slug: string, read = true): void {
@@ -110,6 +111,8 @@ export function markSectionRead(state: LearnerState, nodeId: string, slug: strin
       checks: [],
       stability_days: null,
       due: null,
+      review_step: 0,
+      done: null,
       fingerprint: null,
       sections_read: read ? [slug] : [],
       bites_read: [],

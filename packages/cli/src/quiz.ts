@@ -147,10 +147,14 @@ export function recordSession(
       continue;
     }
     const m = mastery(topic);
+    if (topic.done) {
+      console.log("  Done: you passed every review of your plan. This topic will not come back for review.");
+      continue;
+    }
     const inDays = topic.due ? daysBetween(today, topic.due) : null;
     const advice =
       m === "gap"
-        ? "Reread the sections behind the missed questions; review again tomorrow."
+        ? "Reread the sections behind the missed questions, then review again."
         : m === "shaky"
           ? "Partly there. Skim what you missed; the next review comes soon."
           : "Recalled. The gap before the next review grows.";

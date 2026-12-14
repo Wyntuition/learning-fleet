@@ -4,6 +4,7 @@ import { docBites, primerCards } from "@learning-fleet/doc-check";
 import {
   addBiteCards,
   addOwnCard,
+  changeReviewPlan,
   deckKey,
   dueCards,
   gradeCard,
@@ -22,7 +23,7 @@ const deckOf = (text: string): PrimerDeck => {
   return { bites, cards: primerCards(text, null, bites) };
 };
 const empty = (): LearnerCards => ({ deck: {}, own: [] });
-const state = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [] });
+const state = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [], hidden_disciplines: [], hidden_topics: [] });
 
 describe("deck grows with reading", () => {
   test("cards join only when their bite is read; first review tomorrow", () => {
@@ -87,11 +88,50 @@ describe("grading", () => {
   });
 });
 
+describe("fixed review plan for cards", () => {
+  const plan = { mode: "fixed" as const, gaps_days: [5, 14] };
+
+  test("new card due in 5 days; Good → 2 weeks; Good → done and never due again", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", plan);
+    const key = deckKey("n", "g:isotope");
+    expect(c.deck[key].due).toBe("2026-12-06");
+    gradeCard(c.deck[key], "good", "2026-12-06", plan);
+    expect(c.deck[key]).toMatchObject({ due: "2026-12-20", review_step: 1, done: null });
+    gradeCard(c.deck[key], "easy", "2026-12-20", plan);
+    expect(c.deck[key]).toMatchObject({ review_step: 2, done: "2026-12-20" });
+    expect(dueCards(c, "2027-06-01").keys).toEqual([]);
+  });
+
+  test("Again starts the plan again: next review after the first gap", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", plan);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", plan);
+    gradeCard(cs, "again", "2026-12-20", plan);
+    expect(cs).toMatchObject({ review_step: 0, due: "2026-12-25", lapses: 1 });
+  });
+
+  test("an edited bite brings a done card back once", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("old text.")), ["i-atoms/2"], "2026-12-01", plan);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", plan);
+    gradeCard(cs, "good", "2026-12-20", plan);
+    const d = deckOf(primer("new text."));
+    expect(refreshDeck(c, () => ({ deck: d, own: [] }), "2027-01-10")).toBe(true);
+    expect(cs.done).toBeNull();
+    expect(dueCards(c, "2027-01-11").keys).toEqual([deckKey("n", "g:isotope")]);
+    gradeCard(cs, "good", "2027-01-11", plan);
+    expect(cs.done).toBe("2027-01-11");
+  });
+});
+
 describe("due list", () => {
   test("at most NEW_CARDS_PER_DAY new cards a day, reviews first", () => {
     const c = empty();
     for (let i = 0; i < 50; i++) {
-      c.deck[`n:x${i}`] = { added: "2026-12-01", due: "2026-12-02", stability_days: 1, reps: 0, lapses: 0, last: null, first_review: null, bite_hash: "", updated: false, suspended: false, log: [] };
+      c.deck[`n:x${i}`] = { added: "2026-12-01", due: "2026-12-02", stability_days: 1, reps: 0, lapses: 0, last: null, first_review: null, bite_hash: "", updated: false, suspended: false, review_step: 0, done: null, log: [] };
     }
     c.deck["n:old"] = { ...c.deck["n:x0"], reps: 3, due: "2026-11-30" };
     const due = dueCards(c, "2026-12-02", 100);
@@ -135,5 +175,43 @@ describe("edited bites", () => {
 
   test("an own card needs both sides", () => {
     expect(() => addOwnCard(empty(), { node: "n", bite: "i-atoms/2", front: " ", back: "B" }, "h")).toThrow();
+  });
+});
+
+describe("changing the review plan", () => {
+  const fixed = { mode: "fixed" as const, gaps_days: [5, 14] };
+  const growing = { mode: "growing" as const, gaps_days: [5, 14] };
+
+  test("leaving the fixed plan brings done items back on growing gaps", () => {
+    const st: LearnerState = { ...state(), review_plan: fixed };
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", fixed);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", fixed);
+    gradeCard(cs, "good", "2026-12-20", fixed);
+    expect(cs.done).toBe("2026-12-20");
+    expect(changeReviewPlan(st, c, growing)).toBe(1);
+    // 14-day last gap × 2.5 = 35 days after it was done.
+    expect(cs).toMatchObject({ done: null, review_step: 0, stability_days: 35, due: "2027-01-24" });
+    expect(st.review_plan).toEqual(growing);
+  });
+
+  test("same mode with new gaps keeps progress", () => {
+    const st: LearnerState = { ...state(), review_plan: fixed };
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", fixed);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", fixed);
+    expect(changeReviewPlan(st, c, { mode: "fixed", gaps_days: [5, 14, 30] })).toBe(0);
+    expect(cs.review_step).toBe(1);
+  });
+
+  test("shorter gap list: an item past the new last step is done at its next pass", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", fixed);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", fixed);
+    gradeCard(cs, "good", "2026-12-20", { mode: "fixed", gaps_days: [5] });
+    expect(cs.done).toBe("2026-12-20");
   });
 });
