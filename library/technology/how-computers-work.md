@@ -11,7 +11,7 @@ reviews: []
 
 A phone in your pocket can do billions of calculations each second, store thousands of photos, and reach almost any other computer on Earth in a fraction of a second. All of this rests on a few simple ideas: represent everything as ones and zeros, build switches that combine them, stack layers of software on top, and connect machines with shared rules for sending messages. This primer explains how computers store data, how their hardware works, what software does, how the internet and the web carry information, and how to stay secure.
 
-Sister primers: [Programming Basics](programming-basics.md), [What AI Is and Is Not](what-ai-is.md), [How Electricity Reaches You](how-electricity-reaches-you.md)
+Sister primers: [Programming Basics](programming-basics.md), [What AI Is and Is Not](what-ai-is.md), [How Electricity Reaches You](how-electricity-reaches-you.md), [Digital Electronics](../electrical-engineering/digital-electronics.md), [Diodes and Transistors](../electrical-engineering/semiconductors.md)
 
 ---
 

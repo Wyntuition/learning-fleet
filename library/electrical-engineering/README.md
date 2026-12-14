@@ -30,10 +30,10 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 3 | Diodes and Transistors *(planned)* | intermediate | How doped silicon makes diodes, LEDs, solar cells and transistors, and how a transistor works as a switch and an amplifier. |
-| 4 | Amplifiers and Op-Amps *(planned)* | intermediate | Gain, feedback, operational amplifiers, filters, and how sensors are connected to the rest of a circuit. |
-| 5 | Digital Electronics *(planned)* | intermediate | Binary, logic gates, Boolean algebra, flip-flops, counters and memory, and how gates become a processor. |
-| 6 | Microcontrollers and Embedded Systems *(planned)* | intermediate | Small computers inside devices: inputs and outputs, sensors, timers, interrupts and programming hardware. |
+| 3 | [Diodes and Transistors](semiconductors.md) | intermediate | How doped silicon makes diodes, LEDs, solar cells and transistors, and how a transistor works as a switch and an amplifier. |
+| 4 | [Amplifiers and Op-Amps](analog-electronics.md) | intermediate | Gain, feedback, operational amplifiers, filters, and how sensors are connected to the rest of a circuit. |
+| 5 | [Digital Electronics](digital-electronics.md) | intermediate | Binary, logic gates, Boolean algebra, flip-flops, counters and memory, and how gates become a processor. |
+| 6 | [Microcontrollers and Embedded Systems](microcontrollers.md) | intermediate | Small computers inside devices: inputs and outputs, sensors, timers, interrupts and programming hardware. |
 
 ### Tier 3 · Signals, Control and Waves
 
