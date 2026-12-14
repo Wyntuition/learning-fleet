@@ -75,6 +75,7 @@ import {
   troubleQuestions,
   addBiteCards,
   addOwnCard,
+  changeReviewPlan,
   backfill,
   deckKey,
   dueCards,
@@ -492,6 +493,7 @@ function cardsDue() {
     total: due.total,
     minutes: Math.max(1, Math.round((items.length * SECONDS_PER_CARD) / 60)),
     deck: Object.values(cards.deck).filter((c) => !c.suspended).length,
+    done: Object.values(cards.deck).filter((c) => !c.suspended && c.done).length,
     can_backfill: canBackfill(cards),
   };
 }
@@ -638,12 +640,15 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
   }
   if (p === "/api/review-plan" && req.method === "POST") {
     const b = await body<{ mode?: string; gaps_days?: unknown }>();
+    if (b.mode !== "growing" && b.mode !== "fixed") throw new HttpError(400, "mode must be growing or fixed");
     const plan = ReviewPlanSchema.safeParse({ mode: b.mode, gaps_days: b.gaps_days ?? FIXED_PRESET_DAYS });
-    if (!plan.success) throw new HttpError(400, "Gaps must be 1 to 10 whole numbers of days, each 1 to 365.");
+    if (!plan.success) throw new HttpError(400, "Each gap must be a whole number of days from 1 to 365, with 1 to 10 gaps.");
     const state = loadOrCreateState(learner(), root);
-    state.review_plan = plan.data;
+    const cards = loadCards(learner(), root);
+    const resumed = changeReviewPlan(state, cards, plan.data);
     saveState(state, root);
-    return Response.json(overview());
+    saveCards(learner(), cards, root);
+    return Response.json({ ...overview(), resumed });
   }
   if (p === "/api/mark" && req.method === "POST") {
     const { nodeId, status } = await body<{ nodeId: string; status: string }>();

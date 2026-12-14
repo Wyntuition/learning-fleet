@@ -2,9 +2,9 @@
 
 ## Manual walk (5 minutes, on a phone)
 
-1. Open Today and scroll to Review schedule. Growing gaps is chosen.
-2. Tap Fixed plan. The text says "reviewed 5 days, then 2 weeks, then done" and the gaps field shows "5, 14".
-3. Type "2, 7, 30" and tap Save. The text updates. Tap "5 days, 2 weeks" to go back to the preset.
+1. On Today, the Review schedule line says Growing gaps. Tap Change.
+2. Tap Fixed plan. Two fields show 5 and 14, with example dates. Tap Save.
+3. Tap + Add a review, type 60: a third date appears. Type 0: an error shows and Save is disabled. Remove review 3.
 4. Read a bite with cards. On Cards, the new cards are not due today (they are due in 5 days).
 5. Self-check a topic and pass: the result says "Review 2 of 2 is next."
 6. Reload: the setting is still Fixed plan.
@@ -22,3 +22,5 @@
 | 7 | Fixed card: Again | step 0, due +5, lapses +1 |
 | 8 | Done card, bite edited | due once more, done again after Good |
 | 9 | Gaps "0" or empty | error, plan unchanged |
+| 10 | Self-check right after reading | not a plan review: first review still in 5 days |
+| 11 | Fixed → growing with done items | done items come back, due 2.5 × last gap after done |

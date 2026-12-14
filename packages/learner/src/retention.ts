@@ -153,7 +153,17 @@ export function recordCheck(
   if (kind === "quiz" || (kind === "placement" && score >= PASS)) {
     const plan = state.review_plan ?? DEFAULT_PLAN;
     if (plan.mode === "fixed") {
-      fixedStep(ts, plan.gaps_days, score >= PASS ? "pass" : score >= PARTIAL ? "partial" : "miss", today);
+      const recall: Recall = score >= PASS ? "pass" : score >= PARTIAL ? "partial" : "miss";
+      if (kind === "placement") fixedStep(ts, plan.gaps_days, "pass", today); // tested out: counts as review 1
+      else if (!ts.done && (ts.due === null || today < ts.due)) {
+        // Not a plan review: the check right after reading, or an early one. It
+        // starts the plan if none is running; only a miss restarts it.
+        if (ts.due === null || recall === "miss") {
+          ts.review_step = 0;
+          ts.stability_days = plan.gaps_days[0];
+          ts.due = addDays(today, plan.gaps_days[0]);
+        }
+      } else fixedStep(ts, plan.gaps_days, recall, today);
     } else {
       const since = lastQuiz(ts)?.date ?? ts.last_read ?? today;
       ts.stability_days = nextStability(ts.stability_days, daysBetween(since, today), score);
