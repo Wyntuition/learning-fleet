@@ -1,6 +1,6 @@
 id: learn-the-electrician-trade
 title: Learn the electrician trade
-description: "The Electrician Trade shelf (US rules): safety, testing, the electrical code, wiring buildings, motors, faults and the path to a license. Most primers are still planned."
+description: "The Electrician Trade shelf (US rules): safety, testing, the electrical code, wiring buildings, solar, batteries, EV chargers and pools, motors, faults and the path to a license. All 13 primers are written."
 target_node_ids:
   - electrician.commercial-wiring
   - electrician.troubleshooting
