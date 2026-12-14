@@ -23,7 +23,7 @@ The app SHALL provide flash cards with a front, a back, a source and the bite th
 - **THEN** the card is added to their deck only, linked to that bite, and is due tomorrow
 
 ### Requirement: Deck grows with reading
-A library card SHALL join a learner's deck only when the learner has read its bite. Its first recall SHALL be offered right after the bite in the bite reader, and its first scheduled review SHALL be the next day.
+A library card SHALL join a learner's deck only when the learner has read its bite. Its first recall SHALL be offered right after the bite in the bite reader, and its first scheduled review SHALL be the next day (on a fixed review plan: after the plan's first gap; see review-schedule).
 
 #### Scenario: Unread bite adds nothing
 - **GIVEN** a learner who has not read the bite "Isotopes"
@@ -34,7 +34,7 @@ A library card SHALL join a learner's deck only when the learner has read its bi
 - **THEN** the two cards show one at a time before the next bite, and both are due the next day
 
 ### Requirement: Spaced card review
-The app SHALL show the learner's due cards one at a time, with the answer hidden until they ask for it, and grades Again, Good and Easy. Good and Easy SHALL make the next gap longer than the last; Again SHALL make the card due the next day and SHALL offer a link to reread its bite. The app SHALL add no more than 20 new cards a day to the review and show no more than 30 cards in one session.
+The app SHALL show the learner's due cards one at a time, with the answer hidden until they ask for it, and grades Again, Good and Easy. On the growing-gaps schedule (the default; see review-schedule for the fixed plan), Good and Easy SHALL make the next gap longer than the last; Again SHALL make the card due the next day and SHALL offer a link to reread its bite. The app SHALL add no more than 20 new cards a day to the review and show no more than 30 cards in one session.
 
 #### Scenario: Good recall grows the gap
 - **GIVEN** a card last reviewed 3 days ago with stability 3 days
