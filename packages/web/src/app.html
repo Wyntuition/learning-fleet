@@ -430,7 +430,7 @@ document.addEventListener("click", (e) => { for (const d of document.querySelect
 function viewToday() {
   const s = O.summary, n = O.next;
   let h = "";
-  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>${reviewPlanLine()}`;
+  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>`;
   h += `<div class="card goalcard"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>${esc(O.goal.title)}</b>
       <div class="muted">${s.read} of ${s.total} topics read</div></div>
       <button class="small" onclick="$('#goalChange').hidden=!$('#goalChange').hidden">Change</button></div>
@@ -441,9 +441,16 @@ function viewToday() {
       <a class="btn primary" href="#review">Start review</a></div></div>`;
   }
   if (O.cards_due) {
-    h += `<div class="card"><div class="row"><div class="grow"><b>${O.cards_due} card${O.cards_due > 1 ? "s" : ""} due</b>
-      <div class="muted">Flash cards from what you read. About ${Math.max(1, Math.round(O.cards_due * 8 / 60))} min.</div></div>
-      <a class="btn primary" href="#cards">Start cards</a></div></div>`;
+    // Cards of the goal come first; cards from other topics you read are one tap away.
+    const g = O.goal_cards_due ?? 0, other = O.cards_due - g;
+    const mins = (n) => Math.max(1, Math.round(n * 8 / 60));
+    h += g
+      ? `<div class="card"><div class="row"><div class="grow"><b>${g} card${g > 1 ? "s" : ""} due for your goal</b>
+      <div class="muted">Flash cards from what you read on this goal. About ${mins(g)} min.${other ? ` <a href="#cards">${other} more from other topics</a>` : ""}</div></div>
+      <a class="btn primary" href="#cards=goal">Start cards</a></div></div>`
+      : `<div class="card"><div class="row"><div class="grow"><b>${other} card${other > 1 ? "s" : ""} due from other topics</b>
+      <div class="muted">None from your goal today. These are from topics you read before. About ${mins(other)} min.</div></div>
+      <a class="btn" href="#cards">Start cards</a></div></div>`;
   }
   if (n) h += nextUpCard(n);
   else if (O.path_off_left) h += `<div class="card"><b>The rest of this goal is turned off.</b>
@@ -463,12 +470,6 @@ function viewToday() {
     h += `<div class="card"><b>Questions that keep tripping you</b><div class="muted">Missed at least 3 times. Often the doc is unclear, not you; leave a note if so.</div><ul>
       ${O.trouble.map((t) => `<li>${esc(t.prompt)} <span class="muted">(${esc(t.title)}, missed ${t.misses}/${t.attempts})</span>${rereadLink(t.section)}</li>`).join("")}</ul></div>`;
   }
-  if (O.knowledge) {
-    const k = O.knowledge;
-    h += `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Your map of knowledge</div><b>${esc(k.profile)}</b>
-      <div class="muted">${k.read} read · ${k.written} ready to read · ${k.topics} in all</div>${kbar(k)}</div>
-      <a class="btn small" href="#knowledge">Open</a></div></div>`;
-  }
   if (O.notes_open) h += `<div class="card"><a href="#library">${O.notes_open} open confusion note(s)</a> <span class="muted">are listed under Library health.</span></div>`;
   h += `<h2>Progress</h2><div class="stats">
     <div class="card stat"><b>${s.read}/${s.total}</b>read${bar(s.read, s.total)}</div>
@@ -479,7 +480,6 @@ function viewToday() {
   if (s.overconfident.length) notes.push(`<span class="pill warn">Overconfident</span> ${s.overconfident.map(esc).join(", ")}: you felt surer than you scored`);
   if (s.unchecked.length) notes.push(`<span class="pill warn">Never self-checked</span> ${s.unchecked.map(esc).join(", ")}`);
   if (notes.length) h += `<div class="card">${notes.map((x) => `<div>${x}</div>`).join("")}</div>`;
-  h += reviewPlanLine();
   return h;
 }
 
@@ -492,14 +492,6 @@ const reviewPlan = () => O?.review_plan ?? { mode: "growing", gaps_days: PRESET_
 /** When the first review of something learned today comes: "tomorrow" or "in 5 days". */
 const firstReviewText = () => { const rp = reviewPlan(); return rp.mode === "fixed" && rp.gaps_days[0] !== 1 ? `in ${daysText(rp.gaps_days[0])}` : "tomorrow"; };
 const shortDate = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-/** One line on Today; the setting itself is its own screen. */
-function reviewPlanLine() {
-  const rp = reviewPlan();
-  return `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Review schedule</div>
-    <b>${rp.mode === "fixed" ? "Fixed plan" : "Growing gaps"}</b>
-    <div class="muted">${rp.mode === "fixed" ? esc(planText(rp.gaps_days)) : "Each review you pass makes the next gap longer."}</div></div>
-    <a class="btn small" href="#schedule">Change</a></div></div>`;
-}
 let RP = null; // draft of the review schedule screen: { mode, gaps }
 function viewSchedule() {
   const rp = reviewPlan();
@@ -1387,13 +1379,20 @@ function tryVoice(id) {
 
 /* ---------- Flash card review ---------- */
 let C = null;
-async function viewCards() {
-  const d = await api("/api/cards/due");
+async function viewCards(scope = C?.scope ?? "") {
+  const d = await api(`/api/cards/due${scope === "goal" ? "?scope=goal" : ""}`);
+  if (scope === "goal") d.scope = "goal";
   C = { ...d, i: 0, show: false, tally: { again: 0, good: 0, easy: 0 }, missed: [] };
   renderCards();
 }
 function renderCards() {
   const m = $("#main");
+  if (!C.items.length && C.scope === "goal") {
+    m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due for your goal</h2>
+      <p class="muted">Cards from other topics you read may still be due.</p>
+      <a class="btn primary" href="#cards">All cards</a> <a class="btn" href="#today">Today</a></div>`;
+    return;
+  }
   if (!C.items.length) {
     m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due</h2>
       <p class="muted">${C.deck ? (C.done === C.deck ? `All ${C.deck} card${C.deck > 1 ? "s" : ""} in your deck are done with your review plan.` : `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck${C.done ? `, ${C.done} done` : ""}. They come back when they are due.`) : "Your deck is empty. Cards join it as you read primers in bites."}</p>
@@ -1404,7 +1403,7 @@ function renderCards() {
   if (C.i >= C.items.length) return renderCardsDone(m);
   const c = C.items[C.i];
   const from = c.bite ? `<a href="${bitesHref(c.bite.path, c.bite.id)}">${esc(c.bite.title)}</a>` : "";
-  m.innerHTML = `<div class="muted">Cards · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
+  m.innerHTML = `<div class="muted">${C.scope === "goal" && C.goal ? `Cards for ${esc(C.goal.title)}` : "Cards"} · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
     <div class="bar" style="margin:.4rem 0"><i style="width:${100 * C.i / C.items.length}%"></i></div>
     <div class="card fcard"><div class="row"><span class="pill blue">${esc(c.topic)}</span>${c.updated ? `<span class="pill warn">Updated</span>` : ""}
       <span class="pill">${{ glossary: "term", check: "question", authored: "card", mine: "your card" }[c.source] ?? c.source}</span></div>
@@ -1444,7 +1443,7 @@ function renderCardsDone(m) {
     ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
       <p class="muted">${reviewPlan().mode === "fixed" ? `Your plan starts again for these: they come back ${firstReviewText()}.` : "They come back tomorrow."}</p>`
       : `<p class="muted">${reviewPlan().mode === "fixed" ? "Each card you recalled moves on to its next review, or is done after the last one." : "Each card you recalled now waits longer before it comes back."}</p>`}
-    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}<a class="btn" href="#today">Today</a></div>`;
+    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}${C.scope === "goal" && C.total <= C.items.length ? `<a class="btn" href="#cards">Cards from other topics</a> ` : ""}<a class="btn" href="#today">Today</a></div>`;
   refresh();
 }
 
@@ -1894,7 +1893,7 @@ async function route() {
       const [p, ...q] = arg.split("&");
       await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
     }
-    else if (name === "cards") await viewCards();
+    else if (name === "cards") await viewCards(arg === "goal" ? "goal" : "");
     else if (name === "teach") { const [id, ...q] = arg.split("&"); const part = new URLSearchParams(q.join("&")).get("part"); await viewTeach(id, part ?? undefined); }
     else if (name === "schedule") { main.innerHTML = viewSchedule(); renderSchedule(); }
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());

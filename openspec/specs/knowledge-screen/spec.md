@@ -31,13 +31,6 @@ The screen SHALL list up to 5 written topics from the profile that the learner h
 - **WHEN** every written topic in the profile is read
 - **THEN** the list says so and gives the number of planned topics still to come
 
-### Requirement: Progress on Today
-The Today screen SHALL show how many topics of the chosen profile the learner has read, out of the written and the total, with a link to the Knowledge screen.
-
-#### Scenario: Today line
-- **WHEN** the learner opens Today with the foundations profile
-- **THEN** it shows "Foundations: N read of M written, 50 in all" and links to Knowledge
-
 ### Requirement: Works on phones
 The Knowledge screen SHALL work at 390px wide with touch: no sideways page scroll, and tap targets at least 44px.
 

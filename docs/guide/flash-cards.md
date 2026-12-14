@@ -16,7 +16,9 @@ When you read a bite that has cards, you see them once at once (**quick recall**
 
 ## Review cards
 
-1. Open **Cards** (or tap **Start cards** on Today).
+1. Open **Cards**, or tap **Start cards** on Today.
+   - **Start cards** on Today opens only the cards of your goal (**Cards for** your goal). When cards from other topics are due too, Today shows a link to them, and the end of the session offers **Cards from other topics**.
+   - The **Cards** tab opens every due card, from all topics that are on.
 2. Think of the answer. Then tap **Show answer**.
 3. Grade yourself:
    - **Again**: you did not know it. The card comes back tomorrow, with a link back to its bite so you can read it again. On a fixed plan, the plan starts again: the card comes back after the first gap.

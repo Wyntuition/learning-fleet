@@ -46,8 +46,8 @@ The app SHALL show the learner's due cards one at a time, with the answer hidden
 - **THEN** it is due tomorrow, its lapse count goes up by one, and the review shows Reread this bite
 
 #### Scenario: Count on Today
-- **GIVEN** 12 cards due
-- **THEN** Today shows "12 cards due" with a Start action
+- **GIVEN** 12 cards due, all on the learner's goal path
+- **THEN** Today shows "12 cards due for your goal" with a Start action (see Goal cards on Today)
 
 ### Requirement: Edited bites refresh their cards
 When the text of a bite changes after a card from it was reviewed, the app SHALL mark the card as updated and make it due no later than the next day, keeping its stability. A library card that was removed from the library SHALL leave the deck.
@@ -63,3 +63,18 @@ Each learner's deck, grades and own cards SHALL be stored in `learners/<id>/card
 #### Scenario: Two learners
 - **WHEN** Sam makes a card and grades cards
 - **THEN** the admin's deck and due count do not change
+
+### Requirement: Goal cards on Today
+Today SHALL count the due cards of topics on the learner's goal path apart from other due cards. Its Start cards action SHALL open only the goal's due cards. When cards from other topics are also due, Today SHALL link to them. When only cards from other topics are due, Today SHALL say they are from other topics. The Cards tab SHALL still open every due card.
+
+#### Scenario: Goal and other cards due
+- **GIVEN** a goal with 4 cards due and 8 cards due from other topics
+- **THEN** Today shows "4 cards due for your goal", a link "8 more from other topics", and Start cards opens only the 4 goal cards
+
+#### Scenario: Only other cards due
+- **GIVEN** no goal cards due and 8 cards due from other topics
+- **THEN** Today shows "8 cards due from other topics" and Start cards opens all 8
+
+#### Scenario: Cards tab
+- **WHEN** the learner opens the Cards tab
+- **THEN** it shows every due card, from all topics that are on
