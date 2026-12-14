@@ -1,0 +1,8 @@
+id: fixed-income.interest-rate-risk
+title: "Duration, Convexity and Interest Rate Risk"
+one_liner: "How much a bond's price changes when rates move: Macaulay and modified duration, DV01, convexity, and reinvestment risk."
+tier: 2
+level: intermediate
+prerequisites:
+  - fixed-income.bond-pricing-and-yield
+discipline: fixed-income

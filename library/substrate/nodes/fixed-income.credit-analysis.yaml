@@ -1,0 +1,9 @@
+id: fixed-income.credit-analysis
+title: "Credit Risk and Credit Analysis"
+one_liner: "Default risk, credit ratings, spreads, the four Cs of credit, covenants, seniority and recovery."
+tier: 3
+level: intermediate
+prerequisites:
+  - fixed-income.bond-markets-and-issuers
+  - equity-investing.ratio-analysis
+discipline: fixed-income

@@ -1,0 +1,10 @@
+id: equity-investing.professional-ethics
+title: Ethics and Standards for Analysts
+one_liner: "The CFA Institute Code and Standards, conflicts of interest, insider information, fair dealing, and independence in research."
+tier: 4
+level: intro
+prerequisites:
+  - equity-investing.how-stock-markets-work
+related:
+  - humanities.ethics
+discipline: equity-investing

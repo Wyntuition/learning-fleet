@@ -11,7 +11,7 @@ reviews: []
 
 Most adults spend much of their waking life inside organisations: companies, hospitals, schools, government departments, charities. Organisations let thousands of people work together toward goals that no one could reach alone, such as building an aircraft or running a health service. They also frustrate people with rules, meetings, politics and bad incentives. This primer explains why organisations exist, how they are owned and governed, how they are structured, what managers do, how incentives and motivation work, and why culture and teams matter.
 
-Sister primers: [How Markets Work](how-markets-work.md), [How Societies Work](how-societies-work.md), [Clear Writing](../thinking/clear-writing.md)
+Sister primers: [How Markets Work](how-markets-work.md), [How Societies Work](how-societies-work.md), [Clear Writing](../thinking/clear-writing.md), [Reading Financial Statements](../equity-investing/financial-statements.md)
 
 ---
 
