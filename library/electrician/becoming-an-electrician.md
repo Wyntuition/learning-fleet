@@ -141,6 +141,10 @@ Others leave the field for indoor roles that use the same knowledge: **inspector
 - Safety habits that hold up under time pressure: lockout, testing before touch, and stopping when something looks wrong.
 - Problem-solving for troubleshooting, and communication skills for working with customers, other trades and inspectors.
 
+None of these skills has to be strong on day one. Programs expect to teach them. What they look for most is reliability: showing up on time, every day, ready to work and to learn.
+
+Fitness matters too. Electricians lift reels and fixtures, climb ladders all day and work in hot attics and cold sites. Good boots, knee pads and care for your back and hearing help a career last for decades.
+
 ---
 
 ## V. How We Know
