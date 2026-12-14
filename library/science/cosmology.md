@@ -283,6 +283,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
    About 5% ordinary matter, 27% dark matter and 68% dark energy.
    </details>
 
+9. [apply] Two stars give out the same amount of light, but one is 4 times farther away than the other. How much dimmer does the farther star look, and how do astronomers use this?
+   <details><summary>Answer</summary>
+
+   It looks 16 times dimmer. Light spreads out over a sphere, so its brightness falls with the square of the distance: 4 × 4 = 16. Astronomers use this with "standard candles", objects whose true brightness is known, such as some kinds of variable stars and supernovae. If you know how bright an object really is and you measure how bright it looks, you can calculate how far away it is.
+   </details>
+
+10. [apply] The light from a galaxy has its hydrogen lines shifted toward the red end of the spectrum. What does this tell you, and how can you estimate the galaxy's distance from it?
+    <details><summary>Answer</summary>
+
+    The redshift shows that the galaxy is moving away from us; more exactly, the expansion of space has stretched its light. Hubble's law says that a galaxy's speed away from us is proportional to its distance. So you measure the speed from the redshift, and divide it by the Hubble constant (about 70 km/s for each megaparsec). A galaxy that moves away at 7,000 km/s is about 100 megaparsecs, or about 330 million light-years, away.
+    </details>
+
 ---
 
 ## Key References

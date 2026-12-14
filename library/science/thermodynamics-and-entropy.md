@@ -394,6 +394,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
    Changing liquid water into steam takes about 2,260 kilojoules per kilogram — more than five times the energy needed to heat it from 0 °C to 100 °C — and during boiling the energy breaks bonds between molecules instead of raising the temperature. Joseph Black called this hidden energy latent heat. When steam condenses on skin, it releases that same large latent heat, which is why steam burns are worse than burns from boiling water.
    </details>
 
+9. [apply] A power station makes steam at 550 °C and cools it with river water at 25 °C. What is the highest efficiency any engine could have between these temperatures?
+   <details><summary>Answer</summary>
+
+   About 64%. The Carnot limit is 1 − (cold temperature ÷ hot temperature), with the temperatures in kelvins: 1 − 298 ÷ 823 ≈ 0.64. Real power stations reach about 40%, because of friction, heat losses and other irreversible processes. This is why hotter steam, or a lower cold temperature, gives better efficiency.
+   </details>
+
+10. [apply] Why does sweating cool you down, and why does it work less well on a humid day?
+    <details><summary>Answer</summary>
+
+    When water evaporates, it takes a large amount of heat (latent heat) from the surface it leaves, so sweat that evaporates from your skin removes heat from your body. In humid air, the air already holds much water vapor, so sweat evaporates more slowly and takes away less heat. The sweat then stays on your skin or drips off, and does not cool you.
+    </details>
+
 ---
 
 ## Key References
