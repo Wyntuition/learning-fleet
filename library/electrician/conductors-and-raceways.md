@@ -13,7 +13,7 @@ Every circuit needs a path, and in a building that path is a wire inside a cable
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC (NFPA 70). Check the edition and local amendments your inspector enforces, and always use the current code tables, not the short versions here.
 
-Sister primers: [How the Electrical Code Works](electrical-code.md), [Electrical Safety](electrical-safety.md), [DC Circuits](../electrical-engineering/dc-circuits.md), [Grounding and Bonding](grounding-and-bonding.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md)
+Sister primers: [How the Electrical Code Works](electrical-code.md), [Electrical Safety](electrical-safety.md), [DC Circuits](../electrical-engineering/dc-circuits.md), [Grounding and Bonding](grounding-and-bonding.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Load Calculations](load-calculations.md), [Wiring a House](residential-wiring.md), [Commercial and Industrial Wiring](commercial-wiring.md)
 
 ---
 

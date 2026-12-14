@@ -1,0 +1,83 @@
+# Flash cards for commercial-wiring.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: systems
+    bite: "The two common systems"
+    front: "What are the voltages of a 208Y/120 V system and a 480Y/277 V system?"
+    back: "208Y/120: 120 V phase to neutral, 208 V phase to phase. 480Y/277: 277 V phase to neutral, 480 V phase to phase."
+  - id: high-leg
+    bite: "The two common systems"
+    front: "Why must you never connect a 120 V load to the high leg of a 240/120 V delta?"
+    back: "The high leg (marked orange) is about 208 V to ground."
+  - id: why480
+    bite: "Why big buildings use 480 V"
+    front: "Why do large buildings use 480 V distribution?"
+    back: "Less current for the same power, so smaller conductors and less voltage drop; lighting runs at 277 V and step-down transformers feed 120 V loads."
+  - id: distribution
+    bite: "From the service to the branch circuit"
+    front: "Name the levels of a commercial distribution tree from the service down."
+    back: "Service, main switchboard, feeders, panelboards (and step-down transformers), branch circuits."
+  - id: feeder
+    bite: "From the service to the branch circuit"
+    front: "What is a feeder?"
+    back: "The conductors between the service equipment and the final branch-circuit overcurrent device, such as a cable from a switchboard to a panel."
+  - id: gfpe
+    bite: "Ground-fault protection of equipment"
+    front: "When does a service need ground-fault protection of equipment (NEC 230.95)?"
+    back: "A service disconnect of 1000 A or more on a solidly grounded wye of more than 150 V to ground and not more than 1000 V phase to phase, such as 480Y/277 V."
+  - id: gfpe-gfci
+    bite: "Ground-fault protection of equipment"
+    front: "How is GFPE different from a GFCI?"
+    back: "GFPE trips at hundreds of amperes to protect equipment; a GFCI trips at about 5 mA to protect people."
+  - id: transformer-current
+    bite: "Sizing a transformer"
+    front: "What is the full-load current of a three-phase transformer?"
+    back: "I = (kVA × 1000) ÷ (V × 1.732). A 75 kVA unit carries about 90 A at 480 V and 208 A at 208 V."
+  - id: sds
+    bite: "The separately derived system"
+    front: "What does a system bonding jumper do on a separately derived system?"
+    back: "It bonds the secondary neutral point (X0) to the equipment grounding system at one point, so a secondary ground fault can trip the breaker."
+  - id: methods
+    bite: "Conduit, cable tray and busway"
+    front: "What is the difference between a cable tray and a busway?"
+    back: "A cable tray is an open support system for listed cables; a busway is bus bars in a metal enclosure, often with plug-in disconnects."
+  - id: mwbc
+    bite: "Multiwire branch circuits"
+    front: "What must the breakers of a multiwire branch circuit do (NEC 210.4(B))?"
+    back: "Open all the phase conductors at the same time, with a multipole breaker or handle ties."
+  - id: harmonics
+    bite: "Multiwire branch circuits"
+    front: "Why can a shared neutral carry more current than any phase?"
+    back: "Harmonic currents from electronic loads do not cancel in the neutral; some of them add."
+  - id: working-space
+    bite: "The space in front of equipment"
+    front: "How deep must the working space be in front of a 480Y/277 V panel that faces a concrete wall?"
+    back: "3½ ft (Condition 2, 151 to 1000 V to ground). Width at least 30 in, height 6½ ft."
+  - id: hazardous
+    bite: "Hazardous (classified) locations"
+    front: "What do Class I, Class II and Class III locations contain?"
+    back: "Class I: flammable gases or vapors. Class II: combustible dust. Class III: ignitable fibers."
+  - id: explosionproof
+    bite: "Hazardous (classified) locations"
+    front: "How does an explosionproof enclosure work?"
+    back: "It contains an explosion inside it, and its joints cool the escaping gas so the outside air does not ignite."
+  - id: emergency
+    bite: "Emergency systems"
+    front: "How fast must an emergency system supply power, and how is it switched?"
+    back: "Within 10 seconds (NEC 700.12), through an automatic transfer switch from normal power to a generator."
+  - id: healthcare
+    bite: "Health care facilities"
+    front: "What are the three branches of a hospital's essential electrical system?"
+    back: "Life safety branch, critical branch and equipment branch."
+  - id: how-we-know
+    bite: "VII. How We Know"
+    front: "What led to the NEC rule for ground-fault protection of equipment?"
+    back: "Fires in large switchboards from low-level arcing ground faults."
+  - id: misconceptions
+    bite: "VIII. Common Misconceptions"
+    front: "Is a transformer secondary grounded through its primary?"
+    back: "No. A separately derived system needs its own system bonding jumper and grounding electrode conductor."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "Name one open question in commercial wiring."
+    back: "DC distribution in buildings, the best ways to reduce arc-flash energy, or sizing neutrals and transformers for harmonics."

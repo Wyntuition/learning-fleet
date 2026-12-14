@@ -13,7 +13,7 @@ An electrician's tools do two jobs. Hand and power tools let you cut, strip, ben
 
 This primer teaches. It does not train or qualify you to work on electrical equipment. Always follow the [Electrical Safety](electrical-safety.md) rules: test before touch, and treat every conductor as live until you have proved it dead.
 
-Sister primers: [Electrical Safety](electrical-safety.md), [DC Circuits](../electrical-engineering/dc-circuits.md), [How the Electrical Code Works](electrical-code.md)
+Sister primers: [Electrical Safety](electrical-safety.md), [DC Circuits](../electrical-engineering/dc-circuits.md), [How the Electrical Code Works](electrical-code.md), [Troubleshooting](troubleshooting.md)
 
 ---
 
