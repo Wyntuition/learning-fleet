@@ -13,7 +13,7 @@ Electricity cannot be seen, heard or smelled until something goes wrong. It kill
 
 This primer teaches. It does not train or qualify you to work on electrical equipment. Examples follow US rules (OSHA, NFPA 70E and the National Electrical Code). Other countries have their own rules, and the physics is the same everywhere.
 
-Sister primers: [DC Circuits](../electrical-engineering/dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [AC Circuits](../electrical-engineering/ac-circuits.md), [Tools, Meters and Testing](tools-and-testing.md), [How the Electrical Code Works](electrical-code.md)
+Sister primers: [DC Circuits](../electrical-engineering/dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [AC Circuits](../electrical-engineering/ac-circuits.md), [Tools, Meters and Testing](tools-and-testing.md), [How the Electrical Code Works](electrical-code.md), [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md)
 
 ---
 
@@ -204,7 +204,7 @@ The National Electrical Code requires GFCI protection in places where people and
 
 Fuses and circuit breakers provide **overcurrent** protection. They open the circuit when the current is too high for the wire, from an overload or a short circuit. They protect the wiring and the building from overheating and fire. A 20 A breaker does not trip at 0.1 A, so a breaker alone does not protect a person from shock.
 
-**Equipment grounding** connects the metal frames and boxes of equipment back to the source through a low-resistance path. If a hot wire touches a metal case, a large fault current flows through the grounding path, and the breaker trips at once. Without that path, the case would stay live and wait for a person to touch it. Grounding and Bonding is a later topic on this shelf.
+**Equipment grounding** connects the metal frames and boxes of equipment back to the source through a low-resistance path. If a hot wire touches a metal case, a large fault current flows through the grounding path, and the breaker trips at once. Without that path, the case would stay live and wait for a person to touch it. The [Grounding and Bonding](grounding-and-bonding.md) primer explains it in detail.
 
 ### Arc-fault protection (AFCI)
 
