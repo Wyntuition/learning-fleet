@@ -87,6 +87,14 @@ import {
   SECONDS_PER_CARD,
   splitKey,
   knowledgeView,
+  GraderError,
+  gradeTeachback,
+  graderAvailable,
+  partIdeas,
+  partStatus,
+  recordTeachback,
+  suggestPart,
+  teachPlan,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, repoRoot } from "@learning-fleet/substrate";
@@ -226,6 +234,37 @@ function sectionRef(node: Node, q: SelfCheckQuestion) {
 function knowledge(profileId?: string) {
   const state = loadOrCreateState(learner(), root);
   return knowledgeView(state, loadMap(root), loadProfiles(root), loadNodes(root), profileId ?? state.map_profile);
+}
+
+function teachPlanFor(nodeId: string) {
+  const node = loadNodes(root).find((n) => n.id === nodeId);
+  if (!node) throw new HttpError(404, `Unknown topic: ${nodeId}`);
+  const plan = teachPlan(node, root);
+  if (!plan || plan.parts.length === 0) throw new HttpError(400, `${node.title} has no primer to teach back yet.`);
+  return plan;
+}
+
+/** Teach-back screen data: parts with where each stands, the suggested part, and recent attempts. */
+function teachbackView(nodeId: string) {
+  const plan = teachPlanFor(nodeId);
+  const attempts = loadOrCreateState(learner(), root).topics[nodeId]?.teachbacks ?? [];
+  const status = new Map(partStatus(plan, attempts).map((s) => [s.id, s]));
+  return {
+    nodeId: plan.nodeId,
+    title: plan.title,
+    primer_path: plan.primer_path,
+    source: plan.source,
+    parts: plan.parts.map((p) => ({ ...p, score: status.get(p.id)?.score ?? null, last: status.get(p.id)?.last ?? null })),
+    suggested: suggestPart([...status.values()]),
+    grader: graderAvailable(),
+    history: attempts.slice(-5).reverse().map((a) => ({
+      date: a.date,
+      part: a.part,
+      part_title: a.part ? plan.parts.find((p) => p.id === a.part)?.title ?? a.part : "Whole topic",
+      score: a.score,
+      graded_by: a.graded_by,
+    })),
+  };
 }
 
 function overview() {
@@ -655,6 +694,53 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     }
     const mode = b.mode === "pretest" || b.mode === "placement" ? b.mode : "quiz";
     return Response.json(submit(mode, b.answers));
+  }
+  if (p === "/api/teachback" && req.method === "GET") {
+    const node = url.searchParams.get("node");
+    if (!node) throw new HttpError(400, "node required");
+    return Response.json(teachbackView(node));
+  }
+  if (p === "/api/teachback/grade" && req.method === "POST") {
+    const b = await body<{ nodeId: string; part: string | null; text: string }>();
+    if (!graderAvailable()) throw new HttpError(400, "Model grading is not set up on this server. Grade yourself.");
+    const plan = teachPlanFor(b.nodeId);
+    let ideas;
+    try {
+      ideas = partIdeas(plan, b.part ?? null);
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    if (typeof b.text !== "string" || !b.text.trim()) throw new HttpError(400, "Write your explanation first.");
+    if (b.text.length > 20000) throw new HttpError(400, "That explanation is too long to grade (over 20,000 characters).");
+    try {
+      const part = b.part ? plan.parts.find((x) => x.id === b.part)?.title ?? null : null;
+      return Response.json(await gradeTeachback({ topic: plan.title, part, ideas, text: b.text }));
+    } catch (e) {
+      if (e instanceof GraderError) throw new HttpError(502, e.message);
+      throw e;
+    }
+  }
+  if (p === "/api/teachback" && req.method === "POST") {
+    const b = await body<{ nodeId: string; part: string | null; text: string; ratings: Record<string, number>; graded_by?: string; feedback?: string; model?: string }>();
+    if (typeof b.text !== "string" || !b.text.trim()) throw new HttpError(400, "Write your explanation first.");
+    if (!b.ratings || typeof b.ratings !== "object") throw new HttpError(400, "ratings required");
+    const plan = teachPlanFor(b.nodeId);
+    const state = loadOrCreateState(learner(), root);
+    let r;
+    try {
+      r = recordTeachback(state, plan, {
+        part: b.part ?? null,
+        text: b.text.slice(0, 20000),
+        ratings: b.ratings,
+        graded_by: b.graded_by === "model" ? "model" : "self",
+        feedback: b.graded_by === "model" ? b.feedback?.slice(0, 4000) : undefined,
+        model: b.graded_by === "model" ? b.model?.slice(0, 100) : undefined,
+      });
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    saveState(state, root);
+    return Response.json({ score: r.attempt.score, part: r.attempt.part, missed: r.missed, view: teachbackView(b.nodeId) });
   }
   if (p === "/api/section" && req.method === "POST") {
     const b = await body<{ nodeId: string; slug: string; read: boolean }>();

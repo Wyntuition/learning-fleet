@@ -49,6 +49,7 @@ export function emptyTopic(): TopicState {
     fingerprint: null,
     sections_read: [],
     bites_read: [],
+    teachbacks: [],
   };
 }
 

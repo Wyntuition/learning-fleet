@@ -16,6 +16,8 @@ export * from "./retention";
 export * from "./plan";
 export * from "./primers";
 export * from "./cards";
+export * from "./teachback";
+export * from "./teachback-grade";
 
 export function learnerDir(learnerId: string, root = repoRoot()): string {
   return join(root, "learners", learnerId);
