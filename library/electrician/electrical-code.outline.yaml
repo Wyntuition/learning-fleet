@@ -1,0 +1,74 @@
+# Reference outline for electrical-code.md: the key ideas a complete treatment needs.
+# Groups follow NEC Article 90 (Introduction) of NFPA 70 (2026), the NCCER Electrical
+# Level 1 module "Introduction to the National Electrical Code", Mike Holt's
+# "Understanding the National Electrical Code" (2026), and IAEI's article on NEC adoption.
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition, Article 90 and Chapter 1
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: NCCER, Electrical Level 1 Trainee Guide, 11th ed. (Pearson, 2023), Introduction to the NEC
+    url: https://www.nccer.org/craft-catalog/electrical/
+  - title: Holt, M. Understanding the National Electrical Code, Volume 1, 2026 edition (Mike Holt Enterprises)
+    url: https://www.mikeholt.com/
+  - title: Hildreth, L. One Code, Fifty States - How the National Electrical Code Becomes Law (IAEI Magazine, 2026)
+    url: https://iaeimagazine.org/standards/one-code-fifty-states-how-the-national-electrical-code-becomes-law/
+ideas:
+  - id: purpose
+    group: What the code is
+    idea: The NEC's purpose is the practical safeguarding of people and property; it is a minimum, not a design manual
+    terms: [National Electrical Code, minimum]
+  - id: scope
+    group: What the code is
+    idea: The NEC covers premises wiring; utility lines follow the NESC
+    terms: [premises wiring, NESC]
+  - id: process
+    group: How the code is made
+    idea: The code is revised every three years by code-making panels through public input and comment
+    terms: [code-making panel, public input]
+    diagram: process
+  - id: adoption
+    group: How the code becomes law
+    idea: The NEC is law only where a state or local government adopts it, often with amendments and older editions
+    terms: [adopt, amendment]
+  - id: ahj
+    group: How the code becomes law
+    idea: The authority having jurisdiction interprets and enforces the code
+    terms: [authority having jurisdiction]
+  - id: structure
+    group: How the code is organized
+    idea: Chapters 1-4 apply generally; 5-7 modify them for special cases; 8 is communications; 9 is tables
+    terms: [chapter, special occupancies]
+    diagram: hierarchy
+  - id: numbering
+    group: How the code is organized
+    idea: Articles, parts, sections and lists - reading a reference such as 210.8(A)
+    terms: [article, section]
+  - id: language
+    group: How the code is organized
+    idea: Mandatory rules (shall), permissive rules (shall be permitted), exceptions, and informational notes
+    terms: [shall, permissive, exception, informational note]
+  - id: definitions
+    group: How the code is organized
+    idea: Article 100 definitions; words like dwelling unit and accessible have exact meanings
+    terms: [Article 100, definition]
+  - id: listing
+    group: How the code is organized
+    idea: Listed and labeled equipment, installed as its instructions say (110.3(B))
+    terms: [listed, labeled]
+  - id: lookup
+    group: Using the code
+    idea: A worked lookup - index, article, section, then exceptions and local amendments
+    terms: [index]
+    diagram: process
+  - id: permits
+    group: Using the code
+    idea: Permits and inspections - rough-in, service and final
+    terms: [permit, rough-in, final inspection]
+  - id: changes-2026
+    group: Using the code
+    idea: Editions change - the 2026 NEC moved load calculations to Article 120 and reorganized high-voltage rules
+    terms: [2026, Article 120]
+    level: intermediate
+  - id: other-codes
+    group: Using the code
+    idea: Other countries use other codes - Canadian Electrical Code, BS 7671, IEC 60364
+    terms: [Canadian Electrical Code, BS 7671]

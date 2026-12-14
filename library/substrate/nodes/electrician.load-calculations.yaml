@@ -1,0 +1,10 @@
+id: electrician.load-calculations
+title: Load Calculations
+one_liner: "How to size a service, a feeder and a branch circuit from the loads in a building."
+tier: 3
+level: intermediate
+prerequisites:
+  - electrician.residential-wiring
+related:
+  - electrician.commercial-wiring
+discipline: electrician

@@ -16,7 +16,7 @@ reviews:
 
 Electromagnetism is the force you deal with all day without noticing. It holds atoms together, makes solid objects solid, runs your nerves and every device you own — and light itself turns out to be a wave of electric and magnetic fields. In the 1860s James Clerk Maxwell unified electricity, magnetism, and light into one theory, one of the great syntheses in science. It also set up the two revolutions that followed: relativity and quantum physics.
 
-Sister primers: [Motion, Forces, and Energy](motion-forces-and-energy.md), [How Science Works](how-science-works.md), [Thermodynamics and Entropy](thermodynamics-and-entropy.md), [Relativity](relativity.md), [The Quantum World](quantum-physics.md), [Atoms, Bonds, and Reactions](chemistry.md), [Climate Science](climate.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md)
+Sister primers: [Motion, Forces, and Energy](motion-forces-and-energy.md), [How Science Works](how-science-works.md), [Thermodynamics and Entropy](thermodynamics-and-entropy.md), [Relativity](relativity.md), [The Quantum World](quantum-physics.md), [Atoms, Bonds, and Reactions](chemistry.md), [Climate Science](climate.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [DC Circuits](../electrical-engineering/dc-circuits.md)
 
 ---
 

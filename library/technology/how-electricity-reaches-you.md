@@ -17,7 +17,7 @@ reviews:
 
 Flip a switch and a light comes on, instantly. Behind that simple act is one of the largest machines ever built: a grid of power stations, wind farms, solar panels, high-voltage lines, substations and wires that must match supply and demand every second of every day. Electricity powers homes, hospitals, factories and the internet, and its share of total energy use is growing as cars and heating switch to electric. This primer explains what electricity is, how it is made, how the grid carries it to you, how it is used safely at home, and how to read your bill.
 
-Sister primers: [Electromagnetism and Light](../science/electromagnetism-and-light.md), [How Machines Work](how-machines-work.md), [Climate Science](../science/climate.md), [How Computers and the Internet Work](how-computers-work.md)
+Sister primers: [Electromagnetism and Light](../science/electromagnetism-and-light.md), [How Machines Work](how-machines-work.md), [Climate Science](../science/climate.md), [How Computers and the Internet Work](how-computers-work.md), [DC Circuits](../electrical-engineering/dc-circuits.md), [Electrical Safety](../electrician/electrical-safety.md), [AC Circuits](../electrical-engineering/ac-circuits.md)
 
 ---
 

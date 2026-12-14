@@ -1,0 +1,11 @@
+id: electrician.electrical-code
+title: How the Electrical Code Works
+one_liner: "What the NEC is, how it is organized and adopted, how to look things up, and how permits and inspections work."
+tier: 2
+level: intro
+prerequisites:
+  - electrician.electrical-safety
+related:
+  - society.how-law-works
+discipline: electrician
+primer_path: library/electrician/electrical-code.md

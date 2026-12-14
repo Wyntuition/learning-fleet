@@ -337,7 +337,8 @@ Fossil fuel energy and industry changed human life more in 250 years than in the
 5. **Cold War and decolonization.** The US and USSR competed from 1947 to 1991. More than 100 new states became independent, most of them from 1945 to 1975.
 6. **Health and wealth.** Vaccines, clean water and better food made child deaths fall. Global life expectancy was about 72.6 years in 2019. Extreme poverty fell sharply after 1990.
 7. **Globalization and technology.** Trade, travel, computers and the internet connected the world.
-8. **The Great Acceleration.** Since 1950, population, energy use and emissions grew very fast. This caused climate change.
+8. **The Great Acceleration.** Since 1950, population, energy use and emissions grew very fast. This caused climate change. 2023 to 2025 were the three warmest years on record.
+9. **The world since 2020.** The COVID-19 pandemic, Russia's invasion of all of Ukraine (2022), wars in the Middle East, and the fast spread of artificial intelligence. Bring this idea up to the current year when you review the primer.
 
 ### Core reading
 

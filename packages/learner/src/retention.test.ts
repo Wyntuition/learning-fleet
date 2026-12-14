@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { CheckAnswer, LearnerState, Node } from "@learning-fleet/contract";
 import {
+  addDays,
   addNote,
   changedSections,
   confidentMisses,
@@ -31,7 +32,7 @@ const node = (id: string): Node => ({
   discipline: "science",
 });
 const NODES = [node("a"), node("b")];
-const fresh = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [] });
+const fresh = (): LearnerState => ({ id: "t", updated_at: "", current_goal_id: null, topics: {}, notes: [], hidden_disciplines: [], hidden_topics: [] });
 const answers = (grades: number[], confidence = 2): CheckAnswer[] =>
   grades.map((grade, i) => ({ qid: `q${i}`, grade, confidence }));
 
@@ -186,5 +187,86 @@ describe("planSession", () => {
     const plan = planSession(fresh(), NODES, NODES[1], 40, info, "2026-01-05");
     expect(plan.steps.map((s) => s.kind)).toEqual(["read", "quiz"]);
     expect(plan.planned).toBe(30);
+  });
+});
+
+describe("fixed review plan (5 days, 2 weeks, done)", () => {
+  const fixed = (gaps = [5, 14]): LearnerState => ({ ...fresh(), review_plan: { mode: "fixed", gaps_days: gaps } });
+  const pass = answers([2, 2, 2]);
+
+  test("marking a topic read schedules the first review in 5 days", () => {
+    const state = fixed();
+    markTopic(state, "a", "read", NODES);
+    expect(state.topics.a.due).toBe(addDays(state.topics.a.last_read!, 5));
+  });
+
+  test("learn → review in 5 days → 2 weeks later → done, nothing more due", () => {
+    const state = fixed();
+    recordCheck(state, "a", "quiz", pass, "2026-01-01"); // the check right after reading
+    expect(state.topics.a).toMatchObject({ review_step: 0, due: "2026-01-06" });
+
+    recordCheck(state, "a", "quiz", pass, "2026-01-06");
+    expect(state.topics.a).toMatchObject({ review_step: 1, due: "2026-01-20", done: null });
+    expect(mastery(state.topics.a)).toBe("solid");
+
+    recordCheck(state, "a", "quiz", pass, "2026-01-20");
+    expect(state.topics.a).toMatchObject({ review_step: 2, due: null, done: "2026-01-20" });
+    expect(mastery(state.topics.a)).toBe("durable");
+    expect(dueTopics(state, NODES, "2027-01-01")).toEqual([]);
+
+    // Marking it read again does not restart a done topic.
+    markTopic(state, "a", "read", NODES);
+    expect(state.topics.a.due).toBeNull();
+  });
+
+  test("an early pass does not count as a plan review; an early miss restarts the plan", () => {
+    const state = fixed();
+    recordCheck(state, "a", "quiz", pass, "2026-01-01");
+    recordCheck(state, "a", "quiz", pass, "2026-01-03");
+    expect(state.topics.a).toMatchObject({ review_step: 0, due: "2026-01-06" });
+    recordCheck(state, "a", "quiz", pass, "2026-01-06");
+    expect(state.topics.a).toMatchObject({ review_step: 1, due: "2026-01-20" });
+    recordCheck(state, "a", "quiz", answers([0, 0]), "2026-01-10");
+    expect(state.topics.a).toMatchObject({ review_step: 0, due: "2026-01-15" });
+  });
+
+  test("a miss starts the plan again; a partial repeats the same review after the first gap", () => {
+    const state = fixed();
+    recordCheck(state, "a", "quiz", pass, "2026-01-01");
+    recordCheck(state, "a", "quiz", pass, "2026-01-06");
+    expect(state.topics.a).toMatchObject({ review_step: 1, due: "2026-01-20" });
+    recordCheck(state, "a", "quiz", answers([2, 1, 1]), "2026-01-20");
+    expect(state.topics.a).toMatchObject({ review_step: 1, due: "2026-01-25" });
+    recordCheck(state, "a", "quiz", answers([0, 0, 1]), "2026-01-25");
+    expect(state.topics.a).toMatchObject({ review_step: 0, due: "2026-01-30" });
+    expect(mastery(state.topics.a)).toBe("gap");
+  });
+
+  test("own gaps: 3 reviews before done", () => {
+    const state = fixed([2, 7, 30]);
+    recordCheck(state, "a", "quiz", pass, "2026-01-01");
+    let day = state.topics.a.due!;
+    expect(day).toBe("2026-01-03");
+    for (const expected of ["2026-01-10", "2026-02-09", null]) {
+      recordCheck(state, "a", "quiz", pass, day);
+      expect(state.topics.a.due).toBe(expected);
+      day = expected ?? day;
+    }
+    expect(state.topics.a.done).toBe("2026-02-09");
+  });
+
+  test("passing placement counts as the first review", () => {
+    const state = fixed();
+    recordCheck(state, "a", "placement", answers([2, 2]), "2026-01-01");
+    expect(state.topics.a).toMatchObject({ status: "read", review_step: 1, due: "2026-01-15" });
+  });
+
+  test("a done topic that is checked again and missed goes back into the plan", () => {
+    const state = fixed([5]);
+    recordCheck(state, "a", "quiz", pass, "2026-01-01");
+    recordCheck(state, "a", "quiz", pass, "2026-01-06");
+    expect(state.topics.a.done).toBe("2026-01-06");
+    recordCheck(state, "a", "quiz", answers([0, 0]), "2026-03-01");
+    expect(state.topics.a).toMatchObject({ done: null, review_step: 0, due: "2026-03-06" });
   });
 });

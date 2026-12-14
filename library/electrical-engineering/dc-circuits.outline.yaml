@@ -1,0 +1,99 @@
+# Reference outline for dc-circuits.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax University Physics Volume 2 (chapters 5, 9 and 10),
+# the "Circuits" chapters of Hambley, Electrical Engineering: Principles and
+# Applications (7th ed.), and the AP Physics 2 Course and Exam Description (Unit 11, DC circuits).
+sources:
+  - title: OpenStax University Physics Volume 2 (Rice University, 2016), chapters 9 and 10
+    url: https://openstax.org/books/university-physics-volume-2/pages/9-introduction
+  - title: Hambley, A. R. Electrical Engineering - Principles and Applications, 7th ed. (Pearson, 2018), chapters 1-2
+  - title: College Board, AP Physics 2 Course and Exam Description (2024), DC circuits
+    url: https://apcentral.collegeboard.org/courses/ap-physics-2
+ideas:
+  - id: charge
+    group: Charge, current and voltage
+    idea: Electric charge comes in units carried by electrons; current is the rate of charge flow in amperes
+    terms: [charge, current, ampere]
+  - id: conventional-current
+    group: Charge, current and voltage
+    idea: Conventional current flows from + to -, opposite to electron flow
+    terms: [conventional current]
+  - id: voltage
+    group: Charge, current and voltage
+    idea: Voltage is energy per unit charge, measured between two points
+    terms: [voltage, ground]
+  - id: closed-loop
+    group: Charge, current and voltage
+    idea: Current needs a closed loop; an open switch stops it everywhere in the loop
+    terms: [circuit, open circuit]
+    diagram: structure
+  - id: resistance
+    group: Resistance and Ohm's law
+    idea: Resistance depends on material, length and cross-section; resistivity
+    terms: [resistance, resistivity]
+  - id: ohm
+    group: Resistance and Ohm's law
+    idea: Ohm's law V = IR, with a worked example; ohmic and non-ohmic parts
+    terms: [Ohm's law]
+  - id: power
+    group: Resistance and Ohm's law
+    idea: Power P = VI = I^2 R; resistors turn electrical energy into heat; power ratings
+    terms: [power, watt]
+  - id: sources
+    group: Sources
+    idea: Batteries and power supplies are sources; internal resistance makes voltage sag under load
+    terms: [source, internal resistance]
+    level: intermediate
+  - id: series
+    group: Series and parallel
+    idea: In series the same current flows and resistances add; voltage divides
+    terms: [series, voltage divider]
+    diagram: structure
+  - id: parallel
+    group: Series and parallel
+    idea: In parallel the same voltage appears and currents add; equivalent resistance is smaller
+    terms: [parallel, equivalent resistance]
+  - id: combine
+    group: Series and parallel
+    idea: Reduce a series-parallel network step by step to one equivalent resistor
+    terms: [equivalent resistance, work back]
+    diagram: process
+  - id: short
+    group: Series and parallel
+    idea: A short circuit is a path with almost no resistance; it draws a very large current
+    terms: [short circuit]
+  - id: kcl
+    group: Kirchhoff's laws
+    idea: Kirchhoff's current law - current into a node equals current out (conservation of charge)
+    terms: [Kirchhoff's current law, node]
+  - id: kvl
+    group: Kirchhoff's laws
+    idea: Kirchhoff's voltage law - voltages around any loop add to zero (conservation of energy)
+    terms: [Kirchhoff's voltage law, loop]
+  - id: nodal
+    group: Kirchhoff's laws
+    idea: Nodal analysis - write KCL at each node and solve for node voltages
+    terms: [nodal analysis]
+    level: intermediate
+  - id: thevenin
+    group: Circuit tools
+    idea: Thevenin equivalent - any linear two-terminal circuit acts like one source and one resistor
+    terms: [Thevenin]
+    level: intermediate
+  - id: superposition
+    group: Circuit tools
+    idea: Superposition - in a linear circuit, add the effect of each source acting alone
+    terms: [superposition]
+    level: intermediate
+  - id: capacitor
+    group: Capacitors and time
+    idea: Capacitors store charge; RC circuits charge and discharge with time constant RC
+    terms: [capacitor, time constant]
+    diagram: graph
+  - id: measure
+    group: Measuring
+    idea: Voltmeters go in parallel, ammeters in series; a multimeter measures V, I and R
+    terms: [voltmeter, ammeter, multimeter]
+  - id: schematics
+    group: Measuring
+    idea: Schematic symbols describe a circuit's connections, not its physical layout
+    terms: [schematic]

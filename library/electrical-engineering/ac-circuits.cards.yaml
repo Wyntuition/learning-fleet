@@ -1,0 +1,95 @@
+# Flash cards for ac-circuits.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: sine-terms
+    bite: "The shape of AC"
+    front: "What are the amplitude, frequency and period of a sine wave?"
+    back: "Amplitude is the peak value. Frequency is cycles per second (Hz). Period is the time for one cycle, 1 ÷ f."
+  - id: period-60
+    bite: "The shape of AC"
+    front: "What is the period of 60 Hz AC?"
+    back: "About 16.7 ms (1 ÷ 60)."
+  - id: rms
+    bite: "RMS values"
+    front: "What does the RMS value of an AC voltage mean?"
+    back: "The DC voltage that would heat a resistor by the same amount. For a sine wave, RMS = peak ÷ √2."
+  - id: peak-120
+    bite: "RMS values"
+    front: "What is the peak voltage of a 120 V RMS outlet?"
+    back: "About 170 V (120 × √2)."
+  - id: phase
+    bite: "Phase"
+    front: "What is phase difference, and how is it measured?"
+    back: "The time shift between two waves of the same frequency, in degrees; a full cycle is 360°."
+  - id: xc
+    bite: "Capacitive reactance"
+    front: "What is the formula for capacitive reactance, and how does it change with frequency?"
+    back: "X_C = 1 ÷ (2πfC). It falls as frequency rises."
+  - id: xl
+    bite: "Inductive reactance"
+    front: "What is the formula for inductive reactance, and how does it change with frequency?"
+    back: "X_L = 2πfL. It rises as frequency rises."
+  - id: eli
+    bite: "Current leads or lags"
+    front: "What does 'ELI the ICE man' mean?"
+    back: "In an inductor, voltage leads current; in a capacitor, current leads voltage, each by 90°."
+  - id: phasor
+    bite: "Phasors"
+    front: "What is a phasor?"
+    back: "An arrow whose length is a sine wave's RMS value and whose angle is its phase; it can be written as a complex number."
+  - id: impedance
+    bite: "Impedance"
+    front: "Find |Z| for R = 30 Ω and X_L = 40 Ω."
+    back: "√(30² + 40²) = 50 Ω, with the current lagging by about 53°."
+  - id: resonance
+    bite: "Resonance"
+    front: "What is the resonant frequency formula, and what happens at it in a series RLC circuit?"
+    back: "f₀ = 1 ÷ (2π√(LC)). X_L and X_C cancel, so the impedance is only R and the current is largest."
+  - id: q
+    bite: "Quality factor and bandwidth"
+    front: "How are quality factor and bandwidth related?"
+    back: "Bandwidth = f₀ ÷ Q. A higher Q means a narrower, sharper resonance."
+  - id: cutoff
+    bite: "Filters"
+    front: "What is the cutoff frequency of an RC filter?"
+    back: "f_c = 1 ÷ (2πRC), where the output falls to 70.7% of the input."
+  - id: lowpass
+    bite: "Filters"
+    front: "In an RC low-pass filter, where is the output taken, and why does it block high frequencies?"
+    back: "Across the capacitor. At high frequency the capacitor acts like a short to ground."
+  - id: pqs
+    bite: "Real, reactive and apparent power"
+    front: "What are real, reactive and apparent power, and their units?"
+    back: "Real P does work (W). Reactive Q flows back and forth (var). Apparent S = V × I (VA). S² = P² + Q²."
+  - id: pf
+    bite: "Power factor"
+    front: "What is power factor, and why does a low one cost money?"
+    back: "P ÷ S. A low power factor means more current for the same real power, which heats and fills wires and transformers."
+  - id: pfc
+    bite: "Power factor correction"
+    front: "How do capacitors correct power factor?"
+    back: "They supply the reactive power that inductive loads take, so the supply carries less current for the same real power."
+  - id: wye
+    bite: "Three-phase power"
+    front: "In a wye system, how are line-to-line and line-to-neutral voltage related?"
+    back: "Line-to-line = √3 × line-to-neutral, for example 208Y/120 V and 480Y/277 V."
+  - id: three-phase-power
+    bite: "Three-phase power"
+    front: "What is the power formula for a balanced three-phase load?"
+    back: "P = √3 × V_line × I_line × PF."
+  - id: transformer
+    bite: "Transformers"
+    front: "How does a transformer's turns ratio set its voltages and currents?"
+    back: "V₂ ÷ V₁ = N₂ ÷ N₁. When voltage goes down, current goes up by the same ratio."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "Who introduced the complex-number (phasor) method, and when?"
+    back: "Charles Steinmetz, in 1893."
+  - id: misconception-watts
+    bite: "VIII. Common Misconceptions"
+    front: "In AC, is watts = volts × amps?"
+    back: "No. V × I gives volt-amperes. Watts = V × I × power factor."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name two open questions about AC systems."
+    back: "How much harmonic distortion grids can take, and how inverters should form grids that lack spinning generators."

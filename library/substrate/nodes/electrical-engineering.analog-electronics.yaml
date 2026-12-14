@@ -1,0 +1,11 @@
+id: electrical-engineering.analog-electronics
+title: Amplifiers and Op-Amps
+one_liner: "Gain, feedback, operational amplifiers, filters, and how sensors are connected to the rest of a circuit."
+tier: 2
+level: intermediate
+prerequisites:
+  - electrical-engineering.semiconductors
+  - electrical-engineering.ac-circuits
+related:
+  - electrical-engineering.signals-and-systems
+discipline: electrical-engineering

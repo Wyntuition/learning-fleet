@@ -1,0 +1,11 @@
+id: electrical-engineering.power-systems
+title: Power Systems and Grids
+one_liner: "Three-phase power, generation, transmission, protection and keeping a grid stable."
+tier: 4
+level: intermediate
+prerequisites:
+  - electrical-engineering.ac-circuits
+  - electrical-engineering.electric-machines
+related:
+  - technology.how-electricity-reaches-you
+discipline: electrical-engineering

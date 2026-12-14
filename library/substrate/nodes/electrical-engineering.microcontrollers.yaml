@@ -1,0 +1,10 @@
+id: electrical-engineering.microcontrollers
+title: Microcontrollers and Embedded Systems
+one_liner: "Small computers inside devices: inputs and outputs, sensors, timers, interrupts and programming hardware."
+tier: 2
+level: intermediate
+prerequisites:
+  - electrical-engineering.digital-electronics
+related:
+  - technology.programming-basics
+discipline: electrical-engineering

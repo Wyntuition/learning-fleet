@@ -1,0 +1,9 @@
+id: explore-ideas-arts-and-belief
+title: Explore ideas, arts and belief
+description: "The Ideas, Arts and Belief shelf: the big questions, ethics, the world's religions, great books, art and music."
+target_node_ids:
+  - humanities.ethics
+  - humanities.world-religions
+  - humanities.great-books
+  - humanities.how-music-works
+  - humanities.history-of-art

@@ -1,0 +1,83 @@
+# Flash cards for grounding-and-bonding.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: words
+    bite: "Grounding, bonding and the grounded conductor"
+    front: "What are grounding and bonding?"
+    back: "Grounding connects to the earth. Bonding connects metal parts so they are continuous, at the same voltage, and can carry fault current."
+  - id: grounded-vs-grounding
+    bite: "Grounding, bonding and the grounded conductor"
+    front: "What is the difference between the grounded conductor and the equipment grounding conductor?"
+    back: "The grounded conductor (usually neutral, white) carries load current. The EGC (green or bare) carries current only during a fault."
+  - id: purposes
+    bite: "The two purposes"
+    front: "What are the two purposes of grounding and bonding?"
+    back: "Limit voltage from lightning, surges and contact with higher voltage; and give fault current an effective path so the breaker trips."
+  - id: fault-path
+    bite: "How a ground fault clears"
+    front: "What path does ground-fault current take back to the source?"
+    back: "Through the metal case and EGC to the panel, across the main bonding jumper to the neutral, and back to the transformer."
+  - id: fault-current
+    bite: "How a ground fault clears"
+    front: "About how much fault current flows in a 0.44 Ω loop at 120 V?"
+    back: "About 270 A, enough to trip a 20 A breaker almost at once."
+  - id: earth
+    bite: "The earth is not the fault path"
+    front: "Why can a ground rod alone not trip a 20 A breaker?"
+    back: "A 25 Ω rod lets at most about 4.8 A flow at 120 V."
+  - id: mbj
+    bite: "The main bonding jumper"
+    front: "What does the main bonding jumper do?"
+    back: "It connects the neutral to the EGCs and enclosure at the service, so fault current can return to the source."
+  - id: subpanel
+    bite: "Subpanels: keep them apart"
+    front: "How are neutral and ground handled in a subpanel?"
+    back: "Kept separate: an insulated neutral bar, a bonded ground bar, a four-wire feeder, and no bonding screw."
+  - id: two-wire
+    bite: "Subpanels: keep them apart"
+    front: "How can an old two-wire outlet be replaced with a three-prong one?"
+    back: "Add an EGC, or protect it with a GFCI and mark it 'No Equipment Ground'."
+  - id: electrodes
+    bite: "Grounding electrodes"
+    front: "What is a concrete-encased electrode?"
+    back: "At least 20 ft of ½-inch rebar or 4 AWG bare copper in at least 2 inches of concrete near the bottom of a footing (a Ufer ground)."
+  - id: water-pipe
+    bite: "Grounding electrodes"
+    front: "Why must a metal water pipe electrode be supplemented?"
+    back: "Because the pipe may later be replaced with plastic."
+  - id: rods
+    bite: "Ground rods"
+    front: "When does a single ground rod need a second rod, and how far apart?"
+    back: "Unless it is shown to be 25 Ω or less. The second rod must be at least 6 ft away."
+  - id: gec
+    bite: "The grounding electrode conductor"
+    front: "What is the largest GEC ever needed to a rod, and to a concrete-encased electrode?"
+    back: "6 AWG copper to rods; 4 AWG copper to a concrete-encased electrode."
+  - id: egc-size
+    bite: "Equipment grounding conductors"
+    front: "What copper EGC sizes go with 20 A, 60 A and 200 A circuits?"
+    back: "12 AWG, 10 AWG and 6 AWG (Table 250.122)."
+  - id: egc-upsize
+    bite: "Equipment grounding conductors"
+    front: "What happens to the EGC when circuit conductors are upsized for voltage drop?"
+    back: "It must be increased in proportion."
+  - id: piping
+    bite: "Bonding piping and other systems"
+    front: "What is the intersystem bonding termination?"
+    back: "A bar near the service, outside the panel, with room for at least three connections, where phone, cable and antenna systems bond."
+  - id: pools
+    bite: "Pools and equipotential bonding"
+    front: "What is the purpose of equipotential bonding at a pool?"
+    back: "To keep everything a swimmer can touch at the same voltage, so no current flows through a person."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "Why can a ground rod's resistance not be relied on to clear faults, by measurement?"
+    back: "Earth resistance tests show values from a few ohms to hundreds, far too high to trip a breaker."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Why is a 'bootleg ground' dangerous?"
+    back: "Jumpering neutral to ground can put voltage on metal cases if the neutral opens."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name an open question about grounding."
+    back: "How electrode resistance varies with drought and frost, or how best to protect CSST from lightning."

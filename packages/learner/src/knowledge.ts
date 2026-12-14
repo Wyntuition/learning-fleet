@@ -2,6 +2,7 @@ import type { LearnerState, Level, MapDomain, Node, Profile } from "@learning-fl
 import { depthFor, inDepth } from "@learning-fleet/substrate";
 import { isComplete, topicStatus } from "./index";
 import { masteryView, type MasteryView } from "./retention";
+import { isTopicOn } from "./visibility";
 
 /** Profile used when the learner has not chosen one, or chose one that no longer exists. */
 export const DEFAULT_PROFILE = "foundations";
@@ -18,6 +19,8 @@ export interface KnowledgeTopic {
   primer_path: string | null;
   status: string | null;
   mastery: MasteryView | null;
+  /** The learner turned this topic (or its shelf) off. It is left out of "next". */
+  off: boolean;
 }
 
 export interface KnowledgeCounts {
@@ -86,6 +89,7 @@ export function knowledgeView(
           primer_path: written ? node!.primer_path! : null,
           status: written ? topicStatus(state, node!.id) : null,
           mastery: written ? masteryView(state.topics[node!.id]) : null,
+          off: !!node && !isTopicOn(state, node),
         };
         order.push(topic);
         return topic;
@@ -101,7 +105,7 @@ export function knowledgeView(
     (byId.get(t.node_id!)?.prerequisites ?? []).every((p) => isComplete(topicStatus(state, p)));
   const next = selected
     .map((t, i) => ({ t, i }))
-    .filter(({ t }) => t.node_id && !isComplete(t.status as never))
+    .filter(({ t }) => t.node_id && !t.off && !isComplete(t.status as never))
     .sort(
       (a, b) =>
         Number(b.t.foundation) - Number(a.t.foundation) ||
