@@ -119,7 +119,7 @@ LED bulbs for lighting use a driver circuit that controls the current directly, 
 
 ### The bipolar junction transistor
 
-The first transistors, from 1947, were bipolar. A **BJT** (bipolar junction transistor) is a sandwich of three doped layers, n-p-n or p-n-p, with a lead on each: the **emitter**, the thin middle **base**, and the **collector**.
+The first transistor, from 1947, was a point-contact device. The bipolar junction type, which Shockley invented in 1948 and Bell Labs first made in 1951, soon replaced it. A **BJT** (bipolar junction transistor) is a sandwich of three doped layers, n-p-n or p-n-p, with a lead on each: the **emitter**, the thin middle **base**, and the **collector**.
 
 In an NPN transistor, a small current into the base lets a much larger current flow from the collector to the emitter. The ratio is the **current gain**, called β (beta) or h_FE, often about 100:
 
@@ -169,7 +169,7 @@ flowchart TD
   F --> G["2020s: chips with more<br/>than 100 billion transistors"]
 ```
 
-In 1947, John Bardeen, Walter Brattain and William Shockley at Bell Labs made the first transistor. In 1958 and 1959, Jack Kilby and Robert Noyce made the first **integrated circuit**: several transistors and their connections on one piece of semiconductor. Mohamed Atalla and Dawon Kahng made the first MOSFET in 1959.
+In 1947, John Bardeen and Walter Brattain, in William Shockley's group at Bell Labs, made the first transistor. In 1958 and 1959, Jack Kilby and Robert Noyce made the first **integrated circuit**: several transistors and their connections on one piece of semiconductor. Mohamed Atalla and Dawon Kahng made the first MOSFET in 1959.
 
 **CMOS** (complementary MOS) logic pairs an N-channel and a P-channel MOSFET so that one is always off, and the pair draws almost no current except while switching. Almost all chips use it today. In 1965, Gordon **Moore** predicted that the number of transistors on a chip would keep doubling at a steady rate, later stated as about every two years. The trend held for decades. It has slowed as transistors approach the size of a few dozen atoms.
 

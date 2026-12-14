@@ -231,7 +231,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 
 - **NFPA.** *NFPA 70: National Electrical Code*, 2026 edition, Articles 120, 130 and 310, and Annex D. National Fire Protection Association, 2025. https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
 - **Holt, M.** *Understanding the National Electrical Code, Volume 1*, 2026 edition. Mike Holt Enterprises, 2025. https://www.mikeholt.com/
-- **NCCER.** *Electrical Level 2 Trainee Guide*, 11th ed., load calculations. Pearson, 2023. https://www.nccer.org/craft-catalog/electrical/
+- **NCCER.** *Electrical Level 3 Trainee Guide*, 11th ed., module "Load Calculations – Branch and Feeder Circuits". Pearson, 2023. https://www.nccer.org/craft-catalog/electrical/
 - **EC&M.** "Top 25 Changes to the 2026 National Electrical Code." *EC&M*, 2025. https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code
 - **Mullin, R. C., and Simmons, P.** *Electrical Wiring Residential*, 21st ed. Cengage, 2024.
 
