@@ -9,7 +9,7 @@ describe("substrate", () => {
     expect(nodes.filter((n) => n.discipline === "ai-engineering").length).toBe(12);
     expect(nodes.filter((n) => n.discipline === "science").length).toBe(16);
     expect(nodes.filter((n) => n.discipline === "ai-foundations").length).toBe(9);
-    expect(loadGoals(root).length).toBe(6);
+    expect(loadGoals(root).length).toBe(10);
     const ids = new Set(disciplines.map((d) => d.id));
     expect(nodes.every((n) => ids.has(n.discipline))).toBe(true);
   });
