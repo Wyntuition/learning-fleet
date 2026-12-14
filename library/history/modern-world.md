@@ -1,10 +1,20 @@
 ---
 type: concept-primer
-title: "The Modern World"
+title: The Modern World
 status: review
 node: history.modern-world
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-modern-world
+    scope: facts
+    notes: "Checked all dates, numbers and names in every section, the cards and
+      quiz answers against OpenStax World History Vol 2, Our World in Data,
+      World Bank Fall 2025 poverty update ($3.00 line), WMO Jan 2026, WHO COVID
+      dashboard, US Census 2026, and 2026 news reports. Fixed 3: child deaths
+      before 15 (almost half), extreme poverty updated to the $3.00 line (2.3
+      billion in 1990 to about 830 million in 2025), glossary line. Report:
+      reports/fact-check/modern-world.md"
 ---
 
 # The Modern World
@@ -19,7 +29,7 @@ Sister primers: [The Early Modern World](early-modern-world.md), [Climate Scienc
 
 ### A new kind of world
 
-For most of history, most people were farmers, about four in ten children died before adulthood, and average **life expectancy** at birth was under 40 years. Today, most people live in towns and cities, child deaths are far rarer, and global life expectancy is about 73 years. The **modern** world is defined by this change: by industry, fast economic growth, science-based technology, mass politics and global connection (Osterhammel 2014).
+For most of history, most people were farmers, almost half of all children died before the age of 15, and average **life expectancy** at birth was under 40 years. Today, most people live in towns and cities, child deaths are far rarer, and global life expectancy is about 73 years. The **modern** world is defined by this change: by industry, fast economic growth, science-based technology, mass politics and global connection (Osterhammel 2014).
 
 The change was uneven. It came first and fastest to Western Europe and North America, and their power over the rest of the world grew with it. Much of modern history is about how that power was used, resisted and finally shared more widely.
 
@@ -157,7 +167,7 @@ xychart-beta
   line [29, 32, 46, 67, 73]
 ```
 
-Wealth grew too. The share of the world's people in **extreme poverty**, living on less than about two dollars a day, fell from about 38 percent in 1990 to about 9 percent in 2019, largely because of fast growth in China, India and other Asian countries (World Bank 2022; Our World in Data). Large gaps between rich and poor countries, and within countries, remain.
+Wealth grew too. The number of people in **extreme poverty**, living on less than about three dollars a day, fell from about 2.3 billion in 1990 (more than four in ten people) to about 830 million in 2025 (about one in ten), largely because of fast growth in China, India and other Asian countries (World Bank 2025; Our World in Data). Large gaps between rich and poor countries, and within countries, remain.
 
 ### Globalisation and technology
 
@@ -283,7 +293,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz hist
 - **McNeill, J. R.** *Something New Under the Sun: An Environmental History of the Twentieth-Century World.* W. W. Norton, 2000.
 - **Steffen, W., et al.** "The Trajectory of the Anthropocene: The Great Acceleration." *The Anthropocene Review* 2 (2015): 81–98. https://doi.org/10.1177/2053019614564785
 - **Marx, K., and Engels, F.** *The Communist Manifesto.* 1848.
-- **World Bank.** *Poverty and Shared Prosperity 2022.* https://www.worldbank.org/en/publication/poverty-and-shared-prosperity
+- **World Bank.** *Poverty and Inequality Update, Fall 2025.* https://thedocs.worldbank.org/en/doc/229ff18129687a785f08af7cfb28e5e1-0350012025/original/WBG-Poverty-and-Inequality-Update-Fall-2025.pdf
 - **World Meteorological Organization.** "WMO confirms 2025 was one of warmest years on record." 14 January 2026. https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record
 - **World Health Organization.** *COVID-19 Dashboard: Deaths.* https://data.who.int/dashboards/covid19/deaths
 - **US Census Bureau.** "World Population Day: July 11, 2026." https://www.census.gov/newsroom/stories/world-population-day.html
@@ -314,7 +324,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz hist
 | **Cold War** | The rivalry between the US and the Soviet Union, about 1947–1991. |
 | **Decolonisation** | The end of colonial rule and the independence of colonies. |
 | **Vaccines** | Preparations that train the body's defences against a disease. |
-| **Extreme poverty** | Living on less than about two dollars a day. |
+| **Extreme poverty** | Living on less than about three dollars a day (the World Bank line since 2025). |
 | **Globalisation** | The growing connection of the world through trade, travel and communication. |
 | **Pandemic** | An outbreak of a disease that spreads across the whole world. |
 | **Artificial intelligence** | Computer programs that do tasks that once needed human thinking, such as writing or recognising images. |

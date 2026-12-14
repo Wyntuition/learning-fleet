@@ -63,8 +63,8 @@ cards:
     back: "From 51 members in 1945 to 193 today."
   - id: health
     bite: "Health and wealth"
-    front: "How did extreme poverty change from 1990 to 2019?"
-    back: "It fell from about 38 percent to about 9 percent of the world's people."
+    front: "How did extreme poverty change from 1990 to 2025?"
+    back: "It fell from about 2.3 billion people (more than four in ten) to about 830 million (about one in ten)."
   - id: globalisation
     bite: "Globalisation and technology"
     front: "Name two drivers of globalisation since the 1950s."
