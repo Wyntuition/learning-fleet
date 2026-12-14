@@ -98,7 +98,7 @@ How do we know the extra CO₂ comes from fossil fuels and not from volcanoes or
 
 ### The Keeling curve
 
-In 1958, Charles David **Keeling** began to measure CO₂ on Mauna Loa, a mountain in Hawaii far from cities. His record has continued without a break. It shows a steady rise, and a yearly wave: CO₂ falls each northern summer as plants grow, and rises each winter as they decay. The Keeling curve is the most direct evidence that CO₂ is rising.
+In 1958, Charles David **Keeling** began to measure CO₂ on Mauna Loa, a mountain in Hawaii far from cities. His record has continued almost without a break. It shows a steady rise, and a yearly wave: CO₂ falls each northern summer as plants grow, and rises each winter as they decay. The Keeling curve is the most direct evidence that CO₂ is rising.
 
 ### Other warming gases
 
@@ -165,7 +165,7 @@ flowchart LR
 
 ### Climate models
 
-A **climate model** is a computer program that divides the air and ocean into a 3-D grid and calculates how energy, air and water move, using the laws of physics. Models are not fitted to the warming record: they start from physics. They can be tested on the past. A study of 17 models published between 1970 and 2007 found that most predicted later warming well, once differences in actual emissions were allowed for (Hausfather et al. 2020). Models are less certain about local rainfall and about clouds.
+A **climate model** is a computer program that divides the air and ocean into a 3-D grid and calculates how energy, air and water move, using the laws of physics. Models are not simply fitted to the warming record: they start from physics. They can be tested on the past. A study of 17 models published between 1970 and 2007 found that most predicted later warming well, once differences in actual emissions were allowed for (Hausfather et al. 2020). Models are less certain about local rainfall and about clouds.
 
 ---
 
@@ -205,7 +205,7 @@ There are two kinds of response.
 | Examples | Solar and wind power, electric cars, efficient buildings, less deforestation, cutting methane leaks | Sea walls, crops that resist drought, early warnings for heat, better water storage |
 | Who benefits | Everyone, over decades | Mostly the people who do it, soon |
 
-Both are needed. Some warming is now unavoidable, so adaptation is necessary. But adaptation alone becomes harder and more costly the more warming there is. The cost of solar power fell by about 90% between 2010 and 2020 (IRENA 2021), which makes mitigation much cheaper than it once was.
+Both are needed. Some warming is now unavoidable, so adaptation is necessary. But adaptation alone becomes harder and more costly the more warming there is. The cost of electricity from large solar farms fell by about 85% between 2010 and 2020 (IRENA 2021), which makes mitigation much cheaper than it once was.
 
 ---
 

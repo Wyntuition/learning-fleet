@@ -212,7 +212,7 @@ xychart-beta
 
 The laws combine into the **ideal gas law**, written PV = nRT: pressure times volume equals the amount of gas (in moles) times a constant times the absolute temperature. The **kinetic molecular theory**, developed by James Clerk Maxwell and Ludwig Boltzmann from the 1860s, explains it: gas molecules are tiny, move in straight lines between collisions, and their average energy of motion is proportional to the absolute temperature. Heat a gas and its molecules move faster, hit the walls harder and more often, and the pressure rises.
 
-Real gases depart from the ideal law when they are squeezed hard or cooled until the molecules' own size and their attractions start to matter. Johannes Diderik van der Waals added both corrections in 1873; push far enough and every gas condenses into a liquid.
+Real gases depart from the ideal law when they are squeezed hard or cooled until the molecules' own size and their attractions start to matter. Johannes Diderik van der Waals added both corrections in 1873; cool a gas below its critical temperature and squeeze it, and it condenses into a liquid.
 
 ### Why water is weird
 
