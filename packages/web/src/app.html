@@ -91,6 +91,14 @@
   .player { flex-basis:100%; display:flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.35rem .5rem; }
   .player .grow { min-width:0; flex:1 1 auto !important; font-size:.82rem; }
   .player button { flex:none; min-height:40px !important; min-width:4.2rem; }
+  .player .btn { flex:none; min-height:40px; display:inline-flex; align-items:center; }
+  @media (max-width: 480px) { .player .wide { display:none; } }
+  .voicelist { margin-top:.5rem; display:grid; gap:.4rem; }
+  .voicerow { display:flex; align-items:center; gap:.6rem; padding:.5rem; border:1px solid var(--line); border-radius:10px; cursor:pointer; min-height:48px; }
+  .voicerow.on { border-color:var(--accent, currentColor); }
+  .voicerow .grow { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+  .voicerow input { flex:none; width:auto; margin:0; }
+  .voicerow button { flex:none; }
   .doc .speaking { background:var(--soft); box-shadow:0 0 0 .3rem var(--soft); border-radius:4px; }
   .fcard { max-width:40rem; margin-left:auto; margin-right:auto; }
   .fcard .face { font-size:1.15rem; line-height:1.5; margin:.6rem 0 1rem; }
@@ -357,6 +365,7 @@ const ADMIN_ONLY = new Set(["signoff", "build", "users"]);
 function navItems() {
   const items = NAV.filter(([id]) => O?.admin !== false || !ADMIN_ONLY.has(id));
   if (O?.auth && O?.admin) items.push(["users", "Users"]);
+  if (canListen()) items.push(["voice", "Listen voice"]);
   if (O?.auth) items.push(["account", "Account"]);
   return items;
 }
@@ -373,7 +382,7 @@ function renderNav(active) {
     `<a class="muted" style="border:0">${O?.user ? `Signed in as ${esc(O.user)}` : `learner: ${esc(O?.learner ?? "")}`}</a>`;
   toggleMore(false);
 }
-const TITLES = { teach: "Teach it back", doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
+const TITLES = { voice: "Listen voice", teach: "Teach it back", doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
 function setTitle(name) {
   const label = TITLES[name] ?? NAV.concat([["users", "Users"], ["account", "Account"]]).find(([id]) => id === name)?.[1] ?? "Learning Fleet";
   $("header h1").textContent = isPhone() ? label : "Learning Fleet";
@@ -1074,7 +1083,7 @@ function renderBite() {
   if (B.phase === "done") return renderBitesDone(m);
   const read = B.bites.filter((x) => x.read).length;
   const top = `<div class="bitehead"><div style="flex:1;min-width:0"><b>${esc(B.title)}</b><div class="muted">${B.i + 1} of ${n} · ${esc(b.section.title)}</div></div>
-    ${canListen ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${L.on ? "Stop" : `${SPEAKER} Listen`}</button>` : ""}
+    ${canListen() ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${L.on ? "Stop" : `${SPEAKER} Listen`}</button>` : ""}
     <a class="btn" href="${docHref(B.path, b.section.slug)}">Full page</a></div>${bar(read, n)}`;
   if (B.phase === "cards") {
     const c = b.cards[B.ci];
@@ -1151,20 +1160,83 @@ function renderBitesDone(m) {
     <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#teach=${B.nodeId}">Teach it back</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
 }
 
-/* ---------- Listen: read bites aloud with the device's own voice ---------- */
-const canListen = "speechSynthesis" in window;
+/* ---------- Listen: read bites aloud ----------
+ * Voice engines are plug-ins with one shape:
+ *   id, label, available(), voices() -> [{ id, name, lang, natural, engine }], speak(text, opts), stop()
+ *   opts = { voice, rate, current() (false once this paragraph is stale), onend(), onerror(msg) }
+ * "device" uses the phone's own voices (free, offline). "cloud" uses voices from the server
+ * (a paid service, see packages/web/src/tts.ts) and only appears when one is configured. */
 const SPEAKER = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
 const RATES = [1, 1.25, 1.5, 1.75, 2, 0.8];
 const L = { on: false, paused: false, idx: 0, blocks: [], token: 0, rate: Number(localStorage.getItem("listen:rate")) || 1, lock: null };
-function pickVoice() {
-  const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
-  return vs.find((v) => /natural|neural|premium|enhanced/i.test(v.name)) ?? vs.find((v) => /google/i.test(v.name) && /en-US/i.test(v.lang))
-    ?? vs.find((v) => v.default) ?? vs[0] ?? null;
+const normLang = (l) => (l || "").replace("_", "-").replace(/-(\w+)$/, (_, r) => "-" + r.toUpperCase());
+const NATURAL = /natural|neural|premium|enhanced|wavenet|journey|studio|online/i;
+const deviceEngine = {
+  id: "device", label: "Voices on this device",
+  available: () => "speechSynthesis" in window,
+  voices() {
+    if (!this.available()) return [];
+    return speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)).map((v) => ({
+      id: `device:${v.name}|${v.lang}`, name: v.name, lang: normLang(v.lang), engine: "device", native: v,
+      // Online voices (Chrome's "Google …", Edge's "… Online (Natural)") sound far better than offline ones.
+      natural: NATURAL.test(v.name) || v.localService === false,
+    }));
+  },
+  speak(text, o) {
+    const u = new SpeechSynthesisUtterance(text);
+    if (o.voice?.native) { u.voice = o.voice.native; u.lang = o.voice.native.lang; }
+    u.rate = o.rate;
+    u.onend = o.onend;
+    u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") o.onerror(e.error); };
+    speechSynthesis.speak(u);
+  },
+  stop() { if (this.available()) speechSynthesis.cancel(); },
+};
+const cloudEngine = {
+  id: "cloud", label: "Online voices", list: [], audio: null, loading: null,
+  available() { return this.list.length > 0; },
+  load() { return (this.loading ??= api("/api/tts/voices").then((r) => { this.list = r.voices.map((v) => ({ id: `cloud:${v.id}`, name: v.name, lang: normLang(v.lang), note: v.provider, natural: true, engine: "cloud", remote: v.id })); }).catch(() => {})); },
+  voices() { return this.list; },
+  async speak(text, o) {
+    try {
+      const res = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice: o.voice.remote }) });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+      const url = URL.createObjectURL(await res.blob());
+      if (!o.current()) return URL.revokeObjectURL(url);
+      const a = new Audio(url);
+      this.audio = a;
+      a.playbackRate = o.rate;
+      a.onended = () => { URL.revokeObjectURL(url); o.onend(); };
+      a.onerror = () => o.onerror("the audio did not play");
+      await a.play();
+    } catch (e) { if (o.current()) o.onerror(e.message); }
+  },
+  stop() { this.audio?.pause(); this.audio = null; },
+};
+const ENGINES = [deviceEngine, cloudEngine];
+const canListen = () => ENGINES.some((e) => e.available());
+cloudEngine.load().then(() => { if (cloudEngine.available() && location.hash === "#voice") route(); });
+/** Best first: natural voices, then the learner's own English (en-GB, en-US …), then by name. */
+function allVoices() {
+  const mine = normLang(navigator.language);
+  const score = (v) => (v.natural ? 0 : 4) + (v.lang === mine ? 0 : v.lang === "en-US" ? 1 : 2) + (v.engine === "cloud" ? 0.5 : 0);
+  return ENGINES.flatMap((e) => (e.available() ? e.voices() : [])).sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name));
 }
-if (canListen) speechSynthesis.getVoices(); // starts loading the voice list early
+/** The learner's chosen voice on this device, or the best one there is. */
+function chosenVoice() {
+  const vs = allVoices();
+  return vs.find((v) => v.id === localStorage.getItem("listen:voice")) ?? vs.find((v) => v.engine === "device") ?? vs[0] ?? null;
+}
+const engineOf = (v) => ENGINES.find((e) => e.id === v?.engine) ?? deviceEngine;
+function stopSpeech() { for (const e of ENGINES) e.stop(); }
+if (deviceEngine.available()) {
+  speechSynthesis.getVoices(); // starts loading the voice list early
+  speechSynthesis.addEventListener?.("voiceschanged", () => { if (location.hash === "#voice" && !V.trying) route(); });
+}
 const playerBar = () => `<div class="player" role="group" aria-label="Listening">
   <button onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶ Play" : "❚❚ Pause"}</button>
-  <span class="muted grow">${L.paused ? "Paused" : "Reading aloud"} · next bite plays by itself</span>
+  <span class="muted grow">${L.paused ? "Paused" : "Reading"}<span class="wide"> aloud</span><span class="wide"> · next bite plays by itself</span></span>
+  <a class="btn" href="#voice" aria-label="Choose a voice">Voice</a>
   <button onclick="listenRate()" aria-label="Speed">${L.rate}×</button></div>`;
 function renderPlayer() { const p = $(".player"); if (p) p.outerHTML = playerBar(); }
 /** What to say for one block of a bite. Tables are read row by row with their column names. */
@@ -1181,7 +1253,7 @@ function speakBite(from) {
 }
 function speakFrom(i) {
   const token = ++L.token;
-  speechSynthesis.cancel();
+  stopSpeech();
   for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
   L.idx = i;
   if (L.paused) return;
@@ -1192,18 +1264,18 @@ function speakFrom(i) {
   }
   el.classList.add("speaking");
   el.scrollIntoView({ block: "center", behavior: "smooth" });
-  const u = new SpeechSynthesisUtterance(speechText(el));
-  const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
-  u.rate = L.rate;
-  u.onend = () => { if (token === L.token) speakFrom(i + 1); };
-  u.onerror = (e) => { if (token === L.token && e.error !== "interrupted" && e.error !== "canceled") { toast("Could not read aloud: " + e.error); listen(false); } };
-  speechSynthesis.speak(u);
+  const voice = chosenVoice();
+  engineOf(voice).speak(speechText(el), {
+    voice, rate: L.rate, current: () => token === L.token,
+    onend: () => { if (token === L.token) speakFrom(i + 1); },
+    onerror: (msg) => { if (token === L.token) { toast("Could not read aloud: " + msg); listen(false); } },
+  });
 }
 async function listen(on) {
-  if (!canListen) return;
+  if (!canListen()) return;
   if (on === L.on) return;
   L.on = on; L.paused = false; L.token++;
-  speechSynthesis.cancel();
+  stopSpeech();
   for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
   if (on) {
     try { L.lock = await navigator.wakeLock?.request("screen"); } catch {} // the phone stops speech when the screen locks
@@ -1220,7 +1292,7 @@ function renderBiteChrome() {
 }
 function listenToggle() {
   L.paused = !L.paused;
-  if (L.paused) { L.token++; speechSynthesis.cancel(); } else speakFrom(L.idx);
+  if (L.paused) { L.token++; stopSpeech(); } else speakFrom(L.idx);
   renderPlayer();
 }
 function listenRate() {
@@ -1228,6 +1300,58 @@ function listenRate() {
   localStorage.setItem("listen:rate", L.rate);
   renderPlayer();
   if (L.on && !L.paused) speakFrom(L.idx); // restart the current paragraph at the new speed
+}
+
+/* ---------- Listen voice: choose the voice on this device ---------- */
+const V = { trying: null };
+const SAMPLE = "Here is how I sound. Pick the voice that is easiest to listen to for a long time.";
+function voiceHelp() {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return `<details class="card"><summary><b>Android: get a more natural voice</b></summary>
+    <p class="muted">Chrome on Android shows one voice per language. The voice you hear for each one is set in Android:</p>
+    <ol><li>Open <b>Settings</b> and search for <b>Text-to-speech output</b>.</li>
+    <li>Set <b>Preferred engine</b> to <b>Speech Services by Google</b>, or to another voice app you installed (some have neural voices).</li>
+    <li>Tap the gear next to the engine. For Google: <b>Install voice data</b>, then <b>English (United States)</b> or your English.</li>
+    <li>Try the voices there and pick the one you like. Download it if it shows a download icon.</li>
+    <li>Come back here and choose that language.</li></ol></details>`;
+  if (/iPhone|iPad|Macintosh/i.test(ua)) return `<details class="card"><summary><b>iPhone and Mac: get a more natural voice</b></summary>
+    <p class="muted">Apple's Enhanced and Premium voices sound much better, but you must download them first:</p>
+    <ol><li>Open <b>Settings</b>, then <b>Accessibility</b>, then <b>Spoken Content</b>, then <b>Voices</b>, then <b>English</b>.</li>
+    <li>Download a voice marked <b>Enhanced</b> or <b>Premium</b>.</li>
+    <li>Close and open this app again, then choose that voice here.</li></ol></details>`;
+  return "";
+}
+function viewVoice() {
+  if (!canListen()) return `<h2 style="margin-top:0">Listen voice</h2><div class="card">This browser cannot read aloud.</div>`;
+  const vs = allVoices(), cur = chosenVoice();
+  const groups = ENGINES.filter((e) => e.available()).map((e) => [e, vs.filter((v) => v.engine === e.id)]).filter(([, l]) => l.length);
+  const row = (v) => `<label class="voicerow ${v.id === cur?.id ? "on" : ""}">
+    <input type="radio" name="voice" value="${esc(v.id)}" ${v.id === cur?.id ? "checked" : ""} onchange="setVoice(this.value)">
+    <span class="grow"><b>${esc(v.name)}</b><br><span class="muted">${esc(v.lang)}${v.note ? ` · ${esc(v.note)}` : ""}</span>
+      ${v.natural ? ` <span class="pill good">natural</span>` : ""}</span>
+    <button type="button" class="small" onclick="event.preventDefault(); tryVoice(this.parentElement.querySelector('input').value)" aria-label="Try ${esc(v.name)}">${V.trying === v.id ? "Stop" : "Try"}</button></label>`;
+  return `<h2 style="margin-top:0">Listen voice</h2>
+    <p class="muted">The voice that reads bites aloud. Your choice is kept on this device. Natural voices are listed first.</p>
+    ${history.length > 1 ? `<div class="row"><button onclick="history.back()">← Back</button></div>` : ""}
+    ${voiceHelp()}
+    ${groups.length ? groups.map(([e, l]) => `<div class="card"><b>${esc(e.label)}</b><div class="voicelist">${l.map(row).join("")}</div></div>`).join("")
+      : `<div class="card muted">No voices found yet. If this stays empty, this browser has no English voices installed.</div>`}`;
+}
+function setVoice(id) {
+  localStorage.setItem("listen:voice", id);
+  for (const r of document.querySelectorAll(".voicerow")) r.classList.toggle("on", r.querySelector("input").value === id);
+  toast("Voice saved");
+}
+function tryVoice(id) {
+  const was = V.trying;
+  V.trying = null; L.token++; stopSpeech();
+  const v = allVoices().find((x) => x.id === id);
+  if (v && was !== id) {
+    V.trying = id;
+    const token = L.token, done = () => { if (token === L.token) { V.trying = null; $("#main").innerHTML = viewVoice(); } };
+    engineOf(v).speak(SAMPLE, { voice: v, rate: L.rate, current: () => token === L.token, onend: done, onerror: (m) => { toast("Could not play: " + m); done(); } });
+  }
+  $("#main").innerHTML = viewVoice();
 }
 
 /* ---------- Flash card review ---------- */
@@ -1692,6 +1816,7 @@ async function route() {
     renderNav(name === "doc" ? "library" : name === "bites" || name === "teach" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     setTitle(name.split("-")[0]);
     if (name !== "bites") listen(false);
+    if (name !== "voice") { V.trying = null; stopSpeech(); }
     document.onmouseup = null;
     document.onselectionchange = null;
     main.className = "";
@@ -1705,6 +1830,7 @@ async function route() {
     else if (name === "build") main.innerHTML = viewBuild();
     else if (name === "schema") main.innerHTML = await viewSchema(arg || null);
     else if (name === "account") main.innerHTML = viewAccount();
+    else if (name === "voice") { V.trying = null; main.innerHTML = viewVoice(); }
     else if (name === "users") main.innerHTML = await viewUsers();
     else if (name === "doc") {
       const [p, ...q] = arg.split("&");

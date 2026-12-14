@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { marked } from "marked";
+import { TtsError, TtsRegistry, ttsProvidersFromEnv } from "./tts";
 import {
   DocStatusSchema,
   DocTypeSchema,
@@ -150,6 +151,8 @@ const bootstrapped = await users.bootstrap(process.env.LEARNING_FLEET_ADMIN ?? "
 if (bootstrapped) console.log(`Created the first admin "${bootstrapped.name}" (progress: learners/default). Sign in with LEARNING_FLEET_PASSWORD.`);
 // Accounts are on whenever users exist, or when the app is reachable from outside this machine.
 const ACCOUNTS = users.exists() || !isLoopback(HOST);
+/** Online ("cloud") Listen voices. Empty unless a provider is configured, see tts.ts. */
+const tts = new TtsRegistry(ttsProvidersFromEnv(process.env));
 const SECRET = ACCOUNTS ? loadSecret(LEARNERS_DIR) : "";
 // Google sign-in is on when accounts are on and GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set.
 const GOOGLE = ACCOUNTS ? googleConfig() : null;
@@ -640,6 +643,17 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const u = await userAction(() => users.setPassword(user.id, b.next ?? ""));
     // Keep this device signed in with the new session version; other devices are signed out.
     return Response.json({ ok: true }, { headers: { "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
+  }
+  if (p === "/api/tts/voices") return Response.json({ voices: await tts.voices() });
+  if (p === "/api/tts" && req.method === "POST") {
+    const b = await body<{ text?: string; voice?: string }>();
+    try {
+      const out = await tts.synthesize(String(b.text ?? ""), String(b.voice ?? ""));
+      return new Response(out.audio, { headers: { "content-type": out.mime, "cache-control": "private, max-age=86400" } });
+    } catch (e) {
+      if (e instanceof TtsError) throw new HttpError(e.status, e.message);
+      throw new HttpError(502, `The voice service failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
   }
   if (p.startsWith("/api/users")) {
     requireAdmin();
