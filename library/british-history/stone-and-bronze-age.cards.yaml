@@ -1,0 +1,127 @@
+# Flash cards for stone-and-bronze-age.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: doggerland
+    bite: "Britain becomes an island"
+    front: "What was Doggerland, and when did Britain become an island?"
+    back: "The land that joined Britain to Europe, now under the North Sea; Britain was an island by about 6200 BCE."
+  - id: cheddar-man
+    bite: "Britain becomes an island"
+    front: "Who was Cheddar Man?"
+    back: "A Mesolithic hunter-gatherer from about 10,000 years ago, the oldest almost complete skeleton in Britain, probably with dark skin and blue eyes."
+  - id: radiocarbon
+    bite: "How we date a world without writing"
+    front: "How does radiocarbon dating work?"
+    back: "One form of carbon decays at a known rate after death; the amount left gives the age, usually to within 50 to 100 years."
+  - id: periods
+    bite: "How we date a world without writing"
+    front: "What do 'Neolithic' and 'Bronze Age' name, and when did each start in Britain?"
+    back: "The first farmers (about 4000 BCE) and the time of bronze tools (about 2200 BCE)."
+  - id: farmers
+    bite: "Farmers cross the sea"
+    front: "Did the first farmers teach farming to the hunter-gatherers?"
+    back: "Mostly not: within a few centuries they replaced them; most Neolithic people had less than 10 percent hunter-gatherer ancestry."
+  - id: anatolia
+    bite: "Farmers cross the sea"
+    front: "Where did the ancestors of Britain's first farmers come from?"
+    back: "From Anatolia (now Turkey), over many generations through Europe."
+  - id: causewayed
+    bite: "Life on the first farms"
+    front: "What was a causewayed enclosure used for?"
+    back: "Not for living: a ring of ditches with gaps where people met for feasts, trade and ceremonies."
+  - id: long-barrow
+    bite: "Tombs for the ancestors"
+    front: "What was a long barrow, and why might farmers build one?"
+    back: "A long mound for the dead, often with a stone chamber; it probably showed that their ancestors owned the land."
+  - id: skara-brae
+    bite: "Orkney: Skara Brae and the Ness of Brodgar"
+    front: "Why do Orkney's Neolithic sites survive so well?"
+    back: "Wood was rare, so people built in stone, as at Skara Brae."
+  - id: orkney-centre
+    bite: "Orkney: Skara Brae and the Ness of Brodgar"
+    front: "What shows that Orkney was a centre of ideas?"
+    back: "Grooved pottery that began in Orkney later spread across Britain, as far as Stonehenge."
+  - id: henge
+    bite: "Henges"
+    front: "How is a henge different from a fort?"
+    back: "In a henge the ditch is inside the bank, so it was not for defence."
+  - id: stones
+    bite: "How Stonehenge was built"
+    front: "Where did the sarsens, bluestones and Altar Stone of Stonehenge come from?"
+    back: "Sarsens from West Woods (about 25 km); bluestones from the Preseli Hills in Wales (about 225 km); the Altar Stone from north-east Scotland (more than 700 km)."
+  - id: phases
+    bite: "How Stonehenge was built"
+    front: "When were the main phases of Stonehenge?"
+    back: "Ditch and bank about 3000 BCE; sarsens raised about 2500 BCE; bluestones moved until about 2000 BCE; last work about 1500 BCE."
+  - id: solstice
+    bite: "Why people built Stonehenge"
+    front: "How does Stonehenge line up with the sun?"
+    back: "The sun rises along its main axis at the summer solstice and sets on the same line at the winter solstice."
+  - id: durrington
+    bite: "Why people built Stonehenge"
+    front: "What happened at Durrington Walls?"
+    back: "Large feasts, mostly at midwinter, with pigs brought from all over Britain."
+  - id: avebury
+    bite: "Avebury and Silbury Hill"
+    front: "What are Avebury and Silbury Hill?"
+    back: "The largest stone circle in Britain (about 2600 BCE) and the largest prehistoric mound in Europe (about 2400 BCE), with no burial inside."
+  - id: beaker
+    bite: "The Beaker people"
+    front: "What did ancient DNA show about the Beaker people?"
+    back: "They were migrants: within a few hundred years about 90 percent of the ancestry in Britain came from them, with steppe ancestry."
+  - id: beaker-why
+    bite: "The Beaker people"
+    front: "Why did the older population shrink so fast after about 2450 BCE?"
+    back: "It is not known; plague, war or a weak birth rate are possible."
+  - id: archer
+    bite: "The Amesbury Archer"
+    front: "Who was the Amesbury Archer?"
+    back: "A man buried near Stonehenge about 2300 BCE, in the richest grave of his time; his teeth show he grew up in central Europe."
+  - id: great-orme
+    bite: "Copper, tin and bronze"
+    front: "Where was the largest copper mine in Bronze Age Britain?"
+    back: "The Great Orme in north Wales."
+  - id: bronze
+    bite: "Copper, tin and bronze"
+    front: "What is bronze, and why did Cornwall matter?"
+    back: "Copper mixed with about 10 percent tin; Cornwall and Devon had some of the few tin sources in Europe."
+  - id: bush-barrow
+    bite: "Rich graves under round mounds"
+    front: "What was found in Bush Barrow?"
+    back: "A man from about 1900 BCE with a large diamond-shaped gold plate, bronze daggers and a stone mace."
+  - id: roundhouse
+    bite: "Fields and roundhouses"
+    front: "How did the land change after about 1600 BCE?"
+    back: "Fewer monuments and more farms: field systems with long boundaries, and families in roundhouses."
+  - id: must-farm
+    bite: "Must Farm: a village frozen in time"
+    front: "Why is Must Farm called 'Britain's Pompeii'?"
+    back: "A village on stilts burned about 850 BCE and fell into river mud, which kept pots, food, cloth and tools in place."
+  - id: dover-boat
+    bite: "Boats and trade"
+    front: "What is the Dover boat?"
+    back: "A boat of oak planks sewn with yew, from about 1550 BCE, one of the oldest sea-going boats in the world."
+  - id: migration
+    bite: "A new migration, a new language?"
+    front: "What did the migration of about 1000 to 875 BCE do?"
+    back: "It brought about half the ancestry of Iron Age people in England and Wales, and maybe the early Celtic languages."
+  - id: lactase
+    bite: "A new migration, a new language?"
+    front: "What does the early spread of lactase persistence in Britain suggest?"
+    back: "Milk was a very important food."
+  - id: hoard
+    bite: "From bronze to iron"
+    front: "Why did iron replace bronze about 800 BCE?"
+    back: "The bronze trade broke down, and iron ore was common in Britain, so iron was cheaper."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "What does isotope analysis of teeth show?"
+    back: "Where a person or animal grew up."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Did Druids build Stonehenge?"
+    back: "No. Druids were Iron Age priests, about 2,000 years after the stones went up."
+  - id: open-question
+    bite: "VIII. Open Questions"
+    front: "Name one open question about Neolithic and Bronze Age Britain."
+    back: "For example: why the Neolithic population shrank so fast, or how the Altar Stone travelled from Scotland."

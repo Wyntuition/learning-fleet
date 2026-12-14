@@ -72,6 +72,18 @@ disciplines:
       - { id: history-and-archaeology.economic-history, title: Economic history, level: intermediate }
       - { id: history-and-archaeology.archaeology, title: Archaeology, level: intermediate }
       - { id: history-and-archaeology.historiography, title: Historiography, level: advanced }
+      - { id: history-and-archaeology.britain-the-whole-story, title: "Britain in 5,000 years (the whole story)", level: intro, node: british-history.the-whole-story }
+      - { id: history-and-archaeology.britain-stone-and-bronze-age, title: "Britain: Stonehenge and the Bronze Age", level: intermediate, node: british-history.stone-and-bronze-age }
+      - { id: history-and-archaeology.britain-iron-age-and-roman, title: "Britain: Iron Age and Roman Britain", level: intermediate, node: british-history.iron-age-and-roman }
+      - { id: history-and-archaeology.britain-anglo-saxons-and-vikings, title: "Britain: Anglo-Saxons, Vikings and Kingdoms", level: intermediate, node: british-history.anglo-saxons-and-vikings }
+      - { id: history-and-archaeology.britain-normans-and-magna-carta, title: "Britain: Normans, Magna Carta and Medieval Kingdoms", level: intermediate, node: british-history.normans-and-magna-carta }
+      - { id: history-and-archaeology.britain-plague-war-and-revolt, title: "Britain: Plague, War and Revolt", level: intermediate, node: british-history.plague-war-and-revolt }
+      - { id: history-and-archaeology.britain-tudors-and-reformation, title: "Britain: The Tudors and the Reformation", level: intermediate, node: british-history.tudors-and-reformation }
+      - { id: history-and-archaeology.britain-stuarts-and-civil-wars, title: "Britain: Stuarts, Civil Wars and Union", level: intermediate, node: british-history.stuarts-and-civil-wars }
+      - { id: history-and-archaeology.britain-georgian-empire-and-industry, title: "Britain: Georgian Britain: Empire and Industry", level: intermediate, node: british-history.georgian-empire-and-industry }
+      - { id: history-and-archaeology.britain-victorian-britain, title: "Britain: Victorian Britain", level: intermediate, node: british-history.victorian-britain }
+      - { id: history-and-archaeology.britain-britain-in-the-world-wars, title: "Britain: Britain in the World Wars", level: intermediate, node: british-history.britain-in-the-world-wars }
+      - { id: history-and-archaeology.britain-britain-since-1945, title: "Britain: Britain since 1945", level: intermediate, node: british-history.britain-since-1945 }
   - code: "0223"
     id: philosophy-and-ethics
     title: Philosophy and ethics

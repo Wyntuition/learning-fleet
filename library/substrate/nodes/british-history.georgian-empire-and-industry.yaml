@@ -1,0 +1,11 @@
+id: british-history.georgian-empire-and-industry
+title: "Georgian Britain: Empire and Industry"
+one_liner: "1714 to 1837: Jacobite risings, empire in America and India, the slave trade and its abolition, and the Industrial Revolution."
+tier: 3
+level: intermediate
+prerequisites:
+  - british-history.stuarts-and-civil-wars
+related:
+  - history.modern-world
+  - history.early-modern-world
+discipline: british-history
