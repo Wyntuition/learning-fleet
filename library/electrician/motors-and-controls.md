@@ -11,11 +11,11 @@ reviews: []
 
 Motors use more of the world's electricity than any other kind of load. They turn the fans, pumps, compressors and conveyors in every commercial and industrial building. An electrician who works with motors must do two things: size the circuit that feeds the motor so that it starts and runs without tripping or overheating, and wire the controls that start, stop and protect it.
 
-This primer explains how a three-phase induction motor works, how to read its nameplate, how NEC Article 430 sizes a motor circuit, how starters and ladder diagrams control a motor, and how variable frequency drives change its speed. The physics of motors is in Electric Machines (Electrical Engineering shelf).
+This primer explains how a three-phase induction motor works, how to read its nameplate, how NEC Article 430 sizes a motor circuit, how starters and ladder diagrams control a motor, and how variable frequency drives change its speed. The physics of motors is in [Motors, Generators and Transformers](../electrical-engineering/electric-machines.md).
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC (NFPA 70). Always use the code edition and the local rules where you work, and lock out a motor before you work on it (see [Electrical Safety](electrical-safety.md)).
 
-Sister primers: [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Commercial and Industrial Wiring](commercial-wiring.md), [Troubleshooting](troubleshooting.md), [AC Circuits](../electrical-engineering/ac-circuits.md)
+Sister primers: [Breakers, Fuses, GFCI and AFCI](overcurrent-protection.md), [Commercial and Industrial Wiring](commercial-wiring.md), [Troubleshooting](troubleshooting.md), [AC Circuits](../electrical-engineering/ac-circuits.md), [Motors, Generators and Transformers](../electrical-engineering/electric-machines.md)
 
 ---
 
