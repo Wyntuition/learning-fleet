@@ -1,0 +1,10 @@
+id: understand-everyday-technology
+title: Understand everyday technology
+description: "The Technology and Everyday Life shelf: computers, programming, AI, electricity, machines, food and nutrition. Some science topics come first as prerequisites."
+target_node_ids:
+  - technology.how-electricity-reaches-you
+  - technology.how-machines-work
+  - technology.programming-basics
+  - technology.what-ai-is
+  - technology.how-food-is-grown
+  - technology.nutrition

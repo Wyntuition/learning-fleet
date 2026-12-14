@@ -1,0 +1,10 @@
+id: british-history.britain-in-the-world-wars
+title: "Britain in the World Wars"
+one_liner: "1901 to 1945: the First World War, votes for women, Irish independence, the Depression, and the Second World War."
+tier: 4
+level: intermediate
+prerequisites:
+  - british-history.victorian-britain
+related:
+  - history.modern-world
+discipline: british-history

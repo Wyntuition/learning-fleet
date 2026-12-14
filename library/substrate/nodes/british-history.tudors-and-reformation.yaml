@@ -1,0 +1,10 @@
+id: british-history.tudors-and-reformation
+title: "The Tudors and the Reformation"
+one_liner: "1485 to 1603: Henry VII and Henry VIII, the break with Rome, Elizabeth I, the Scottish Reformation and the first overseas ventures."
+tier: 3
+level: intermediate
+prerequisites:
+  - british-history.plague-war-and-revolt
+related:
+  - history.early-modern-world
+discipline: british-history
