@@ -10,18 +10,19 @@ The owner and invited learners. Each learner chooses their own schedule.
 
 ## What Changes
 
-- **Review schedule setting** on Today: Growing gaps (default) or Fixed plan.
+- **Review schedule screen** (More > Review schedule; a line on Today links to it): Growing gaps (default) or Fixed plan, with a gap editor (one number field per review, add/remove, preset) and example dates.
 - **Fixed plan:** a list of gaps in days (preset 5, 14). Review after each gap in turn; pass the last review and the topic or card is done, with no more reviews. A miss starts the plan again. A partial topic score repeats the same review after the first gap.
 - Applies to **topics** (self-check reviews) and **flash cards**.
 - Stored per learner as `review_plan` in `learners/<id>/state.yaml`; topics and cards get `review_step` and `done`.
 - API: `POST /api/review-plan`; `GET /api/overview` returns `review_plan`.
-- Quiz results say "Review 2 of 2 is next" or "Done" on the fixed plan.
+- Quiz results say "Review 2 of 2 is next" or "Done" on the fixed plan; card and reader texts name the first gap instead of "tomorrow".
+- Switching back to growing gaps brings done items back.
+- CLI: `learn review-plan [growing | fixed 5,14]`.
 
 ## Out of scope
 
 - Different schedules for topics and cards.
 - Fitting gaps to the learner's data (FSRS).
-- Bringing back items that were done when the learner switches back to growing gaps.
 
 ## Capabilities
 
