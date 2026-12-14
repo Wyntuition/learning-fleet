@@ -13,7 +13,20 @@ import {
 } from "@learning-fleet/contract";
 import { cardFilePath, docBites, primerCards, type Bite, type Card } from "@learning-fleet/doc-check";
 import { repoRoot } from "@learning-fleet/substrate";
-import { addDays, daysBetween, DEFAULT_PLAN, emptyTopic, firstGap, fixedStep, localToday, nextStability, PASS } from "./retention";
+import {
+  addDays,
+  daysBetween,
+  DEFAULT_PLAN,
+  emptyTopic,
+  firstGap,
+  fixedStep,
+  GROWTH_PASS,
+  localToday,
+  MAX_STABILITY_DAYS,
+  nextStability,
+  PASS,
+  type PlanItem,
+} from "./retention";
 
 /** New cards that may start scheduled review on one day. */
 export const NEW_CARDS_PER_DAY = 20;
@@ -273,4 +286,35 @@ export function backfill(cards: LearnerCards, state: LearnerState, nodes: Node[]
     added += addBiteCards(cards, node.id, deck, [...ids], today, state.review_plan);
   }
   return added;
+}
+
+/**
+ * Switch a learner's review schedule. Only future reviews change; due dates
+ * stay. Fixed-plan progress (`review_step`) restarts under the new plan. When
+ * leaving the fixed plan, done topics and cards rejoin growing gaps: the next
+ * review is the gap a pass at their last gap would have earned, counted from the
+ * day they were done. Returns how many done items came back.
+ */
+export function changeReviewPlan(state: LearnerState, cards: LearnerCards, next: ReviewPlan): number {
+  const prev = state.review_plan ?? DEFAULT_PLAN;
+  state.review_plan = next;
+  if (prev.mode === next.mode) return 0;
+  let resumed = 0;
+  const visit = (item: PlanItem) => {
+    if (next.mode === "growing" && item.done) {
+      const s = Math.min((item.stability_days ?? prev.gaps_days.at(-1)!) * GROWTH_PASS, MAX_STABILITY_DAYS);
+      item.stability_days = Math.round(s * 10) / 10;
+      item.due = addDays(item.done, Math.round(s));
+      item.done = null;
+      resumed++;
+    }
+    if (!item.done) item.review_step = 0;
+  };
+  for (const ts of Object.values(state.topics)) visit(ts);
+  for (const cs of Object.values(cards.deck)) {
+    const item = { ...cs, due: cs.due as string | null };
+    visit(item);
+    Object.assign(cs, { ...item, due: item.due ?? cs.due });
+  }
+  return resumed;
 }

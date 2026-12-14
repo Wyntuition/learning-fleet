@@ -4,6 +4,7 @@ import { docBites, primerCards } from "@learning-fleet/doc-check";
 import {
   addBiteCards,
   addOwnCard,
+  changeReviewPlan,
   deckKey,
   dueCards,
   gradeCard,
@@ -174,5 +175,43 @@ describe("edited bites", () => {
 
   test("an own card needs both sides", () => {
     expect(() => addOwnCard(empty(), { node: "n", bite: "i-atoms/2", front: " ", back: "B" }, "h")).toThrow();
+  });
+});
+
+describe("changing the review plan", () => {
+  const fixed = { mode: "fixed" as const, gaps_days: [5, 14] };
+  const growing = { mode: "growing" as const, gaps_days: [5, 14] };
+
+  test("leaving the fixed plan brings done items back on growing gaps", () => {
+    const st: LearnerState = { ...state(), review_plan: fixed };
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", fixed);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", fixed);
+    gradeCard(cs, "good", "2026-12-20", fixed);
+    expect(cs.done).toBe("2026-12-20");
+    expect(changeReviewPlan(st, c, growing)).toBe(1);
+    // 14-day last gap × 2.5 = 35 days after it was done.
+    expect(cs).toMatchObject({ done: null, review_step: 0, stability_days: 35, due: "2027-01-24" });
+    expect(st.review_plan).toEqual(growing);
+  });
+
+  test("same mode with new gaps keeps progress", () => {
+    const st: LearnerState = { ...state(), review_plan: fixed };
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", fixed);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", fixed);
+    expect(changeReviewPlan(st, c, { mode: "fixed", gaps_days: [5, 14, 30] })).toBe(0);
+    expect(cs.review_step).toBe(1);
+  });
+
+  test("shorter gap list: an item past the new last step is done at its next pass", () => {
+    const c = empty();
+    addBiteCards(c, "n", deckOf(primer("x.")), ["i-atoms/2"], "2026-12-01", fixed);
+    const cs = c.deck[deckKey("n", "g:isotope")];
+    gradeCard(cs, "good", "2026-12-06", fixed);
+    gradeCard(cs, "good", "2026-12-20", { mode: "fixed", gaps_days: [5] });
+    expect(cs.done).toBe("2026-12-20");
   });
 });

@@ -18,6 +18,8 @@
 
 A done item that is checked again and passes stays done; if not passed it goes back into the plan.
 
+A topic self-check that is not a plan review (the check right after reading, or one before the review is due) does not move the topic along: it starts the plan if none is running, and only a miss restarts it. Without this, the check right after reading would count as the 5-day review.
+
 ## Where the plan is read
 
 - Topics: `recordCheck` reads `state.review_plan`; `markTopic` passes it to `scheduleFirstReview` (first review after the first gap instead of tomorrow). A done topic is not rescheduled when marked read again.
@@ -27,9 +29,9 @@ A done item that is checked again and passes stays done; if not passed it goes b
 ## Trade-offs
 
 - `done` reuses the `durable` mastery (label "durable / done"), so maps and shelves need no new colour.
-- Switching modes changes only future reviews. Existing due dates stay. Done items stay done after a switch back to growing gaps (simple, and the learner chose "done").
+- Switching modes changes only future reviews. Existing due dates stay; fixed-plan progress restarts. `changeReviewPlan` brings done items back when the learner switches to growing gaps: next review = done date + 2.5 × last gap (what a pass at that gap earns on growing gaps). Changing only the gaps keeps progress; an item past the new last step is done at its next pass.
 - Cards on the fixed plan wait the first gap (5 days) after Again rather than one day. The learner has just seen the answer, which counts as relearning.
 
 ## UI
 
-A "Review schedule" card at the end of Today: a two-button switch, a sentence that says what the plan does, and on the fixed plan a gaps field with Save and a "5 days, 2 weeks" preset button. Checked at 390px with touch.
+A Review schedule screen (`#schedule`, under More on phones): a two-button switch; on the fixed plan one number field per review (numeric keypad on phones), add and remove buttons, a "5 days, 2 weeks" preset, example dates for something learned today, and the rules. Save is enabled only when something changed and every gap is valid. Today has one line with the current schedule and a Change link. Checked at 390px with touch and on desktop.
