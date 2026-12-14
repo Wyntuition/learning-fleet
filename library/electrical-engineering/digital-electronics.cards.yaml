@@ -1,0 +1,71 @@
+# Flash cards for digital-electronics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: binary
+    bite: "Binary and hexadecimal"
+    front: "What is binary 1011 in decimal, and binary 1011 0110 in hexadecimal?"
+    back: "1011 = 11. 1011 0110 = 0xB6 (182)."
+  - id: twos
+    bite: "Negative numbers: two's complement"
+    front: "How do you make −x in two's complement, and what range does 8 bits hold?"
+    back: "Flip every bit of x and add 1. 8 bits hold −128 to +127."
+  - id: noise-margin
+    bite: "Logic levels and noise margin"
+    front: "What is the noise margin of 5 V TTL logic, and why does it matter?"
+    back: "0.4 V (outputs promise 0.4 V and 2.4 V; inputs need 0.8 V and 2.0 V). Noise smaller than that cannot change a bit."
+  - id: gates
+    bite: "Logic gates and truth tables"
+    front: "When does an XOR gate give 1, and when does a NAND gate give 0?"
+    back: "XOR: when its inputs differ. NAND: only when all inputs are 1."
+  - id: demorgan
+    bite: "Boolean algebra"
+    front: "What are De Morgan's laws?"
+    back: "(A · B)' = A' + B', and (A + B)' = A' · B'."
+  - id: universal
+    bite: "Boolean algebra"
+    front: "Why is NAND called universal?"
+    back: "Any logic function can be built from NAND gates alone."
+  - id: half-adder
+    bite: "Combinational circuits"
+    front: "How is a half adder built?"
+    back: "An XOR gate gives the sum bit and an AND gate gives the carry bit."
+  - id: mux
+    bite: "Combinational circuits"
+    front: "What does a multiplexer do?"
+    back: "Control bits choose which of several inputs reaches the output."
+  - id: flip-flop
+    bite: "Flip-flops and the clock"
+    front: "What does a D flip-flop do?"
+    back: "It copies D to Q at each rising clock edge and holds it until the next edge."
+  - id: registers
+    bite: "Registers and counters"
+    front: "What does a shift register do?"
+    back: "Moves its bits one place each clock tick, turning serial data into parallel data and back."
+  - id: fsm
+    bite: "State machines"
+    front: "What are the parts of a state machine?"
+    back: "A register that stores the current state, and logic that picks the next state from the state and inputs."
+  - id: critical
+    bite: "Propagation delay and clock speed"
+    front: "What sets a digital circuit's highest clock frequency?"
+    back: "The critical path: the slowest path between flip-flops. The clock period must be longer than its delay."
+  - id: memory
+    bite: "Memory chips"
+    front: "How do SRAM, DRAM and flash store a bit?"
+    back: "SRAM: a six-transistor latch. DRAM: charge on a capacitor, refreshed. Flash: charge trapped in a transistor, kept without power."
+  - id: processor
+    bite: "From gates to a processor"
+    front: "What is an FPGA?"
+    back: "A chip of small logic blocks and wiring that can be configured to be any digital circuit."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Who showed that Boolean algebra describes switching circuits, and when?"
+    back: "Claude Shannon, in his 1937 master's thesis."
+  - id: misconceptions
+    bite: "VI. Common Misconceptions"
+    front: "Is a logic 1 exactly 5 V?"
+    back: "No. It is a voltage range; the gap between ranges is the noise margin."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Why did clock speeds stop rising around 2005?"
+    back: "Power and heat; designers now add more cores and accelerators."

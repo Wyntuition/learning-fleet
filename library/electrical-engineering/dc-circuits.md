@@ -11,7 +11,7 @@ reviews: []
 
 Every electrical device is a circuit: a closed path in which a source pushes charge through parts that use its energy. A torch, a phone charger and the control board of a washing machine all follow the same few rules. This primer teaches those rules for direct current (DC), where the current flows in one direction. You will learn what current, voltage and resistance are, how Ohm's law links them, how to combine parts in series and in parallel, and how Kirchhoff's two laws let you solve any circuit. Each rule comes with a worked example. Alternating current (AC) builds on all of this and has its own primer.
 
-Sister primers: [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Electromagnetism and Light](../science/electromagnetism-and-light.md), [Electrical Safety](../electrician/electrical-safety.md), [AC Circuits](ac-circuits.md), [Tools, Meters and Testing](../electrician/tools-and-testing.md), [Wires, Cables and Conduit](../electrician/conductors-and-raceways.md)
+Sister primers: [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Electromagnetism and Light](../science/electromagnetism-and-light.md), [Electrical Safety](../electrician/electrical-safety.md), [AC Circuits](ac-circuits.md), [Tools, Meters and Testing](../electrician/tools-and-testing.md), [Wires, Cables and Conduit](../electrician/conductors-and-raceways.md), [Diodes and Transistors](semiconductors.md)
 
 ---
 
