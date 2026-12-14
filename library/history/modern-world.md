@@ -1,15 +1,25 @@
 ---
 type: concept-primer
-title: "The Modern World"
+title: The Modern World
 status: review
 node: history.modern-world
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-modern-world
+    scope: facts
+    notes: "Checked all dates, numbers and names in every section, the cards and
+      quiz answers against OpenStax World History Vol 2, Our World in Data,
+      World Bank Fall 2025 poverty update ($3.00 line), WMO Jan 2026, WHO COVID
+      dashboard, US Census 2026, and 2026 news reports. Fixed 3: child deaths
+      before 15 (almost half), extreme poverty updated to the $3.00 line (2.3
+      billion in 1990 to about 830 million in 2025), glossary line. Report:
+      reports/fact-check/modern-world.md"
 ---
 
 # The Modern World
 
-Since about 1750, human life has changed more than in the 10,000 years before. Machines powered by coal, oil and electricity multiplied what people could make. Revolutions spread ideas of rights and of nations. European empires ruled most of the world, then fell apart. Two world wars, genocide and the threat of nuclear war marked the twentieth century, yet by its end most people lived longer, healthier and richer lives than ever before. This primer tells that story, from the first factories to the connected, warming world of today.
+Since about 1750, human life has changed more than in the 10,000 years before. Machines powered by coal, oil and electricity multiplied what people could make. Revolutions spread ideas of rights and of nations. European empires ruled most of the world, then fell apart. Two world wars, genocide and the threat of nuclear war marked the twentieth century, yet by its end most people lived longer, healthier and richer lives than ever before. This primer tells that story, from the first factories to the connected, warming and still conflict-filled world of 2026.
 
 Sister primers: [The Early Modern World](early-modern-world.md), [Climate Science](../science/climate.md), [The Whole Economy](../society/macroeconomics-basics.md), [How Government Works](../society/how-government-works.md), [Britain in 5,000 Years](../british-history/the-whole-story.md)
 
@@ -19,7 +29,7 @@ Sister primers: [The Early Modern World](early-modern-world.md), [Climate Scienc
 
 ### A new kind of world
 
-For most of history, most people were farmers, about four in ten children died before adulthood, and average **life expectancy** at birth was under 40 years. Today, most people live in towns and cities, child deaths are far rarer, and global life expectancy is about 73 years. The **modern** world is defined by this change: by industry, fast economic growth, science-based technology, mass politics and global connection (Osterhammel 2014).
+For most of history, most people were farmers, almost half of all children died before the age of 15, and average **life expectancy** at birth was under 40 years. Today, most people live in towns and cities, child deaths are far rarer, and global life expectancy is about 73 years. The **modern** world is defined by this change: by industry, fast economic growth, science-based technology, mass politics and global connection (Osterhammel 2014).
 
 The change was uneven. It came first and fastest to Western Europe and North America, and their power over the rest of the world grew with it. Much of modern history is about how that power was used, resisted and finally shared more widely.
 
@@ -36,6 +46,8 @@ timeline
   1947 : India and Pakistan become independent
   1989-1991 : The Berlin Wall falls; the Soviet Union ends
   2020 : COVID-19 pandemic
+  2022 : Russia invades all of Ukraine
+  2023-2025 : The three warmest years on record
 ```
 
 ---
@@ -155,7 +167,7 @@ xychart-beta
   line [29, 32, 46, 67, 73]
 ```
 
-Wealth grew too. The share of the world's people in **extreme poverty**, living on less than about two dollars a day, fell from about 38 percent in 1990 to about 9 percent in 2019, largely because of fast growth in China, India and other Asian countries (World Bank 2022; Our World in Data). Large gaps between rich and poor countries, and within countries, remain.
+Wealth grew too. The number of people in **extreme poverty**, living on less than about three dollars a day, fell from about 2.3 billion in 1990 (more than four in ten people) to about 830 million in 2025 (about one in ten), largely because of fast growth in China, India and other Asian countries (World Bank 2025; Our World in Data). Large gaps between rich and poor countries, and within countries, remain.
 
 ### Globalisation and technology
 
@@ -163,11 +175,19 @@ Since the 1950s, and especially since about 1990, **globalisation** has drawn th
 
 Computers, and then the **internet** and mobile phones, connected billions of people. Most people on Earth now use the internet. Globalisation brought cheaper goods and new opportunities, but also job losses in some industries, financial crises such as that of 2008, and the fast spread of diseases such as COVID-19 in 2020.
 
+### The world since 2020
+
+The 2020s began with a **pandemic**: a disease that spreads across the whole world. COVID-19 caused more than 7 million reported deaths, and the true number was probably much higher (WHO). Vaccines were made and tested in less than a year, faster than for any disease before.
+
+Large wars came back. In February 2022, Russia invaded all of Ukraine, starting the largest war in Europe since 1945. At the end of 2026 it still continued, in spite of peace talks. In October 2023, a Hamas attack killed about 1,200 people in Israel, and the war that followed in Gaza killed tens of thousands of Palestinians; a ceasefire from October 2025 stayed fragile. In 2026, the United States and Israel went to war with Iran, and the fighting blocked oil shipping through the Strait of Hormuz.
+
+Technology changed fast too. From 2022, **artificial intelligence** (AI) programs that can write, talk and make images came into wide use, and governments began to debate their effects on jobs and safety. Rivalry between the United States and China grew in trade and technology. In April 2026, the Artemis II crew flew around the Moon, the first people to go there since 1972. Historians do not yet agree which of these events will matter most.
+
 ### The Great Acceleration
 
-Since 1950, human population, energy use, economic output and pollution have all grown faster than ever before, a change scientists call the **Great Acceleration** (Steffen et al. 2015). World population grew from 2.5 billion in 1950 to 8 billion in 2022.
+Since 1950, human population, energy use, economic output and pollution have all grown faster than ever before, a change scientists call the **Great Acceleration** (Steffen et al. 2015). World population grew from 2.5 billion in 1950 to 8 billion in 2022, and about 8.2 billion in 2026 (US Census Bureau 2026).
 
-Burning fossil fuels has raised the carbon dioxide in the air from about 280 parts per million before industry to over 420 today, causing **climate change**: global temperatures have risen by over 1.1 °C. How the world meets its energy needs while limiting climate change, and how it shares the costs, is one of the main challenges of the twenty-first century (McNeill 2000).
+Burning fossil fuels has raised the carbon dioxide in the air from about 280 parts per million before industry to over 420 today, causing **climate change**. In 2025, the global temperature was about 1.44 °C above the 1850–1900 average, and 2023–2025 were the three warmest years on record, close to the 1.5 °C limit of the Paris Agreement (WMO 2026). How the world meets its energy needs while limiting climate change, and how it shares the costs, is one of the main challenges of the twenty-first century (McNeill 2000).
 
 ---
 
@@ -197,7 +217,7 @@ Burning fossil fuels has raised the carbon dioxide in the air from about 280 par
 - **Why Britain first?** How much did coal, wages, institutions and empire each matter?
 - **Is the world getting better?** How should gains in health and wealth be weighed against war, inequality and environmental harm?
 - **Climate.** Can the world stop climate change while still meeting the needs of a growing population?
-- **Recent history.** How will historians see the period since 2000, from the internet to the rise of China and new wars?
+- **Recent history.** How will historians see the period since 2000, from the internet and AI to the rise of China, the pandemic and the wars in Ukraine and the Middle East?
 
 ---
 
@@ -253,6 +273,12 @@ Answer each question before you open its answer. Run `bun run learn -- quiz hist
    Vaccines, antibiotics, clean water and better food (any two).
    </details>
 
+9. [recall] Name two events since 2020 that changed the world.
+   <details><summary>Answer</summary>
+
+   The COVID-19 pandemic; Russia's invasion of all of Ukraine in 2022; the wars in Gaza and with Iran; the fast spread of artificial intelligence (any two).
+   </details>
+
 ---
 
 ## Key References
@@ -267,7 +293,10 @@ Answer each question before you open its answer. Run `bun run learn -- quiz hist
 - **McNeill, J. R.** *Something New Under the Sun: An Environmental History of the Twentieth-Century World.* W. W. Norton, 2000.
 - **Steffen, W., et al.** "The Trajectory of the Anthropocene: The Great Acceleration." *The Anthropocene Review* 2 (2015): 81–98. https://doi.org/10.1177/2053019614564785
 - **Marx, K., and Engels, F.** *The Communist Manifesto.* 1848.
-- **World Bank.** *Poverty and Shared Prosperity 2022.* https://www.worldbank.org/en/publication/poverty-and-shared-prosperity
+- **World Bank.** *Poverty and Inequality Update, Fall 2025.* https://thedocs.worldbank.org/en/doc/229ff18129687a785f08af7cfb28e5e1-0350012025/original/WBG-Poverty-and-Inequality-Update-Fall-2025.pdf
+- **World Meteorological Organization.** "WMO confirms 2025 was one of warmest years on record." 14 January 2026. https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record
+- **World Health Organization.** *COVID-19 Dashboard: Deaths.* https://data.who.int/dashboards/covid19/deaths
+- **US Census Bureau.** "World Population Day: July 11, 2026." https://www.census.gov/newsroom/stories/world-population-day.html
 - **Our World in Data.** *Life Expectancy.* https://ourworldindata.org/life-expectancy-globally
 
 ---
@@ -295,7 +324,9 @@ Answer each question before you open its answer. Run `bun run learn -- quiz hist
 | **Cold War** | The rivalry between the US and the Soviet Union, about 1947–1991. |
 | **Decolonisation** | The end of colonial rule and the independence of colonies. |
 | **Vaccines** | Preparations that train the body's defences against a disease. |
-| **Extreme poverty** | Living on less than about two dollars a day. |
+| **Extreme poverty** | Living on less than about three dollars a day (the World Bank line since 2025). |
 | **Globalisation** | The growing connection of the world through trade, travel and communication. |
+| **Pandemic** | An outbreak of a disease that spreads across the whole world. |
+| **Artificial intelligence** | Computer programs that do tasks that once needed human thinking, such as writing or recognising images. |
 | **Great Acceleration** | The very fast growth of human activity and its environmental effects since 1950. |
 | **Climate change** | Long-term change in climate, now driven mainly by burning fossil fuels. |
