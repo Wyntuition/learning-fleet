@@ -1,0 +1,60 @@
+# Reference outline for microcontrollers.md: the key ideas a complete treatment needs.
+# Groups follow White, Making Embedded Systems (2nd ed.), Valvano, Embedded Systems:
+# Introduction to ARM Cortex-M Microcontrollers, and Horowitz and Hill, The Art of
+# Electronics (3rd ed., chapter 15, Microcontrollers).
+sources:
+  - title: White, E. Making Embedded Systems, 2nd ed. (O'Reilly, 2024)
+  - title: Valvano, J. W. Embedded Systems - Introduction to ARM Cortex-M Microcontrollers, 5th ed. (2014)
+  - title: Horowitz, P. and Hill, W. The Art of Electronics, 3rd ed. (Cambridge University Press, 2015), chapter 15
+ideas:
+  - id: what
+    group: What a microcontroller is
+    idea: A microcontroller is a small computer on one chip, the heart of an embedded system
+    terms: [microcontroller, embedded system]
+  - id: parts
+    group: What a microcontroller is
+    idea: Inside - processor core, flash, RAM and peripherals on one chip
+    terms: [core, flash, RAM, peripheral]
+    diagram: structure
+  - id: gpio
+    group: Inputs and outputs
+    idea: GPIO pins read switches and drive LEDs; pull-up resistors and debouncing
+    terms: [GPIO, pull-up, debounce]
+  - id: adc
+    group: Inputs and outputs
+    idea: The ADC turns a voltage into a number; resolution and sampling rate
+    terms: [ADC, resolution, sampling rate]
+  - id: pwm
+    group: Inputs and outputs
+    idea: PWM gives an average voltage by switching fast; duty cycle sets brightness or speed
+    terms: [PWM, duty cycle]
+  - id: timers
+    group: Time and events
+    idea: Hardware timers count clock ticks to measure and make time intervals
+    terms: [timer, prescaler]
+  - id: interrupts
+    group: Time and events
+    idea: Interrupts let hardware events run a short routine at once instead of polling
+    terms: [interrupt, polling, interrupt service routine]
+    diagram: process
+  - id: comms
+    group: Talking to other chips
+    idea: Serial buses - UART, I2C and SPI
+    terms: [UART, I2C, SPI]
+    diagram: comparison
+  - id: software
+    group: Software
+    idea: Firmware structure - a main loop or a real-time operating system
+    terms: [firmware, main loop, RTOS]
+  - id: toolchain
+    group: Software
+    idea: Writing, compiling, flashing and debugging code for a chip
+    terms: [compiler, debugger]
+  - id: power
+    group: Reliability
+    idea: Sleep modes let battery devices run for years
+    terms: [sleep mode, battery]
+  - id: watchdog
+    group: Reliability
+    idea: Watchdog timers and real-time deadlines keep devices safe
+    terms: [watchdog, real-time]

@@ -1,0 +1,51 @@
+# Reference outline for residential-wiring.md: the key ideas a complete treatment needs.
+# Groups follow NEC (NFPA 70, 2026) Articles 210, 230, 404 and 406, the NCCER
+# Electrical Level 1-2 residential modules, and Mullin and Simmons, Electrical
+# Wiring Residential (Cengage, 21st ed.).
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition (Articles 210, 230, 404, 406)
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: Mullin, R. C. and Simmons, P. Electrical Wiring Residential, 21st ed. (Cengage, 2024)
+  - title: NCCER, Electrical Level 1 and Level 2 Trainee Guides, 11th ed. (Pearson, 2023)
+    url: https://www.nccer.org/craft-catalog/electrical/
+ideas:
+  - id: service
+    group: The service
+    idea: A 120/240 V single-phase service - drop or lateral, meter, main disconnect, panel
+    terms: [120/240, meter, main breaker]
+    diagram: process
+  - id: service-rules
+    group: The service
+    idea: Newer service rules - outdoor emergency disconnect and surge protection for dwellings
+    terms: [emergency disconnect, surge]
+    level: intermediate
+  - id: panel
+    group: The panel
+    idea: Inside the panel - bus bars, single-pole and double-pole breakers, 120 V and 240 V circuits
+    terms: [bus, double-pole]
+  - id: required-circuits
+    group: Branch circuits
+    idea: Required branch circuits - kitchen small-appliance, laundry, bathroom and garage 20 A circuits
+    terms: [small-appliance, laundry, bathroom]
+  - id: receptacles
+    group: Branch circuits
+    idea: Receptacle spacing - 6 ft rule on walls, 24 in rule on countertops, tamper-resistant receptacles
+    terms: [6 ft, countertop, tamper-resistant]
+  - id: lighting
+    group: Branch circuits
+    idea: Lighting outlets and switching - required lighting, three-way and four-way switches, neutral at switches
+    terms: [three-way, four-way, switch loop]
+    diagram: structure
+  - id: appliances
+    group: Branch circuits
+    idea: Individual appliance circuits - range, dryer, water heater, dishwasher
+    terms: [individual branch circuit]
+  - id: stages
+    group: The job
+    idea: Stages of a job - plan, permit, rough-in, inspection, trim-out, final
+    terms: [rough-in, trim-out]
+    diagram: process
+  - id: other-codes
+    group: The job
+    idea: Smoke alarms and other rules come from the building code, not the NEC
+    terms: [smoke alarm, building code]

@@ -97,3 +97,7 @@ cards:
     bite: "VIII. Open Questions"
     front: "Name an open question about conductors."
     back: "Whether new aluminum alloys will be accepted again for small branch circuits, or how to handle harmonic heating."
+  - id: bending
+    bite: "Bending conduit"
+    front: "How far apart are the marks for a 6-inch offset with 30° bends, and how do you mark a 10-inch stub with a 5-inch take-up?"
+    back: "6 × 2.0 = 12 inches apart. Mark 10 − 5 = 5 inches from the end."
