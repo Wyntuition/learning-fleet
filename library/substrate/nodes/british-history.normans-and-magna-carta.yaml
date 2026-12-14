@@ -1,0 +1,10 @@
+id: british-history.normans-and-magna-carta
+title: "Normans, Magna Carta and Medieval Kingdoms"
+one_liner: "1066 to about 1300: the Norman Conquest, Domesday, Magna Carta, the first Parliaments, and the English conquest of Wales."
+tier: 2
+level: intermediate
+prerequisites:
+  - british-history.anglo-saxons-and-vikings
+related:
+  - history.medieval-world
+discipline: british-history

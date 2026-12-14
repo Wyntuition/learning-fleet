@@ -1,0 +1,12 @@
+id: british-history.stone-and-bronze-age
+title: "Stonehenge and the Bronze Age"
+one_liner: "Britain from the first farmers to the end of the Bronze Age, about 4000 to 800 BCE: monuments, metal, and the migrations that ancient DNA shows."
+tier: 1
+level: intermediate
+prerequisites:
+  - british-history.the-whole-story
+related:
+  - history.farming-and-settlement
+  - history.human-origins
+discipline: british-history
+primer_path: library/british-history/stone-and-bronze-age.md

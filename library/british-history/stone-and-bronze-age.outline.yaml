@@ -1,0 +1,92 @@
+# Reference outline for stone-and-bronze-age.md: the key ideas a complete treatment
+# of British prehistory from the first farmers to the end of the Bronze Age needs.
+# Groups follow Pryor, Britain BC, and Bradley, The Prehistory of Britain and Ireland,
+# updated with the ancient DNA papers (Brace 2019, Olalde 2018, Patterson 2022).
+# An idea is covered when one bite names all of its terms (word starts, any case).
+# A person must review this outline.
+sources:
+  - title: Bradley, R. The Prehistory of Britain and Ireland, 2nd ed. (Cambridge, 2019)
+  - title: Pryor, F. Britain BC (HarperCollins, 2003)
+  - title: Parker Pearson, M. Stonehenge - Exploring the Greatest Stone Age Mystery (Simon and Schuster, 2012)
+  - title: English Heritage, Stonehenge history and research pages
+    url: https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/
+ideas:
+  - id: island
+    group: Setting the scene
+    idea: Britain becomes an island as Doggerland floods; Mesolithic hunter-gatherers such as Cheddar Man
+    terms: [doggerland, mesolithic, cheddar man]
+  - id: dating
+    group: Setting the scene
+    idea: How prehistory is dated and divided - radiocarbon dating and the three periods
+    terms: [radiocarbon, neolithic, bronze age]
+    diagram: timeline
+  - id: farmers-arrive
+    group: The first farmers
+    idea: Farmers arrive about 4000 BCE with ancestry from Anatolia and mostly replace hunter-gatherers
+    terms: [farmers, anatolia, replace]
+  - id: farming-life
+    group: The first farmers
+    idea: Early farming life - cereals, cattle, and causewayed enclosures as meeting places
+    terms: [cereal, causewayed enclosure]
+  - id: tombs
+    group: The first farmers
+    idea: Long barrows and chambered tombs for the dead
+    terms: [long barrow, chambered tomb]
+  - id: orkney
+    group: The first farmers
+    idea: Orkney - Skara Brae and the Ness of Brodgar
+    terms: [orkney, skara brae, ness of brodgar]
+  - id: henges
+    group: Stonehenge and the great monuments
+    idea: Henges - a circular bank with the ditch inside
+    terms: [henge, ditch]
+  - id: stonehenge-phases
+    group: Stonehenge and the great monuments
+    idea: Stonehenge was built in stages, with sarsens, bluestones and the Altar Stone from far away
+    terms: [sarsen, bluestone, altar stone]
+    diagram: process
+  - id: stonehenge-why
+    group: Stonehenge and the great monuments
+    idea: Why Stonehenge was built - solstices, the dead, and feasts at Durrington Walls
+    terms: [solstice, durrington walls]
+  - id: avebury
+    group: Stonehenge and the great monuments
+    idea: Avebury and Silbury Hill
+    terms: [avebury, silbury hill]
+  - id: beaker
+    group: Beakers and metal
+    idea: Beaker people arrive about 2450 BCE and bring about 90 percent of later ancestry
+    terms: [beaker, ancient dna, steppe]
+    diagram: comparison
+  - id: amesbury-archer
+    group: Beakers and metal
+    idea: The Amesbury Archer - a rich migrant burial near Stonehenge
+    terms: [amesbury archer]
+  - id: metal
+    group: Beakers and metal
+    idea: Copper, tin and bronze - Great Orme mines and Cornish tin
+    terms: [copper, tin, great orme]
+  - id: wessex
+    group: Beakers and metal
+    idea: Round barrows and rich burials such as Bush Barrow
+    terms: [round barrow, bush barrow]
+  - id: landscape
+    group: The later Bronze Age
+    idea: Fields and roundhouses - farming organizes the land
+    terms: [field system, roundhouse]
+  - id: must-farm
+    group: The later Bronze Age
+    idea: Must Farm - a village on stilts that burned about 850 BCE
+    terms: [must farm]
+  - id: trade
+    group: The later Bronze Age
+    idea: Boats and trade across the Channel - the Dover boat
+    terms: [dover boat, trade]
+  - id: migration
+    group: The later Bronze Age
+    idea: A large migration between 1000 and 875 BCE, Celtic languages, and the spread of lactase persistence
+    terms: [migration, celtic, lactase]
+  - id: iron
+    group: The later Bronze Age
+    idea: Bronze hoards and the change to iron about 800 BCE
+    terms: [hoard, iron]

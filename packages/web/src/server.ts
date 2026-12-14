@@ -8,6 +8,7 @@ import {
   ReviewScopeSchema,
   TopicStatusSchema,
   CardGradeSchema,
+  ReviewPlanSchema,
   type CardState,
   type CheckAnswer,
   type LearnerCards,
@@ -38,6 +39,8 @@ import {
 } from "@learning-fleet/doc-check";
 import {
   addNote,
+  DEFAULT_PLAN,
+  FIXED_PRESET_DAYS,
   CALIBRATION_TOLERANCE,
   calibration,
   changedTopics,
@@ -72,6 +75,7 @@ import {
   troubleQuestions,
   addBiteCards,
   addOwnCard,
+  changeReviewPlan,
   backfill,
   deckKey,
   dueCards,
@@ -87,6 +91,9 @@ import {
   SECONDS_PER_CARD,
   splitKey,
   knowledgeView,
+  hiddenTopicIds,
+  isTopicOn,
+  setTopicOn,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, repoRoot } from "@learning-fleet/substrate";
@@ -198,12 +205,14 @@ function nodeView(node: Node, state: State, nodes: Node[]) {
     one_liner: node.one_liner ?? null,
     tier: node.tier,
     discipline: node.discipline,
+    on: isTopicOn(state, node),
     primer_path: node.primer_path ?? null,
     lab_path: node.lab_path ?? null,
     planned: !node.primer_path,
     status: topicStatus(state, node.id),
     mastery: mastery(ts),
     due: ts?.due ?? null,
+    done: ts?.done ?? null,
     stability_days: ts?.stability_days ?? null,
     last_score: q?.score ?? null,
     last_confidence: q?.confidence ?? null,
@@ -229,6 +238,19 @@ function knowledge(profileId?: string) {
   return knowledgeView(state, loadMap(root), loadProfiles(root), loadNodes(root), profileId ?? state.map_profile);
 }
 
+/**
+ * A goal's path starts with the topics it builds on, which can sit on other
+ * shelves (the electrician goal starts with How Science Works). Say so, so the
+ * next topic does not look like the wrong goal.
+ */
+function groundwork(next: Node, goal: { target_node_ids: string[] }, path: Node[], state: State, disciplines: { id: string; title: string }[]) {
+  const shelves = new Set(goal.target_node_ids.map((id) => path.find((n) => n.id === id)?.discipline));
+  if (shelves.has(next.discipline)) return null;
+  const left = path.filter((n) => !shelves.has(n.discipline) && !isComplete(topicStatus(state, n.id))).length;
+  const goalShelf = disciplines.find((d) => shelves.has(d.id))?.title ?? null;
+  return { shelf: disciplines.find((d) => d.id === next.discipline)?.title ?? next.discipline, left, goal_shelf: goalShelf };
+}
+
 function overview() {
   const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
@@ -239,7 +261,9 @@ function overview() {
   const path = goal ? pathForGoal(goal, nodes) : [];
   const next = goal ? nextNode(state, nodes, goals) : null;
   const today = localToday();
-  const views = path.map((n) => nodeView(n, state, nodes));
+  const allViews = path.map((n) => nodeView(n, state, nodes));
+  // Topics the learner turned off stay on the Path screen but leave the counts.
+  const views = allViews.filter((v) => v.on);
   return {
     learner: state.id,
     auth: ACCOUNTS,
@@ -250,8 +274,10 @@ function overview() {
     today,
     goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
     goal: goal && { id: goal.id, title: goal.title },
-    path: views,
+    path: allViews,
+    path_off_left: allViews.filter((v) => !v.on && !isComplete(v.status)).length,
     next: next ? nodeView(next, state, nodes) : null,
+    groundwork: next && goal ? groundwork(next, goal, path, state, disciplines) : null,
     due: dueTopics(state, nodes, today).map((d) => ({
       id: d.node.id,
       title: d.node.title,
@@ -260,7 +286,8 @@ function overview() {
       mastery: mastery(d.topic),
     })),
     all: nodes.map((n) => nodeView(n, state, nodes)),
-    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, tiers: d.tiers })),
+    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, description: d.description ?? "", tiers: d.tiers, on: !state.hidden_disciplines.includes(d.id) })),
+    off_topics: hiddenTopicIds(state, nodes).size,
     summary: {
       total: path.length,
       read: views.filter((v) => isComplete(v.status)).length,
@@ -278,7 +305,8 @@ function overview() {
     }),
     knowledge: { profile: kv.profile.title, ...kv.summary },
     notes_open: state.notes.filter((n) => !n.resolved).length,
-    cards_due: dueCards(loadCards(learner(), root), today).total,
+    cards_due: dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes)).total,
+    review_plan: state.review_plan ?? DEFAULT_PLAN,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
 }
@@ -385,6 +413,8 @@ function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[
       mastery: mastery(topic),
       due: topic.due,
       due_in_days: topic.due ? daysBetween(today, topic.due) : null,
+      done: !!topic.done,
+      plan: state.review_plan?.mode === "fixed" ? { step: topic.review_step, reviews: state.review_plan.gaps_days.length } : null,
     });
   }
   saveState(state, root);
@@ -464,7 +494,7 @@ function biteRead(nodeId: string, biteId: string) {
   const state = loadOrCreateState(learner(), root);
   const cards = loadCards(learner(), root);
   const section = markBiteRead(state, nodeId, deck.bites, biteId);
-  const added = addBiteCards(cards, nodeId, deck, [biteId]);
+  const added = addBiteCards(cards, nodeId, deck, [biteId], localToday(), state.review_plan);
   saveState(state, root);
   saveCards(learner(), cards, root);
   return { added, section_done: section, bites_read: state.topics[nodeId].bites_read.length, bites_total: deck.bites.length };
@@ -479,13 +509,14 @@ function cardsDue() {
     return deck ? { deck, own: ownCards(cards, nodeId) } : null;
   };
   if (refreshDeck(cards, lookup)) saveCards(learner(), cards, root);
-  const due = dueCards(cards);
+  const due = dueCards(cards, undefined, undefined, hiddenTopicIds(loadOrCreateState(learner(), root), nodes));
   const items = due.keys.map((k) => cardView(k, cards.deck[k], cards, nodes)).filter((x) => x !== null);
   return {
     items,
     total: due.total,
     minutes: Math.max(1, Math.round((items.length * SECONDS_PER_CARD) / 60)),
     deck: Object.values(cards.deck).filter((c) => !c.suspended).length,
+    done: Object.values(cards.deck).filter((c) => !c.suspended && c.done).length,
     can_backfill: canBackfill(cards),
   };
 }
@@ -495,6 +526,11 @@ function canBackfill(cards: LearnerCards): boolean {
   const state = loadOrCreateState(learner(), root);
   const inDeck = new Set(Object.keys(cards.deck).map((k) => splitKey(k).nodeId));
   return Object.entries(state.topics).some(([id, ts]) => ts.sections_read.length > 0 && !inDeck.has(id));
+}
+
+/** The learner's review schedule (growing gaps unless they chose a fixed plan). */
+function reviewPlan() {
+  return loadOrCreateState(learner(), root).review_plan ?? DEFAULT_PLAN;
 }
 
 function withCard<T>(key: string, fn: (cs: CardState, cards: LearnerCards) => T): T {
@@ -625,6 +661,32 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     saveState(state, root);
     return Response.json(knowledge());
   }
+  if (p === "/api/topics/on" && req.method === "POST") {
+    const b = await body<{ kind: string; id: string; on: boolean }>();
+    if ((b.kind !== "discipline" && b.kind !== "topic") || typeof b.id !== "string" || typeof b.on !== "boolean") {
+      throw new HttpError(400, "kind (discipline or topic), id and on are required");
+    }
+    const state = loadOrCreateState(learner(), root);
+    try {
+      setTopicOn(state, loadNodes(root), loadDisciplines(root).map((d) => d.id), { kind: b.kind, id: b.id, on: b.on });
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    saveState(state, root);
+    return Response.json(overview());
+  }
+  if (p === "/api/review-plan" && req.method === "POST") {
+    const b = await body<{ mode?: string; gaps_days?: unknown }>();
+    if (b.mode !== "growing" && b.mode !== "fixed") throw new HttpError(400, "mode must be growing or fixed");
+    const plan = ReviewPlanSchema.safeParse({ mode: b.mode, gaps_days: b.gaps_days ?? FIXED_PRESET_DAYS });
+    if (!plan.success) throw new HttpError(400, "Each gap must be a whole number of days from 1 to 365, with 1 to 10 gaps.");
+    const state = loadOrCreateState(learner(), root);
+    const cards = loadCards(learner(), root);
+    const resumed = changeReviewPlan(state, cards, plan.data);
+    saveState(state, root);
+    saveCards(learner(), cards, root);
+    return Response.json({ ...overview(), resumed });
+  }
   if (p === "/api/mark" && req.method === "POST") {
     const { nodeId, status } = await body<{ nodeId: string; status: string }>();
     const state = markTopic(loadOrCreateState(learner(), root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
@@ -670,7 +732,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
       const ts = state.topics[b.nodeId];
       ts.bites_read = [...new Set([...ts.bites_read, ...ids])];
       const cards = loadCards(learner(), root);
-      if (addBiteCards(cards, b.nodeId, deck, ids)) saveCards(learner(), cards, root);
+      if (addBiteCards(cards, b.nodeId, deck, ids, localToday(), state.review_plan)) saveCards(learner(), cards, root);
     }
     saveState(state, root);
     return Response.json({ sections_read: state.topics[b.nodeId].sections_read });
@@ -688,8 +750,8 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     return Response.json(
       withCard(String(b.key), (cs) => {
         if (p === "/api/cards/recall") recallInReader(cs, grade.data);
-        else gradeCard(cs, grade.data);
-        return { due: cs.due, stability_days: cs.stability_days, due_in_days: daysBetween(localToday(), cs.due) };
+        else gradeCard(cs, grade.data, localToday(), reviewPlan());
+        return { due: cs.done ? null : cs.due, done: !!cs.done, stability_days: cs.stability_days, due_in_days: cs.done ? null : daysBetween(localToday(), cs.due) };
       }),
     );
   }
@@ -716,7 +778,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const cards = loadCards(learner(), root);
     let card;
     try {
-      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash);
+      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash, localToday(), reviewPlan());
     } catch (e) {
       throw new HttpError(400, (e as Error).message);
     }

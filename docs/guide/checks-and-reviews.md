@@ -30,7 +30,9 @@ If you miss a question, the app links to the section that explains the answer. Q
 | 60–84% | **shaky** | The gap grows only a little. Reread the sections you missed. |
 | under 60% | **gap** | The topic comes back tomorrow. Reread it, then check again. |
 
-A topic is **durable** when you pass a review after a gap of 30 days or more. Gaps grow up to one year.
+This table is for **growing gaps**, the default review schedule. A topic is **durable** when you pass a review after a gap of 30 days or more. Gaps grow up to one year.
+
+On a **fixed plan** (see [Review schedule](review-schedule.md)), a pass moves the topic to the next gap, and after the last review the topic is **done**. 60–84% repeats the same review after the first gap. Under 60% starts the plan again.
 
 Other labels: **unread**, and **read, not self-checked** (you read it but did not check it yet).
 

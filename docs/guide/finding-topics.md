@@ -1,17 +1,21 @@
 ---
 title: Finding topics
 summary: Your path, all topics, the map of knowledge, search and the glossary.
-order: 5
+order: 6
 screens: [path, topics, knowledge, search]
 ---
 
 ## Path
 
-**Path** shows the topics of your goal in the order to learn them. Each row shows the topic's label (unread, solid, gap, and so on) and the next step for it. Tap **⋯** on a row for other actions.
+**Path** shows the topics of your goal in the order to learn them. A topic that you turned off shows the label **off**. Each row shows the topic's label (unread, solid, gap, and so on) and the next step for it. Tap **⋯** on a row for other actions.
 
-## All topics
+## Topics
 
-**Topics** (on a computer: **All topics**) shows every topic in the library, by shelf and tier. A tier is a level inside a shelf: tier 1 comes first.
+**Topics** (on a computer: **All topics**) lists the shelves. A shelf is a subject, such as Chemistry or World History. Each shelf shows how many of its topics you have read, a progress bar, and how many reviews are due.
+
+Tap a shelf to see its description and its topics by tier. A tier is a level inside a shelf: tier 1 comes first. Tap **← All shelves** to go back.
+
+Topics that you turned off are not shown here. See [Manage topics](manage-topics.md).
 
 ## Knowledge
 

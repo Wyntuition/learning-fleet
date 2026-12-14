@@ -1,0 +1,10 @@
+id: british-history.stuarts-and-civil-wars
+title: "Stuarts, Civil Wars and Union"
+one_liner: "1603 to 1714: the union of the crowns, the civil wars in three kingdoms, the republic, the Glorious Revolution and the 1707 Union."
+tier: 3
+level: intermediate
+prerequisites:
+  - british-history.tudors-and-reformation
+related:
+  - history.early-modern-world
+discipline: british-history

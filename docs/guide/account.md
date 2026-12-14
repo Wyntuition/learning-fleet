@@ -1,7 +1,7 @@
 ---
 title: Your account
 summary: Sign in, change your password, and sign out.
-order: 6
+order: 8
 screens: [account]
 ---
 
