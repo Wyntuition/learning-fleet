@@ -42,7 +42,7 @@ Voltage is always measured *between* two points. "The voltage at this point" has
 A **circuit** is a closed loop. Current flows out of the source, through the parts, and back into the source. If the loop is broken anywhere, current stops everywhere in that loop. A break is called an **open circuit**. A switch is a deliberate break that you can open and close.
 
 ```mermaid
-flowchart LR
+flowchart TD
   B["Battery<br/>(source, 9 V)"] -->|current out of +| S["Switch<br/>(closed)"]
   S --> L["Lamp<br/>(load)"]
   L -->|current back to −| B
@@ -107,7 +107,7 @@ R_total = R1 + R2 + R3 + …
 The source voltage divides among the parts in proportion to their resistance. Two resistors in series make a **voltage divider**, the most common way to get a smaller voltage from a larger one.
 
 ```mermaid
-flowchart LR
+flowchart TD
   P["+12 V"] --> R1["R1 = 8 kΩ"]
   R1 --> M(("Vout"))
   M --> R2["R2 = 4 kΩ"]
@@ -135,7 +135,7 @@ The outlets and lights in a building are wired in parallel. Each device gets the
 Many circuits mix series and parallel parts. To find the total current, replace groups of parts with their equivalent resistance, one step at a time, until one resistor is left. Then work back out to find each current and voltage.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Find a group that is<br/>purely series or<br/>purely parallel"] --> B["Replace it with its<br/>equivalent resistance"]
   B --> C{"One resistor<br/>left?"}
   C -->|no| A
@@ -153,7 +153,7 @@ flowchart LR
 
 ### Short circuits
 
-A **short circuit** is a path with almost no resistance between two points that should have a voltage between them. By Ohm's law, a very small resistance means a very large current. If a metal spanner touches both terminals of a car battery, the current can be hundreds of amps, limited only by the battery's internal resistance. The spanner can get red hot and the battery can be damaged or burst.
+A **short circuit** is a path with almost no resistance between two points that should have a voltage between them. By Ohm's law, a very small resistance means a very large current. If a metal spanner touches both terminals of a car battery, the current can be hundreds or even thousands of amps, limited only by the battery's internal resistance. The spanner can get red hot and the battery can be damaged or burst.
 
 In a building, a short circuit is a fault between conductors. Fuses and circuit breakers exist to open the circuit before the large current overheats the wiring. The [Electrical Safety](../electrician/electrical-safety.md) primer covers the danger to people.
 
@@ -224,8 +224,17 @@ A **capacitor** is two conductors separated by an insulator. When a voltage is a
 When a capacitor charges through a resistor, its voltage does not jump at once. It rises fast at first and then more slowly. The **time constant** τ (tau) = R × C sets the pace. After one time constant, the capacitor reaches about 63% of the source voltage; after five, it is above 99% and is treated as full (OpenStax 2016).
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb"
+---
 xychart-beta
-  title "Charging a capacitor from 9 V through R, with tau = RC = 1 s"
+  title "Charging from 9 V, tau = RC = 1 s"
   x-axis "Time (s)" [0, 1, 2, 3, 4, 5]
   y-axis "Capacitor voltage (V)" 0 --> 9
   line [0, 5.69, 7.78, 8.55, 8.84, 8.94]

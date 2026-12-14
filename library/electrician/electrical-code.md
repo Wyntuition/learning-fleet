@@ -40,7 +40,7 @@ It does not cover the utility's own generation, transmission and distribution li
 The NEC is revised every three years. The 2026 edition followed 2023 and 2020. Anyone can take part:
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Public input:<br/>anyone proposes<br/>a change"] --> B["Code-making panels<br/>meet and vote:<br/>First Draft"]
   B --> C["Public comment<br/>on the draft"]
   C --> D["Panels vote again:<br/>Second Draft"]
@@ -78,18 +78,21 @@ The NEC is divided into an introduction (Article 90), nine chapters and informat
 
 ```mermaid
 flowchart TD
-  G["Chapters 1–4: apply to all installations"]
-  G --> C1["1 General: definitions (100),<br/>general requirements (110),<br/>load calculations (120)"]
-  G --> C2["2 Wiring and Protection:<br/>branch circuits, feeders, services,<br/>overcurrent, grounding"]
-  G --> C3["3 Wiring Methods and Materials:<br/>conductors, cables, conduit, boxes"]
-  G --> C4["4 Equipment for General Use:<br/>devices, lights, appliances, motors"]
-  S["Chapters 5–7: modify or add to 1–7<br/>for special cases"]
-  S --> C5["5 Special Occupancies:<br/>hazardous locations, hospitals"]
-  S --> C6["6 Special Equipment:<br/>EV chargers, pools, solar PV"]
-  S --> C7["7 Special Conditions:<br/>emergency systems, other sources"]
-  O["Stand-alone"] --> C8["8 Communications Systems"]
-  O --> C9["9 Tables: conductor and conduit data"]
+  G["Chapters 1–4<br/>apply to every installation"] --> S["Chapters 5–7<br/>add to or change 1–4<br/>for special cases"]
+  S ~~~ O["Chapters 8 and 9<br/>communications and tables<br/>stand alone"]
 ```
+
+| Chapter | Title | Examples |
+|---|---|---|
+| 1 | General | Definitions (Article 100), general requirements (110), load calculations (120) |
+| 2 | Wiring and Protection | Branch circuits, feeders, services, overcurrent protection, grounding |
+| 3 | Wiring Methods and Materials | Conductors, cables, conduit, boxes |
+| 4 | Equipment for General Use | Wiring devices, lights, appliances, motors, transformers |
+| 5 | Special Occupancies | Hazardous locations, health care facilities |
+| 6 | Special Equipment | EV chargers, swimming pools, solar PV |
+| 7 | Special Conditions | Emergency systems, other power sources |
+| 8 | Communications Systems | Telephone, antenna and network cabling |
+| 9 | Tables | Conductor properties, conduit fill |
 
 The key idea: Chapters 1–4 apply to everything. Chapters 5, 6 and 7, the **special occupancies**, special equipment and special conditions, add to or change those general rules for particular cases. So for a swimming pool, you start with the general rules and then apply Article 680, which wins where it differs. Chapter 8 (communications) stands on its own unless it refers back. The **chapter** 9 tables give data such as conductor sizes and conduit fill. The informative annexes give examples and extra information, but they are not rules.
 
@@ -131,7 +134,7 @@ The NEC requires listed or labeled equipment to be installed and used according 
 **Worked example:** A homeowner wants a new receptacle in an unfinished basement. Does it need GFCI protection?
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Name the subject:<br/>receptacle, basement,<br/>dwelling, GFCI"] --> B["Search the index<br/>or table of contents"]
   B --> C["Read the section:<br/>210.8(A)"]
   C --> D["Check definitions<br/>in Article 100"]

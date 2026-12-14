@@ -26,8 +26,17 @@ A generator that spins at a steady speed makes a voltage shaped like a **sine wa
 - The **period** T is the time for one cycle: T = 1 ÷ f. At 60 Hz, T = 1 ÷ 60 ≈ 16.7 ms.
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb"
+---
 xychart-beta
-  title "One cycle of 120 V RMS, 60 Hz mains (peak about 170 V)"
+  title "120 V RMS, 60 Hz: one cycle"
   x-axis "Time (ms)" [0, 2.1, 4.2, 6.3, 8.3, 10.4, 12.5, 14.6, 16.7]
   y-axis "Voltage (V)" -180 --> 180
   line [0, 120, 170, 120, 0, -120, -170, -120, 0]
@@ -143,8 +152,17 @@ A filter passes some frequencies and blocks others. The simplest is a resistor a
 The **cutoff frequency** is where the output falls to 70.7% of the input (−3 dB): f_c = 1 ÷ (2πRC).
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb"
+---
 xychart-beta
-  title "RC low-pass filter, cutoff 1 kHz: output / input"
+  title "RC low-pass, cutoff 1 kHz"
   x-axis "Frequency (Hz)" ["10", "100", "1k", "10k", "100k"]
   y-axis "Gain" 0 --> 1
   line [1.0, 0.995, 0.707, 0.0995, 0.01]
@@ -167,10 +185,9 @@ In AC circuits, there are three kinds of power (IEEE 2010):
 They form a right triangle: S² = P² + Q².
 
 ```mermaid
-flowchart LR
-  P["Real power P<br/>(watts): does work"] -->|"at 90° add"| Q["Reactive power Q<br/>(var): sloshes back and forth"]
-  P -->|"hypotenuse"| S["Apparent power S = V × I<br/>(VA): what the wires carry"]
-  Q --> S
+flowchart TD
+  P["Real power P (W)<br/>does work"] --> S["Apparent power S (VA)<br/>S² = P² + Q²<br/>what the wires carry"]
+  Q["Reactive power Q (var)<br/>flows back and forth"] --> S
 ```
 
 **Worked example:** For the motor winding above (2.4 A, R = 30 Ω, X_L = 40 Ω, 120 V): P = 2.4² × 30 = 172.8 W. Q = 2.4² × 40 = 230.4 var. S = 120 × 2.4 = 288 VA. Check: √(172.8² + 230.4²) = 288.

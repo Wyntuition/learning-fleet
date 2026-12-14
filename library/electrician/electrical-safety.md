@@ -88,13 +88,13 @@ An unqualified person, such as a painter or an apprentice on the first day, must
 
 NFPA 70E draws imaginary lines around exposed live parts. The closer you go, the more training and protection you need (NFPA 2024).
 
-| Boundary | What it means | 120 V or 240 V (50–150 V class) | 208 V to 480 V (151–750 V class) |
+| Boundary | What it means | 50–150 V class (such as 120 V) | 151–750 V class (such as 240 V, 208 V, 480 V) |
 |---|---|---|---|
 | **Limited approach boundary** | Unqualified people must stay out unless escorted | 3 ft 6 in from a fixed part (10 ft from a movable conductor) | 3 ft 6 in from a fixed part (10 ft from a movable conductor) |
 | **Restricted approach boundary** | Only qualified persons with shock protection may cross it | Avoid contact | 1 ft 0 in |
 | **Arc flash boundary** | Inside it, an arc can cause a second-degree burn (1.2 cal/cm²) | Set by the arc flash risk assessment | Set by the arc flash risk assessment |
 
-Source: NFPA 70E (2024), table 130.4(E)(a), for AC systems (phase to phase). A 240 V home service falls in the 151–750 V class only between its two hot legs; each leg is 120 V to ground.
+Source: NFPA 70E (2024), table 130.4(E)(a), for AC systems. The class uses the system's phase-to-phase voltage, so a 120/240 V home service is in the 151–750 V class.
 
 The arc flash boundary is different for every piece of equipment, because it depends on how much fault current the system can deliver and how fast the protection clears it. It is often larger than the shock boundaries.
 
@@ -122,7 +122,7 @@ The order matters. Protective equipment only reduces an injury after something h
 The default rule is: turn it off. An **electrically safe work condition** means that equipment is disconnected from every source, locked out, tested and shown to have no voltage, and grounded where needed (NFPA 2024). **Energized work** (work on or near live parts) is allowed only when turning the power off would create a greater hazard, such as shutting down life-support equipment, or when the task cannot be done with the power off, such as some testing and troubleshooting. Even then, a written energized work permit is usually required (OSHA 1910.333; NFPA 2024).
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["1. Find every source<br/>(drawings, labels)"] --> B["2. Stop the load,<br/>open the disconnect"]
   B --> C["3. Look: are the<br/>switch blades open?"]
   C --> D["4. Release<br/>stored energy"]
@@ -196,7 +196,7 @@ Use a meter rated for the highest category and voltage where you will use it, fo
 
 ### Ground-fault protection (GFCI)
 
-A **GFCI** (ground-fault circuit interrupter) compares the current that goes out on the hot conductor with the current that comes back on the neutral. If more than about 5 mA is missing, it must be leaking somewhere, possibly through a person. The GFCI then opens the circuit in a fraction of a second, fast enough to prevent most deaths from shock (UL 943; CPSC).
+A **GFCI** (ground-fault circuit interrupter) compares the current that goes out on the hot conductor with the current that comes back on the neutral. If more than about 5 mA is missing, it must be leaking somewhere, possibly through a person. The GFCI then opens the circuit in a fraction of a second, fast enough to prevent most deaths from shock (UL 943).
 
 The National Electrical Code requires GFCI protection in places where people and water meet: bathrooms, kitchens, garages, outdoors, basements and near sinks, and the list has grown in each edition. Outside North America, the same device is called an RCD (residual-current device). Press the test button monthly.
 
@@ -230,7 +230,7 @@ Most safety comes from habits that you repeat every day:
 If someone is being shocked, do not touch them. You may become part of the circuit. Respond in this order (NIOSH 2009):
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Do not touch<br/>the person"] --> B["Cut the power:<br/>breaker, switch or plug"]
   B --> C["If you cannot:<br/>push them free with dry<br/>wood or plastic"]
   C --> D["Call emergency<br/>services"]

@@ -82,7 +82,7 @@ Resistance and continuity must only be measured on de-energized circuits, becaus
 
 A **clamp meter** has jaws that close around one conductor and measure the current from its magnetic field, without breaking the circuit. This makes current measurement fast and safe. Clamp only one conductor: if you clamp a whole cable, the current going out on the hot and back on the neutral cancel, and you read about zero.
 
-**Example:** A 1,500 W space heater on a 120 V circuit should draw 1,500 ÷ 120 = 12.5 A. Clamping the hot conductor and reading 12.5 A confirms that it works. Reading 16 A on a 15 A circuit tells you that the circuit is overloaded and the breaker will trip.
+**Example:** A 1,500 W space heater on a 120 V circuit should draw 1,500 ÷ 120 = 12.5 A. Clamping the hot conductor and reading 12.5 A confirms that it works. Reading 16 A on a 15 A circuit tells you that the circuit is overloaded and the breaker can trip.
 
 ### Quick testers
 
@@ -128,7 +128,7 @@ A worked example on a standard US 120 V outlet. The **hot** is the short slot, t
 | Test | Normal reading | What another reading means |
 |---|---|---|
 | Hot to neutral | About 120 V (114–126 V is the normal service range) | 0 V: no power, open hot or open neutral |
-| Hot to ground | About 120 V | 0 V with hot–neutral 120 V: open ground |
+| Hot to ground | About 120 V | 0 V with hot–neutral 120 V: open ground, or hot and neutral reversed (check the next row) |
 | Neutral to ground | Near 0 V (a few volts under load is normal) | 120 V: hot and neutral are reversed |
 
 The normal range comes from ANSI C84.1 (ANSI 2020). A neutral-to-ground reading of several volts with the circuit loaded can mean a long run, a heavily loaded neutral, or a loose neutral connection, which should be found and fixed. The Troubleshooting topic on this shelf goes further.
