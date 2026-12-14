@@ -4,7 +4,13 @@ title: How Science Works
 status: review
 node: science.how-science-works
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, base-rate arithmetic, 8 quiz answers, references. 1
+      fixed, 0 left for a person; see reports/fact-check/how-science-works.md."
 ---
 # How Science Works
 
@@ -130,7 +136,7 @@ Two things that rise and fall together are **correlated**. That does not mean on
 
 ### Getting from correlation to cause
 
-Sometimes randomized experiments are impossible or unethical, yet we still reach firm causal conclusions. Smoking and lung cancer is the landmark case: Richard Doll and Austin Bradford Hill's 1950 study, followed by many others, built a case no single study could make alone. In 1965 Bradford Hill summarized the considerations that make a causal reading more convincing:
+Sometimes randomized experiments are impossible or unethical, yet we still reach firm causal conclusions. Smoking and lung cancer is the landmark case: Richard Doll and Austin Bradford Hill's 1950 study, followed by many others, built a case no single study could make alone. In 1965 Bradford Hill listed nine considerations that make a causal reading more convincing. Six of the most used are:
 
 | Consideration | Question it asks |
 |---------------|------------------|

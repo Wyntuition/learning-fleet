@@ -4,7 +4,13 @@ title: Stars, Galaxies, and the Universe
 status: review
 node: science.cosmology
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 2 fixed, 0 left for a
+      person; see reports/fact-check/cosmology.md."
 ---
 # Stars, Galaxies, and the Universe
 
@@ -60,7 +66,7 @@ In the 1910s, Ejnar **Hertzsprung** and Henry Norris Russell each plotted stars 
 | Red giant (old star) | Red, cool surface, very bright | About 1–8 | Late stage |
 | White dwarf (dead core) | White, hot, dim | About 0.6 | Cools for billions of years |
 
-Massive stars burn much faster than small ones. A star 10 times the Sun's mass lives only about 1/1,000 as long.
+Massive stars burn much faster than small ones. A star 10 times the Sun's mass lives only about 1/400 as long, some 25 million years.
 
 ### The life of a star
 
@@ -192,7 +198,7 @@ So everything that physics and chemistry describe, every atom in every star, is 
 
 ### Ripples in space
 
-In 2015, the LIGO detectors in the United States felt a tiny stretching and squeezing of space, smaller than a thousandth of the width of a proton. It came from two black holes, each about 30 times the Sun's mass, that merged 1.3 billion light-years away (Abbott et al. 2016). Einstein had predicted such **gravitational waves** in 1916. They give a new way to observe the universe, from events that give off little or no light.
+In 2015, the LIGO detectors in the United States felt a tiny stretching and squeezing of space, about a four-hundredth of the width of a proton. It came from two black holes, each about 30 times the Sun's mass, that merged 1.3 billion light-years away (Abbott et al. 2016). Einstein had predicted such **gravitational waves** in 1916. They give a new way to observe the universe, from events that give off little or no light.
 
 ---
 

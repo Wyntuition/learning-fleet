@@ -72,7 +72,7 @@ cards:
   - id: pin-factory
     bite: "Division of labour"
     front: "In Smith's pin factory, how many pins did ten specialised workers make per day?"
-    back: "About 48,000, compared with perhaps 20 for one worker alone."
+    back: "About 48,000, compared with fewer than 20 for one worker alone."
   - id: comparative-advantage
     bite: "Comparative advantage"
     front: "What decides who should make what in trade?"

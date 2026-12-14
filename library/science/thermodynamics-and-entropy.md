@@ -4,7 +4,14 @@ title: Thermodynamics and Entropy
 status: review
 node: science.thermodynamics-and-entropy
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, Carnot and COP arithmetic, 8 quiz answers. 1 fixed,
+      0 left for a person; see
+      reports/fact-check/thermodynamics-and-entropy.md."
 ---
 # Thermodynamics and Entropy
 
@@ -292,7 +299,7 @@ Each step of cooling removes a smaller amount of entropy than the last, so absol
 | Liquid helium at about 4.2 K | Heike Kamerlingh Onnes, Leiden, 10 July 1908 | Opened the realm of ultra-low temperatures |
 | Superconductivity | Kamerlingh Onnes, 1911 | Mercury's electrical resistance vanished below about 4 K |
 | Superfluid helium | Pyotr Kapitsa, and separately John Allen and Don Misener, 1937–1938 | Liquid helium below about 2.2 K flows with no viscosity |
-| Bose–Einstein condensate | Eric Cornell and Carl Wieman, 1995 | Thousands of atoms share a single quantum state |
+| Bose–Einstein condensate | Eric Cornell and Carl Wieman, and separately Wolfgang Ketterle, 1995 | Thousands of atoms share a single quantum state |
 
 Motion does not stop at absolute zero. Quantum physics requires every particle to keep a minimum "zero-point" jiggle, which is why helium stays liquid near absolute zero unless it is squeezed under high pressure. Absolute zero is the state of *lowest* energy, not zero energy.
 

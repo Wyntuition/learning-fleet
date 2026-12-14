@@ -4,7 +4,14 @@ title: Reading Charts and Data
 status: review
 node: thinking.reading-charts-and-data
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Chart arithmetic, margin of error, normal curve, 8 quiz answers, cards. 3
+      fixed, 0 left for a person; see
+      reports/fact-check/reading-charts-and-data.md."
 ---
 # Reading Charts and Data
 
@@ -90,13 +97,13 @@ config:
       plotColorPalette: "#c2410c"
 ---
 xychart-beta
-  title "Same data, axis from 95: a 3% gap looks like 3 times"
+  title "Same data, axis from 95: a 3-point gap looks like 4 times"
   x-axis ["Brand A", "Brand B"]
   y-axis "Satisfied customers (%)" 95 --> 99
   bar [96, 98.9]
 ```
 
-In this chart, Brand B's bar looks about three times as tall as Brand A's. The real values are 96% and 98.9%: a gap of about 3 percentage points. With the axis from 0 to 100, the bars would look almost the same height.
+In this chart, Brand B's bar looks about four times as tall as Brand A's. The real values are 96% and 98.9%: a gap of about 3 percentage points. With the axis from 0 to 100, the bars would look almost the same height.
 
 For line charts, a non-zero axis is often fine, because a line shows change, not size. A chart of body temperature from 0 °C would hide a fever. But the chart should make the scale clear.
 
@@ -192,7 +199,7 @@ The size of the population matters little. A well-chosen random sample of 1,000 
 
 ### Who is missing?
 
-**Sampling bias** happens when the way a sample is chosen leaves some groups out or over-counts others. The most famous case: in 1936, the *Literary Digest* magazine polled over two million people and predicted that Alf Landon would beat Franklin Roosevelt. Roosevelt won in a landslide. The magazine had drawn its sample largely from lists of car owners and telephone users, who were richer than average in the Depression, and only about a quarter of those it asked replied (Squire 1988). A huge biased sample is worse than a small random one.
+**Sampling bias** happens when the way a sample is chosen leaves some groups out or over-counts others. The most famous case: in 1936, the *Literary Digest* magazine mailed ballots to about ten million people, got over two million back, and predicted that Alf Landon would beat Franklin Roosevelt. Roosevelt won in a landslide. The magazine had drawn its sample largely from lists of car owners and telephone users, who were richer than average in the Depression, and only about a quarter of those it asked replied (Squire 1988). A huge biased sample is worse than a small random one.
 
 A related trap is **survivorship** bias: looking only at those who survived a process. In the Second World War, the statistician Abraham Wald studied bullet holes on returning bombers. The planes that came back had few holes near the engines. Wald's point was that planes hit there did not come back, so those were the places that needed more armour.
 
@@ -251,7 +258,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz thin
    A line chart. It is the best chart for showing change over time.
    </details>
 
-3. [explain] A bar chart shows two products at 96% and 98.9% satisfaction, but one bar looks three times taller. What is going on?
+3. [explain] A bar chart shows two products at 96% and 98.9% satisfaction, but one bar looks about four times taller. What is going on?
    <details><summary>Answer</summary>
 
    The y-axis does not start at zero; it is truncated, perhaps at 95%. Bar length no longer matches the amount, so a 3-point gap looks huge.
@@ -291,7 +298,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz thin
 
 ## Key References
 
-- **American Statistical Association.** *GAISE II: Guidelines for Assessment and Instruction in Statistics Education.* ASA, 2016. https://www.amstat.org/education/guidelines-for-assessment-and-instruction-in-statistics-education-(gaise)-reports
+- **American Statistical Association.** *GAISE II: Pre-K–12 Guidelines for Assessment and Instruction in Statistics Education.* ASA, 2020. https://www.amstat.org/education/guidelines-for-assessment-and-instruction-in-statistics-education-(gaise)-reports
 - **Illowsky, B., & Dean, S.** *Introductory Statistics 2e.* OpenStax, Rice University, 2023. https://openstax.org/books/introductory-statistics-2e/pages/preface
 - **Cleveland, W. S., & McGill, R.** "Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods." *Journal of the American Statistical Association* 79, 1984. https://doi.org/10.1080/01621459.1984.10478080
 - **Bickel, P. J., Hammel, E. A., & O'Connell, J. W.** "Sex Bias in Graduate Admissions: Data from Berkeley." *Science* 187, 1975. https://doi.org/10.1126/science.187.4175.398

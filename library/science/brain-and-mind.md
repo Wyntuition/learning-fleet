@@ -4,7 +4,13 @@ title: The Brain and Mind
 status: review
 node: science.brain-and-mind
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 1 fixed, 0 left for a
+      person; see reports/fact-check/brain-and-mind.md."
 ---
 # The Brain and Mind
 
@@ -154,7 +160,7 @@ flowchart TD
 
 In 1953, a man known as patient **H.M.** (Henry Molaison) had surgery to stop severe epilepsy. The surgeon removed parts of both temporal lobes, including most of the **hippocampus**. The seizures improved, but H.M. could no longer form new long-term memories of facts or events. He could hold a conversation, but forgot it minutes later. He met Brenda Milner, the psychologist who studied him, many times, and never remembered her.
 
-Yet H.M. could still learn new skills. He got better at tracing a star in a mirror over several days, while saying each time that he had never done it before (Scoville & Milner 1957). This showed that explicit and implicit memory use different systems, and that the hippocampus is needed to form new explicit memories.
+Yet H.M. could still learn new skills. He got better at tracing a star in a mirror over several days, while saying each time that he had never done it before (Milner 1962). This showed that explicit and implicit memory use different systems, and that the hippocampus is needed to form new explicit memories.
 
 ### Memory rebuilds the past
 
@@ -308,6 +314,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 - **Azevedo, F. A. C., et al.** "Equal Numbers of Neuronal and Nonneuronal Cells Make the Human Brain an Isometrically Scaled-Up Primate Brain." *Journal of Comparative Neurology* 513, 2009. https://doi.org/10.1002/cne.21974
 - **Hodgkin, A. L., & Huxley, A. F.** "A Quantitative Description of Membrane Current and Its Application to Conduction and Excitation in Nerve." *The Journal of Physiology* 117, 1952. https://doi.org/10.1113/jphysiol.1952.sp004764
 - **Scoville, W. B., & Milner, B.** "Loss of Recent Memory after Bilateral Hippocampal Lesions." *Journal of Neurology, Neurosurgery and Psychiatry* 20, 1957. https://doi.org/10.1136/jnnp.20.1.11
+- **Milner, B.** "Les troubles de la mémoire accompagnant des lésions hippocampiques bilatérales." In *Physiologie de l'hippocampe*, Centre National de la Recherche Scientifique, Paris, 1962. H.M.'s mirror-drawing learning.
 - **Loftus, E. F., & Palmer, J. C.** "Reconstruction of Automobile Destruction." *Journal of Verbal Learning and Verbal Behavior* 13, 1974. https://doi.org/10.1016/S0022-5371(74)80011-3
 - **Maguire, E. A., et al.** "Navigation-Related Structural Change in the Hippocampi of Taxi Drivers." *PNAS* 97, 2000. https://doi.org/10.1073/pnas.070039597
 - **Cowan, N.** "The Magical Number 4 in Short-Term Memory." *Behavioral and Brain Sciences* 24, 2001. https://doi.org/10.1017/S0140525X01003922

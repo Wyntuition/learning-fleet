@@ -4,7 +4,13 @@ title: Disease, Infection, and Immunity
 status: review
 node: science.disease-and-immunity
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, R0 arithmetic, 8 quiz answers, cards. 1 fixed, 0
+      left for a person; see reports/fact-check/disease-and-immunity.md."
 ---
 # Disease, Infection, and Immunity
 
@@ -32,7 +38,7 @@ A germ that causes disease is a **pathogen**. There are five main kinds.
 | **Viruses** | Genes in a protein coat; copy only inside cells | About 0.02–0.3 micrometres | Flu, measles, HIV, COVID-19 |
 | **Fungi** | Yeasts and moulds | Cells or threads | Thrush, athlete's foot |
 | **Parasites** | Single-cell protozoa and worms | From cells to metres long | Malaria, tapeworm |
-| **Prions** | Misfolded proteins that make other proteins misfold | Single molecules | Mad cow disease (CJD in people) |
+| **Prions** | Misfolded proteins that make other proteins misfold | Single molecules | Mad cow disease (BSE); variant CJD in people |
 
 Most microbes are not pathogens. Your gut holds trillions of bacteria that help you digest food, and many bacteria in soil and water are essential to life on Earth.
 

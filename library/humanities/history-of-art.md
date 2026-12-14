@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "A Short History of Art"
+title: A Short History of Art
 status: review
 node: humanities.history-of-art
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, cave-art dates, 8 quiz answers, cards. No errors found. 0
+      fixed, 0 left for a person; see reports/fact-check/history-of-art.md."
 ---
 
 # A Short History of Art
