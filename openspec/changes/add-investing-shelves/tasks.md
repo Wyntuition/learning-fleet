@@ -19,7 +19,7 @@
 - [ ] 2.4 How Options Work, Option Strategies, Bond Prices and Yields
 - [ ] 2.5 Technical Analysis, Technical Indicators, Valuation with Multiples
 - [ ] 2.6 The other 31 topics, in batches of 3
-- [ ] 2.7 Goal files: "Equity analyst" and "Series 7 ready"
+- [x] 2.7 One goal file per shelf (end topics only), for the goal picker
 
 ## 3. Finish
 - [ ] 3.1 Archive this change
