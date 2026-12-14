@@ -11,7 +11,7 @@ reviews: []
 
 The electricity in every wall outlet is alternating current (AC): the voltage swings from positive to negative and back, 60 times a second in North America and 50 times in most other places. AC is used because transformers can raise and lower its voltage easily. But AC adds something that DC does not have: time. Capacitors and inductors, which do nothing interesting in a steady DC circuit, now pass current, store energy and give it back every cycle. This primer explains sine waves and RMS values, reactance and impedance, phasors, resonance and filters, the three kinds of AC power, and the three-phase systems that run motors and buildings. It builds directly on [DC Circuits](dc-circuits.md); every rule there still holds, with impedance in place of resistance.
 
-Sister primers: [DC Circuits](dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Electrical Safety](../electrician/electrical-safety.md)
+Sister primers: [DC Circuits](dc-circuits.md), [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Electrical Safety](../electrician/electrical-safety.md), [Load Calculations](../electrician/load-calculations.md)
 
 ---
 
