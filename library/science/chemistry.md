@@ -504,6 +504,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
    All are oxidation–reduction reactions, in which electrons move from one substance to another. Iron, wax, and glucose are oxidized (lose electrons) while something else, usually oxygen, is reduced (gains them). A battery separates the two halves so the electrons must flow through an external circuit; your cells break the process into small enzyme-controlled steps and capture the energy as ATP.
    </details>
 
+9. [apply] A sealed bag of chips puffs up when you drive up a mountain. Why?
+   <details><summary>Answer</summary>
+
+   Air pressure outside the bag becomes lower as you go higher. The gas inside the bag stays the same in amount and in temperature, so it expands until its pressure equals the pressure outside. At a constant temperature, the pressure of a gas multiplied by its volume stays the same (Boyle's law), so lower pressure gives a larger volume.
+   </details>
+
+10. [apply] Lemon juice has a pH of about 2. Black coffee has a pH of about 5. How many times more hydrogen ions does lemon juice have than coffee?
+    <details><summary>Answer</summary>
+
+    About 1,000 times more. The pH scale is logarithmic: each step of 1 pH unit is a factor of 10 in the concentration of hydrogen ions. The difference here is 3 units, so the factor is 10 × 10 × 10 = 1,000.
+    </details>
+
 ---
 
 ## Key References
