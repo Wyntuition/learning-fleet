@@ -10,7 +10,7 @@ wyn looked at Today with a goal set and found three problems:
 
 - Today counts cards due, and how many are for the goal. **Start cards** opens only the goal's cards (`#cards=goal`), or all when the goal has none. Today lists due cards per shelf; a row opens only that shelf's cards (`#cards=shelf:<id>`). The Cards tab still opens every due card.
 - When more than one topic review is due, Today lists the topics; a row starts a review of only that topic (`#review=<id>`). Start review still mixes them (wyn: due things from everything are fine, but each must be easy to open).
-- The Knowledge map card leaves Today. The Knowledge screen (More > Knowledge) is unchanged.
+- The Knowledge map card (the chosen profile) leaves Today. In its place, when the goal is not Learn the foundations, a small **Build your foundations** reminder shows progress on the 50 foundation topics and the next one to read, with a Read button (wyn liked a regular nudge to build foundations). The Knowledge screen is unchanged.
 - The Review schedule line leaves Today. The setting stays at More > Review schedule.
 
 ## Out of scope

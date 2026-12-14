@@ -1,5 +1,13 @@
-## REMOVED Requirements
+## MODIFIED Requirements
 
 ### Requirement: Progress on Today
-**Reason**: The map profile card on Today looked like a second goal and confused what Today is for (wyn, 2026-12-14).
-**Migration**: Progress on the chosen profile stays on the Knowledge screen (More > Knowledge).
+When the learner's goal is not Learn the foundations, Today SHALL show a small Build your foundations reminder: how many of the foundation topics the learner has read, the next foundation topic to read (one already started comes first, and topics on the goal path are left out), and a Read or Continue action for it. Today SHALL NOT show the reminder when no foundation topic is left to read. The chosen map profile SHALL stay on the Knowledge screen only.
+
+#### Scenario: Today line
+- **GIVEN** the goal Think, reason and learn better
+- **WHEN** the learner opens Today
+- **THEN** it shows "Build your foundations", "N of 50 foundation topics read. Next: <topic>", and Read opens that topic
+
+#### Scenario: Goal is the foundations
+- **GIVEN** the goal Learn the foundations
+- **THEN** Today does not show the reminder

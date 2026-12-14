@@ -459,6 +459,13 @@ function viewToday() {
     <div class="muted">${O.path_off_left} topic${O.path_off_left > 1 ? "s" : ""} on this path ${O.path_off_left > 1 ? "are" : "is"} off. Turn ${O.path_off_left > 1 ? "them" : "it"} on again, or pick a new goal above.</div>
     <a class="btn" href="#manage" style="margin-top:.5rem">Manage topics</a></div>`;
   else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
+  if (O.foundations) {
+    // A nudge to keep building the foundations alongside the goal (not a second goal).
+    const f = O.foundations;
+    h += `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Build your foundations</div>
+      <div class="muted">${f.read} of ${f.topics} foundation topics read. Next: <b>${esc(f.next.title)}</b></div></div>
+      <a class="btn" href="${readHref(f.next.primer_path)}">${f.next.reading ? "Continue" : "Read"}</a></div></div>`;
+  }
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
       <div class="muted">Test out of topics you know: 2 questions on each of the ${O.placement} topic${O.placement > 1 ? "s" : ""} you have not checked. Score 85% or more and that topic counts as read.</div></div>

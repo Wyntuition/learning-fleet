@@ -8,7 +8,7 @@
 
 ## 2. Today clean-up
 
-- [x] 2.1 Remove the Knowledge map card from Today
+- [x] 2.1 Replace the Knowledge map card on Today with a Build your foundations reminder (`foundations` in state)
 - [x] 2.2 Remove the Review schedule line from Today
 
 ## 3. Guide

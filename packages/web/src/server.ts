@@ -347,6 +347,7 @@ function overview() {
     notes_open: state.notes.filter((n) => !n.resolved).length,
     cards_due: dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes)).total,
     goal_cards_due: goal ? dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes), new Set(path.map((n) => n.id))).total : 0,
+    foundations: goal?.id === FOUNDATIONS_GOAL ? null : foundationsNudge(state, nodes, new Set(path.map((n) => n.id))),
     cards_by_shelf: cardsByShelf(dueCards(loadCards(learner(), root), today, Infinity, hiddenTopicIds(state, nodes)).keys, nodes, disciplines),
     review_plan: state.review_plan ?? DEFAULT_PLAN,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
@@ -541,6 +542,18 @@ function biteRead(nodeId: string, biteId: string) {
   saveState(state, root);
   saveCards(learner(), cards, root);
   return { added, section_done: section, bites_read: state.topics[nodeId].bites_read.length, bites_total: deck.bites.length };
+}
+
+const FOUNDATIONS_GOAL = "learn-the-foundations";
+/** A small reminder on Today to keep building the foundations: progress and the next unread foundation topic off the goal's path. */
+function foundationsNudge(state: State, nodes: Node[], onGoal: Set<string>) {
+  const kv = knowledgeView(state, loadMap(root), loadProfiles(root), nodes, "foundations", Infinity);
+  const open = kv.next.filter((t) => t.foundation && t.primer_path && !onGoal.has(t.node_id!));
+  // A foundation topic already started comes first, so the reminder continues it.
+  const next = open.find((t) => t.status === "reading") ?? open[0];
+  if (!next) return null;
+  const f = kv.summary.foundations;
+  return { read: f.read, topics: f.topics, next: { id: next.node_id, title: next.title, primer_path: next.primer_path, reading: next.status === "reading" } };
 }
 
 /** Due cards counted per shelf, most first, so Today can open one shelf's cards. */
