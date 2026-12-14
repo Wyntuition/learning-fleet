@@ -1,0 +1,10 @@
+id: british-history.plague-war-and-revolt
+title: "Plague, War and Revolt"
+one_liner: "About 1300 to 1485: Scottish independence, the Hundred Years' War, the Black Death, the Peasants' Revolt and the Wars of the Roses."
+tier: 2
+level: intermediate
+prerequisites:
+  - british-history.normans-and-magna-carta
+related:
+  - history.medieval-world
+discipline: british-history

@@ -8,3 +8,4 @@ prerequisites:
 related:
   - electrician.overcurrent-protection
 discipline: electrician
+primer_path: library/electrician/grounding-and-bonding.md

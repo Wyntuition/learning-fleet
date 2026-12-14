@@ -154,6 +154,15 @@
   ul.alt a { font-weight:600; }
   .seg { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-top:.6rem; }
   .seg button { white-space:nowrap; padding-left:.2rem; padding-right:.2rem; }
+  .seg.two { grid-template-columns:repeat(2,1fr); }
+  ol.gaps { list-style:none; padding:0; margin:.6rem 0; }
+  .gaprow { display:grid; grid-template-columns:5.6rem 4.2rem 1fr 44px; align-items:center; gap:.5rem; padding:.35rem 0; border-bottom:1px solid var(--line); }
+  .gaprow label { font-weight:600; white-space:nowrap; }
+  .gaprow input { width:100%; min-height:44px; text-align:center; padding-left:.2rem; padding-right:.2rem; }
+  .gaprow .muted { line-height:1.25; font-size:.92em; }
+  .gaprow button { width:44px; min-height:44px; padding:0; }
+  ul.when { margin:.3rem 0 .6rem; padding-left:1.2rem; }
+  ul.rules { padding-left:1.2rem; font-size:.92em; }
   .seg button.sel { background:var(--soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
 
   /* ---------- Knowledge ---------- */
@@ -295,11 +304,11 @@ function toast(msg) { const t = document.createElement("div"); t.className = "to
 async function act(fn) { try { return await fn(); } catch (e) { toast(e.message); } }
 async function refresh() { O = await api("/api/overview"); $("#who").textContent = O.user ? O.user : `learner: ${O.learner}`; }
 
-const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable", "good"] };
+const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable / done", "good"] };
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["knowledge", "Knowledge"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
@@ -374,7 +383,7 @@ document.addEventListener("click", (e) => { for (const d of document.querySelect
 function viewToday() {
   const s = O.summary, n = O.next;
   let h = "";
-  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>`;
+  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>${reviewPlanLine()}`;
   h += `<div class="card goalcard"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>${esc(O.goal.title)}</b>
       <div class="muted">${s.read} of ${s.total} topics read</div></div>
       <button class="small" onclick="$('#goalChange').hidden=!$('#goalChange').hidden">Change</button></div>
@@ -420,7 +429,88 @@ function viewToday() {
   if (s.overconfident.length) notes.push(`<span class="pill warn">Overconfident</span> ${s.overconfident.map(esc).join(", ")}: you felt surer than you scored`);
   if (s.unchecked.length) notes.push(`<span class="pill warn">Never self-checked</span> ${s.unchecked.map(esc).join(", ")}`);
   if (notes.length) h += `<div class="card">${notes.map((x) => `<div>${x}</div>`).join("")}</div>`;
+  h += reviewPlanLine();
   return h;
+}
+
+/* ---------- Review schedule (setting) ---------- */
+const PRESET_GAPS = [5, 14];
+const MAX_GAPS = 10;
+const daysText = (d) => d % 7 === 0 && d >= 14 ? `${d / 7} weeks` : d === 7 ? "1 week" : `${d} day${d === 1 ? "" : "s"}`;
+const planText = (g) => g.map((d, i) => `${i ? "then " : ""}${daysText(d)}`).join(", ") + ", then done";
+const reviewPlan = () => O?.review_plan ?? { mode: "growing", gaps_days: PRESET_GAPS };
+/** When the first review of something learned today comes: "tomorrow" or "in 5 days". */
+const firstReviewText = () => { const rp = reviewPlan(); return rp.mode === "fixed" && rp.gaps_days[0] !== 1 ? `in ${daysText(rp.gaps_days[0])}` : "tomorrow"; };
+const shortDate = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+/** One line on Today; the setting itself is its own screen. */
+function reviewPlanLine() {
+  const rp = reviewPlan();
+  return `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Review schedule</div>
+    <b>${rp.mode === "fixed" ? "Fixed plan" : "Growing gaps"}</b>
+    <div class="muted">${rp.mode === "fixed" ? esc(planText(rp.gaps_days)) : "Each review you pass makes the next gap longer."}</div></div>
+    <a class="btn small" href="#schedule">Change</a></div></div>`;
+}
+let RP = null; // draft of the review schedule screen: { mode, gaps }
+function viewSchedule() {
+  const rp = reviewPlan();
+  RP = { mode: rp.mode, gaps: [...rp.gaps_days] };
+  return `<div id="sched"></div>`;
+}
+function gapsValid(g) { return g.length >= 1 && g.length <= MAX_GAPS && g.every((d) => Number.isInteger(d) && d >= 1 && d <= 365); }
+function renderSchedule() {
+  const el = $("#sched");
+  if (!el) return;
+  const saved = reviewPlan();
+  const fixed = RP.mode === "fixed";
+  const dirty = RP.mode !== saved.mode || (fixed && RP.gaps.join() !== saved.gaps_days.join());
+  const ok = !fixed || gapsValid(RP.gaps);
+  // Example dates for something learned today.
+  let when = "";
+  if (fixed && ok) {
+    let d = new Date();
+    when = RP.gaps.map((g, i) => { d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + g); return `<li>Review ${i + 1}: <b>${shortDate(d)}</b></li>`; }).join("") + `<li>Then done</li>`;
+  }
+  el.innerHTML = `<div class="card"><h2 style="margin-top:0">Review schedule</h2>
+    <p class="muted" style="margin-top:0">How topic reviews and flash cards are spaced after you learn something.</p>
+    <div class="seg two" role="group" aria-label="Review schedule">
+      <button class="${fixed ? "" : "sel"}" aria-pressed="${!fixed}" onclick="RP.mode='growing';renderSchedule()">Growing gaps</button>
+      <button class="${fixed ? "sel" : ""}" aria-pressed="${fixed}" onclick="RP.mode='fixed';renderSchedule()">Fixed plan</button></div>
+    ${fixed ? `
+      <p>Review after each gap in turn. Pass the last review and it is <b>done</b>: it does not come back.</p>
+      <ol class="gaps">${RP.gaps.map((g, i) => `<li class="gaprow">
+        <label for="gap${i}">Review ${i + 1}</label>
+        <input id="gap${i}" type="number" inputmode="numeric" min="1" max="365" step="1" value="${g}" aria-label="Review ${i + 1}: days" oninput="RP.gaps[${i}]=Number(this.value);renderScheduleSoon(${i})">
+        <span class="muted">days after ${i ? `review ${i}` : "you learn it"}</span>
+        ${RP.gaps.length > 1 ? `<button class="small" aria-label="Remove review ${i + 1}" onclick="RP.gaps.splice(${i},1);renderSchedule()">✕</button>` : ""}</li>`).join("")}</ol>
+      <div class="row">
+        ${RP.gaps.length < MAX_GAPS ? `<button class="small" onclick="RP.gaps.push(Math.min(365, (RP.gaps.at(-1) || 7) * 2));renderSchedule()">+ Add a review</button>` : ""}
+        <button class="small" onclick="RP.gaps=[...PRESET_GAPS];renderSchedule()">Use 5 days, 2 weeks</button></div>
+      ${ok ? `<div class="muted" style="margin-top:.6rem">Learn something today and it comes back:</div><ul class="when">${when}</ul>`
+        : `<p class="err">Each gap must be a whole number of days from 1 to 365.</p>`}
+      <ul class="muted rules">
+        <li>Pass a review (85% or more on a topic, Good or Easy on a card): on to the next gap.</li>
+        <li>Partly right (60–84% on a topic): the same review again after the first gap.</li>
+        <li>Missed (below 60%, or Again on a card): the plan starts again.</li></ul>`
+    : `<p>Like Anki and SuperMemo. Each review you pass makes the next gap longer (about 1, 3, 8, 20, 50 days), up to a year. A miss brings it back the next day. Nothing is ever done, so you keep what you learn for years.</p>`}
+    <div class="row" style="margin-top:.8rem">
+      <button class="primary" ${dirty && ok ? "" : "disabled"} onclick="saveSchedule()">${dirty ? "Save" : "Saved"}</button>
+      <a class="btn" href="#today">Back</a></div>
+    <p class="muted">A change applies from each item's next review.${saved.mode === "fixed" && !fixed ? " Topics and cards that are done come back on growing gaps." : ""}</p></div>`;
+}
+let rsTimer = 0;
+/** Re-render after typing stops, then put the cursor back in the same field. */
+function renderScheduleSoon(i) {
+  clearTimeout(rsTimer);
+  rsTimer = setTimeout(() => { const pos = $(`#gap${i}`) === document.activeElement; renderSchedule(); if (pos) { const f = $(`#gap${i}`); f.focus(); const v = f.value; f.value = ""; f.value = v; } }, 400);
+}
+async function saveSchedule() {
+  const body = { mode: RP.mode, gaps_days: RP.mode === "fixed" ? RP.gaps : reviewPlan().gaps_days };
+  const r = await act(() => api("/api/review-plan", body));
+  if (!r) return;
+  O = r;
+  toast(r.resumed ? `Saved. ${r.resumed} done item${r.resumed > 1 ? "s" : ""} came back on growing gaps.` : "Review schedule saved.");
+  RP = { mode: O.review_plan.mode, gaps: [...O.review_plan.gaps_days] };
+  renderSchedule();
 }
 
 /** Time-boxed plan: due reviews first, then the sections that fit, then a self-check. */
@@ -464,7 +554,7 @@ async function planSession(minutes, btn) {
 
 /* ---------- Path / topics ---------- */
 function topicRow(t) {
-  const when = t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
+  const when = t.done ? `<span class="pill good">review plan done</span>` : t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
   return `<tr><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
     <td data-label="Progress">${t.status === "reading" ? `<span class="pill blue">reading</span> ` : ""}${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
     <td data-label="Last score">${t.last_score === null ? "" : pct(t.last_score)}</td><td data-label="Review">${when}</td>
@@ -596,8 +686,11 @@ async function renderResults(m) {
       : Q.mode === "placement" ? `<p>${x.placement === "pass" ? `<span class="pill good">Tested out</span> Marked read; first review ${esc(x.due)}.`
         : x.placement === "skim" ? `<span class="pill warn">Partly known</span> Skim the primer, focusing on the sections above, then self-check.`
         : `<span class="pill">Read it</span> Read this one in full.`}</p>`
+      : x.done ? `<p><span class="pill good">Done</span> You passed every review of your plan. This topic will not come back for review.</p>`
       : `<p>${mastPill(x.mastery)} Next review ${esc(x.due)} (in ${x.due_in_days} day${x.due_in_days === 1 ? "" : "s"}).
-        ${x.mastery === "gap" ? "Reread the sections behind the missed questions." : x.mastery === "shaky" ? "Partly there; skim what you missed." : "Recalled; the gap before the next review grows."}</p>`}
+        ${x.mastery === "gap" ? `Reread the sections behind the missed questions.${x.plan ? " The review plan starts again." : ""}`
+          : x.mastery === "shaky" ? `Partly there; skim what you missed.${x.plan ? " This review comes back soon." : ""}`
+          : x.plan ? `Review ${x.plan.step + 1} of ${x.plan.reviews} is next.` : "Recalled; the gap before the next review grows."}</p>`}
     </div>`).join("") + `<a class="btn primary" href="#today">Done</a>`;
   Q = null;
 }
@@ -725,7 +818,7 @@ function cardForm(p) {
     if (!c) return;
     el.remove();
     if (B) B.bites.find((b) => b.id === c.bite)?.cards.push({ key: `${D.nodeId}:${c.id}`, front, back, source: "mine", in_deck: true });
-    toast("Card saved. It comes up for review tomorrow.");
+    toast(`Card saved. It comes up for review ${firstReviewText()}.`);
   };
 }
 function noteForm(p) {
@@ -808,7 +901,7 @@ function renderBite() {
       <span class="muted">${esc(b.title)}</span></div>
       <div class="face">${mdLite(c.front)}</div>
       ${B.show ? `<div class="back">${mdLite(c.back)}</div>${gradeButtons("recallBite")}` : `<button class="primary" style="width:100%;min-height:48px" onclick="B.show=true;renderBite()">Show answer</button>`}
-      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back tomorrow either way.</div></div>`;
+      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back ${firstReviewText()} either way.</div></div>`;
     return;
   }
   m.innerHTML = `${top}<div class="doc bite" style="margin-top:.6rem">${b.html}</div>
@@ -872,7 +965,7 @@ function renderBitesDone(m) {
   const left = B.bites.filter((b) => !b.read);
   history.replaceState(null, "", bitesHref(B.path));
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">${left.length ? "End of the primer" : "All bites read"}</h2>
-    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is tomorrow.` : ""}</p>
+    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is ${firstReviewText()}.` : ""}</p>
     <div class="row">${left.length ? `<a class="btn" href="${bitesHref(B.path, left[0].id)}">Go to the first unread bite</a>` : ""}
     <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
 }
@@ -967,7 +1060,7 @@ function renderCards() {
   const m = $("#main");
   if (!C.items.length) {
     m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due</h2>
-      <p class="muted">${C.deck ? `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck. They come back when they are due.` : "Your deck is empty. Cards join it as you read primers in bites."}</p>
+      <p class="muted">${C.deck ? (C.done === C.deck ? `All ${C.deck} card${C.deck > 1 ? "s" : ""} in your deck are done with your review plan.` : `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck${C.done ? `, ${C.done} done` : ""}. They come back when they are due.`) : "Your deck is empty. Cards join it as you read primers in bites."}</p>
       ${C.can_backfill ? `<p>You read some topics before cards existed. <button onclick="backfillCards()">Add cards for topics I've read</button></p>` : ""}
       <a class="btn" href="#today">Today</a></div>`;
     return;
@@ -1013,7 +1106,8 @@ function renderCardsDone(m) {
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">Done</h2>
     <p><span class="pill bad">Again ${t.again}</span> <span class="pill good">Good ${t.good}</span> <span class="pill blue">Easy ${t.easy}</span></p>
     ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
-      <p class="muted">They come back tomorrow.</p>` : `<p class="muted">Each card you recalled now waits longer before it comes back.</p>`}
+      <p class="muted">${reviewPlan().mode === "fixed" ? `Your plan starts again for these: they come back ${firstReviewText()}.` : "They come back tomorrow."}</p>`
+      : `<p class="muted">${reviewPlan().mode === "fixed" ? "Each card you recalled moves on to its next review, or is done after the last one." : "Each card you recalled now waits longer before it comes back."}</p>`}
     ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}<a class="btn" href="#today">Today</a></div>`;
   refresh();
 }
@@ -1440,6 +1534,7 @@ async function route() {
       await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
     }
     else if (name === "cards") await viewCards();
+    else if (name === "schedule") { main.innerHTML = viewSchedule(); renderSchedule(); }
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
     else if (name === "review") { await refresh(); await startReview(); }
     else if (name === "placement") { await refresh(); await startPlacement(); }

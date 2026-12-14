@@ -1,0 +1,10 @@
+id: british-history.the-whole-story
+title: "Britain in 5,000 Years"
+one_liner: "The whole story of Britain in one primer, from the first farmers to the United Kingdom today: the big turns, the main peoples and the main debates."
+tier: 1
+level: intro
+related:
+  - history.big-history
+  - history.modern-world
+discipline: british-history
+primer_path: library/british-history/the-whole-story.md

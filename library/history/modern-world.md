@@ -11,7 +11,7 @@ reviews: []
 
 Since about 1750, human life has changed more than in the 10,000 years before. Machines powered by coal, oil and electricity multiplied what people could make. Revolutions spread ideas of rights and of nations. European empires ruled most of the world, then fell apart. Two world wars, genocide and the threat of nuclear war marked the twentieth century, yet by its end most people lived longer, healthier and richer lives than ever before. This primer tells that story, from the first factories to the connected, warming and still conflict-filled world of 2026.
 
-Sister primers: [The Early Modern World](early-modern-world.md), [Climate Science](../science/climate.md), [The Whole Economy](../society/macroeconomics-basics.md), [How Government Works](../society/how-government-works.md)
+Sister primers: [The Early Modern World](early-modern-world.md), [Climate Science](../science/climate.md), [The Whole Economy](../society/macroeconomics-basics.md), [How Government Works](../society/how-government-works.md), [Britain in 5,000 Years](../british-history/the-whole-story.md)
 
 ---
 
