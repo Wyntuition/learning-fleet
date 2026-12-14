@@ -19,4 +19,4 @@
 - [ ] 2.4 Britain since 1945
 
 ## 3. Finish
-- [ ] 3.1 Archive this change
+- [x] 3.1 Archive this change (content-only work no longer uses OpenSpec; remaining primers are the planned nodes on the shelf)

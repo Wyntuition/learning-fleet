@@ -11,4 +11,4 @@
 - [x] Docs: learning-science.md (teach-back built), deploy-railway.md (optional grader variables)
 - [x] Check at 390 px with Playwright (self-graded and AI paths; AI path with a stubbed answer)
 - [ ] Live model call with a real key (no key in the build environment)
-- [ ] Archive this change after merge
+- [x] Archive this change
