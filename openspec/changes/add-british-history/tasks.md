@@ -15,7 +15,8 @@
 - [ ] 2.1 Iron Age and Roman; Anglo-Saxons and Vikings; Normans and Magna Carta
 - [ ] 2.2 Plague, War and Revolt; Tudors and the Reformation; Stuarts, Civil Wars and Union
 - [ ] 2.3 Georgian Britain; Victorian Britain; Britain in the World Wars
-- [ ] 2.4 Britain since 1945; goal file for the shelf
+- [x] 2.4a Goal file for the shelf (`know-the-history-of-britain`)
+- [ ] 2.4 Britain since 1945
 
 ## 3. Finish
 - [ ] 3.1 Archive this change
