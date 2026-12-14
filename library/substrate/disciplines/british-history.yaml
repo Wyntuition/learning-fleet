@@ -1,0 +1,14 @@
+id: british-history
+title: History of Britain
+description: >-
+  The story of the island of Great Britain over about 5,000 years, from the
+  first farmers and Stonehenge to the United Kingdom today. England, Scotland
+  and Wales each get their own story, and Ireland appears where its history
+  joins Britain's. Assumes the World History foundations; favors evidence and
+  debates over lists of kings.
+library_dir: library/british-history
+tiers:
+  1: Prehistoric and Roman Britain
+  2: Medieval Britain
+  3: Early Modern Britain
+  4: Modern Britain

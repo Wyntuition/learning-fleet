@@ -1,0 +1,10 @@
+id: british-history.britain-since-1945
+title: "Britain since 1945"
+one_liner: "1945 to today: the welfare state and NHS, the end of empire, Europe and Brexit, devolution, and the country now."
+tier: 4
+level: intermediate
+prerequisites:
+  - british-history.britain-in-the-world-wars
+related:
+  - history.modern-world
+discipline: british-history
