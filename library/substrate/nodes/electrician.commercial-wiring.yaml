@@ -1,0 +1,11 @@
+id: electrician.commercial-wiring
+title: Commercial and Industrial Wiring
+one_liner: "Three-phase services, transformers, panelboards, conduit systems and special locations in larger buildings."
+tier: 3
+level: advanced
+prerequisites:
+  - electrician.load-calculations
+  - electrical-engineering.ac-circuits
+related:
+  - electrical-engineering.power-systems
+discipline: electrician

@@ -20,17 +20,36 @@ disciplines:
     title: Electricity and energy
     topics:
       - { id: electricity-and-energy.how-electricity-reaches-you, title: How electricity is made and reaches you, level: intro, foundation: true, node: technology.how-electricity-reaches-you }
-      - { id: electricity-and-energy.power-systems, title: Power systems and grids, level: intermediate }
+      - { id: electricity-and-energy.power-systems, title: Power systems and grids, level: intermediate, node: electrical-engineering.power-systems }
       - { id: electricity-and-energy.renewable-energy, title: Renewable energy and storage, level: intermediate }
+      - { id: electricity-and-energy.electrical-safety, title: Electrical safety at work, level: intro, node: electrician.electrical-safety }
+      - { id: electricity-and-energy.electric-machines, title: "Motors, generators and transformers", level: intermediate, node: electrical-engineering.electric-machines }
+      - { id: electricity-and-energy.power-electronics, title: "Power electronics", level: advanced, node: electrical-engineering.power-electronics }
+      - { id: electricity-and-energy.electrician-tools-and-testing, title: "Electrician's tools, meters and testing", level: intro, node: electrician.tools-and-testing }
+      - { id: electricity-and-energy.electrical-code, title: "How the electrical code works", level: intro, node: electrician.electrical-code }
+      - { id: electricity-and-energy.conductors-and-raceways, title: "Wires, cables and conduit", level: intermediate, node: electrician.conductors-and-raceways }
+      - { id: electricity-and-energy.grounding-and-bonding, title: "Grounding and bonding", level: intermediate, node: electrician.grounding-and-bonding }
+      - { id: electricity-and-energy.overcurrent-protection, title: "Breakers, fuses, GFCI and AFCI", level: intermediate, node: electrician.overcurrent-protection }
+      - { id: electricity-and-energy.residential-wiring, title: "Wiring a house", level: intermediate, node: electrician.residential-wiring }
+      - { id: electricity-and-energy.load-calculations, title: "Electrical load calculations", level: intermediate, node: electrician.load-calculations }
+      - { id: electricity-and-energy.commercial-wiring, title: "Commercial and industrial wiring", level: advanced, node: electrician.commercial-wiring }
+      - { id: electricity-and-energy.motors-and-controls, title: "Motors and motor controls", level: intermediate, node: electrician.motors-and-controls }
+      - { id: electricity-and-energy.electrical-troubleshooting, title: "Electrical troubleshooting", level: intermediate, node: electrician.troubleshooting }
+      - { id: electricity-and-energy.becoming-an-electrician, title: "Becoming an electrician", level: intro, node: electrician.becoming-an-electrician }
   - code: "0714"
     id: electronics-and-automation
     title: Electronics and automation
     topics:
-      - { id: electronics-and-automation.circuits, title: Electric circuits, level: intro }
-      - { id: electronics-and-automation.digital-electronics, title: Digital electronics and chips, level: intermediate }
-      - { id: electronics-and-automation.control-systems, title: Control systems, level: advanced }
+      - { id: electronics-and-automation.circuits, title: Electric circuits, level: intro, node: electrical-engineering.dc-circuits }
+      - { id: electronics-and-automation.ac-circuits, title: "AC circuits", level: intermediate, node: electrical-engineering.ac-circuits }
+      - { id: electronics-and-automation.semiconductors, title: "Diodes and transistors", level: intermediate, node: electrical-engineering.semiconductors }
+      - { id: electronics-and-automation.analog-electronics, title: "Amplifiers and op-amps", level: intermediate, node: electrical-engineering.analog-electronics }
+      - { id: electronics-and-automation.digital-electronics, title: Digital electronics and chips, level: intermediate, node: electrical-engineering.digital-electronics }
+      - { id: electronics-and-automation.microcontrollers, title: "Microcontrollers and embedded systems", level: intermediate, node: electrical-engineering.microcontrollers }
+      - { id: electronics-and-automation.electromagnetics, title: "Fields, waves and antennas", level: advanced, node: electrical-engineering.electromagnetics }
+      - { id: electronics-and-automation.control-systems, title: Control systems, level: advanced, node: electrical-engineering.control-systems }
       - { id: electronics-and-automation.robotics, title: Robotics, level: advanced }
-      - { id: electronics-and-automation.signal-processing, title: Signal processing, level: advanced }
+      - { id: electronics-and-automation.signal-processing, title: Signal processing, level: advanced, node: electrical-engineering.signals-and-systems }
   - code: "0715"
     id: mechanical-engineering
     title: Mechanics and metal trades

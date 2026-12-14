@@ -1,0 +1,72 @@
+# Reference outline for tools-and-testing.md: the key ideas a complete treatment needs.
+# Groups follow the NCCER Electrical Level 1 curriculum (modules on hand tools,
+# power tools and test equipment), NFPA 70E (2024) on test instruments, IEC 61010-1
+# measurement categories, and Megger's "A Stitch in Time" guide to insulation testing.
+sources:
+  - title: NCCER, Electrical Level 1 Trainee Guide, 11th ed. (Pearson, 2023)
+    url: https://www.nccer.org/craft-catalog/electrical/
+  - title: NFPA 70E, Standard for Electrical Safety in the Workplace, 2024 edition
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e
+  - title: Megger, A Stitch in Time - The Complete Guide to Electrical Insulation Testing (2006)
+    url: https://megger.com/
+ideas:
+  - id: hand-tools
+    group: Hand tools
+    idea: Core hand tools - lineman's pliers, wire strippers, screwdrivers and nut drivers, and why insulated tools matter
+    terms: [lineman's pliers, wire strippers]
+  - id: pulling
+    group: Hand tools
+    idea: Fish tape and conduit benders for running wire and bending conduit
+    terms: [fish tape, conduit bender]
+  - id: power-tools
+    group: Power tools
+    idea: Drills, hole saws, band saws and their safe use
+    terms: [hole saw]
+  - id: torque
+    group: Hand tools
+    idea: Torque tools - connections tightened to the manufacturer's value; loose connections cause heat and fires
+    terms: [torque]
+  - id: multimeter
+    group: Meters
+    idea: The digital multimeter - AC and DC voltage, resistance, continuity, and how to set it up
+    terms: [multimeter, continuity]
+  - id: clamp
+    group: Meters
+    idea: Clamp meters measure current without breaking the circuit
+    terms: [clamp meter]
+  - id: two-pole
+    group: Meters
+    idea: Non-contact voltage testers and two-pole testers - uses and limits
+    terms: [non-contact voltage tester, two-pole tester]
+  - id: receptacle-tester
+    group: Meters
+    idea: Plug-in receptacle testers check wiring and GFCI function, but miss some faults
+    terms: [receptacle tester]
+  - id: ghost
+    group: Meters
+    idea: Ghost voltage - high-impedance meters read induced voltage on dead wires; LoZ mode
+    terms: [ghost voltage, LoZ]
+    level: intermediate
+  - id: true-rms
+    group: Meters
+    idea: True-RMS meters measure distorted waves correctly
+    terms: [true-RMS]
+    level: intermediate
+  - id: cat
+    group: Testing safely
+    idea: Meter CAT ratings and choosing a meter for the location
+    terms: [CAT III, CAT IV]
+    diagram: comparison
+  - id: outlet-test
+    group: Testing safely
+    idea: A worked outlet test - hot to neutral, hot to ground, neutral to ground, and what the readings mean
+    terms: [hot to neutral, hot to ground, neutral to ground]
+    diagram: comparison
+  - id: insulation
+    group: Testing safely
+    idea: Insulation resistance testing with a megohmmeter, and the one-megohm rule of thumb
+    terms: [insulation resistance, megohmmeter]
+  - id: care
+    group: Testing safely
+    idea: Care and calibration of tools and meters; inspect leads before use
+    terms: [calibration, test leads]

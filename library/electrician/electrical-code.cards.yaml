@@ -1,0 +1,95 @@
+# Flash cards for electrical-code.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: purpose
+    bite: "Purpose: a minimum for safety"
+    front: "What is the stated purpose of the NEC?"
+    back: "The practical safeguarding of persons and property from hazards arising from the use of electricity."
+  - id: minimum
+    bite: "Purpose: a minimum for safety"
+    front: "Is the NEC a design guide?"
+    back: "No. It is a minimum for safety, not a design specification or an instruction manual for untrained persons."
+  - id: scope
+    bite: "Scope: premises wiring"
+    front: "What does the NEC cover, and what code covers utility lines?"
+    back: "Premises wiring in and on buildings and structures. Utility lines follow the NESC (IEEE C2)."
+  - id: cycle
+    bite: "The three-year cycle"
+    front: "How often is the NEC revised, and by whom?"
+    back: "Every three years, by 18 code-making panels, from public input and public comment."
+  - id: tia
+    bite: "The three-year cycle"
+    front: "How is an urgent fix made between editions?"
+    back: "With a Tentative Interim Amendment (TIA)."
+  - id: adoption
+    bite: "Adoption and amendments"
+    front: "When does the NEC become law?"
+    back: "Only when a state or local government adopts it, sometimes with local amendments."
+  - id: editions
+    bite: "Adoption and amendments"
+    front: "Before starting a job, what must you find out about the code?"
+    back: "Which edition the place has adopted, and its local amendments."
+  - id: ahj
+    bite: "The authority having jurisdiction"
+    front: "What is the authority having jurisdiction?"
+    back: "The office or person that enforces the code in a place, such as the local building department or a state inspector."
+  - id: chapters
+    bite: "Chapters"
+    front: "How do NEC Chapters 1–4 and 5–7 relate?"
+    back: "Chapters 1–4 apply to all installations. Chapters 5–7 add to or change them for special occupancies, equipment and conditions."
+  - id: ch9
+    bite: "Chapters"
+    front: "What is in Chapter 9 and in the informative annexes?"
+    back: "Chapter 9 has tables such as conductor and conduit data. The annexes give examples and information but are not rules."
+  - id: numbering
+    bite: "Articles and sections"
+    front: "What does 210.8(A) mean?"
+    back: "Article 210, section 8, list item (A)."
+  - id: shall
+    bite: "Mandatory and permissive language"
+    front: "What do 'shall' and 'shall be permitted' mean?"
+    back: "'Shall' is mandatory. 'Shall be permitted' allows but does not require."
+  - id: notes
+    bite: "Mandatory and permissive language"
+    front: "Are informational notes enforceable?"
+    back: "No. They explain or give references; they are not rules."
+  - id: definitions
+    bite: "Definitions"
+    front: "Where are the NEC's definitions, and why do they matter?"
+    back: "In Article 100. Words like 'readily accessible' have exact meanings that can decide an inspection."
+  - id: listing
+    bite: "Listing and labeling"
+    front: "What does 110.3(B) require?"
+    back: "Listed or labeled equipment must be installed and used according to the instructions in its listing or labeling."
+  - id: lookup
+    bite: "Looking up a rule"
+    front: "What are the steps to look up a code rule?"
+    back: "Name the subject, use the index or contents, read the section, check definitions, read exceptions, then check the local edition and amendments."
+  - id: basement
+    bite: "Looking up a rule"
+    front: "Does a dwelling basement receptacle need GFCI protection under 210.8(A)?"
+    back: "Yes. Basements are on the list."
+  - id: inspections
+    bite: "Permits and inspections"
+    front: "What are the three usual inspections on a new building?"
+    back: "Rough-in (before walls close), service (panel and grounding), and final (finished and working)."
+  - id: art120
+    bite: "Editions change"
+    front: "Where did the 2026 NEC move load calculations?"
+    back: "From Article 220 to a new Article 120 in Chapter 1."
+  - id: other
+    bite: "Codes in other countries"
+    front: "What electrical codes do Canada and the UK use?"
+    back: "Canada uses the Canadian Electrical Code (CSA C22.1). The UK uses BS 7671, the IET Wiring Regulations."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "Why can anyone see why an NEC rule changed?"
+    back: "NFPA publishes every public input, panel statement and vote."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Is the NEC federal law?"
+    back: "No. It is a model code that is law only where a state or local government adopts it."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about the electrical code."
+    back: "How to weigh the cost of new rules against safety, or how the code can keep up with fast-changing technology."

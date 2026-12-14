@@ -1,0 +1,11 @@
+id: electrician.residential-wiring
+title: Wiring a House
+one_liner: "The service and panel, branch circuits, receptacles, switches and lighting, kitchens and bathrooms, and rough-in to trim-out."
+tier: 3
+level: intermediate
+prerequisites:
+  - electrician.grounding-and-bonding
+  - electrician.overcurrent-protection
+related:
+  - electrician.load-calculations
+discipline: electrician

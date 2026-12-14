@@ -1,0 +1,79 @@
+# Reference outline for ac-circuits.md: the key ideas a complete treatment needs.
+# Groups follow OpenStax University Physics Volume 2 (chapter 15, Alternating-Current
+# Circuits), Hambley, Electrical Engineering (7th ed., chapter 5, Steady-State
+# Sinusoidal Analysis), and Alexander and Sadiku, Fundamentals of Electric Circuits (7th ed.).
+sources:
+  - title: OpenStax University Physics Volume 2 (Rice University, 2016), chapter 15
+    url: https://openstax.org/books/university-physics-volume-2/pages/15-introduction
+  - title: Hambley, A. R. Electrical Engineering - Principles and Applications, 7th ed. (Pearson, 2018), chapter 5
+  - title: Alexander, C. K. and Sadiku, M. N. O. Fundamentals of Electric Circuits, 7th ed. (McGraw-Hill, 2020), chapters 9-12
+ideas:
+  - id: sine
+    group: Sine waves
+    idea: AC voltage is a sine wave described by amplitude, frequency and period
+    terms: [sine wave, amplitude, frequency, period]
+    diagram: graph
+  - id: rms
+    group: Sine waves
+    idea: RMS value gives the same heating as DC; peak = RMS x sqrt 2
+    terms: [RMS, peak]
+  - id: phase
+    group: Sine waves
+    idea: Phase - two waves of the same frequency can be shifted in time, measured in degrees
+    terms: [phase]
+  - id: xc
+    group: Capacitors and inductors
+    idea: Capacitive reactance Xc = 1/(2 pi f C) falls with frequency
+    terms: [capacitive reactance]
+  - id: xl
+    group: Capacitors and inductors
+    idea: Inductors store energy in a magnetic field; inductive reactance XL = 2 pi f L rises with frequency
+    terms: [inductor, inductive reactance]
+  - id: lead-lag
+    group: Capacitors and inductors
+    idea: Current leads voltage in a capacitor and lags it in an inductor by 90 degrees
+    terms: [leads, lags]
+  - id: phasors
+    group: Impedance and phasors
+    idea: Phasors represent sine waves as rotating arrows or complex numbers
+    terms: [phasor, complex]
+    diagram: structure
+  - id: impedance
+    group: Impedance and phasors
+    idea: Impedance Z = R + jX combines resistance and reactance; Ohm's law V = IZ
+    terms: [impedance]
+  - id: resonance
+    group: Resonance and filters
+    idea: Series resonance where XL = XC, at f0 = 1/(2 pi sqrt(LC))
+    terms: [resonance, resonant frequency]
+  - id: q
+    group: Resonance and filters
+    idea: Quality factor and bandwidth - how sharp a resonance is
+    terms: [quality factor, bandwidth]
+    level: advanced
+  - id: filters
+    group: Resonance and filters
+    idea: RC low-pass and high-pass filters and the cutoff frequency
+    terms: [low-pass, high-pass, cutoff frequency]
+    diagram: graph
+  - id: power-types
+    group: AC power
+    idea: Real, reactive and apparent power and the power triangle
+    terms: [real power, reactive power, apparent power]
+    diagram: structure
+  - id: pf
+    group: AC power
+    idea: Power factor = P / S, and why low power factor costs money
+    terms: [power factor]
+  - id: pf-correction
+    group: AC power
+    idea: Power factor correction with capacitors
+    terms: [power factor correction]
+  - id: three-phase
+    group: Three-phase and transformers
+    idea: Three-phase power - three waves 120 degrees apart; wye and delta; line vs phase voltage
+    terms: [three-phase, wye, delta]
+  - id: transformer
+    group: Three-phase and transformers
+    idea: Transformers change AC voltage by the turns ratio
+    terms: [transformer, turns ratio]
