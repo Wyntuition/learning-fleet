@@ -266,7 +266,7 @@ function overview() {
       mastery: mastery(d.topic),
     })),
     all: nodes.map((n) => nodeView(n, state, nodes)),
-    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, tiers: d.tiers, on: !state.hidden_disciplines.includes(d.id) })),
+    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, description: d.description ?? "", tiers: d.tiers, on: !state.hidden_disciplines.includes(d.id) })),
     off_topics: hiddenTopicIds(state, nodes).size,
     summary: {
       total: path.length,
