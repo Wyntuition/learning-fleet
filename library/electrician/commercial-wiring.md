@@ -293,6 +293,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 - **NFPA.** *NFPA 99: Health Care Facilities Code*. National Fire Protection Association. https://www.nfpa.org/codes-and-standards/nfpa-99-standard-development/99
 - **Mullin, R. C., and Simmons, P.** *Electrical Wiring Commercial*, 18th ed. Cengage, 2023.
 - **NCCER.** *Electrical Level 3 and Level 4 Trainee Guides*, 11th ed. Pearson, 2023. https://www.nccer.org/craft-catalog/electrical/
+- **Holt, M.** *Understanding the National Electrical Code, Volume 2*, 2026 edition. Mike Holt Enterprises, 2025. https://www.mikeholt.com/
 
 ---
 
@@ -302,7 +303,6 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 |------|------------|
 | **208Y/120** | A three-phase wye system with 120 V phase to neutral and 208 V phase to phase. |
 | **480Y/277** | A three-phase wye system with 277 V phase to neutral and 480 V phase to phase. |
-| **277 V** | The phase-to-neutral voltage of a 480Y/277 V system, used for lighting. |
 | **Step-down** | A transformer that lowers voltage, such as 480 V to 208Y/120 V. |
 | **Switchboard** | A large free-standing assembly of disconnects and breakers. |
 | **Feeder** | Conductors between the service equipment and a branch-circuit panel. |
@@ -317,9 +317,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Cable tray** | An open metal support system for cables. |
 | **Busway** | Bus bars in a metal enclosure, often with plug-in disconnects. |
 | **Multiwire branch circuit** | Two or three phase conductors that share one neutral. |
-| **Balance** | Equal loads on each phase, so the neutral current is small. |
 | **Working space** | The clear space required in front of electrical equipment. |
-| **3 ft** | The least depth of working space for equipment. |
 | **Classified** | A hazardous location with flammable gas, dust or fibers. |
 | **Class I** | A location with flammable gases or vapors. |
 | **Explosionproof** | An enclosure that contains an internal explosion and cools escaping gas. |

@@ -13,8 +13,6 @@ What an electrician knows and does: working safely, testing, the electrical code
 
 Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Each primer ends with **Check Your Understanding** questions. Take them with `bun run learn -- quiz` after reading. Then `bun run learn -- review` brings each topic back at growing intervals until it sticks.
 
-Topics marked *planned* are on the shelf plan but not written yet.
-
 ---
 
 ## Topics

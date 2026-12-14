@@ -13,7 +13,7 @@ A power grid is one of the largest machines ever built. In North America, the Ea
 
 This primer explains how a grid is built, why it uses three-phase AC at high voltage, how operators keep supply and demand in balance, how power flows through the network, how protection clears faults, why blackouts happen, and how wind, solar and batteries are changing the grid. It builds on [AC Circuits](ac-circuits.md) and [Motors, Generators and Transformers](electric-machines.md). For a gentler overview, start with [How Electricity Reaches You](../technology/how-electricity-reaches-you.md).
 
-Sister primers: [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Motors, Generators and Transformers](electric-machines.md), [AC Circuits](ac-circuits.md), Power Electronics, Control Systems
+Sister primers: [How Electricity Reaches You](../technology/how-electricity-reaches-you.md), [Motors, Generators and Transformers](electric-machines.md), [AC Circuits](ac-circuits.md), [Power Electronics](power-electronics.md), [Control Systems](control-systems.md)
 
 ---
 
@@ -167,7 +167,7 @@ Both events led to new rules: the first on monitoring and tree trimming, the sec
 
 ### Inverters, storage and the future grid
 
-Wind turbines, solar panels and batteries do not have spinning masses locked to the grid. They connect through inverters (see Power Electronics), so they are called **inverter-based** resources. As they replace large spinning generators, the grid has less natural inertia, and frequency can change faster after a trip.
+Wind turbines, solar panels and batteries do not have spinning masses locked to the grid. They connect through inverters (see [Power Electronics](power-electronics.md)), so they are called **inverter-based** resources. As they replace large spinning generators, the grid has less natural inertia, and frequency can change faster after a trip.
 
 Engineers are adapting:
 
@@ -277,16 +277,12 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 
 | Term | Definition |
 |------|------------|
-| **Generation** | Making electricity in power plants. |
 | **Transmission** | High-voltage lines that carry bulk power over long distances. |
 | **Substation** | A site with transformers and breakers that changes voltage and connects lines. |
-| **Distribution** | Lower-voltage feeders that carry power to customers. |
 | **Three-phase** | AC on three conductors, 120° apart. |
 | **Balanced** | Equal loads on all three phases. |
-| **Losses** | Power turned to heat in lines and equipment, I²R in conductors. |
 | **Transmission voltage** | The high voltage used for bulk transmission, 115 to 765 kV in the US. |
 | **Frequency** | Grid cycles per second, which shows the supply-demand balance. |
-| **Demand** | The power customers use at a moment. |
 | **Inertia** | The stored rotating energy of generators that slows frequency changes. |
 | **Reserves** | Spare capacity ready to respond to a loss. |
 | **Primary response** | Governor action in seconds that stops a frequency fall. |
@@ -296,7 +292,6 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Power flow** | How real power moves through the network. |
 | **Phase angle** | The angle between voltages at two points, which drives power flow. |
 | **Reactive power** | Power that builds magnetic and electric fields and supports voltage. |
-| **Voltage** | Kept within about ±5% of normal by reactive power control. |
 | **Fault** | An unintended path for current, such as a short circuit. |
 | **Relay** | A device that detects a fault and signals a breaker. |
 | **Circuit breaker** | A switch that interrupts fault current. |

@@ -157,7 +157,7 @@ Good practice uses both. Push-button interlocks, where the Forward button also o
 
 ### Variable frequency drives
 
-Synchronous speed depends on frequency, so you can change a motor's speed by changing the frequency of its supply. A **variable frequency drive** (VFD) does this: it rectifies the AC supply to DC, then uses fast transistor switches to make a new AC output at any frequency, usually 0 to 60 Hz or more (see Power Electronics on the Electrical Engineering shelf). It also starts the motor softly, with a low current.
+Synchronous speed depends on frequency, so you can change a motor's speed by changing the frequency of its supply. A **variable frequency drive** (VFD) does this: it rectifies the AC supply to DC, then uses fast transistor switches to make a new AC output at any frequency, usually 0 to 60 Hz or more (see [Power Electronics](../electrical-engineering/power-electronics.md)). It also starts the motor softly, with a low current.
 
 Drives save the most energy on fans and pumps, because of the **affinity laws**:
 

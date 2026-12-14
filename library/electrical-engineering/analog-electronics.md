@@ -13,7 +13,7 @@ The real world is analog. A microphone gives a voltage that rises and falls with
 
 The workhorse is the operational amplifier, or op-amp: a chip with very high gain that, with two or three resistors around it, becomes an amplifier with an exact gain, a filter, an adder or a comparator. This primer explains gain and feedback, the ideal op-amp and its basic circuits, active filters, the limits of real op-amps, and how to connect a sensor to the rest of a system. It builds on [Diodes and Transistors](semiconductors.md) and [AC Circuits](ac-circuits.md).
 
-Sister primers: [Diodes and Transistors](semiconductors.md), [AC Circuits](ac-circuits.md), Signals and Systems, [Microcontrollers and Embedded Systems](microcontrollers.md), Control Systems
+Sister primers: [Diodes and Transistors](semiconductors.md), [AC Circuits](ac-circuits.md), [Signals and Systems](signals-and-systems.md), [Microcontrollers and Embedded Systems](microcontrollers.md), [Control Systems](control-systems.md)
 
 ---
 
@@ -35,7 +35,7 @@ In 1927, Harold Black, an engineer at Bell Labs, found a way to make amplifiers 
 
 Black's idea was **negative feedback**. Start with an amplifier with very high gain. Feed a fixed fraction of the output back and subtract it from the input. If the output gets too large, the fed-back signal grows and reduces it; if it gets too small, the opposite happens. The overall gain then depends almost only on the fraction fed back, which is set by stable resistors, not on the amplifier's own drifting gain.
 
-The cost is gain: you give up most of the amplifier's raw gain. In return you get a gain that is exact and stable, much lower distortion, and a wider frequency range. Negative feedback is also the central idea of Control Systems.
+The cost is gain: you give up most of the amplifier's raw gain. In return you get a gain that is exact and stable, much lower distortion, and a wider frequency range. Negative feedback is also the central idea of [Control Systems](control-systems.md).
 
 ---
 
@@ -166,7 +166,7 @@ flowchart TD
 
 **Worked example.** A 10 kΩ thermistor is in a voltage divider with a 10 kΩ resistor across 3.3 V. At 25 °C, when the thermistor is 10 kΩ, the output is 3.3 × 10 ÷ (10 + 10) = 1.65 V, in the middle of a 0 to 3.3 V ADC range. As the temperature changes, the voltage moves, and the program converts it back to a temperature with a table or formula.
 
-A strain gauge changes far less, so it goes in a Wheatstone bridge of four resistors, whose output is a few millivolts. An **instrumentation amplifier**, a precise difference amplifier built from three op-amps, amplifies that tiny difference by 100 or 1000 while rejecting noise common to both wires. Before the ADC, a low-pass filter removes frequencies above half the sampling rate, so they do not appear as false signals (see Signals and Systems).
+A strain gauge changes far less, so it goes in a Wheatstone bridge of four resistors, whose output is a few millivolts. An **instrumentation amplifier**, a precise difference amplifier built from three op-amps, amplifies that tiny difference by 100 or 1000 while rejecting noise common to both wires. Before the ADC, a low-pass filter removes frequencies above half the sampling rate, so they do not appear as false signals (see [Signals and Systems](signals-and-systems.md)).
 
 ### Noise and how to keep it out
 
@@ -281,7 +281,6 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 |------|------------|
 | **Gain** | The ratio of an amplifier's output to its input. |
 | **Decibel** | A log unit for gain: 20 × log₁₀ of the voltage ratio. |
-| **Distortion** | When the output is not an exact, larger copy of the input. |
 | **Negative feedback** | Feeding part of the output back to subtract from the input. |
 | **Op-amp** | An operational amplifier: a high-gain amplifier of the difference between two inputs. |
 | **Open-loop gain** | An op-amp's gain with no feedback, often 100,000 or more. |
@@ -290,19 +289,16 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Virtual ground** | An input held at 0 V by feedback, not by a wire. |
 | **Non-inverting** | An op-amp circuit with gain 1 + R_f ÷ R_g. |
 | **Voltage follower** | A non-inverting amplifier with gain 1. |
-| **Buffer** | A circuit that lets a weak source drive a heavy load. |
 | **Summing amplifier** | An op-amp circuit that adds its inputs. |
 | **Difference amplifier** | An op-amp circuit that amplifies the difference between two inputs. |
 | **Comparator** | A circuit whose output shows which input is higher. |
 | **Hysteresis** | Two switching thresholds, so noise does not cause chatter. |
 | **Schmitt trigger** | A comparator with hysteresis. |
 | **Active filter** | A filter with an op-amp and RC parts. |
-| **Order** | The number of reactive stages, which sets how steep a filter is. |
 | **Roll-off** | How fast a filter's output falls past its cutoff, in dB per decade. |
 | **Gain-bandwidth product** | Gain times bandwidth, about constant for an op-amp. |
 | **Slew rate** | The fastest rate the output can change, in V/µs. |
 | **Rail-to-rail** | An op-amp whose output swings close to its supply voltages. |
-| **Offset** | A small built-in input voltage error. |
 | **Sensor** | A device that turns a physical quantity into an electrical signal. |
 | **Signal conditioning** | Converting, amplifying and filtering a sensor signal for an ADC. |
 | **Instrumentation amplifier** | A precise difference amplifier for small sensor signals. |

@@ -13,7 +13,7 @@ Most computers do not look like computers. A washing machine, a thermostat, a ca
 
 This primer explains what is inside a microcontroller, how it reads switches and voltages and drives LEDs and motors, how timers and interrupts let it respond to events on time, how it talks to other chips, how its software is structured and loaded, and how embedded devices save power and stay safe. It builds on [Digital Electronics](digital-electronics.md).
 
-Sister primers: [Digital Electronics](digital-electronics.md), [Diodes and Transistors](semiconductors.md), [Amplifiers and Op-Amps](analog-electronics.md), Control Systems, [Programming Basics](../technology/programming-basics.md)
+Sister primers: [Digital Electronics](digital-electronics.md), [Diodes and Transistors](semiconductors.md), [Amplifiers and Op-Amps](analog-electronics.md), [Control Systems](control-systems.md), [Programming Basics](../technology/programming-basics.md)
 
 ---
 
@@ -67,7 +67,7 @@ The **resolution** is the number of bits in the result. A 12-bit ADC gives numbe
 
 **Worked example.** A 12-bit ADC with a 3.3 V reference reads 2048. The voltage is 2048 × 3.3 ÷ 4096 = 1.65 V. If this comes from the thermistor divider in [Amplifiers and Op-Amps](analog-electronics.md), the temperature is about 25 °C.
 
-The **sampling rate** is how many readings it takes per second. To capture a signal correctly, the rate must be more than twice the highest frequency in the signal, and a filter in front of the ADC should remove anything higher (see Signals and Systems).
+The **sampling rate** is how many readings it takes per second. To capture a signal correctly, the rate must be more than twice the highest frequency in the signal, and a filter in front of the ADC should remove anything higher (see [Signals and Systems](signals-and-systems.md)).
 
 ### PWM: making an average voltage
 
@@ -270,9 +270,6 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 |------|------------|
 | **Microcontroller** | A small computer on one chip, with processor, memory and peripherals. |
 | **Embedded system** | A device with a computer inside that does one job. |
-| **Core** | The processor part of a microcontroller. |
-| **Flash** | Memory that holds the program and keeps it without power. |
-| **RAM** | Memory for variables, lost at power-off. |
 | **Peripheral** | A hardware block on the chip that does one job, such as an ADC or timer. |
 | **GPIO** | General-purpose input/output pins. |
 | **Pull-up** | A resistor that holds an input at 1 until it is pulled to 0. |
@@ -291,11 +288,8 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **I2C** | A two-wire serial bus with addressed devices. |
 | **SPI** | A fast serial bus with a clock and a select line per device. |
 | **Firmware** | The program in an embedded device. |
-| **Main loop** | The endless loop that runs a simple firmware. |
 | **RTOS** | A real-time operating system that runs tasks by priority. |
-| **Compiler** | A program that turns source code into machine code. |
 | **Debugger** | A tool to pause, step and inspect a program on real hardware. |
-| **Battery** | The power source of many embedded devices. |
 | **Sleep mode** | A low-power state where most of the chip is off. |
 | **Watchdog** | A timer that resets the chip if the program stops feeding it. |
 | **Real-time** | A system where answers must come by a deadline. |

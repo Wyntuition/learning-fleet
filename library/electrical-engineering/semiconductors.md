@@ -13,7 +13,7 @@ Every phone, computer, LED bulb and solar panel is built from semiconductors. By
 
 This primer explains what a semiconductor is, how doping and the pn junction work, how diodes rectify AC and make light, how the two main kinds of transistor work, and how a transistor is used as a switch and as an amplifier. It builds on [DC Circuits](dc-circuits.md).
 
-Sister primers: [DC Circuits](dc-circuits.md), [AC Circuits](ac-circuits.md), [Amplifiers and Op-Amps](analog-electronics.md), [Digital Electronics](digital-electronics.md), [How Computers Work](../technology/how-computers-work.md)
+Sister primers: [DC Circuits](dc-circuits.md), [AC Circuits](ac-circuits.md), [Amplifiers and Op-Amps](analog-electronics.md), [Digital Electronics](digital-electronics.md), [How Computers Work](../technology/how-computers-work.md), [Power Electronics](power-electronics.md)
 
 ---
 
@@ -269,7 +269,6 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | Term | Definition |
 |------|------------|
 | **Semiconductor** | A material whose conduction is between a conductor and an insulator and can be controlled. |
-| **Silicon** | The most used semiconductor, with four outer electrons. |
 | **Band gap** | The energy an electron needs to jump into the conduction band; about 1.1 eV in silicon. |
 | **Doping** | Adding small amounts of other elements to change a semiconductor's carriers. |
 | **N-type** | Silicon doped to have extra free electrons. |
@@ -281,26 +280,15 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Reverse bias** | Cathode positive: the barrier grows and current is blocked. |
 | **0.7 V** | The typical forward voltage drop of a silicon diode. |
 | **Rectifier** | A circuit that turns AC into DC. |
-| **Bridge** | Four diodes arranged for full-wave rectification. |
-| **Smoothing** | Using a capacitor to fill the gaps between rectified humps. |
 | **LED** | A diode that gives off light when forward biased. |
 | **Solar cell** | A pn junction that makes current from light. |
 | **Zener** | A diode that holds a set voltage in reverse breakdown. |
-| **Forward voltage** | The voltage across a diode or LED when it conducts. |
-| **Series resistor** | A resistor that limits an LED's current. |
 | **BJT** | A bipolar junction transistor, controlled by base current. |
-| **Emitter** | The BJT terminal that current leaves (NPN). |
-| **Base** | The thin middle layer of a BJT that controls it. |
-| **Collector** | The BJT terminal that the main current enters (NPN). |
 | **Current gain** | β, the ratio of collector current to base current. |
 | **MOSFET** | A field-effect transistor controlled by gate voltage. |
 | **Gate** | The insulated control terminal of a MOSFET. |
-| **Drain** | The MOSFET terminal that the main current enters (N-channel). |
-| **Source** | The MOSFET terminal that the main current leaves (N-channel). |
 | **Threshold voltage** | The gate voltage at which a MOSFET starts to conduct. |
-| **Switch** | A transistor used fully on or fully off. |
 | **Flyback diode** | A diode across a coil that gives its current a safe path at turn-off. |
-| **Amplifier** | A circuit that makes a signal larger. |
 | **Active region** | The range where a transistor's output is proportional to its input. |
 | **Integrated circuit** | Many transistors and their connections on one chip. |
 | **CMOS** | Logic built from paired N- and P-channel MOSFETs, used in almost all chips. |
