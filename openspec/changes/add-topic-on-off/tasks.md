@@ -11,3 +11,4 @@
 - [x] 2.2 Manage topics screen with switches (44px rows), in NAV and the phone More sheet
 - [x] 2.3 All topics hides off topics and links to Manage topics; Path shows an "off" label; Today handles a goal whose rest is off; Knowledge strikes off topics through
 - [x] 2.4 Check at 390px with touch; `bun run typecheck && bun test`
+- [x] 2.5 Topics tab: shelf list with progress; tap a shelf to see its topics by tier (wyn chose "shelf list first", 2026-12-14)

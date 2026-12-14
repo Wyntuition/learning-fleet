@@ -29,3 +29,10 @@ A topic that is off SHALL NOT be the next topic on Today, SHALL NOT be due for r
 #### Scenario: Cards from an off topic
 - **WHEN** a card from a topic that is off is due
 - **THEN** it is not counted on Today and not shown in Cards until the topic is on again
+
+### Requirement: Browse topics by shelf
+The Topics tab SHALL list the shelves that are on, each with how many of its topics are read, a progress bar and the number of reviews due. Tapping a shelf SHALL open a page with that shelf's description and its topics that are on, grouped by tier, with a link back to all shelves.
+
+#### Scenario: Open a shelf
+- **WHEN** the learner taps "World History" on the Topics tab
+- **THEN** the page shows only World History topics, by tier, and "← All shelves" goes back
