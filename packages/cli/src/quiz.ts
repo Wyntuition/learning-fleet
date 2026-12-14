@@ -18,7 +18,7 @@ import { repoRoot } from "@learning-fleet/substrate";
 
 export class QuizAborted extends Error {}
 
-function readLine(message: string): string | null {
+export function readLine(message: string): string | null {
   process.stdout.write(message);
   const buf = Buffer.alloc(1);
   const out: number[] = [];
@@ -37,7 +37,7 @@ function readLine(message: string): string | null {
   return Buffer.from(out).toString("utf8").replace(/\r$/, "");
 }
 
-function ask(message: string, valid?: (s: string) => boolean): string {
+export function ask(message: string, valid?: (s: string) => boolean): string {
   for (;;) {
     const raw = readLine(message);
     if (raw === null) throw new QuizAborted("Input ended; nothing was saved.");

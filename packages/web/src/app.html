@@ -58,6 +58,9 @@
   .err { color:var(--bad); } .ok { color:var(--good); }
   .choices { display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0; }
   .choices button.sel { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .tpart { display:flex; align-items:center; gap:.6rem; padding:.5rem 0; border-top:1px solid var(--line); }
+  .idea { border-top:1px solid var(--line); padding:.6rem 0; } .idea:first-child { border-top:0; }
+  .idea .choices { margin:.3rem 0 0; }
   .answer { background:var(--soft); border-radius:8px; padding:.7rem 1rem; margin:.8rem 0; white-space:pre-wrap; }
   .doc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.6rem; }
   .doc table { font-size:.9rem; } .doc pre { overflow:auto; background:var(--bg); padding:.7rem; border-radius:6px; }
@@ -369,7 +372,7 @@ function renderNav(active) {
     `<a class="muted" style="border:0">${O?.user ? `Signed in as ${esc(O.user)}` : `learner: ${esc(O?.learner ?? "")}`}</a>`;
   toggleMore(false);
 }
-const TITLES = { doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
+const TITLES = { teach: "Teach it back", doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
 function setTitle(name) {
   const label = TITLES[name] ?? NAV.concat([["users", "Users"], ["account", "Account"]]).find(([id]) => id === name)?.[1] ?? "Learning Fleet";
   $("header h1").textContent = isPhone() ? label : "Learning Fleet";
@@ -392,6 +395,7 @@ function topicActions(t) {
     : `<a class="btn primary" href="${readHref(t.primer_path)}">${t.status === "reading" ? "Continue" : "Read"}</a>`;
   const items = [];
   if (read) items.push(`<a href="${readHref(t.primer_path)}">Read again</a>`);
+  items.push(`<a href="#teach=${t.id}">Teach it back</a>`);
   if (!read && t.status === "unread" && !t.pretested && t.has_questions) items.push(`<a href="#quiz=${t.id}&mode=pretest">Guess first (pretest)</a>`);
   if (!read) items.push(`<a href="#quiz=${t.id}&mode=quiz">Self-check now</a>`);
   items.push(`<a href="${docHref(t.primer_path)}">Full page</a>`);
@@ -762,9 +766,111 @@ async function renderResults(m) {
       : `<p>${mastPill(x.mastery)} Next review ${esc(x.due)} (in ${x.due_in_days} day${x.due_in_days === 1 ? "" : "s"}).
         ${x.mastery === "gap" ? `Reread the sections behind the missed questions.${x.plan ? " The review plan starts again." : ""}`
           : x.mastery === "shaky" ? `Partly there; skim what you missed.${x.plan ? " This review comes back soon." : ""}`
-          : x.plan ? `Review ${x.plan.step + 1} of ${x.plan.reviews} is next.` : "Recalled; the gap before the next review grows."}</p>`}
+          : x.plan ? `Review ${x.plan.step + 1} of ${x.plan.reviews} is next.` : "Recalled; the gap before the next review grows."}</p>
+        <p><a class="btn" href="#teach=${x.nodeId}">Teach it back</a> <span class="muted">explain it from memory; it shows what you can say in your own words</span></p>`}
     </div>`).join("") + `<a class="btn primary" href="#today">Done</a>`;
   Q = null;
+}
+
+/* ---------- Teach it back: explain from memory, then rate idea by idea ---------- */
+let T = null;
+const tKey = () => `teach:${T.nodeId}:${T.part ?? "all"}`;
+const tPart = () => (T.part ? T.parts.find((p) => p.id === T.part) : null);
+const tIdeas = () => (T.part ? tPart().ideas : T.parts.flatMap((p) => p.ideas));
+const scorePill = (s) => (s === null ? `<span class="pill blue">new</span>` : `<span class="pill ${s >= .85 ? "good" : s >= .6 ? "warn" : "bad"}">${pct(s)}</span>`);
+async function viewTeach(nodeId, part) {
+  const d = await api(`/api/teachback?node=${encodeURIComponent(nodeId)}`);
+  T = { ...d, phase: part === undefined ? "pick" : "write", part: part === undefined ? null : part || null, text: "", ratings: {}, grade: null, busy: false };
+  if (T.phase === "write") T.text = localStorage.getItem(tKey()) || "";
+  renderTeach();
+}
+function teachStart(part) {
+  T.part = part; T.phase = "write"; T.ratings = {}; T.grade = null;
+  T.text = localStorage.getItem(tKey()) || "";
+  renderTeach(); scrollTo(0, 0);
+}
+function renderTeach() {
+  const m = $("#main");
+  const head = `<div class="muted">${esc(T.title)}${T.part ? ` · ${esc(tPart().title)}` : T.phase === "pick" ? "" : " · whole topic"}</div>`;
+  if (T.phase === "pick") {
+    const total = T.parts.reduce((a, p) => a + p.ideas.length, 0);
+    const row = (id, title, n, score, hint) => `<div class="tpart">
+      <div style="flex:1;min-width:0"><b>${esc(title)}</b><div class="muted">${n} idea${n === 1 ? "" : "s"}${hint ? ` · ${hint}` : ""}</div></div>
+      ${score}<button class="${id === T.suggested ? "primary" : ""}" onclick='teachStart(${JSON.stringify(id)})'>Start</button></div>`;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Teach it back</h2>
+      <p>Explain it from memory, as if to a friend who has not read it. No notes. Then check what you covered, idea by idea.
+      Putting it in your own words shows what you really know, and the effort helps it stick.</p>
+      <p class="muted">Pick one part for a short session (about 5 minutes), or the whole topic.${T.grader ? " You can check your explanation with AI, or grade it yourself." : ""}</p>
+      ${T.parts.map((p) => row(p.id, p.title, p.ideas.length, scorePill(p.score), p.id === T.suggested ? "suggested" : "")).join("")}
+      ${row(null, "Whole topic", total, "", "about 15 to 20 minutes")}
+      </div>
+      ${T.history.length ? `<div class="card"><b>Recent</b><ul>${T.history.map((h) => `<li>${esc(h.date)} · ${esc(h.part_title)} · ${pct(h.score)}${h.graded_by === "model" ? " · AI checked" : ""}</li>`).join("")}</ul></div>` : ""}
+      <a href="#today">Back</a>`;
+    return;
+  }
+  if (T.phase === "write") {
+    const what = T.part ? `“${esc(tPart().title)}” in ${esc(T.title)}` : esc(T.title);
+    const words = T.text.trim() ? T.text.trim().split(/\s+/).length : 0;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Explain ${what}</h2>
+      <p class="muted">Say what the main ideas are, why they are true, and how they connect. Use an example if you can. Do not look back at the primer.</p>
+      <textarea id="tText" rows="12" placeholder="Start with the big idea, then the details…">${esc(T.text)}</textarea>
+      <div class="muted" id="tCount">${words} word${words === 1 ? "" : "s"}</div>
+      <div class="row" style="margin-top:.6rem">
+        ${T.grader ? `<button class="primary" id="tAI" onclick="teachGradeAI()" ${words ? "" : "disabled"}>${T.busy ? "Checking…" : "Check with AI"}</button>` : ""}
+        <button class="${T.grader ? "" : "primary"}" id="tSelf" onclick="teachSelf()" ${words ? "" : "disabled"}>Grade myself</button>
+      </div></div><a href="#" onclick="teachPick();return false">Back to parts</a>`;
+    $("#tText").oninput = (e) => {
+      T.text = e.target.value; localStorage.setItem(tKey(), T.text);
+      const n = T.text.trim() ? T.text.trim().split(/\s+/).length : 0;
+      $("#tCount").textContent = `${n} word${n === 1 ? "" : "s"}`;
+      for (const b of [$("#tAI"), $("#tSelf")]) if (b && !T.busy) b.disabled = !n;
+    };
+    return;
+  }
+  if (T.phase === "rate") {
+    const ideas = tIdeas();
+    const g = T.grade;
+    const left = ideas.filter((i) => T.ratings[i.id] === undefined).length;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">${g ? "AI check" : "Check what you covered"}</h2>
+      ${g ? `<p>${esc(g.feedback)}</p>${g.errors.length ? `<p><b>To fix</b></p><ul>${g.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        <p class="muted">The AI set each rating below. Change any you disagree with, then save.</p>`
+      : `<p class="muted">For each idea, did your explanation say it, in any words? Be honest: a rating is for you, not a grade.</p>`}
+      <details><summary>Your explanation</summary><div class="answer">${esc(T.text)}</div></details>
+      ${ideas.map((i) => `<div class="idea"><div>${esc(i.idea)}</div>${g?.notes?.[i.id] ? `<div class="muted">${esc(g.notes[i.id])}</div>` : ""}
+        <div class="choices">${[[0, "Missed"], [1, "Partly"], [2, "Got it"]].map(([v, l]) => `<button class="${T.ratings[i.id] === v ? "sel" : ""}" onclick='teachRate(${JSON.stringify(i.id)}, ${v})'>${l}</button>`).join("")}</div></div>`).join("")}
+      <button class="primary fullphone" onclick="teachSave()" ${left ? "disabled" : ""}>${left ? `Rate ${left} more` : "Save"}</button></div>
+      <a href="#" onclick="T.phase='write';renderTeach();return false">Back to my explanation</a>`;
+    return;
+  }
+  if (T.phase === "done") {
+    const r = T.result;
+    const next = r.view.suggested && r.view.suggested !== T.part ? r.view.parts.find((p) => p.id === r.view.suggested) : null;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Saved</h2>
+      <div class="row">${scorePill(r.score)} <span class="muted">${r.missed.length ? `${r.missed.length} idea${r.missed.length === 1 ? "" : "s"} to review` : "you covered every idea"}</span></div>
+      ${r.missed.length ? `<ul>${r.missed.map((i) => `<li>${i.rating === 1 ? "Partly: " : ""}${esc(i.idea)}${i.bite ? ` <a href="${bitesHref(T.primer_path, i.bite.id)}">→ reread “${esc(i.bite.title)}”</a>` : ""}</li>`).join("")}</ul>` : ""}
+      <p class="muted">Teach-backs do not change your review dates. They show which ideas you can explain, part by part.</p>
+      <div class="row">${next ? `<button class="primary" onclick='T.view=null;teachStart(${JSON.stringify(next.id)})'>Next: ${esc(next.title)}</button>` : ""}
+      <button onclick="teachPick()">All parts</button><a class="btn" href="#today">Done</a></div></div>`;
+  }
+}
+function teachPick() { act(() => viewTeach(T.nodeId)).then(() => scrollTo(0, 0)); }
+function teachSelf() { T.grade = null; T.ratings = {}; T.phase = "rate"; renderTeach(); scrollTo(0, 0); }
+function teachRate(id, v) { T.ratings[id] = v; const y = scrollY; renderTeach(); scrollTo(0, y); }
+async function teachGradeAI() {
+  if (T.busy) return;
+  T.busy = true; renderTeach();
+  const g = await act(() => api("/api/teachback/grade", { nodeId: T.nodeId, part: T.part, text: T.text }));
+  T.busy = false;
+  if (!g) { renderTeach(); return; }
+  T.grade = g; T.ratings = { ...g.ratings }; T.phase = "rate"; renderTeach(); scrollTo(0, 0);
+}
+async function teachSave() {
+  const g = T.grade;
+  const r = await act(() => api("/api/teachback", { nodeId: T.nodeId, part: T.part, text: T.text, ratings: T.ratings,
+    graded_by: g ? "model" : "self", feedback: g ? [g.feedback, ...g.errors].join("\n") : undefined, model: g?.model }));
+  if (!r) return;
+  localStorage.removeItem(tKey());
+  T.result = r; T.parts = r.view.parts; T.suggested = r.view.suggested; T.phase = "done"; renderTeach(); scrollTo(0, 0);
 }
 
 /* ---------- Reader ---------- */
@@ -1039,7 +1145,7 @@ function renderBitesDone(m) {
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">${left.length ? "End of the primer" : "All bites read"}</h2>
     <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is ${firstReviewText()}.` : ""}</p>
     <div class="row">${left.length ? `<a class="btn" href="${bitesHref(B.path, left[0].id)}">Go to the first unread bite</a>` : ""}
-    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
+    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#teach=${B.nodeId}">Teach it back</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
 }
 
 /* ---------- Listen: read bites aloud with the device's own voice ---------- */
@@ -1580,7 +1686,7 @@ async function route() {
   const main = $("#main");
   try {
     if (!O) await refresh();
-    renderNav(name === "doc" ? "library" : name === "bites" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
+    renderNav(name === "doc" ? "library" : name === "bites" || name === "teach" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     setTitle(name.split("-")[0]);
     if (name !== "bites") listen(false);
     document.onmouseup = null;
@@ -1608,6 +1714,7 @@ async function route() {
     }
     else if (name === "cards") await viewCards();
     else if (name === "schedule") { main.innerHTML = viewSchedule(); renderSchedule(); }
+    else if (name === "teach") { const [id, ...q] = arg.split("&"); const part = new URLSearchParams(q.join("&")).get("part"); await viewTeach(id, part ?? undefined); }
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
     else if (name === "review") { await refresh(); await startReview(); }
     else if (name === "placement") { await refresh(); await startPlacement(); }
@@ -1617,7 +1724,7 @@ async function route() {
     main.innerHTML = `<div class="card err">${esc(e.message)}</div><a href="#today">Back</a>`;
   }
 }
-addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; refresh().then(route); });
+addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; T = null; refresh().then(route); });
 addEventListener("keydown", (e) => {
   if (!B || B.phase !== "read" || /input|textarea|select/i.test(document.activeElement?.tagName ?? "")) return;
   if (e.key === "ArrowRight") biteNext(); else if (e.key === "ArrowLeft") biteBack();

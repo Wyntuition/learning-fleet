@@ -334,6 +334,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
    An invasive species. Island species often evolved without such predators, so they have no defences, and they have nowhere to escape to.
    </details>
 
+9. [apply] Wolves were brought back to Yellowstone National Park in 1995. Elk numbers fell, and willow trees along the rivers grew again. What idea does this show?
+   <details><summary>Answer</summary>
+
+   It shows a trophic cascade. A top predator changes the level below it (fewer elk, and elk that move more and stay less in one place), and that change affects the plants two levels down (less browsing on young willows). Wolves act as a keystone species. Scientists still discuss how large the wolves' effect was compared with other causes, such as drought and hunting by people.
+   </details>
+
+10. [apply] Bare rock left behind by a melting glacier is first covered by lichens and mosses. Centuries later, a forest grows there. What is this process called, and why do the small plants come first?
+    <details><summary>Answer</summary>
+
+    It is primary succession. At first there is no soil, so only tough pioneer species such as lichens and mosses can live there. They break down the rock and add dead material, and this slowly makes soil. The soil lets grasses and shrubs grow, and later trees, which shade out many of the first species.
+    </details>
+
 ---
 
 ## Key References

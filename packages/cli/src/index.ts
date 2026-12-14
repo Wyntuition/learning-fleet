@@ -71,6 +71,7 @@ import {
 import { writeMap } from "@learning-fleet/viz";
 import { MAP_PAGE, renderMapPage } from "./map-page";
 import { interleave, questionsFor, recordSession, runSession } from "./quiz";
+import { teachbackCommand } from "./teachback";
 
 const LEARNER = process.env.LEARNER_ID ?? "default";
 
@@ -85,6 +86,7 @@ Usage:
   bun run learn -- quiz [node-id] [--pretest] [--max N]
   bun run learn -- review [--start] [--per-topic N] [--max-topics N]
   bun run learn -- review-plan [growing | fixed [5,14]]   show or set how reviews are spaced
+  bun run learn -- teachback [node-id] [--list] [--part ID | --all] [--file PATH] [--ai]   explain from memory, then rate idea by idea
   bun run learn -- placement [--per-topic N]     test out of topics on your goal path
   bun run learn -- session [--minutes N]         plan a session that fits your time
   bun run learn -- read [node-id] ["<section>"] [--undo]   list or tick off sections
@@ -468,6 +470,26 @@ async function main() {
     );
     if (entries.length === 0) console.log(`No glossary terms matching "${q}".`);
     for (const e of entries) console.log(`${e.term}  (${e.docTitle})\n    ${e.definition}`);
+    return;
+  }
+
+  if (cmd === "teachback") {
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const id = args[1] && !args[1].startsWith("--") ? args[1] : nextNode(state, nodes)?.id;
+    if (!id) {
+      console.log("No topic given and no next topic. Usage: bun run learn -- teachback <node-id>");
+      return;
+    }
+    const node = nodes.find((n) => n.id === id);
+    if (!node) throw new Error(`Unknown node ${id}`);
+    await teachbackCommand(LEARNER, node, {
+      part: flag(args, "--part"),
+      all: args.includes("--all"),
+      file: flag(args, "--file"),
+      ai: args.includes("--ai"),
+      list: args.includes("--list"),
+    });
     return;
   }
 
