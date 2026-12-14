@@ -9,7 +9,10 @@ describe("substrate", () => {
     expect(nodes.filter((n) => n.discipline === "ai-engineering").length).toBe(12);
     expect(nodes.filter((n) => n.discipline === "science").length).toBe(16);
     expect(nodes.filter((n) => n.discipline === "ai-foundations").length).toBe(9);
-    expect(loadGoals(root).length).toBe(11);
+    const goals = loadGoals(root);
+    // Every shelf has at least one goal, so it shows in the goal picker.
+    const shelvesWithGoal = new Set(goals.flatMap((g) => g.target_node_ids.map((id) => nodes.find((n) => n.id === id)?.discipline)));
+    expect(disciplines.filter((d) => !shelvesWithGoal.has(d.id)).map((d) => d.id)).toEqual([]);
     const ids = new Set(disciplines.map((d) => d.id));
     expect(nodes.every((n) => ids.has(n.discipline))).toBe(true);
   });

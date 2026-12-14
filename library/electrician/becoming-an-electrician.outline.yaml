@@ -1,0 +1,46 @@
+# Reference outline for becoming-an-electrician.md: the key ideas a complete treatment needs.
+# Groups follow the US Bureau of Labor Statistics Occupational Outlook Handbook
+# (Electricians), US Department of Labor registered apprenticeship rules (29 CFR 29),
+# and the electrical training ALLIANCE (IBEW-NECA) and NCCER program descriptions.
+sources:
+  - title: US Bureau of Labor Statistics, Occupational Outlook Handbook - Electricians
+    url: https://www.bls.gov/ooh/construction-and-extraction/electricians.htm
+  - title: US Department of Labor, Registered Apprenticeship (29 CFR Part 29)
+    url: https://www.apprenticeship.gov/
+  - title: electrical training ALLIANCE (IBEW and NECA)
+    url: https://www.electricaltrainingalliance.org/
+ideas:
+  - id: work
+    group: The job
+    idea: What electricians do day to day - install, maintain, troubleshoot; physical demands
+    terms: [electrician, blueprints]
+  - id: outlook
+    group: The job
+    idea: Pay and job outlook from the BLS
+    terms: [median pay, job outlook]
+  - id: apprenticeship
+    group: Getting trained
+    idea: Apprenticeship - 4 to 5 years of paid on-the-job training plus classroom hours
+    terms: [apprenticeship, on-the-job]
+    diagram: process
+  - id: paths
+    group: Getting trained
+    idea: Union and non-union programs, trade schools, and how to apply
+    terms: [union, trade school]
+  - id: licensing
+    group: Licenses
+    idea: Licenses - apprentice, journeyman, master and contractor, set by each state
+    terms: [journeyman, master, contractor]
+  - id: exam
+    group: Licenses
+    idea: The license exam - open-book NEC, theory, calculations; continuing education
+    terms: [exam, continuing education]
+  - id: specialties
+    group: Where it leads
+    idea: Specialties - residential, commercial, industrial, lineworker, low voltage, solar, controls
+    terms: [specialties, lineworker, solar]
+    diagram: comparison
+  - id: skills
+    group: Where it leads
+    idea: Skills that matter - math, reading code, color vision, safety habits, customer skills
+    terms: [algebra, color]

@@ -1,0 +1,67 @@
+# Flash cards for troubleshooting.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: method
+    bite: "Five steps"
+    front: "What are the five steps of the troubleshooting method?"
+    back: "Gather symptoms, form a hypothesis, test it, fix the cause, verify the whole system."
+  - id: fix-cause
+    bite: "Five steps"
+    front: "Why is replacing a blown fuse not a fix?"
+    back: "The fuse is a symptom. Without finding the short that blew it, the next fuse blows too."
+  - id: safety
+    bite: "Safety while troubleshooting"
+    front: "Who may measure voltage on live circuits, and what do you do before the repair?"
+    back: "Only a qualified person with the right PPE and a rated meter. De-energize, lock out and test before touch to repair."
+  - id: half-split
+    bite: "Half-splitting"
+    front: "How does half-splitting work, and how many tests does it need for 16 points?"
+    back: "Test in the middle; each test rules out half. At most 4 tests for 16 points."
+  - id: faults
+    bite: "Opens, shorts and ground faults"
+    front: "How do an open circuit, a short circuit and a ground fault each show up?"
+    back: "Open: load dead, no trip. Short: very high current, trips at once. Ground fault: breaker or GFCI trips, metal may be live."
+  - id: open-voltage
+    bite: "Opens, shorts and ground faults"
+    front: "Where does the full voltage appear in an open circuit?"
+    back: "Across the break, such as across an open switch."
+  - id: high-resistance
+    bite: "High-resistance connections"
+    front: "How do you find a high-resistance connection?"
+    back: "A voltage drop test across it under load (a volt or more is bad), or a thermal camera."
+  - id: open-neutral
+    bite: "The open neutral"
+    front: "What happens when the shared neutral of a 120/240 V service opens?"
+    back: "The 120 V loads on the two legs are in series across 240 V: one side's lights get bright, the other side's dim."
+  - id: ghost
+    bite: "Ghost voltage and reading meters"
+    front: "What can a reading of 0 V mean?"
+    back: "No voltage, or two points at the same voltage, such as across a closed switch."
+  - id: trips
+    bite: "Reading a tripped breaker"
+    front: "What does a breaker that trips at once mean, and one that trips after an hour?"
+    back: "At once: a short circuit or ground fault. After an hour: an overload."
+  - id: insulation
+    bite: "Insulation resistance testing"
+    front: "What must you do before an insulation resistance test?"
+    back: "De-energize and lock out the circuit, and disconnect electronics such as drives, dimmers and surge devices."
+  - id: single-phasing
+    bite: "Common motor faults"
+    front: "What happens when a three-phase motor loses one phase?"
+    back: "Running: it keeps turning but overheats on two phases. Stopped: it hums and will not start."
+  - id: maintenance
+    bite: "Preventive maintenance"
+    front: "What changed with NFPA 70B in 2023?"
+    back: "It became a standard, so facilities that adopt it must have a written electrical maintenance program."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "What physics explains every troubleshooting test?"
+    back: "Ohm's law and the series circuit rule."
+  - id: misconceptions
+    bite: "VI. Common Misconceptions"
+    front: "Should a breaker that trips often be replaced with a larger one?"
+    back: "No. Find the cause; a larger breaker lets the wire overheat."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question in troubleshooting."
+    back: "How smart breakers will change it, whether predictive tools pay off in small facilities, or how to find intermittent faults."

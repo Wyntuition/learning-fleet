@@ -1,0 +1,71 @@
+# Flash cards for analog-electronics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: decibel
+    bite: "Gain and decibels"
+    front: "How do you convert a voltage gain to decibels, and what is a gain of 100?"
+    back: "Gain (dB) = 20 × log₁₀(V_out ÷ V_in). A gain of 100 is 40 dB."
+  - id: feedback
+    bite: "Negative feedback"
+    front: "What does negative feedback trade, and what does it give?"
+    back: "It gives up most of the raw gain for an exact, stable gain, lower distortion and a wider frequency range."
+  - id: golden-rules
+    bite: "The ideal op-amp"
+    front: "What are the op-amp golden rules?"
+    back: "With negative feedback, the output makes the input voltage difference zero, and the inputs draw no current."
+  - id: inverting
+    bite: "The inverting amplifier"
+    front: "What is the gain of an inverting amplifier?"
+    back: "−R_f ÷ R_in. With 10 kΩ and 100 kΩ, the gain is −10."
+  - id: virtual-ground
+    bite: "The inverting amplifier"
+    front: "What is a virtual ground?"
+    back: "The − input of an inverting amplifier, held at 0 V by feedback though not wired to ground."
+  - id: noninverting
+    bite: "The non-inverting amplifier and the buffer"
+    front: "What is the gain of a non-inverting amplifier, and of a voltage follower?"
+    back: "1 + R_f ÷ R_g; a voltage follower has gain 1 and buffers a weak source."
+  - id: summing
+    bite: "Summing and difference amplifiers"
+    front: "What does a difference amplifier reject?"
+    back: "Any voltage the two inputs have in common, such as noise picked up equally on both wires."
+  - id: schmitt
+    bite: "Comparators and the Schmitt trigger"
+    front: "What is a Schmitt trigger?"
+    back: "A comparator with positive feedback that gives two thresholds (hysteresis), so a noisy input does not make it chatter."
+  - id: filters
+    bite: "Active filters"
+    front: "How fast do first-order and second-order filters roll off?"
+    back: "First-order: 20 dB per decade. Second-order: 40 dB per decade."
+  - id: limits
+    bite: "Limits of real op-amps"
+    front: "An op-amp has a 1 MHz gain-bandwidth product. What is its bandwidth at a gain of 100?"
+    back: "About 10 kHz."
+  - id: slew
+    bite: "Limits of real op-amps"
+    front: "What is slew rate?"
+    back: "The fastest rate an op-amp's output can change, such as 0.5 V/µs for the 741."
+  - id: sensor
+    bite: "Connecting a sensor"
+    front: "What steps condition a sensor signal for an ADC?"
+    back: "Convert to a voltage, amplify and offset to the ADC range, and filter out frequencies above half the sampling rate."
+  - id: thermistor
+    bite: "Connecting a sensor"
+    front: "A 10 kΩ thermistor at 25 °C is in a divider with 10 kΩ across 3.3 V. What is the output?"
+    back: "1.65 V, the middle of a 0 to 3.3 V ADC range."
+  - id: noise
+    bite: "Noise and how to keep it out"
+    front: "What does a bypass capacitor do?"
+    back: "It sits from a chip's supply pin to ground and supplies quick current spikes so they do not travel along the supply."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Which op-amp made op-amps a cheap standard part, and when?"
+    back: "The Fairchild 741, in 1968."
+  - id: misconceptions
+    bite: "VII. Common Misconceptions"
+    front: "Does an op-amp circuit's gain come from the open-loop gain?"
+    back: "No. With feedback, the resistors set the gain; the huge open-loop gain only makes it exact."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Name one open question in analog electronics."
+    back: "How much analog front end future systems need, precise analog at 1 V or less, or analog computing for machine learning."

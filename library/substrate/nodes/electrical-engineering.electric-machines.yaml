@@ -8,3 +8,4 @@ prerequisites:
 related:
   - electrician.motors-and-controls
 discipline: electrical-engineering
+primer_path: library/electrical-engineering/electric-machines.md

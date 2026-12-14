@@ -1,0 +1,10 @@
+id: british-history.anglo-saxons-and-vikings
+title: "Anglo-Saxons, Vikings and Kingdoms"
+one_liner: "Britain from 410 to 1066: Anglo-Saxon settlement, conversion to Christianity, Viking raids, Alfred, and the making of England and Scotland."
+tier: 2
+level: intermediate
+prerequisites:
+  - british-history.iron-age-and-roman
+related:
+  - history.medieval-world
+discipline: british-history

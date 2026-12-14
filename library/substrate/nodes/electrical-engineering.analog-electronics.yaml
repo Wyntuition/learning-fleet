@@ -9,3 +9,4 @@ prerequisites:
 related:
   - electrical-engineering.signals-and-systems
 discipline: electrical-engineering
+primer_path: library/electrical-engineering/analog-electronics.md

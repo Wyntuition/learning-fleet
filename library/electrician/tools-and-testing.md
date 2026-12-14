@@ -4,7 +4,12 @@ title: Tools, Meters and Testing
 status: review
 node: electrician.tools-and-testing
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked meter categories, test-before-touch steps and NCCER references.
+      No errors.
 ---
 
 # Tools, Meters and Testing
@@ -13,7 +18,7 @@ An electrician's tools do two jobs. Hand and power tools let you cut, strip, ben
 
 This primer teaches. It does not train or qualify you to work on electrical equipment. Always follow the [Electrical Safety](electrical-safety.md) rules: test before touch, and treat every conductor as live until you have proved it dead.
 
-Sister primers: [Electrical Safety](electrical-safety.md), [DC Circuits](../electrical-engineering/dc-circuits.md), [How the Electrical Code Works](electrical-code.md)
+Sister primers: [Electrical Safety](electrical-safety.md), [DC Circuits](../electrical-engineering/dc-circuits.md), [How the Electrical Code Works](electrical-code.md), [Troubleshooting](troubleshooting.md)
 
 ---
 
@@ -34,7 +39,7 @@ Insulated hand tools, tested and rated to 1,000 V AC (ASTM F1505), add a layer o
 
 ### Fish tape and conduit benders
 
-A **fish tape** is a long, flat steel or fibreglass tape on a reel. You push it through a conduit or a wall cavity, hook the wires to its end, and pull them back. Fibreglass tapes do not conduct, which is safer near live parts. Wire-pulling lubricant helps on long or bent runs.
+A **fish tape** is a long, flat steel or fiberglass tape on a reel. You push it through a conduit or a wall cavity, hook the wires to its end, and pull them back. Fiberglass tapes do not conduct, which is safer near live parts. Wire-pulling lubricant helps on long or bent runs.
 
 A **conduit bender** is a curved shoe on a long handle, used to bend metal conduit (EMT) to go around corners and obstacles. Common bends are the 90° stub-up, the offset (two equal bends to jog around an obstacle) and the saddle (to cross over a pipe). Bending conduit accurately is a core apprentice skill, because the code limits the total bends between pull points to 360°.
 

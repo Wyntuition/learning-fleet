@@ -1,0 +1,62 @@
+# Reference outline for semiconductors.md: the key ideas a complete treatment needs.
+# Groups follow Sedra and Smith, Microelectronic Circuits (8th ed., chapters 3-6),
+# Horowitz and Hill, The Art of Electronics (3rd ed., chapters 1-3), and OpenStax
+# University Physics Volume 3 (chapter 9, Condensed Matter Physics).
+sources:
+  - title: Sedra, A. S. and Smith, K. C. Microelectronic Circuits, 8th ed. (Oxford University Press, 2020)
+  - title: Horowitz, P. and Hill, W. The Art of Electronics, 3rd ed. (Cambridge University Press, 2015)
+  - title: OpenStax University Physics Volume 3 (Rice University, 2016), chapter 9
+    url: https://openstax.org/books/university-physics-volume-3/pages/9-introduction
+ideas:
+  - id: semiconductor
+    group: Semiconductors
+    idea: A semiconductor such as silicon conducts between a conductor and an insulator, and its conduction can be controlled
+    terms: [semiconductor, silicon, band gap]
+  - id: doping
+    group: Semiconductors
+    idea: Doping makes n-type material with extra electrons and p-type material with holes
+    terms: [doping, n-type, p-type, hole]
+  - id: junction
+    group: Diodes
+    idea: A pn junction forms a depletion region that lets current flow one way
+    terms: [pn junction, depletion region]
+    diagram: structure
+  - id: diode
+    group: Diodes
+    idea: A diode conducts when forward biased above about 0.7 V and blocks when reverse biased
+    terms: [forward bias, reverse bias, 0.7 V]
+    diagram: graph
+  - id: rectifier
+    group: Diodes
+    idea: Rectifiers turn AC into DC with a diode bridge and a smoothing capacitor
+    terms: [rectifier, bridge, smoothing]
+    diagram: process
+  - id: special-diodes
+    group: Diodes
+    idea: LEDs give light, solar cells make current from light, Zener diodes hold a fixed voltage
+    terms: [LED, solar cell, Zener]
+  - id: led-resistor
+    group: Diodes
+    idea: Sizing the series resistor for an LED
+    terms: [series resistor, forward voltage]
+  - id: bjt
+    group: Transistors
+    idea: A bipolar junction transistor - a small base current controls a larger collector current
+    terms: [BJT, base, collector, emitter, current gain]
+  - id: mosfet
+    group: Transistors
+    idea: A MOSFET - the gate voltage controls the channel, with almost no gate current
+    terms: [MOSFET, gate, drain, source, threshold voltage]
+  - id: switch
+    group: Using transistors
+    idea: A transistor as a switch, driving a load from a logic signal, with a flyback diode for coils
+    terms: [switch, flyback diode]
+  - id: amplifier
+    group: Using transistors
+    idea: A transistor as an amplifier in its active region
+    terms: [amplifier, active region]
+  - id: history
+    group: Using transistors
+    idea: From the first transistor to integrated circuits and CMOS chips with billions of transistors
+    terms: [integrated circuit, CMOS, Moore]
+    diagram: timeline
