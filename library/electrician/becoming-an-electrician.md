@@ -216,6 +216,12 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
    Lineworker, through a utility line apprenticeship.
    </details>
 
+7. [apply] A high school senior wants to become an electrician. Name three things they can do this year to prepare.
+   <details><summary>Answer</summary>
+
+   Any three of: take algebra, join a pre-apprenticeship program, get an OSHA 10 card, work as a helper for a contractor, and check apprenticeship application dates.
+   </details>
+
 ---
 
 ## Key References
