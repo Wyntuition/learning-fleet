@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-teach-back. Update Purpose after archive.
+Teach it back lets a learner explain a topic, or one part of it, from memory and then check the explanation against the topic's key ideas, by self-rating or with optional AI grading. It shows which ideas were missed and where to reread them.
 
 ## Requirements
 
