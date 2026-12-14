@@ -1,0 +1,101 @@
+# Reference outline for financial-statements.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I Financial Statement Analysis readings
+# ("Introduction to Financial Statement Analysis", "Analyzing Income Statements",
+# "Analyzing Balance Sheets", "Analyzing Statements of Cash Flows"), Penman, Financial
+# Statement Analysis and Security Valuation, and the SEC's Beginners' Guide to Financial Statements.
+sources:
+  - title: CFA Institute, Introduction to Financial Statement Analysis (CFA Program Level I refresher reading, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: CFA Institute, Analyzing Income Statements, Balance Sheets and Statements of Cash Flows (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Penman, S. Financial Statement Analysis and Security Valuation, 5th ed. (McGraw Hill, 2013)
+    url: https://www.mheducation.com/
+  - title: US SEC, Beginners' Guide to Financial Statements (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/getting-started/researching-investments/beginners-guide-financial-statements
+  - title: IFRS Foundation, IFRS 18 Presentation and Disclosure in Financial Statements (2024)
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/
+ideas:
+  - id: purpose
+    group: What financial statements are
+    idea: Financial statements report a company's performance and position under a set of rules, US GAAP or IFRS
+    terms: [financial statements, GAAP, IFRS]
+  - id: filings
+    group: What financial statements are
+    idea: Analysts find the statements in the 10-K and 10-Q, with the notes and MD&A
+    terms: [10-K, notes, MD&A]
+  - id: audit
+    group: What financial statements are
+    idea: An independent auditor gives an opinion on the annual statements; a qualified opinion is a red flag
+    terms: [auditor, unqualified opinion]
+  - id: accrual
+    group: Accrual accounting
+    idea: Accrual accounting records revenue when earned and expenses when incurred, not when cash moves
+    terms: [accrual accounting, revenue recognition]
+  - id: matching
+    group: Accrual accounting
+    idea: Depreciation spreads the cost of long-lived assets over their useful life; capital expenditure is not an expense when paid
+    terms: [depreciation, capital expenditure]
+  - id: income-statement
+    group: The income statement
+    idea: The income statement steps from revenue down through costs to net income
+    terms: [income statement, revenue, gross profit, operating income, net income]
+    diagram: process
+  - id: eps
+    group: The income statement
+    idea: Earnings per share divides net income by shares; diluted EPS counts options and convertibles
+    terms: [earnings per share, diluted]
+  - id: balance-sheet
+    group: The balance sheet
+    idea: The balance sheet shows assets, liabilities and equity at one date; assets equal liabilities plus equity
+    terms: [balance sheet, assets, liabilities, shareholders' equity]
+    diagram: comparison
+  - id: current
+    group: The balance sheet
+    idea: Current items turn to cash or fall due within a year; working capital is current assets minus current liabilities
+    terms: [current assets, current liabilities, working capital]
+  - id: book-value
+    group: The balance sheet
+    idea: Most assets are at historical cost, so book value of equity differs from market value; goodwill comes from acquisitions
+    terms: [historical cost, book value, goodwill]
+    level: intermediate
+  - id: cash-flow
+    group: The cash flow statement
+    idea: The cash flow statement splits cash into operating, investing and financing activities
+    terms: [cash flow statement, operating activities, investing activities, financing activities]
+    diagram: hierarchy
+  - id: indirect
+    group: The cash flow statement
+    idea: The indirect method starts from net income and adds back non-cash items and changes in working capital
+    terms: [indirect method, non-cash]
+  - id: fcf
+    group: The cash flow statement
+    idea: Free cash flow is operating cash flow minus capital expenditure
+    terms: [free cash flow]
+  - id: equity-statement
+    group: How the statements link
+    idea: Net income less dividends adds to retained earnings, reported in the statement of changes in equity
+    terms: [retained earnings, statement of changes in equity]
+  - id: links
+    group: How the statements link
+    idea: The three statements articulate - net income flows to equity and to cash flow, and ending cash appears on the balance sheet
+    terms: [articulate, ending cash]
+    diagram: concept-map
+  - id: worked
+    group: How the statements link
+    idea: A worked example takes one company through one year of all three statements
+    terms: [worked example]
+  - id: reading-a-10k
+    group: How an analyst reads them
+    idea: A professional reading order - business and risk factors, MD&A, statements, notes, then compare years and peers
+    terms: [risk factors, segment]
+    diagram: process
+  - id: non-gaap
+    group: How an analyst reads them
+    idea: Companies also report non-GAAP measures such as adjusted earnings and EBITDA, which need care
+    terms: [non-GAAP, EBITDA]
+    level: intermediate
+  - id: gaap-ifrs
+    group: How an analyst reads them
+    idea: US GAAP and IFRS differ in some rules (inventory, development costs, cash flow classes); IFRS 18 changes the income statement from 2027
+    terms: [IFRS 18, LIFO]
+    level: intermediate

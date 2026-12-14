@@ -1,0 +1,123 @@
+# Flash cards for financial-statements.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: four-statements
+    bite: "Reports under a set of rules"
+    front: "Name the four financial statements."
+    back: "The income statement, the balance sheet, the cash flow statement, and the statement of changes in equity."
+  - id: gaap-ifrs
+    bite: "Reports under a set of rules"
+    front: "Who sets US GAAP, and who sets IFRS?"
+    back: "FASB sets US GAAP. The IASB sets IFRS."
+  - id: notes-mdna
+    bite: "Where to find them: the 10-K, the notes and the MD&A"
+    front: "What are the notes and the MD&A in a 10-K?"
+    back: "The notes explain the policies and the detail behind each number. The MD&A is management's explanation of the results, trends and risks."
+  - id: audit
+    bite: "The auditor's opinion"
+    front: "What is the normal, clean audit result, and what are red flags?"
+    back: "An unqualified opinion. A qualified or adverse opinion, a going-concern warning, or a material weakness in internal control are red flags."
+  - id: accrual
+    bite: "Earned, not received"
+    front: "Under accrual accounting, when is revenue recorded?"
+    back: "When it is earned: when the goods or services are delivered, whatever the date that cash moves."
+  - id: deferred
+    bite: "Earned, not received"
+    front: "What is deferred revenue?"
+    back: "Cash received in advance for a service not yet provided. It is a liability until the revenue is earned."
+  - id: capex-dep
+    bite: "Depreciation and capital expenditure"
+    front: "A $100,000 machine lasts 5 years. What is the yearly depreciation?"
+    back: "$20,000 a year. The purchase itself is capex, not an expense."
+  - id: income-steps
+    bite: "From revenue to net income"
+    front: "What are the main steps of the income statement?"
+    back: "Revenue − COGS = gross profit; − operating expenses = operating income; − interest and tax = net income."
+  - id: operating-income
+    bite: "From revenue to net income"
+    front: "What question does operating income answer?"
+    back: "Does the whole business make money, before the effects of debt and tax?"
+  - id: eps
+    bite: "Earnings per share"
+    front: "What is the formula for basic EPS?"
+    back: "(Net income − preferred dividends) ÷ weighted average number of common shares outstanding."
+  - id: diluted
+    bite: "Earnings per share"
+    front: "What does diluted EPS add?"
+    back: "Options, restricted stock units and convertibles, counted as if they had become shares."
+  - id: equation
+    bite: "Assets, liabilities and equity"
+    front: "What is the accounting equation?"
+    back: "Assets = liabilities + shareholders' equity."
+  - id: working-capital
+    bite: "Current items and working capital"
+    front: "What is working capital?"
+    back: "Current assets minus current liabilities: the money tied up in running the business day to day."
+  - id: book-market
+    bite: "Book value is not market value"
+    front: "Why can a software company's market value be many times its book value?"
+    back: "Its main assets (code, brand, people) are mostly not on the balance sheet, because their costs were expensed."
+  - id: goodwill
+    bite: "Book value is not market value"
+    front: "What is goodwill, and what does a large write-down of it tell you?"
+    back: "The amount paid for an acquisition above the fair value of its net assets. A write-down says the company paid too much."
+  - id: three-sections
+    bite: "Operating, investing and financing"
+    front: "What are the three sections of the cash flow statement?"
+    back: "Operating activities, investing activities (capex is here), and financing activities (debt, shares, dividends)."
+  - id: indirect
+    bite: "The indirect method"
+    front: "How does the indirect method get from net income to operating cash flow?"
+    back: "Add back non-cash expenses; subtract increases in current assets; add increases in current liabilities."
+  - id: profit-no-cash
+    bite: "The indirect method"
+    front: "Net income rises each year but operating cash flow does not. What can that mean?"
+    back: "Receivables or inventory are growing faster than sales: weak sales or aggressive revenue recognition."
+  - id: fcf
+    bite: "Free cash flow"
+    front: "What is free cash flow?"
+    back: "Cash flow from operations minus capital expenditure."
+  - id: retained
+    bite: "Retained earnings and the statement of changes in equity"
+    front: "How do retained earnings change in a year?"
+    back: "Ending = beginning retained earnings + net income − dividends."
+  - id: articulate
+    bite: "The three statements articulate"
+    front: "Name two ways the three statements link."
+    back: "Net income flows to retained earnings and starts the cash flow statement; the change in cash gives the ending cash on the balance sheet."
+  - id: harbor
+    bite: "A worked example"
+    front: "In the Harbor Coffee example, net income was 135 but cash rose only 5. Why?"
+    back: "It spent 80 on capex, repaid 50 of debt, paid 35 of dividends, and tied up cash in receivables and inventory."
+  - id: reading-order
+    bite: "A professional reading order"
+    front: "In what order does an analyst read a 10-K?"
+    back: "Business and risk factors, MD&A, the statements, the notes, then compare with past years, peers, and cash versus profit."
+  - id: segment
+    bite: "A professional reading order"
+    front: "What does segment data show?"
+    back: "Which parts of the business (product lines or regions) grow and which earn the profit."
+  - id: non-gaap
+    bite: "Non-GAAP measures and EBITDA"
+    front: "What must a US company show next to a non-GAAP measure?"
+    back: "The nearest GAAP measure with equal prominence, and a reconciliation between the two."
+  - id: ifrs18
+    bite: "US GAAP and IFRS differences"
+    front: "What does IFRS 18 require, and from when?"
+    back: "Operating, investing and financing categories and an operating profit subtotal in the income statement, and explained management-defined measures, for years from 1 January 2027."
+  - id: lifo
+    bite: "US GAAP and IFRS differences"
+    front: "Which inventory method is allowed under US GAAP but not IFRS?"
+    back: "LIFO (last in, first out)."
+  - id: how-know
+    bite: "VIII. How We Know"
+    front: "Why does an audit not remove all risk of error?"
+    back: "Statements depend on estimates and management's choices, and an audit gives reasonable, not absolute, assurance."
+  - id: misconception
+    bite: "IX. Common Misconceptions"
+    front: "Is depreciation cash that leaves the company each year?"
+    back: "No. It is a non-cash expense; the cash left when the asset was bought."
+  - id: open-questions
+    bite: "X. Open Questions"
+    front: "Name an open question about financial statements."
+    back: "How to account for intangible assets, how to make non-GAAP measures honest, or how much sustainability data will matter."

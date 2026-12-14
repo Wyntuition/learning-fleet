@@ -1,0 +1,11 @@
+id: equity-investing.how-stock-markets-work
+title: How Stock Markets Work
+one_liner: "What a share is, how companies list and sell shares, how exchanges, brokers and orders work, indexes, and who regulates the market."
+tier: 1
+level: intro
+prerequisites:
+  - society.personal-finance
+related:
+  - society.how-markets-work
+discipline: equity-investing
+primer_path: library/equity-investing/how-stock-markets-work.md

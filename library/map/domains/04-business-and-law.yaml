@@ -7,7 +7,7 @@ disciplines:
     id: accounting
     title: Accounting and taxation
     topics:
-      - { id: accounting.financial-statements, title: Reading financial statements, level: intro }
+      - { id: accounting.financial-statements, title: Reading financial statements, level: intro, node: equity-investing.financial-statements }
       - { id: accounting.bookkeeping, title: Bookkeeping and double entry, level: intermediate }
       - { id: accounting.management-accounting, title: Management accounting, level: intermediate }
       - { id: accounting.taxation, title: Taxation, level: advanced }
@@ -21,6 +21,20 @@ disciplines:
       - { id: finance.investing-and-markets, title: Investing and financial markets, level: intermediate }
       - { id: finance.risk-and-insurance, title: Risk and insurance, level: intermediate }
       - { id: finance.portfolio-theory, title: Portfolio theory and asset pricing, level: advanced }
+      - { id: finance.how-stock-markets-work, title: "How stock markets work", level: intro, node: equity-investing.how-stock-markets-work }
+      - { id: finance.return-and-risk, title: "Return, risk and the time value of money", level: intro, node: equity-investing.return-and-risk }
+      - { id: finance.market-efficiency, title: "Market efficiency and investor behavior", level: intermediate, node: equity-investing.market-efficiency }
+      - { id: finance.ratio-analysis, title: "Financial ratios and analysis", level: intermediate, node: equity-investing.ratio-analysis }
+      - { id: finance.business-and-industry-analysis, title: "Business and industry analysis", level: intermediate, node: equity-investing.business-and-industry-analysis }
+      - { id: finance.earnings-quality, title: "Earnings quality and accounting red flags", level: advanced, node: equity-investing.earnings-quality }
+      - { id: finance.cost-of-capital, title: "Cost of capital", level: intermediate, node: equity-investing.cost-of-capital }
+      - { id: finance.discounted-cash-flow, title: "Discounted cash flow valuation", level: intermediate, node: equity-investing.discounted-cash-flow }
+      - { id: finance.multiples-valuation, title: "Valuation with multiples", level: intermediate, node: equity-investing.multiples-valuation }
+      - { id: finance.dividend-and-residual-income, title: "Dividend and residual income models", level: advanced, node: equity-investing.dividend-and-residual-income }
+      - { id: finance.financial-modeling, title: "Forecasting and financial models", level: intermediate, node: equity-investing.financial-modeling }
+      - { id: finance.investment-thesis, title: "Building an investment thesis", level: intermediate, node: equity-investing.investment-thesis }
+      - { id: finance.portfolio-construction, title: "Building an equity portfolio", level: intermediate, node: equity-investing.portfolio-construction }
+      - { id: finance.professional-ethics, title: "Ethics and standards for analysts", level: intro, node: equity-investing.professional-ethics }
   - code: "0413"
     id: management
     title: Management and administration

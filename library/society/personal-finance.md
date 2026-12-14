@@ -11,7 +11,7 @@ reviews: []
 
 Money decisions shape much of adult life: where you live, how secure you feel, and when you can stop working. Yet few people are taught the basics. In a survey across more than 140 countries, only about one adult in three could answer basic questions about interest, inflation and risk (Klapper, Lusardi & van Oudheusden 2015). The core ideas are not hard. Spend less than you earn, keep a cushion for bad times, avoid expensive debt, invest for the long term at low cost, and protect yourself against large losses. This primer explains each of these and the numbers behind them. Examples use dollars, but the ideas work in any currency; tax rules and account types differ from country to country.
 
-Sister primers: [Everyday Numbers, Percentages and Estimates](../thinking/everyday-numbers.md), [How Markets Work](how-markets-work.md), [Probability and Chance](../thinking/probability-and-chance.md), [The Whole Economy](macroeconomics-basics.md)
+Sister primers: [Everyday Numbers, Percentages and Estimates](../thinking/everyday-numbers.md), [How Markets Work](how-markets-work.md), [Probability and Chance](../thinking/probability-and-chance.md), [The Whole Economy](macroeconomics-basics.md), [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [Reading Financial Statements](../equity-investing/financial-statements.md)
 
 ---
 

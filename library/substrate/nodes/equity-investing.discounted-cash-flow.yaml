@@ -1,0 +1,9 @@
+id: equity-investing.discounted-cash-flow
+title: Discounted Cash Flow Valuation
+one_liner: "Valuing a company from the free cash flow it will produce: forecasts, discount rates, terminal value and sensitivity."
+tier: 3
+level: intermediate
+prerequisites:
+  - equity-investing.cost-of-capital
+  - equity-investing.ratio-analysis
+discipline: equity-investing

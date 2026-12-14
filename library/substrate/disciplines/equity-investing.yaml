@@ -1,0 +1,15 @@
+id: equity-investing
+title: Equity Investing and Analysis
+description: >-
+  How professional equity analysts and investors work: how stock markets work,
+  return and risk, reading a company's financial statements, business and
+  industry analysis, valuing a share, building an investment thesis and a
+  portfolio, and the profession's ethics. The topics follow the CFA Institute's
+  body of knowledge. Examples use US markets and US GAAP. These primers teach;
+  they are not investment advice.
+library_dir: library/equity-investing
+tiers:
+  1: Markets, Return and Risk
+  2: Reading a Company
+  3: Valuing a Share
+  4: Research and Portfolio Practice
