@@ -46,6 +46,15 @@ When gains stay invested, the next period's return is earned on the gains too. T
 Compounding makes growth speed up over time, and small differences in the rate become large differences in the end:
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#dc2626, #2563eb"
+---
 xychart-beta
   title "$100 growing at 4% and 8% a year"
   x-axis "Years" ["0", "10", "20", "30", "40"]
@@ -54,7 +63,7 @@ xychart-beta
   line [100, 216, 466, 1006, 2172]
 ```
 
-After 40 years, 8% a year gives about 4.5 times as much as 4% a year, although the rate is only twice as high.
+The red line is 4% and the blue line is 8%. After 40 years, 8% a year gives about 4.5 times as much as 4% a year, although the rate is only twice as high.
 
 An **annualized return** is the constant yearly rate that would give the same total result. For a holding period return R over n years:
 
@@ -227,6 +236,15 @@ The equity risk premium is the extra return expected from shares over safe gover
 How fast does risk fall as you add shares? Statman (1987) used data on US shares:
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb"
+---
 xychart-beta
   title "Risk of a portfolio of randomly chosen US shares"
   x-axis "Number of shares" ["1", "2", "4", "10", "20", "50", "100", "1000"]
