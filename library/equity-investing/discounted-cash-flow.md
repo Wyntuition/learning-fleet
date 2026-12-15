@@ -18,7 +18,7 @@ A company is worth the cash it will produce for its investors over its whole lif
 
 This primer teaches. It is not investment advice. It values Harbor Coffee Co., the invented company from [Reading Financial Statements](financial-statements.md). The result is a teaching example, not a view on any real share.
 
-Sister primers: [Cost of Capital](cost-of-capital.md), [Financial Ratios and Analysis](ratio-analysis.md), [Return, Risk and the Time Value of Money](return-and-risk.md), [Business and Industry Analysis](business-and-industry-analysis.md)
+Sister primers: [Cost of Capital](cost-of-capital.md), [Financial Ratios and Analysis](ratio-analysis.md), [Return, Risk and the Time Value of Money](return-and-risk.md), [Business and Industry Analysis](business-and-industry-analysis.md), [Valuation with Multiples](multiples-valuation.md)
 
 ---
 

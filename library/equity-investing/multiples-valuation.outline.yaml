@@ -1,0 +1,46 @@
+# Reference outline for multiples-valuation.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level II reading "Market-Based Valuation: Price and
+# Enterprise Value Multiples", Koller et al., Valuation (chapter on multiples), Damodaran,
+# The Dark Side of Valuation and Investment Valuation, and Shiller's cyclically adjusted
+# P/E data.
+sources:
+  - title: CFA Institute, Market-Based Valuation - Price and Enterprise Value Multiples (CFA Program Level II, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Koller, T., Goedhart, M. and Wessels, D. Valuation, 7th ed. (McKinsey, Wiley, 2020)
+    url: https://www.wiley.com/
+  - title: Damodaran, A. Investment Valuation, 3rd ed. (Wiley, 2012)
+    url: https://pages.stern.nyu.edu/~adamodar/
+  - title: Shiller, R. Online data (US stock market, CAPE)
+    url: http://www.econ.yale.edu/~shiller/data.htm
+ideas:
+  - id: what
+    group: What multiples are
+    idea: A multiple compares price or enterprise value with a measure of earnings, cash flow, assets or sales, so similar firms can be compared
+    terms: [multiple, relative valuation, comparables]
+  - id: pe
+    group: Price multiples
+    idea: P/E is the most used multiple; trailing and forward versions differ, and PEG adjusts for growth
+    terms: [P/E ratio, trailing P/E, forward P/E, PEG ratio]
+  - id: other-price
+    group: Price multiples
+    idea: Price-to-book suits banks and asset-heavy firms, price-to-sales suits firms without profits, and dividend yield suits steady payers
+    terms: [price-to-book, price-to-sales, dividend yield]
+    diagram: comparison
+  - id: ev
+    group: Enterprise value multiples
+    idea: EV/EBITDA and EV/EBIT compare the whole business with operating profit, unaffected by debt; numerator and denominator must match
+    terms: [enterprise value, EV/EBITDA, EBITDA]
+  - id: method
+    group: The method
+    idea: Pick true peers, compute their multiples, take a median, adjust for differences, apply to the company, and cross-check
+    terms: [peer group, median]
+    diagram: process
+  - id: justified
+    group: What drives a multiple
+    idea: A justified P/E follows from the dividend discount model - higher growth and payout raise it, a higher required return lowers it
+    terms: [justified P/E]
+    level: intermediate
+  - id: pitfalls
+    group: Pitfalls
+    idea: Multiples mislead with non-comparable peers, one-off or cyclical earnings, accounting differences, and when the whole sector is mispriced
+    terms: [cyclically adjusted P/E]

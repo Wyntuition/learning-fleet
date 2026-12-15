@@ -26,8 +26,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | 1 | [How Stock Markets Work](how-stock-markets-work.md) | intro | What a share is, how companies list and sell shares, how exchanges, brokers and orders work, indexes, and who regulates the market. |
 | 2 | [Return, Risk and the Time Value of Money](return-and-risk.md) | intro | Measuring return, compounding and discounting, volatility, the trade-off between risk and return, and diversification. |
 | 3 | Market Efficiency and Investor Behavior *(planned)* | intermediate | How fast prices take in news, the efficient market hypothesis, anomalies, behavioral finance, and active versus passive investing. |
-| 4 | Technical Analysis: Charts, Trends and Patterns *(planned)* | intermediate | Reading price and volume charts: Dow theory, trends, support and resistance, chart patterns, and what the evidence says. |
-| 5 | Technical Indicators, Breadth and Sentiment *(planned)* | intermediate | Moving averages, momentum and oscillators, market breadth, sentiment and flows, and how to test a trading rule. |
+| 4 | [Technical Analysis: Charts, Trends and Patterns](technical-analysis.md) | intermediate | Reading price and volume charts: Dow theory, trends, support and resistance, chart patterns, and what the evidence says. |
+| 5 | [Technical Indicators, Breadth and Sentiment](technical-indicators.md) | intermediate | Moving averages, momentum and oscillators, market breadth, sentiment and flows, and how to test a trading rule. |
 
 ### Tier 2 · Reading a Company
 
@@ -44,7 +44,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 10 | [Cost of Capital](cost-of-capital.md) | intermediate | What investors require: the cost of equity (CAPM and factor models), the cost of debt, and the weighted average cost of capital. |
 | 11 | [Discounted Cash Flow Valuation](discounted-cash-flow.md) | intermediate | Valuing a company from the free cash flow it will produce: forecasts, discount rates, terminal value and sensitivity. |
-| 12 | Valuation with Multiples *(planned)* | intermediate | Valuing a share against its peers with P/E, EV/EBITDA, price-to-book and other multiples, and when multiples mislead. |
+| 12 | [Valuation with Multiples](multiples-valuation.md) | intermediate | Valuing a share against its peers with P/E, EV/EBITDA, price-to-book and other multiples, and when multiples mislead. |
 | 13 | Dividend and Residual Income Models *(planned)* | advanced | The dividend discount model, the Gordon growth model, and residual income valuation from book value and returns on equity. |
 
 ### Tier 4 · Research and Portfolio Practice
