@@ -14,8 +14,9 @@
 - [ ] 3.1 Masteries screen (More > Masteries): choose, order, progress, next goal
 - [ ] 3.2 Today: next goals on Goal complete; breadth reminder from masteries
 - [ ] 3.3 Topics: pick topics, Make a goal; goal picker shows Your goals
-- [ ] 3.4 Knowledge: profile picker under a "Map view" label
-- [ ] 3.5 Phone layout: 390px, touch, no sideways scroll, 44px targets
+- [ ] 3.4 Masteries: Make a mastery (pick goals, name, order); edit and delete own ones
+- [ ] 3.5 Knowledge: profile picker under a "Map view" label
+- [ ] 3.6 Phone layout: 390px, touch, no sideways scroll, 44px targets
 
 ## 4. Guide and close
 

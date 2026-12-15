@@ -44,6 +44,18 @@ A learner SHALL be able to make a goal from topics they pick on the Topics scree
 - **WHEN** the learner picks Bond pricing and Yield curves and taps Make a goal, names it, and saves
 - **THEN** the goal appears under Your goals, and its path starts with the prerequisites of those topics
 
+### Requirement: Own masteries
+A learner SHALL be able to make a mastery from any goals they pick (library goals and own goals), name it, and set the goal order. A goal MAY be in several masteries. Own masteries SHALL be visible only to that learner.
+
+#### Scenario: Make a mastery
+- **WHEN** the learner picks Understand bonds, Understand options, futures and swaps and an own goal, names it Fixed income trader, and saves
+- **THEN** it shows on the Masteries screen with those three goals in that order
+
+#### Scenario: Shared goal
+- **GIVEN** Learn the foundations is in both Well-rounded and AI builder
+- **WHEN** the learner completes it
+- **THEN** both masteries count it as done
+
 ### Requirement: Works on phones
 The Masteries screen, the Today suggestions and Make a goal SHALL work at 390px wide with touch: no sideways page scroll, and tap targets at least 44px.
 
