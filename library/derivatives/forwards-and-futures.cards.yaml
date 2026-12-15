@@ -1,0 +1,75 @@
+# Flash cards for forwards-and-futures.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: spec
+    bite: "What a futures contract specifies"
+    front: "Size and tick value of one CME WTI crude oil contract and one E-mini S&P 500 contract?"
+    back: "Crude: 1,000 barrels, $0.01 tick = $10. E-mini: $50 × index, 0.25-point tick = $12.50."
+  - id: oi
+    bite: "What a futures contract specifies"
+    front: "What is open interest, and how does it differ from volume?"
+    back: "The number of contracts still outstanding; volume counts trades made in a day."
+  - id: novation
+    bite: "The clearinghouse"
+    front: "What is novation?"
+    back: "Replacing a trade between two traders with two contracts, each against the clearinghouse."
+  - id: ch-backing
+    bite: "The clearinghouse"
+    front: "What backs a clearinghouse's guarantee?"
+    back: "Margin, a guarantee fund paid by clearing members, and its own capital."
+  - id: bond
+    bite: "Daily settlement"
+    front: "Is futures margin a loan?"
+    back: "No. It is a performance bond, a good-faith deposit to cover losses."
+  - id: variation
+    bite: "Daily settlement"
+    front: "When an account falls below maintenance, to what level must variation margin restore it?"
+    back: "To the initial margin level, not just maintenance."
+  - id: end
+    bite: "How contracts end"
+    front: "Three ways a futures position can end?"
+    back: "An offsetting trade (most common), physical delivery, or cash settlement."
+  - id: negative
+    bite: "How contracts end"
+    front: "What happened to the May 2020 WTI contract on April 20, 2020?"
+    back: "It settled at −$37.63 a barrel because storage at Cushing was nearly full."
+  - id: carry
+    bite: "Cost of carry"
+    front: "Cost of carry formula with continuous rates?"
+    back: "F = S × e^((r − q) × T), with r the interest rate and q the income yield."
+  - id: conv
+    bite: "Cost of carry"
+    front: "How does convenience yield affect the forward price?"
+    back: "It acts like income and lowers the forward price, sometimes below spot."
+  - id: cc
+    bite: "Arbitrage keeps the price honest"
+    front: "Futures are priced above cost of carry. What is the arbitrage?"
+    back: "Cash-and-carry: borrow, buy the asset, sell the futures, deliver at expiry."
+  - id: fv
+    bite: "What a forward is worth after it starts"
+    front: "Value of a long forward after it starts?"
+    back: "(New forward price for the same date − original price) × discount factor to delivery. It is zero at the start."
+  - id: basis
+    bite: "Basis and convergence"
+    front: "What is the basis and what happens at expiry?"
+    back: "Spot minus futures; it converges to zero at expiry."
+  - id: contango
+    bite: "Contango and backwardation"
+    front: "Contango vs backwardation?"
+    back: "Contango: later contracts cost more (curve slopes up). Backwardation: later contracts cost less."
+  - id: roll
+    bite: "Contango and backwardation"
+    front: "Why does rolling long futures lose money in contango if spot stays flat?"
+    back: "Each roll sells a cheaper contract and buys a dearer one, which then falls toward spot: negative roll yield."
+  - id: know
+    bite: "V. How We Know"
+    front: "Which weekly CFTC report shows futures positions by trader type?"
+    back: "The Commitments of Traders report."
+  - id: misc
+    bite: "VI. Common Misconceptions"
+    front: "Is the futures price the market's forecast of the future spot price?"
+    back: "No. It is set mainly by the cost of carry and arbitrage."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Why are rising margin levels in a crisis a problem?"
+    back: "They force sales at the worst time; margin is procyclical."
