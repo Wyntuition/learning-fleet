@@ -1,0 +1,69 @@
+# Reference outline for investment-policy.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III readings on the portfolio management process,
+# the investment policy statement and private and institutional clients, the CFA
+# Institute's "Elements of an Investment Policy Statement for Institutional Investors",
+# FINRA Rule 2111 and Regulation Best Interest (the customer investment profile), and the
+# client parts of NASAA's Series 65 outline.
+sources:
+  - title: CFA Institute, Portfolio Management Process and the Investment Policy Statement (CFA Program Level III, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: CFA Institute, Elements of an Investment Policy Statement for Institutional Investors (2010)
+    url: https://www.cfainstitute.org/
+  - title: Maginn, J., Tuttle, D., Pinto, J. and McLeavey, D. Managing Investment Portfolios, 3rd ed. (Wiley, 2007)
+    url: https://www.wiley.com/
+  - title: FINRA Rule 2111 (Suitability) and SEC Regulation Best Interest
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2111
+  - title: Uniform Prudent Investor Act (1994)
+    url: https://www.uniformlaws.org/
+ideas:
+  - id: process
+    group: The portfolio management process
+    idea: Portfolio management is a loop - plan (know the client, write the IPS), execute (allocate, select, trade), and give feedback (monitor, rebalance, evaluate)
+    terms: [portfolio management process, planning, execution, feedback]
+    diagram: process
+  - id: ips
+    group: The investment policy statement
+    idea: The IPS is a written agreement that sets objectives, constraints, duties, the strategic allocation and how results are judged
+    terms: [investment policy statement]
+  - id: ips-why
+    group: The investment policy statement
+    idea: An IPS gives discipline in bad markets, continuity when people change, and evidence of prudence
+    terms: [prudent investor]
+  - id: return-objective
+    group: Objectives
+    idea: The return objective comes from what the client needs - spending, inflation and costs - and is compared with what is realistic
+    terms: [return objective, required return]
+  - id: risk-tolerance
+    group: Objectives
+    idea: Risk tolerance has two parts - ability to take risk and willingness to take risk - and the lower one usually rules
+    terms: [risk tolerance, ability to take risk, willingness to take risk]
+    diagram: comparison
+  - id: horizon
+    group: Constraints
+    idea: Time horizon can have several stages and sets how much short-term loss the client can bear
+    terms: [time horizon]
+  - id: liquidity
+    group: Constraints
+    idea: Liquidity needs are cash the client will need soon, including an emergency reserve
+    terms: [liquidity]
+  - id: legal-tax
+    group: Constraints
+    idea: Legal and regulatory rules, and taxes, limit what a portfolio may hold and change its after-tax return
+    terms: [legal and regulatory, taxes]
+  - id: unique
+    group: Constraints
+    idea: Unique circumstances include ethical preferences, concentrated holdings and family needs
+    terms: [unique circumstances]
+  - id: client-types
+    group: Clients
+    idea: Individuals, pension funds, endowments, foundations and insurers have very different objectives and constraints
+    terms: [individual investor, institutional investor]
+    level: intermediate
+  - id: rules
+    group: Rules
+    idea: US rules require a customer investment profile before a recommendation, and trust law requires prudent, diversified investing
+    terms: [investment profile, Regulation Best Interest]
+  - id: behavior
+    group: Clients
+    idea: Clients' stated risk tolerance can differ from how they act in a crash, so advisers test and coach it
+    terms: [behavioral bias]
