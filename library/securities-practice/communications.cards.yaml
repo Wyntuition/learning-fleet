@@ -1,0 +1,83 @@
+# Flash cards for communications.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: types
+    bite: "Retail, correspondence and institutional"
+    front: "Retail communication vs correspondence?"
+    back: "Retail: to more than 25 retail investors within 30 days. Correspondence: to 25 or fewer within 30 days."
+  - id: inst
+    bite: "Retail, correspondence and institutional"
+    front: "When does an institutional communication become a retail communication?"
+    back: "When the firm has reason to believe it will be passed on to retail investors."
+  - id: approve
+    bite: "Who approves, what is filed, what is kept"
+    front: "Which communications need principal approval before use?"
+    back: "Retail communications, with limited exceptions such as interactive forum posts."
+  - id: file
+    bite: "Who approves, what is filed, what is kept"
+    front: "Filing timing for a new firm's retail communications and for most fund ads?"
+    back: "New firm (first year): at least 10 business days before first use. Fund and variable product ads: within 10 business days after first use."
+  - id: records
+    bite: "Who approves, what is filed, what is kept"
+    front: "How long must communications be kept?"
+    back: "At least three years, with the name of the approving principal."
+  - id: fair
+    bite: "Fair, balanced and not promissory"
+    front: "What content standards apply to every communication?"
+    back: "Fair and balanced, a sound basis for evaluating facts, clear, and no false, exaggerated, promissory or misleading claims."
+  - id: proj
+    bite: "Fair, balanced and not promissory"
+    front: "When may firms use performance projections under the 2026 amendments?"
+    back: "From February 1, 2027, with written relevance policies, disclosed assumptions and risks, and source records; generally not for mass retail audiences."
+  - id: testimonial
+    bite: "Fair, balanced and not promissory"
+    front: "What must a retail communication disclose with a testimonial?"
+    back: "It may not be representative, it is no guarantee of future results, and whether it was paid (more than $100)."
+  - id: stdperf
+    bite: "Fund performance and options"
+    front: "What must standardized fund performance show?"
+    back: "1-, 5- and 10-year total returns net of maximum sales charges, with the gross expense ratio."
+  - id: odd
+    bite: "Fund performance and options"
+    front: "What must accompany retail options communications?"
+    back: "The options disclosure document, unless the material is general education."
+  - id: social
+    bite: "Social media"
+    front: "Static vs interactive social media content?"
+    back: "Static (profiles, posted articles) needs principal approval first; interactive (real-time replies) is supervised like correspondence."
+  - id: adopt
+    bite: "Social media"
+    front: "When does a firm become responsible for third-party content?"
+    back: "When it endorses it (adoption) or helped prepare it (entanglement)."
+  - id: research
+    bite: "Research reports and quiet periods"
+    front: "Name two protections for research analysts' independence."
+    back: "Any two: banking cannot supervise or pay analysts or pre-review reports; analysts cannot join pitches or road shows; conflict disclosures."
+  - id: quiet
+    bite: "Research reports and quiet periods"
+    front: "Research quiet periods after an IPO and a secondary offering?"
+    back: "10 calendar days after an IPO for participating underwriters and dealers; 3 days after a secondary for managers and co-managers."
+  - id: mr
+    bite: "The adviser Marketing Rule"
+    front: "What does the SEC Marketing Rule require for performance?"
+    back: "Net performance alongside any gross performance; fund performance over 1, 5 and 10 years."
+  - id: dnc
+    bite: "Telemarketing and do-not-call"
+    front: "Telemarketing call hours?"
+    back: "8 a.m. to 9 p.m. in the called person's local time."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Which enforcement actions punished unrecorded business messaging?"
+    back: "The SEC and CFTC off-channel messaging cases from 2021 onward."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "Does an email escape communications rules?"
+    back: "No. Correspondence meets the same content standards; sent to more than 25 retail investors in 30 days it is a retail communication."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What new marketing practice raises responsibility questions?"
+    back: "Paying social media finfluencers to promote firms."
+  - id: seminar
+    bite: "Seminars and public appearances"
+    front: "What did the 2007 regulators' review of free lunch seminars find?"
+    back: "Many were sales pitches presented as education, with exaggerated or misleading claims, some leading to unsuitable sales."

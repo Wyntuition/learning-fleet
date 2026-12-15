@@ -1,0 +1,46 @@
+# Reference outline for earnings-quality.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II readings Financial Reporting Quality and
+# Evaluating Quality of Financial Reports, SEC rules on non-GAAP measures (Regulation G
+# and Item 10(e)), US GAAP revenue recognition (ASC 606), PCAOB AS 3101 on critical audit
+# matters, and research on accruals and manipulation (Sloan 1996; Beneish 1999).
+sources:
+  - title: CFA Institute, Financial Reporting Quality (Level I) and Evaluating Quality of Financial Reports (Level II), 2026
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: US SEC, Non-GAAP Financial Measures Compliance and Disclosure Interpretations
+    url: https://www.sec.gov/rules-regulations/staff-guidance/compliance-disclosure-interpretations/non-gaap-financial-measures
+  - title: Sloan, Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings? (Accounting Review, 1996)
+    url: https://www.jstor.org/stable/248290
+  - title: Beneish, The Detection of Earnings Manipulation (Financial Analysts Journal, 1999)
+    url: https://doi.org/10.2469/faj.v55.n5.2296
+ideas:
+  - id: spectrum
+    group: What quality means
+    idea: Earnings quality ranges from sustainable, decision-useful results to biased choices and outright fraud
+    terms: [earnings quality, restatement]
+    diagram: hierarchy
+  - id: accruals
+    group: Cash and accruals
+    idea: Earnings backed by cash are more reliable; high accruals predict lower future earnings and returns
+    terms: [accrual, accruals ratio, cash conversion]
+    diagram: comparison
+  - id: revenue
+    group: Revenue
+    idea: Revenue can be pulled forward by aggressive recognition, channel stuffing or bill-and-hold sales; rising receivables are a warning
+    terms: [revenue recognition, channel stuffing, days sales outstanding]
+  - id: expenses
+    group: Expenses and one-off items
+    idea: Capitalizing costs, changing estimates and using reserves can shift profit between periods
+    terms: [capitalized cost, cookie-jar reserve, big bath]
+  - id: nongaap
+    group: Expenses and one-off items
+    idea: Non-GAAP measures can inform but often exclude recurring costs; SEC rules require reconciliation and equal prominence for GAAP
+    terms: [non-GAAP measure]
+  - id: balance
+    group: Balance sheet and cash flow
+    idea: Off-balance-sheet financing and supplier finance can hide debt and flatter operating cash flow
+    terms: [off-balance-sheet financing, supplier finance]
+  - id: screens
+    group: Finding red flags
+    idea: Analysts use screens such as the Beneish M-score and read the notes, auditor reports and governance for warning signs
+    terms: [Beneish M-score, critical audit matter]
+    diagram: process

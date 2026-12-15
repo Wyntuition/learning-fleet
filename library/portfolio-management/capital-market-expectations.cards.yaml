@@ -1,0 +1,75 @@
+# Flash cards for capital-market-expectations.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: cme
+    bite: "What is being forecast"
+    front: "What are capital market expectations used for?"
+    back: "As inputs to strategic asset allocation: forecasts of asset class returns, risks and correlations."
+  - id: consistent
+    bite: "What is being forecast"
+    front: "Why must capital market expectations be consistent across asset classes?"
+    back: "Forecasts made separately often contradict each other, such as rising rates with strong bond returns."
+  - id: traps
+    bite: "Traps in forecasting"
+    front: "Name three traps in forecasting capital markets."
+    back: "Any three: short or survivorship-biased data, regime change, using history without thinking, anchoring and other biases."
+  - id: regime
+    bite: "Traps in forecasting"
+    front: "Give an example of a regime change in markets."
+    back: "The stock-bond correlation, usually negative from about 2000 to 2020, turned positive when inflation rose in 2022."
+  - id: blocks
+    bite: "Building blocks"
+    front: "How does the building-block approach forecast equity returns?"
+    back: "Risk-free rate plus the equity risk premium."
+  - id: erp
+    bite: "Building blocks"
+    front: "Roughly how much have US stocks beaten T-bills a year since 1926?"
+    back: "About 5 to 7 percentage points, depending on the method."
+  - id: gk
+    bite: "Equity returns from fundamentals"
+    front: "Grinold-Kroner model?"
+    back: "Expected return ≈ dividend yield + inflation + real earnings growth − change in shares + change in P/E."
+  - id: cape
+    bite: "Equity returns from fundamentals"
+    front: "What has a high CAPE ratio predicted?"
+    back: "Lower ten-year returns on average; it is nearly useless for timing the next year."
+  - id: start
+    bite: "Bond returns from yields"
+    front: "Best single guide to a high-quality bond portfolio's long-run return?"
+    back: "Its starting yield to maturity."
+  - id: ecl
+    bite: "Bond returns from yields"
+    front: "How is expected credit loss calculated?"
+    back: "Yearly default rate × (1 − recovery rate)."
+  - id: cycle
+    bite: "Growth, inflation and the business cycle"
+    front: "What does a positive output gap tend to do?"
+    back: "Raise inflation, as the economy runs above potential."
+  - id: stockbond
+    bite: "Growth, inflation and the business cycle"
+    front: "When do bonds hedge stocks well, and when not?"
+    back: "Well when inflation is low and stable; poorly when inflation is high or uncertain, as in 2022."
+  - id: vol
+    bite: "Volatility and correlation"
+    front: "Why do risk forecasts weight recent data more?"
+    back: "Volatility clusters: calm follows calm and turbulence follows turbulence."
+  - id: shrink
+    bite: "Volatility and correlation"
+    front: "What does a shrinkage estimator do to correlations?"
+    back: "Pulls each estimate toward a simple target, weighted by how reliable the data are."
+  - id: ranges
+    bite: "Ranges, scenarios and checks"
+    front: "How do professionals handle the uncertainty of forecasts?"
+    back: "Ranges and scenarios, careful use of mean reversion, comparison with published assumptions, and revision when inputs change."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Which source gives global returns since 1900 corrected for survivorship?"
+    back: "The Dimson, Marsh and Staunton global returns yearbook."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "Do rising rates mean bonds lose money over ten years?"
+    back: "No. Over about the duration, reinvesting at higher yields brings returns close to the starting yield."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "How widely do equity risk premium estimates range?"
+    back: "From under 3% to over 6%, depending on the method."

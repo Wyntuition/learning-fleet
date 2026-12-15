@@ -1,0 +1,79 @@
+# Flash cards for risk-management.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: gov
+    bite: "Deciding how much risk to take"
+    front: "What is a risk budget?"
+    back: "The total risk a portfolio may take, divided among asset classes, managers or strategies."
+  - id: indep
+    bite: "Deciding how much risk to take"
+    front: "Why keep risk measurement independent of risk taking?"
+    back: "So that bad news is not hidden by the people taking the risk."
+  - id: te
+    bite: "Volatility and tracking error"
+    front: "What is tracking error?"
+    back: "The standard deviation of active return (portfolio minus benchmark)."
+  - id: te-range
+    bite: "Volatility and tracking error"
+    front: "Typical tracking error of an index fund vs an active stock fund?"
+    back: "Index fund near zero; active stock fund often 3% to 6%."
+  - id: var
+    bite: "Value at risk"
+    front: "Parametric VaR formula, and the 95% and 99% z-values?"
+    back: "VaR = z × σ × value; z = 1.645 at 95%, 2.326 at 99%."
+  - id: var-methods
+    bite: "Value at risk"
+    front: "Three ways to calculate VaR?"
+    back: "Parametric (variance-covariance), historical simulation, Monte Carlo simulation."
+  - id: var-limit
+    bite: "Value at risk"
+    front: "What does VaR not tell you?"
+    back: "How large losses are beyond it."
+  - id: es
+    bite: "Expected shortfall"
+    front: "What is expected shortfall?"
+    back: "The average loss on days when losses exceed VaR; a measure of tail risk."
+  - id: frtb
+    bite: "Expected shortfall"
+    front: "What did the Basel Committee's 2019 market risk standard switch to?"
+    back: "From 99% VaR to 97.5% expected shortfall."
+  - id: stress
+    bite: "Stress tests and scenarios"
+    front: "About how much did a US 60/40 portfolio lose in 2022?"
+    back: "About 16%: stocks −18.1%, bonds −13.0%."
+  - id: reverse
+    bite: "Stress tests and scenarios"
+    front: "What is a reverse stress test?"
+    back: "Start from an unsurvivable loss and work back to the scenarios that would cause it."
+  - id: dd
+    bite: "Drawdowns"
+    front: "Gain needed to recover from a loss L?"
+    back: "L ÷ (1 − L); a 50% loss needs a 100% gain."
+  - id: liq
+    bite: "When losses become forced selling"
+    front: "Two sides of liquidity risk?"
+    back: "Asset liquidity (cannot sell without a big price cut) and funding liquidity (cannot raise cash for calls or redemptions)."
+  - id: ldi
+    bite: "When losses become forced selling"
+    front: "What happened in the September 2022 UK LDI episode?"
+    back: "Gilt yields jumped, leveraged pension LDI funds faced collateral calls and sold gilts, until the Bank of England bought gilts."
+  - id: rc
+    bite: "Limits, risk contributions and overlays"
+    front: "How is a holding's risk contribution calculated?"
+    back: "Weight × covariance with the portfolio ÷ portfolio volatility; contributions add up to total risk."
+  - id: overlay
+    bite: "Limits, risk contributions and overlays"
+    front: "What is an overlay? Give an example."
+    back: "A derivatives program changing exposures without trading assets, such as a currency hedge overlay."
+  - id: know
+    bite: "VI. How We Know"
+    front: "How is a 99% one-day VaR model backtested?"
+    back: "It should be exceeded on about 1% of days; too many exceptions mean the model understates risk."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "Does diversification work best in a crisis?"
+    back: "No. Correlations tend to rise in crises."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why is crowding a risk?"
+    back: "When many funds hold the same positions and use the same models, they may all sell at once."

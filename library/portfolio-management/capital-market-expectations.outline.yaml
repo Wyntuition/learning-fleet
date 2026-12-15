@@ -1,0 +1,48 @@
+# Reference outline for capital-market-expectations.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III readings Capital Market Expectations Part 1
+# (framework and macro considerations) and Part 2 (forecasting asset class returns),
+# published long-term capital market assumptions from large asset managers, and research
+# on valuation and long-run returns (Grinold and Kroner 2002; Campbell and Shiller 1998).
+sources:
+  - title: CFA Institute, Capital Market Expectations Part 1 and Part 2 (Level III, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Campbell and Shiller, Valuation Ratios and the Long-Run Stock Market Outlook (Journal of Portfolio Management, 1998)
+    url: https://doi.org/10.3905/jpm.24.2.11
+  - title: Damodaran, Equity Risk Premiums (annual update)
+    url: https://pages.stern.nyu.edu/~adamodar/
+ideas:
+  - id: what
+    group: The forecasting job
+    idea: Capital market expectations are forecasts of asset class returns, risks and correlations used to set asset allocation
+    terms: [capital market expectations]
+    diagram: process
+  - id: pitfalls
+    group: The forecasting job
+    idea: Forecasts suffer from short or biased data, regime changes and behavioral biases
+    terms: [survivorship bias, regime change, anchoring]
+  - id: blocks
+    group: Forecasting returns
+    idea: The building-block approach adds a risk-free rate and risk premiums for each asset class
+    terms: [building-block approach, equity risk premium]
+  - id: equity
+    group: Forecasting returns
+    idea: The Grinold-Kroner model splits expected equity return into income, nominal earnings growth, change in shares and repricing
+    terms: [Grinold-Kroner model, repricing return, CAPE ratio]
+    diagram: graph
+  - id: bonds
+    group: Forecasting returns
+    idea: A bond's starting yield is the best single guide to its long-run return, less expected credit losses
+    terms: [starting yield, expected credit loss]
+  - id: macro
+    group: The economy
+    idea: Trend growth, inflation, the business cycle and policy shape returns across asset classes
+    terms: [trend growth, business cycle, output gap]
+    diagram: comparison
+  - id: risk
+    group: Forecasting risk
+    idea: Volatility clusters and correlations change, so forecasters use recent-weighted and shrinkage estimates
+    terms: [volatility clustering, shrinkage estimator]
+  - id: use
+    group: Using forecasts
+    idea: Forecasts are uncertain; ranges, scenarios and published assumptions help check them
+    terms: [mean reversion]

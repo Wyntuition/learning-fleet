@@ -1,0 +1,71 @@
+# Flash cards for investment-advisers.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: test
+    bite: "The three-part test and the exclusions"
+    front: "What three tests define an investment adviser?"
+    back: "Advice about securities, as a business, for compensation."
+  - id: exclusions
+    bite: "The three-part test and the exclusions"
+    front: "Name three exclusions from the adviser definition."
+    back: "Any three of: banks; lawyers, accountants, engineers, teachers (incidental advice); broker-dealers (incidental, no special pay); general publishers; government-securities-only advisers; family offices."
+  - id: sec-state
+    bite: "SEC or state"
+    front: "Where does an adviser with $60 million register, and one with $250 million?"
+    back: "$60 million: its state. $250 million: the SEC (generally $100 million+; must at $110 million)."
+  - id: iar-reg
+    bite: "SEC or state"
+    front: "Where do investment adviser representatives register?"
+    back: "With the states, whether the firm is SEC- or state-registered."
+  - id: exams
+    bite: "Exams"
+    front: "Series 65 vs Series 66?"
+    back: "65 qualifies an IAR alone; 66 combines 63 and 65 subjects and must be paired with the Series 7."
+  - id: adv
+    bite: "Form ADV and Form CRS"
+    front: "What are Form ADV Parts 1, 2A and 3?"
+    back: "Part 1: registration. Part 2A: the client brochure. Part 3: Form CRS, the relationship summary."
+  - id: brochure-timing
+    bite: "Form ADV and Form CRS"
+    front: "When must a client get the brochure?"
+    back: "Before or at the time the advisory contract is signed; material changes yearly within 120 days of fiscal year end."
+  - id: fiduciary
+    bite: "Care and loyalty"
+    front: "What does the duty of care require?"
+    back: "Best-interest advice based on a reasonable inquiry, seeking best execution, and monitoring as agreed."
+  - id: loyalty
+    bite: "Care and loyalty"
+    front: "What does the duty of loyalty require?"
+    back: "Not putting the adviser first; eliminate or fully disclose conflicts and get informed consent."
+  - id: qualified
+    bite: "How advisers are paid"
+    front: "Who may be charged a performance fee?"
+    back: "Only a qualified client: $1.1 million managed by the adviser or net worth over $2.2 million (excluding home), among others."
+  - id: wrap
+    bite: "How advisers are paid"
+    front: "What is a wrap fee?"
+    back: "One fee covering advice, trading and custody."
+  - id: custody
+    bite: "Custody"
+    front: "What must an adviser with custody do?"
+    back: "Use a qualified custodian that sends statements at least quarterly; often an annual surprise exam."
+  - id: soft
+    bite: "Soft dollars and best execution"
+    front: "What does Section 28(e) allow?"
+    back: "Paying for research and brokerage services with client commissions, if reasonable and disclosed (soft dollars)."
+  - id: principal
+    bite: "Other rules"
+    front: "What must an adviser do before a principal transaction with a client?"
+    back: "Disclose it in writing and get the client's consent before each trade is completed."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "Which Supreme Court case defined the adviser's fiduciary duty?"
+    back: "SEC v. Capital Gains Research Bureau (1963)."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Does fee-only mean conflict-free?"
+    back: "No. Asset-based fees create conflicts too, which must be disclosed."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about advisers."
+    back: "One uniform fiduciary standard, fees on large accounts, or custody of crypto assets."

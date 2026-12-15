@@ -6,3 +6,4 @@ level: intermediate
 prerequisites:
   - derivatives.options-basics
 discipline: derivatives
+primer_path: library/derivatives/option-strategies.md

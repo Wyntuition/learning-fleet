@@ -6,3 +6,4 @@ level: intro
 prerequisites:
   - fixed-income.how-bonds-work
 discipline: fixed-income
+primer_path: library/fixed-income/bond-markets-and-issuers.md
