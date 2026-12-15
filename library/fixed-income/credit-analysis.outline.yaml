@@ -1,0 +1,67 @@
+# Reference outline for credit-analysis.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I fixed income readings on credit risk and credit
+# analysis for corporate issuers, S&P and Moody's rating definitions and default studies,
+# Altman's work on default prediction, and the Series 7 outline items on credit risk.
+sources:
+  - title: CFA Institute, CFA Program curriculum, Fixed Income, Credit Risk and Credit Analysis for Corporate Issuers
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: S&P Global Ratings, Annual Global Corporate Default and Rating Transition Study
+    url: https://www.spglobal.com/ratings/en/research-insights/
+  - title: Moody's, Default Report (October 2026), as reported by First Trust, November 24, 2026
+    url: https://www.ftportfolios.com/Blogs/InvestBlog/2026/11/24/factoid---tuesday,-november-24,-2026
+  - title: FRED, ICE BofA US Corporate and High Yield Index option-adjusted spreads
+    url: https://fred.stlouisfed.org/series/BAMLH0A0HYM2
+  - title: Altman, E. I. Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy (Journal of Finance, 1968)
+    url: https://doi.org/10.1111/j.1540-6261.1968.tb00843.x
+ideas:
+  - id: parts
+    group: What credit risk is
+    idea: Credit risk combines the probability of default and the loss given default; expected loss is their product
+    terms: [credit risk, probability of default, loss given default, expected loss]
+  - id: other-risks
+    group: What credit risk is
+    idea: Downgrade risk and spread risk can cost money before any default
+    terms: [downgrade risk]
+  - id: ratings
+    group: Credit ratings
+    idea: Rating agencies grade issuers and bonds from AAA to D; BBB- and above is investment grade, below it high yield
+    terms: [credit rating, investment grade, high yield]
+    diagram: comparison
+  - id: rating-limits
+    group: Credit ratings
+    idea: Ratings lag the market, are paid for by issuers, and failed badly on mortgage securities before 2008
+    terms: [fallen angel]
+  - id: spreads
+    group: Credit spreads
+    idea: The credit spread pays for expected loss, uncertainty and illiquidity
+    terms: [credit spread]
+  - id: cycle
+    group: Credit spreads
+    idea: Spreads widen sharply in recessions and crises and narrow in good times, often before defaults change
+    terms: [credit cycle]
+    diagram: graph
+  - id: four-cs
+    group: Analyzing an issuer
+    idea: Analysts judge capacity, collateral, covenants and character
+    terms: [four Cs of credit]
+  - id: capacity
+    group: Analyzing an issuer
+    idea: Capacity is measured with cash flow, coverage and leverage ratios compared with peers and rating thresholds
+    terms: [interest coverage, leverage ratio]
+  - id: covenants
+    group: Analyzing an issuer
+    idea: Covenants protect lenders by limiting what the issuer can do; maintenance covenants are tested regularly and incurrence covenants only when acting
+    terms: [covenant]
+  - id: seniority
+    group: Seniority and recovery
+    idea: Secured debt is paid before unsecured, and senior before subordinated, so recovery rates differ by rank
+    terms: [secured debt, subordinated debt, absolute priority rule]
+    diagram: hierarchy
+  - id: structural
+    group: Seniority and recovery
+    idea: Holding company debt is structurally subordinated to debt of the operating subsidiaries
+    terms: [structural subordination]
+  - id: high-yield
+    group: High yield and the cycle
+    idea: High yield analysis leans on liquidity, refinancing and recovery, and defaults rise and fall with the economy
+    terms: [default rate]

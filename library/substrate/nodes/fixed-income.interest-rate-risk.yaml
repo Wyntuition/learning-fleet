@@ -6,3 +6,4 @@ level: intermediate
 prerequisites:
   - fixed-income.bond-pricing-and-yield
 discipline: fixed-income
+primer_path: library/fixed-income/interest-rate-risk.md

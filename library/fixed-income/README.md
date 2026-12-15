@@ -33,14 +33,14 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 4 | Bond Prices and Yields *(planned)* | intermediate | Pricing a bond by discounting its cash flows, current yield, yield to maturity and to call, accrued interest, and clean and dirty prices. |
 | 5 | The Yield Curve and Interest Rates *(planned)* | intermediate | Spot and forward rates, the shape of the yield curve and what moves it, central banks, inflation and real yields. |
-| 6 | Duration, Convexity and Interest Rate Risk *(planned)* | intermediate | How much a bond's price changes when rates move: Macaulay and modified duration, DV01, convexity, and reinvestment risk. |
+| 6 | [Duration, Convexity and Interest Rate Risk](interest-rate-risk.md) | intermediate | How much a bond's price changes when rates move: Macaulay and modified duration, DV01, convexity, and reinvestment risk. |
 
 ### Tier 3 · Credit and Bond Types
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Credit Risk and Credit Analysis *(planned)* | intermediate | Default risk, credit ratings, spreads, the four Cs of credit, covenants, seniority and recovery. |
-| 8 | Municipal Bonds *(planned)* | intermediate | General obligation and revenue bonds, tax exemption and taxable-equivalent yield, official statements, and MSRB rules. |
+| 7 | [Credit Risk and Credit Analysis](credit-analysis.md) | intermediate | Default risk, credit ratings, spreads, the four Cs of credit, covenants, seniority and recovery. |
+| 8 | [Municipal Bonds](municipal-bonds.md) | intermediate | General obligation and revenue bonds, tax exemption and taxable-equivalent yield, official statements, and MSRB rules. |
 
 ### Tier 4 · Structured Products and Portfolios
 
