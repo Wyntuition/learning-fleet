@@ -1,0 +1,50 @@
+# Reference outline for option-strategies.md: the key ideas a complete treatment needs.
+# Groups follow the options strategy parts of FINRA's Series 7 outline, the OCC's
+# Options Disclosure Document, the Cboe Options Institute strategy material, and Hull,
+# Options, Futures, and Other Derivatives (trading strategies).
+sources:
+  - title: FINRA, Series 7 content outline (options strategies)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: OCC, Characteristics and Risks of Standardized Options
+    url: https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document
+  - title: Hull, J. Options, Futures, and Other Derivatives, 11th ed., chapter on trading strategies (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: McMillan, L. Options as a Strategic Investment, 5th ed. (Prentice Hall, 2012)
+    url: https://www.optionstrategist.com/
+ideas:
+  - id: method
+    group: How to analyze a strategy
+    idea: Every strategy is judged by its maximum gain, maximum loss and break-even, found from the payoff at expiration
+    terms: [maximum gain, maximum loss, break-even]
+  - id: covered-call
+    group: Options with shares
+    idea: A covered call earns the premium but caps the upside and leaves most of the downside
+    terms: [covered call]
+    diagram: graph
+  - id: protective-put
+    group: Options with shares
+    idea: A protective put insures a holding, limiting the loss for the cost of the premium
+    terms: [protective put]
+  - id: collar
+    group: Options with shares
+    idea: A collar pairs a protective put with a covered call so the call premium pays for the put
+    terms: [collar]
+    level: intermediate
+  - id: spreads
+    group: Spreads
+    idea: Spreads buy one option and sell another of the same type, limiting both gain and loss; debit and credit spreads
+    terms: [spread, debit spread, credit spread, bull call spread, bear put spread]
+    diagram: comparison
+  - id: straddles
+    group: Volatility strategies
+    idea: Long straddles and strangles profit from a big move either way; short ones profit from calm and carry large risk
+    terms: [straddle, strangle]
+  - id: uncovered
+    group: Volatility strategies
+    idea: Uncovered call writing has unlimited risk and uncovered put writing risks the strike minus premium, so both need high approval and margin
+    terms: [uncovered call, uncovered put]
+  - id: choose
+    group: Choosing a strategy
+    idea: The right strategy depends on the view - direction, size of move and volatility - and on the risk the investor can bear
+    terms: [market outlook]
+    diagram: process

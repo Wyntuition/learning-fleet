@@ -1,0 +1,79 @@
+# Flash cards for opening-accounts.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: kyc
+    bite: "The new account and the customer profile"
+    front: "What does FINRA Rule 2090 (know your customer) require?"
+    back: "Reasonable diligence to know the essential facts about every customer, at opening and after."
+  - id: trusted
+    bite: "The new account and the customer profile"
+    front: "What is a trusted contact person, and can they trade?"
+    back: "Someone the firm may call about the customer's welfare or suspected exploitation. They cannot trade or withdraw."
+  - id: record
+    bite: "The new account and the customer profile"
+    front: "How often must firms send customers their account record?"
+    back: "Within 30 days of opening and at least every 36 months after."
+  - id: cip
+    bite: "The customer identification program"
+    front: "What must a CIP collect at minimum?"
+    back: "Name, date of birth, address and an identification number, then verify them."
+  - id: bo
+    bite: "The customer identification program"
+    front: "Who are the beneficial owners of a legal entity customer?"
+    back: "Each person owning 25% or more, plus one person with significant control."
+  - id: jtwros
+    bite: "Who owns the account"
+    front: "JTWROS vs tenants in common on death?"
+    back: "JTWROS: survivors take the whole account. TIC: the deceased's share goes to their estate."
+  - id: tod
+    bite: "Who owns the account"
+    front: "What does a transfer-on-death registration do?"
+    back: "Passes the account directly to named beneficiaries, avoiding probate."
+  - id: utma
+    bite: "Custodial accounts for minors"
+    front: "Name three UGMA/UTMA rules."
+    back: "One custodian, one minor; minor's SSN; irrevocable gifts; no margin; assets pass at the state age of majority."
+  - id: entity
+    bite: "Entity, trust and estate accounts"
+    front: "What document shows who may trade a corporate account?"
+    back: "A corporate resolution."
+  - id: margin
+    bite: "Cash, margin and options accounts"
+    front: "What are the parts of a margin agreement?"
+    back: "Credit agreement, hypothecation agreement, and an optional loan consent."
+  - id: freeride
+    bite: "Cash, margin and options accounts"
+    front: "What happens if a customer free-rides in a cash account?"
+    back: "The account is frozen for 90 days: purchases must be paid in full first."
+  - id: discretion
+    bite: "Discretion and powers of attorney"
+    front: "What does discretion cover, and what does it need?"
+    back: "Choosing the asset, action or amount. Written authorization accepted by the firm before the first discretionary trade."
+  - id: time-price
+    bite: "Discretion and powers of attorney"
+    front: "How long does time and price discretion last?"
+    back: "Only the day it is given, unless the customer gives written instructions otherwise."
+  - id: poa
+    bite: "Discretion and powers of attorney"
+    front: "When does a power of attorney end?"
+    back: "At the customer's death; a non-durable one also ends at incapacity."
+  - id: hold
+    bite: "Older customers and privacy"
+    front: "What does FINRA Rule 2165 allow?"
+    back: "A temporary hold on disbursements for customers 65+ or impaired adults when exploitation is suspected."
+  - id: sp
+    bite: "Older customers and privacy"
+    front: "What does Regulation S-P require?"
+    back: "Privacy notices, opt-outs for sharing with non-affiliates, safeguards, and breach notice generally within 30 days."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "Which law governs ownership rules for joint and custodial accounts?"
+    back: "State law, which differs in details such as the UTMA age of majority."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Can a parent take money back from a UTMA account?"
+    back: "No. Gifts to a custodial account are irrevocable and belong to the minor."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name an open question about account opening."
+    back: "Digital identity checks, how far elder exploitation holds should go, or beneficial ownership after the Corporate Transparency Act was narrowed."
