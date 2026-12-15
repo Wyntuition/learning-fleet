@@ -6,3 +6,4 @@ level: advanced
 prerequisites:
   - equity-investing.discounted-cash-flow
 discipline: equity-investing
+primer_path: library/equity-investing/dividend-and-residual-income.md

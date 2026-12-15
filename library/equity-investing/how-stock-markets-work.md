@@ -23,7 +23,7 @@ Every working day, investors trade hundreds of billions of dollars of shares in 
 
 This primer teaches. It is not investment advice, and it does not recommend any security. Examples use US markets. Other countries' markets work in a similar way, but their rules and names differ.
 
-Sister primers: [Personal Finance](../society/personal-finance.md), [How Markets Work](../society/how-markets-work.md), [Reading Financial Statements](financial-statements.md), [Return, Risk and the Time Value of Money](return-and-risk.md), [The Analyst's Workflow](analyst-workflow.md), [Financial Ratios and Analysis](ratio-analysis.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md)
+Sister primers: [Personal Finance](../society/personal-finance.md), [How Markets Work](../society/how-markets-work.md), [Reading Financial Statements](financial-statements.md), [Return, Risk and the Time Value of Money](return-and-risk.md), [The Analyst's Workflow](analyst-workflow.md), [Financial Ratios and Analysis](ratio-analysis.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md), [Market Efficiency and Investor Behavior](market-efficiency.md)
 
 ---
 
