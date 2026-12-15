@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masteries: mockups (PR 43 plan)</title>
+<style>
+  :root { --bg:#f7f7f4; --card:#fff; --ink:#1d2330; --muted:#667085; --line:#e3e3dc; --accent:#2f5bea;
+          --good:#1a7f4b; --warn:#b26a00; --bad:#c0392b; --soft:#eef2ff; --on-accent:#fff; --desk:#dfe1e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--desk); color:var(--ink); font:15px/1.5 system-ui,sans-serif; }
+  .intro { max-width:70rem; margin:0 auto; padding:1.5rem 1rem .5rem; }
+  .intro h1 { margin:0 0 .3rem; font-size:1.4rem; }
+  .intro p { margin:.2rem 0; color:#444; max-width:52rem; }
+  .model { display:flex; gap:.5rem; flex-wrap:wrap; margin:.8rem 0; }
+  .model span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:.3rem .7rem; font-size:.9rem; }
+  .model b { color:var(--accent); }
+  .wall { display:flex; flex-wrap:wrap; gap:2rem; justify-content:center; padding:1rem 1rem 3rem; }
+  figure { margin:0; width:390px; }
+  figcaption { font-weight:600; margin:0 0 .2rem; }
+  figcaption small { display:block; font-weight:normal; color:#555; }
+  .phone { width:390px; height:844px; background:var(--bg); border-radius:28px; border:10px solid #111; overflow:hidden;
+           display:flex; flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  header { display:flex; align-items:center; gap:.6rem; padding:.7rem 1rem; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:1rem; margin:0; flex:1; }
+  header .back { color:var(--accent); text-decoration:none; font-size:.95rem; }
+  .help { width:2rem; height:2rem; border-radius:50%; border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; color:var(--accent); font-weight:600; }
+  main { flex:1; overflow:auto; padding:.2rem .8rem 1rem; }
+  .tabs { display:flex; border-top:1px solid var(--line); background:var(--card); }
+  .tabs span { flex:1; text-align:center; font-size:.72rem; color:var(--muted); padding:.45rem 0 .6rem; }
+  .tabs span::before { content:""; display:block; width:20px; height:20px; margin:0 auto .15rem; border:2px solid currentColor; border-radius:6px; }
+  .tabs span.on { color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; margin:.65rem 0; }
+  .eyebrow { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .row { display:flex; gap:.7rem; align-items:center; }
+  .grow { flex:1; min-width:0; }
+  .btn { font:inherit; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.4rem .9rem; border-radius:8px;
+         border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
+  .btn.full { width:100%; margin-top:.6rem; }
+  .btn.small { min-height:36px; padding:.2rem .7rem; font-size:.9rem; }
+  .pill { display:inline-block; padding:.02rem .5rem; border-radius:99px; font-size:.75rem; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+  .pill.good { color:var(--good); border-color:var(--good); } .pill.blue { color:var(--accent); border-color:var(--accent); }
+  .pill.warn { color:var(--warn); border-color:var(--warn); }
+  .bar { height:8px; border-radius:4px; background:var(--line); overflow:hidden; margin:.35rem 0 .1rem; }
+  .bar i { display:block; height:100%; background:var(--good); }
+  h2 { font-size:1.1rem; margin:.9rem 0 .2rem; }
+  .list a, .list label, .list div.li { display:flex; align-items:center; gap:.6rem; min-height:48px; border-top:1px solid var(--line); color:inherit; text-decoration:none; padding:.3rem 0; }
+  .list > :first-child { border-top:0; }
+  .chev { color:var(--muted); }
+  .handle { color:var(--muted); font-size:1.1rem; letter-spacing:-2px; }
+  .seg { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:.4rem 0; }
+  .seg span { text-align:center; padding:.6rem 0; font-size:.9rem; border-left:1px solid var(--line); }
+  .seg span:first-child { border-left:0; } .seg span.on { background:var(--accent); color:#fff; font-weight:600; }
+  .check { width:22px; height:22px; border:2px solid var(--line); border-radius:6px; flex:none; display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; }
+  .check.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .deeper { opacity:.55; }
+  input.text { width:100%; font:inherit; min-height:44px; padding:.4rem .6rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); }
+  .note { background:var(--soft); border-radius:8px; padding:.55rem .8rem; font-size:.88rem; margin:.5rem 0; }
+  .num { width:22px; height:22px; border-radius:50%; background:var(--soft); color:var(--accent); font-size:.78rem; font-weight:600; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .sticky { position:sticky; bottom:0; background:var(--bg); padding:.4rem 0; }
+  .kc { display:inline-block; border:1px solid var(--line); border-radius:7px; padding:.15rem .5rem; margin:.15rem; font-size:.85rem; background:var(--card); }
+  .kc.found { border-color:var(--accent); }
+  select.fake { width:100%; min-height:44px; border:1px solid var(--line); border-radius:8px; padding:.4rem .6rem; background:var(--bg); font:inherit; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Masteries: mockups</h1>
+  <p>These mockups show the plan in PR 43 at phone size (390px). They use the app's colours and card style. The names and numbers are examples.</p>
+  <div class="model"><span><b>Mastery</b>: a set of goals, with a target level (months to years)</span><span><b>Goal</b>: an ordered path of topics, one at a time (weeks)</span><span><b>Topic</b>: one primer in bites (days)</span></div>
+</div>
+
+<div class="wall">
+
+<!-- 1. Masteries screen -->
+<figure>
+  <figcaption>1. More &gt; Masteries<small>Your aims, in your order. Each one shows its level, progress and next goal.</small></figcaption>
+  <div class="phone">
+    <header><a class="back">‹ More</a><h1>Masteries</h1><span class="help">?</span></header>
+    <main>
+      <p class="muted" style="margin:.6rem 0 0">A mastery is a set of goals that make you good at one big area. You work on one goal at a time. Today suggests goals from these masteries.</p>
+      <div class="card">
+        <div class="row"><span class="handle">⋮⋮</span><div class="grow"><b>Investing professional</b> <span class="pill blue">to intermediate</span>
+          <div class="muted">2 of 5 goals · 31 of 48 topics</div><div class="bar"><i style="width:65%"></i></div></div><span class="chev">›</span></div>
+        <div class="muted" style="margin-top:.4rem">Next goal: <b style="color:var(--ink)">Understand options, futures and swaps</b></div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="handle">⋮⋮</span><div class="grow"><b>Foundations</b> <span class="pill blue">to intro</span>
+          <div class="muted">1 of 6 goals · 14 of 50 topics</div><div class="bar"><i style="width:28%"></i></div></div><span class="chev">›</span></div>
+        <div class="muted" style="margin-top:.4rem">Next goal: <b style="color:var(--ink)">Understand the world through science</b></div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="handle">⋮⋮</span><div class="grow"><b>Fixed income trader</b> <span class="pill">yours</span> <span class="pill blue">to advanced</span>
+          <div class="muted">0 of 3 goals · 6 of 29 topics</div><div class="bar"><i style="width:21%"></i></div></div><span class="chev">›</span></div>
+        <div class="muted" style="margin-top:.4rem">Next goal: <b style="color:var(--ink)">Understand bonds and fixed income</b> <span class="pill good">current goal</span></div>
+      </div>
+      <a class="btn primary full">+ Add a mastery</a>
+      <a class="btn full">Make your own mastery</a>
+    </main>
+    <div class="tabs"><span>Today</span><span>Cards</span><span>Path</span><span>Topics</span><span>Search</span><span class="on">More</span></div>
+  </div>
+</figure>
+
+<!-- 2. Mastery detail -->
+<figure>
+  <figcaption>2. One mastery<small>Set the target level. Topics above it are "to go deeper": shown, not counted.</small></figcaption>
+  <div class="phone">
+    <header><a class="back">‹ Masteries</a><h1>Investing professional</h1></header>
+    <main>
+      <div class="card">
+        <div class="eyebrow">Target level</div>
+        <div class="seg"><span>Intro</span><span class="on">Intermediate</span><span>Advanced</span></div>
+        <div class="muted">31 of 48 topics read at this level. 16 advanced topics are to go deeper.</div>
+        <div class="bar"><i style="width:65%"></i></div>
+      </div>
+      <h2>Goals, in order</h2>
+      <div class="card list" style="padding-top:.2rem;padding-bottom:.2rem">
+        <div class="li"><span class="num">1</span><div class="grow">Become an equity analyst<div class="muted">12 of 12 topics</div></div><span class="pill good">done</span></div>
+        <div class="li"><span class="num">2</span><div class="grow">Understand bonds and fixed income<div class="muted">10 of 10 topics</div></div><span class="pill good">done</span></div>
+        <div class="li"><span class="num">3</span><div class="grow">Understand options, futures and swaps<div class="muted">4 of 9 topics</div></div><a class="btn small">Set as goal</a></div>
+        <div class="li"><span class="num">4</span><div class="grow">Learn securities industry practice<div class="muted">3 of 11 topics</div></div><span class="chev">›</span></div>
+        <div class="li deeper"><span class="num">5</span><div class="grow">Manage investment portfolios<div class="muted">All topics are advanced</div></div><span class="pill">to go deeper</span></div>
+      </div>
+      <div class="note">Your goal's path on Today does not change. Advanced topics still show on Path.</div>
+      <a class="btn full">Remove from my masteries</a>
+    </main>
+    <div class="tabs"><span>Today</span><span>Cards</span><span>Path</span><span>Topics</span><span>Search</span><span class="on">More</span></div>
+  </div>
+</figure>
+
+<!-- 3. Make a mastery -->
+<figure>
+  <figcaption>3. Make your own mastery<small>Pick goals (library or your own), name it, set the order and level.</small></figcaption>
+  <div class="phone">
+    <header><a class="back">‹ Masteries</a><h1>Make a mastery</h1></header>
+    <main>
+      <div class="card">
+        <div class="eyebrow">Name</div>
+        <input class="text" value="Fixed income trader">
+        <div class="eyebrow" style="margin-top:.7rem">Target level</div>
+        <div class="seg"><span>Intro</span><span>Intermediate</span><span class="on">Advanced</span></div>
+      </div>
+      <h2>Your order</h2>
+      <div class="card list" style="padding-top:.2rem;padding-bottom:.2rem">
+        <div class="li"><span class="handle">⋮⋮</span><span class="num">1</span><div class="grow">Understand bonds and fixed income</div></div>
+        <div class="li"><span class="handle">⋮⋮</span><span class="num">2</span><div class="grow">Understand options, futures and swaps</div></div>
+        <div class="li"><span class="handle">⋮⋮</span><span class="num">3</span><div class="grow">Rates desk basics <span class="pill">your goal</span></div></div>
+      </div>
+      <h2>Pick goals</h2>
+      <div class="card list" style="padding-top:.2rem;padding-bottom:.2rem">
+        <label><span class="check on">✓</span><span class="grow">Understand bonds and fixed income</span></label>
+        <label><span class="check on">✓</span><span class="grow">Understand options, futures and swaps</span></label>
+        <label><span class="check">&nbsp;</span><span class="grow">Become an equity analyst</span></label>
+        <label><span class="check">&nbsp;</span><span class="grow">Manage investment portfolios</span></label>
+        <label><span class="check on">✓</span><span class="grow">Rates desk basics <span class="pill">your goal</span></span></label>
+      </div>
+      <div class="sticky"><a class="btn primary full">Save mastery</a></div>
+    </main>
+    <div class="tabs"><span>Today</span><span>Cards</span><span>Path</span><span>Topics</span><span>Search</span><span class="on">More</span></div>
+  </div>
+</figure>
+
+<!-- 4. Today, goal in progress -->
+<figure>
+  <figcaption>4. Today, during a goal<small>The breadth reminder now takes turns between your masteries.</small></figcaption>
+  <div class="phone">
+    <header><h1>Today</h1><span class="help">?</span></header>
+    <main>
+      <div class="card"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>Understand options, futures and swaps</b>
+        <div class="muted">4 of 9 topics read · Investing professional</div></div><a class="btn small">Change</a></div></div>
+      <div class="card"><b>9 cards due</b><div class="muted">6 for your goal. About 1 min.</div><a class="btn primary full">Start cards</a></div>
+      <div class="card"><div class="eyebrow">Next topic</div><b>Option pricing</b>
+        <div class="muted">Why an option's price depends on time and volatility.</div><a class="btn primary full">Start reading</a></div>
+      <div class="card"><div class="row"><div class="grow"><div class="eyebrow">From your masteries · Foundations</div>
+        <div class="muted">14 of 50 read. Next: <b style="color:var(--ink)">How the body works</b></div></div></div>
+        <a class="btn full">Read</a>
+        <div class="muted" style="margin-top:.4rem;font-size:.8rem">Takes turns: the mastery you read least this week comes first.</div></div>
+    </main>
+    <div class="tabs"><span class="on">Today</span><span>Cards</span><span>Path</span><span>Topics</span><span>Search</span><span>More</span></div>
+  </div>
+</figure>
+
+<!-- 5. Today, goal complete -->
+<figure>
+  <figcaption>5. Today, goal complete<small>Next goals from each of your masteries, one tap to set.</small></figcaption>
+  <div class="phone">
+    <header><h1>Today</h1><span class="help">?</span></header>
+    <main>
+      <div class="card"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>Understand bonds and fixed income</b>
+        <div class="muted">10 of 10 topics read</div></div><span class="pill good">done</span></div></div>
+      <div class="card">
+        <b>Goal complete. What next?</b>
+        <div class="muted">One goal from each of your masteries.</div>
+        <div class="list" style="margin-top:.4rem">
+          <div class="li"><div class="grow">Understand options, futures and swaps<div class="muted">Investing professional · goal 3 of 5</div></div><a class="btn small primary">Set</a></div>
+          <div class="li"><div class="grow">Understand the world through science<div class="muted">Foundations · goal 2 of 6</div></div><a class="btn small">Set</a></div>
+          <div class="li"><div class="grow">Rates desk basics<div class="muted">Fixed income trader · goal 3 of 3</div></div><a class="btn small">Set</a></div>
+        </div>
+        <a class="muted" style="display:block;margin-top:.5rem">Pick any other goal…</a>
+      </div>
+      <div class="card"><b>2 reviews due</b><div class="muted">Start review mixes them all, or tap one topic.</div><a class="btn primary full">Start review</a></div>
+    </main>
+    <div class="tabs"><span class="on">Today</span><span>Cards</span><span>Path</span><span>Topics</span><span>Search</span><span>More</span></div>
+  </div>
+</figure>
+
+<!-- 6. Make a goal -->
+<figure>
+  <figcaption>6. Topics &gt; Make a goal<small>Pick topics; the app adds what you need to know first.</small></figcaption>
+  <div class="phone">
+    <header><h1>Topics</h1><a class="btn small">Done</a></header>
+    <main>
+      <div class="note"><b>Make a goal:</b> 2 topics picked. 3 prerequisites will be added first.</div>
+      <div class="card list" style="padding-top:.2rem;padding-bottom:.2rem">
+        <label><span class="check on">✓</span><span class="grow">Bond pricing <span class="pill">intermediate</span></span></label>
+        <label><span class="check on">✓</span><span class="grow">Yield curves <span class="pill">intermediate</span></span></label>
+        <label><span class="check">&nbsp;</span><span class="grow">Credit risk <span class="pill">advanced</span></span></label>
+        <label><span class="check">&nbsp;</span><span class="grow">Interest rate swaps <span class="pill">advanced</span></span></label>
+      </div>
+      <h2>Path preview</h2>
+      <div class="card list" style="padding-top:.2rem;padding-bottom:.2rem">
+        <div class="li"><span class="num">1</span><span class="grow">Interest and time value <span class="pill">first</span></span></div>
+        <div class="li"><span class="num">2</span><span class="grow">What a bond is <span class="pill">first</span></span></div>
+        <div class="li"><span class="num">3</span><span class="grow">Reading charts and data <span class="pill">first</span></span></div>
+        <div class="li"><span class="num">4</span><span class="grow"><b>Bond pricing</b></span></div>
+        <div class="li"><span class="num">5</span><span class="grow"><b>Yield curves</b></span></div>
+      </div>
+      <div class="card"><div class="eyebrow">Name</div><input class="text" value="Rates desk basics">
+        <a class="btn primary full">Save goal</a><div class="muted" style="margin-top:.4rem">It shows under Your goals in the goal picker.</div></div>
+    </main>
+    <div class="tabs"><span>Today</span><span>Cards</span><span>Path</span><span class="on">Topics</span><span>Search</span><span>More</span></div>
+  </div>
+</figure>
+
+<!-- 7. Knowledge map view -->
+<figure>
+  <figcaption>7. Knowledge, with Map view<small>The profile picker becomes "Map view", so it does not look like a goal.</small></figcaption>
+  <div class="phone">
+    <header><a class="back">‹ More</a><h1>Knowledge</h1></header>
+    <main>
+      <div class="card">
+        <div class="eyebrow">Map view</div>
+        <select class="fake"><option>AI builder (how much of the map to show)</option></select>
+        <div class="muted" style="margin-top:.4rem">This only changes what you see here. Your goal and masteries set what you work on.</div>
+        <div class="bar"><i style="width:22%"></i></div>
+        <div class="muted">41 read · 112 ready to read · 190 in all</div>
+      </div>
+      <div class="card"><b>Natural sciences</b> <span class="muted">· intro</span><div style="margin-top:.3rem">
+        <span class="kc found">✓ Atoms, bonds and reactions</span><span class="kc found">Motion and forces</span><span class="kc">Cells</span><span class="kc found">Evolution</span></div></div>
+      <div class="card"><b>AI</b> <span class="muted">· advanced</span><div style="margin-top:.3rem">
+        <span class="kc">✓ How models work</span><span class="kc">Retrieval</span><span class="kc">Evals</span><span class="kc">Agents in production</span></div></div>
+    </main>
+    <div class="tabs"><span>Today</span><span>Cards</span><span>Path</span><span>Topics</span><span>Search</span><span class="on">More</span></div>
+  </div>
+</figure>
+
+</div>
+</body>
+</html>
