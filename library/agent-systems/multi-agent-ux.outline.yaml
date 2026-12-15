@@ -1,0 +1,135 @@
+# Reference outline for multi-agent-ux.md: the key ideas a complete treatment needs.
+# Groups follow Anthropic's Building effective agents, the critic and debate papers,
+# Claude Code subagent docs, and Parasuraman et al. on levels of automation.
+# An idea is covered when one bite names all of its terms (word starts, any case).
+sources:
+  - title: "Anthropic, Building effective agents (2024)"
+    url: https://www.anthropic.com/engineering/building-effective-agents
+  - title: "Anthropic, How we built our multi-agent research system (2025)"
+    url: https://www.anthropic.com/engineering/multi-agent-research-system
+  - title: "Claude Code docs, Create custom subagents (2026)"
+    url: https://code.claude.com/docs/en/sub-agents
+  - title: "Bai et al., Constitutional AI (2022); Du et al., Multiagent Debate (2023); Huang et al., LLMs Cannot Self-Correct Reasoning Yet (2023)"
+  - title: "Parasuraman, Sheridan and Wickens, Types and Levels of Human Interaction with Automation (2000)"
+ideas:
+  - id: split-and-person
+    group: "Framing"
+    idea: "Multi-agent design answers how work is split and where the person sits"
+    terms: ["split", "person"]
+  - id: roles
+    group: "Framing"
+    idea: "Design around roles, not agents"
+    terms: ["role"]
+  - id: actor-critic
+    group: "Critic origins"
+    idea: "Actor-critic split in reinforcement learning"
+    terms: ["actor-critic", "critic"]
+  - id: critique-loop
+    group: "Critic origins"
+    idea: "Generate, critique, revise; RLAIF"
+    terms: ["critique", "revise", "rlaif"]
+  - id: debate
+    group: "Critic origins"
+    idea: "Reflexion and multi-agent debate"
+    terms: ["reflexion", "debate"]
+  - id: self-check
+    group: "Isolation"
+    idea: "Why a model checking itself is weak (sycophancy, self-preference, anchoring)"
+    terms: ["sycophancy", "self-preference"]
+  - id: fresh-context
+    group: "Isolation"
+    idea: "Fresh-context subagent sees only spec and artifact"
+    terms: ["fresh-context", "spec", "diff"]
+    diagram: comparison
+  - id: read-only
+    group: "Isolation"
+    idea: "Read-only reviewer and worktree isolation"
+    terms: ["read-only", "worktree"]
+  - id: cross-model
+    group: "Isolation"
+    idea: "Cross-model verification against shared blind spots"
+    terms: ["cross-model", "blind spots"]
+  - id: terms
+    group: "Isolation"
+    idea: "Standard names for the pattern"
+    terms: ["generator", "evaluator", "adversarial"]
+    diagram: comparison
+  - id: evaluator-optimizer
+    group: "Building blocks"
+    idea: "Evaluator-optimizer loop with a stop rule"
+    terms: ["evaluator", "optimizer"]
+    bite: "Evaluator–optimizer loop"
+    diagram: cycle
+  - id: adversarial
+    group: "Building blocks"
+    idea: "Adversarial review and red-team agents"
+    terms: ["adversarial", "red-team"]
+  - id: best-of-n
+    group: "Building blocks"
+    idea: "Parallel attempts and selection"
+    terms: ["best-of-n", "self-consistency"]
+  - id: council
+    group: "Building blocks"
+    idea: "Debate, council and jury"
+    terms: ["council", "jury"]
+    diagram: comparison
+  - id: orchestrator
+    group: "Building blocks"
+    idea: "Orchestrator with parallel workers and a verifier"
+    terms: ["orchestrator", "parallel"]
+    diagram: hierarchy
+  - id: human-gate
+    group: "Building blocks"
+    idea: "Human gate before steps that cannot be undone"
+    terms: ["gate", "undone"]
+  - id: code
+    group: "Patterns by work"
+    idea: "Code: plan, build, isolated review, fix, merge"
+    terms: ["builder", "reviewer", "merge"]
+  - id: research
+    group: "Patterns by work"
+    idea: "Research: parallel searchers and citation check"
+    terms: ["searcher", "citation"]
+  - id: editorial
+    group: "Patterns by work"
+    idea: "Content: drafter, editor, fact-checker"
+    terms: ["drafter", "fact-checker"]
+  - id: decisions
+    group: "Patterns by work"
+    idea: "Decisions: independent views, disagreement, person decides"
+    terms: ["devil's advocate"]
+  - id: operations
+    group: "Patterns by work"
+    idea: "Operations: propose, check, approve, execute, verify"
+    terms: ["propose", "two-person"]
+  - id: support
+    group: "Patterns by work"
+    idea: "Conversation: router, specialists, handoff"
+    terms: ["router", "handoff"]
+  - id: choosing
+    group: "Patterns by work"
+    idea: "Choosing a pattern by kind of work and main risk"
+    terms: ["risk", "pattern"]
+    bite: "Choosing a pattern"
+    diagram: comparison
+  - id: loop-levels
+    group: "Human side"
+    idea: "Human in, on, or out of the loop"
+    terms: ["human-in-the-loop", "human-on-the-loop"]
+  - id: surfaces
+    group: "Human side"
+    idea: "Surfaces where the work shows up"
+    terms: ["surface", "board"]
+    diagram: comparison
+  - id: attention
+    group: "Human side"
+    idea: "Attention as the scarce resource; asynchronous work"
+    terms: ["attention", "asynchronous"]
+  - id: automation-bias
+    group: "Human side"
+    idea: "Automation bias and rubber-stamping"
+    terms: ["automation bias"]
+  - id: legible
+    group: "Human side"
+    idea: "Structured, legible findings"
+    terms: ["structured findings", "severity"]

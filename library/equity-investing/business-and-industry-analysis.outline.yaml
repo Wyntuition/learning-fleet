@@ -1,0 +1,63 @@
+# Reference outline for business-and-industry-analysis.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I equity readings "Industry and Competitive Analysis"
+# and "Company Analysis: Past and Present", Porter's Competitive Strategy and "The Five
+# Competitive Forces That Shape Strategy", and the US Merger Guidelines (2023) on market
+# concentration.
+sources:
+  - title: CFA Institute, Industry and Competitive Analysis; Company Analysis - Past and Present (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Porter, M. Competitive Strategy (Free Press, 1980) and The Five Competitive Forces That Shape Strategy, HBR (2008)
+    url: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy
+  - title: Koller, T., Goedhart, M. and Wessels, D. Valuation, 7th ed. (McKinsey, Wiley, 2020)
+    url: https://www.wiley.com/
+  - title: US DOJ and FTC, Merger Guidelines (2023)
+    url: https://www.justice.gov/atr/merger-guidelines
+ideas:
+  - id: why
+    group: Why analyze the business
+    idea: Financial statements show the past; business and industry analysis explains why and what may come next
+    terms: [business analysis, industry analysis]
+  - id: model
+    group: The business
+    idea: A business model says who pays, for what, and what it costs to deliver; revenue drivers break sales into volume and price
+    terms: [business model, revenue driver, unit economics]
+  - id: industry-def
+    group: The industry
+    idea: Define the industry by products that compete for the same customers, and size it and its growth
+    terms: [industry, market share]
+  - id: five-forces
+    group: The industry
+    idea: Porter's five forces - rivalry, new entrants, substitutes, buyers and suppliers - set an industry's profitability
+    terms: [five forces, barriers to entry, substitutes, bargaining power]
+    diagram: hierarchy
+  - id: concentration
+    group: The industry
+    idea: Concentration ratios and the HHI measure how few firms share a market
+    terms: [concentration ratio, HHI]
+    level: intermediate
+  - id: life-cycle
+    group: The industry
+    idea: Industries pass through a life cycle from embryonic to growth, shakeout, maturity and decline
+    terms: [industry life cycle]
+    diagram: process
+  - id: macro
+    group: The industry
+    idea: Cyclical and defensive industries respond differently to the economy, and outside trends such as technology and rules reshape industries
+    terms: [cyclical, defensive, PESTLE]
+  - id: advantage
+    group: Competitive advantage
+    idea: A competitive advantage lets a firm earn returns on capital above its cost; cost leadership and differentiation are the two basic strategies
+    terms: [competitive advantage, cost leadership, differentiation]
+    diagram: comparison
+  - id: moats
+    group: Competitive advantage
+    idea: Lasting advantages come from network effects, switching costs, intangible assets, cost advantages and efficient scale
+    terms: [moat, network effect, switching costs]
+  - id: roic
+    group: Competitive advantage
+    idea: ROIC above the cost of capital is the evidence of an advantage, and high ROICs tend to fade
+    terms: [ROIC, mean reversion]
+  - id: management
+    group: Management and governance
+    idea: Management's capital allocation and incentives, and the board's independence, decide how value is used
+    terms: [capital allocation, corporate governance]

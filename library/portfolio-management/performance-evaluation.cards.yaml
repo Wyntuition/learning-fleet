@@ -1,0 +1,71 @@
+# Flash cards for performance-evaluation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: three-parts
+    bite: "Measurement, attribution and appraisal"
+    front: "What are the three parts of performance evaluation?"
+    back: "Measurement (return and risk), attribution (sources of return) and appraisal (skill after risk and fees)."
+  - id: twr
+    bite: "Time-weighted returns and fees"
+    front: "Why are managers judged by time-weighted returns?"
+    back: "The client controls the cash flows, and the time-weighted return removes their effect."
+  - id: net
+    bite: "Time-weighted returns and fees"
+    front: "Which return does the client receive: gross or net of fees?"
+    back: "Net of fees."
+  - id: benchmark
+    bite: "What makes a good benchmark"
+    front: "Name four properties of a valid benchmark."
+    back: "Any four of: specified in advance, appropriate, measurable, unambiguous, reflective of the manager's views, owned, investable."
+  - id: peer
+    bite: "What makes a good benchmark"
+    front: "Why is a peer group a weak benchmark?"
+    back: "It is not investable, not known in advance, and survivorship bias pushes it up."
+  - id: sharpe-treynor
+    bite: "Sharpe, Treynor and Jensen's alpha"
+    front: "What risk does each use: Sharpe ratio, Treynor ratio, Jensen's alpha?"
+    back: "Sharpe: total risk (standard deviation). Treynor and Jensen's alpha: market risk (beta)."
+  - id: alpha
+    bite: "Sharpe, Treynor and Jensen's alpha"
+    front: "Return 10%, beta 1.1, risk-free 3%, market 8%: what is Jensen's alpha?"
+    back: "10 − [3 + 1.1 × (8 − 3)] = 1.5%."
+  - id: ir
+    bite: "Active return and the information ratio"
+    front: "What is the information ratio?"
+    back: "Active return ÷ tracking error: extra return per unit of active risk."
+  - id: drawdown
+    bite: "Downside measures"
+    front: "What is maximum drawdown?"
+    back: "The largest fall from a peak to a later low, such as the S&P 500's fall of about 57% from 2007 to 2009."
+  - id: brinson
+    bite: "Allocation and selection"
+    front: "What three effects does Brinson attribution split active return into?"
+    back: "Allocation (sector weights), selection (security choice within sectors) and interaction."
+  - id: spiva
+    bite: "What the evidence shows"
+    front: "In 2025, what share of active US large-cap share funds trailed the S&P 500?"
+    back: "79% (SPIVA)."
+  - id: years
+    bite: "What the evidence shows"
+    front: "With an information ratio of 0.5, about how many years are needed to show skill clearly?"
+    back: "About 16 years: 0.5 × √16 = 2."
+  - id: gips
+    bite: "The GIPS standards"
+    front: "Why must every fee-paying discretionary portfolio be in a GIPS composite?"
+    back: "So a firm cannot show only its best accounts."
+  - id: marketing
+    bite: "The SEC Marketing Rule"
+    front: "What does the SEC Marketing Rule require when gross performance is shown?"
+    back: "Net performance with equal prominence, and 1-, 5- and 10-year periods."
+  - id: how-know
+    bite: "VIII. How We Know"
+    front: "What is the main trap in fund performance databases?"
+    back: "Survivorship bias: leaving out closed funds makes the average look better."
+  - id: misconception
+    bite: "IX. Common Misconceptions"
+    front: "Does GIPS compliance mean a manager is good?"
+    back: "No. GIPS is about honest presentation, not skill."
+  - id: open-questions
+    bite: "X. Open Questions"
+    front: "Name an open question in performance evaluation."
+    back: "Benchmarks for private assets, how much alpha is really factor exposure, or whether to pay for active management."

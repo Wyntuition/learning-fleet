@@ -1,0 +1,56 @@
+# Reference outline for technical-indicators.md: the key ideas a complete treatment needs.
+# Groups follow the CMT Association's Level I and II body of knowledge (indicators,
+# breadth, sentiment, system testing), Murphy, Technical Analysis of the Financial Markets,
+# Wilder (1978), the market sentiment items in FINRA's Series 7 outline, and the academic
+# literature on testing trading rules.
+sources:
+  - title: CMT Association, CMT Program Level I and II curricula (2026)
+    url: https://cmtassociation.org/cmt-program/
+  - title: Murphy, J. Technical Analysis of the Financial Markets (New York Institute of Finance, 1999)
+    url: https://www.penguinrandomhouse.com/
+  - title: Wilder, J. W. New Concepts in Technical Trading Systems (Trend Research, 1978)
+    url: https://www.trendresearch.com/
+  - title: Cboe, VIX Index methodology
+    url: https://www.cboe.com/tradable_products/vix/
+  - title: Harvey, C., Liu, Y. and Zhu, H. ... and the Cross-Section of Expected Returns, Review of Financial Studies (2016)
+    url: https://doi.org/10.1093/rfs/hhv059
+ideas:
+  - id: indicators
+    group: What indicators are
+    idea: Indicators are formulas on price and volume that summarize trend, momentum, volatility or participation
+    terms: [indicator]
+  - id: ma
+    group: Trend indicators
+    idea: Moving averages smooth price; crossovers such as the 50- and 200-day signal trend changes
+    terms: [moving average, exponential moving average, golden cross]
+    diagram: graph
+  - id: macd
+    group: Trend indicators
+    idea: MACD compares a fast and a slow exponential average and uses a signal line
+    terms: [MACD]
+  - id: oscillators
+    group: Momentum and oscillators
+    idea: RSI and stochastics measure momentum on a 0 to 100 scale, with overbought and oversold zones and divergence
+    terms: [RSI, overbought, oversold, divergence]
+  - id: volatility
+    group: Momentum and oscillators
+    idea: Bollinger Bands set bands two standard deviations around a moving average
+    terms: [Bollinger Bands]
+  - id: obv
+    group: Momentum and oscillators
+    idea: On-balance volume adds and subtracts volume to show whether buying or selling dominates
+    terms: [on-balance volume]
+  - id: breadth
+    group: Breadth
+    idea: Breadth indicators - the advance-decline line, new highs and lows, and the Arms index - show how widely a move is shared
+    terms: [breadth, advance-decline line, Arms index]
+    diagram: comparison
+  - id: sentiment
+    group: Sentiment and flows
+    idea: Sentiment measures - the VIX, put/call ratio, surveys, short interest - are often read as contrary signals
+    terms: [sentiment, VIX, put/call ratio, short interest, contrarian]
+  - id: testing
+    group: Testing a trading rule
+    idea: A rule must be tested out of sample, with costs, without look-ahead or survivorship bias, and with a high bar for many tests
+    terms: [backtest, out-of-sample, look-ahead bias, overfitting]
+    diagram: process
