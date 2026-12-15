@@ -1,0 +1,63 @@
+# Flash cards for discounted-cash-flow.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: idea
+    bite: "Value is the present value of future cash"
+    front: "What is the idea behind a DCF?"
+    back: "A business is worth the present value of the cash it will produce for its investors (Williams 1938)."
+  - id: fcff
+    bite: "Free cash flow to the firm"
+    front: "What is the FCFF formula?"
+    back: "EBIT × (1 − tax) + depreciation − capex − increase in working capital."
+  - id: harbor-fcff
+    bite: "Free cash flow to the firm"
+    front: "EBIT 200, tax 25%, depreciation 50, capex 80, working capital +15: FCFF?"
+    back: "150 + 50 − 80 − 15 = 105."
+  - id: fcfe
+    bite: "Free cash flow to equity"
+    front: "How do FCFF and FCFE differ, and what rate discounts each?"
+    back: "FCFE is after paying lenders (FCFF − after-tax interest + net borrowing). FCFF uses the WACC; FCFE uses the cost of equity."
+  - id: forecast
+    bite: "Building the explicit forecast"
+    front: "How long is the explicit forecast period, and what drives it?"
+    back: "Usually 5 to 10 years; revenue, margins, tax rate and reinvestment."
+  - id: reinvest
+    bite: "Growth needs reinvestment"
+    front: "What links growth and reinvestment?"
+    back: "Growth = reinvestment rate × return on new invested capital."
+  - id: terminal
+    bite: "Valuing the years after the forecast"
+    front: "What is the Gordon growth terminal value formula?"
+    back: "FCFF in year n+1 ÷ (WACC − g)."
+  - id: tv-share
+    bite: "Valuing the years after the forecast"
+    front: "About how much of Harbor's DCF value came from the terminal value?"
+    back: "74%. Half or more is normal."
+  - id: bridge
+    bite: "The equity bridge"
+    front: "How do you get from enterprise value to value per share?"
+    back: "Subtract net debt and other claims, add non-operating assets, then divide by diluted shares."
+  - id: sensitivity
+    bite: "Sensitivity and scenarios"
+    front: "In the Harbor example, how much does one point on the WACC move the value?"
+    back: "About 14–19%."
+  - id: reverse
+    bite: "Reverse DCF"
+    front: "What does a reverse DCF ask?"
+    back: "What must be true for today's price to be right, such as the growth rate it implies."
+  - id: errors
+    bite: "Common errors"
+    front: "Name three common DCF errors."
+    back: "Any three of: hockey-stick forecasts, growth without reinvestment, perpetual growth above the economy, nominal/real mismatch, double counting, false precision."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "What do studies find about analysts' long-term growth forecasts?"
+    back: "They are too high on average, so DCF values built on them tend to be too high."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Does higher growth always raise a DCF value?"
+    back: "Only if the return on new investment is above the cost of capital."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name an open question in DCF valuation."
+    back: "Valuing young loss-making firms, treating intangible investment, or choosing a long-run growth rate."

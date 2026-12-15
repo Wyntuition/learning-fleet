@@ -6,3 +6,4 @@ level: intro
 prerequisites:
   - derivatives.what-derivatives-are
 discipline: derivatives
+primer_path: library/derivatives/options-basics.md

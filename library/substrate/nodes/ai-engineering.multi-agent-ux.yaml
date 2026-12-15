@@ -1,0 +1,13 @@
+id: ai-engineering.multi-agent-ux
+title: "Multi-Agent UX: Roles, Review and Patterns"
+one_liner: The critic role, isolated reviewers, and multi-agent patterns for each kind of work and the person who oversees them.
+tier: 4
+level: intermediate
+prerequisites:
+  - ai-engineering.agent-swarms-and-fleets
+  - ai-engineering.evaluation-and-testing
+related:
+  - ai-engineering.agentic-harness-engineering
+  - ai-engineering.safety-guardrails-and-governance
+primer_path: library/agent-systems/multi-agent-ux.md
+discipline: ai-engineering

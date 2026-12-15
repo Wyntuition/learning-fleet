@@ -1,0 +1,75 @@
+# Flash cards for technical-indicators.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: groups
+    bite: "Formulas on price and volume"
+    front: "What are the four groups of indicators?"
+    back: "Trend, momentum (oscillators), volatility and volume."
+  - id: lag
+    bite: "Formulas on price and volume"
+    front: "Do indicators predict?"
+    back: "No. They are built from past prices, so they lag and summarize."
+  - id: sma
+    bite: "Moving averages"
+    front: "Prices 24, 25, 24, 26, 27: 5-day simple moving average?"
+    back: "25.2."
+  - id: golden
+    bite: "Moving averages"
+    front: "What is a golden cross, and a death cross?"
+    back: "50-day average rising above the 200-day (bullish); falling below it (bearish)."
+  - id: macd
+    bite: "MACD"
+    front: "How is MACD built?"
+    back: "12-day EMA minus 26-day EMA, with a 9-day EMA signal line."
+  - id: rsi
+    bite: "RSI and stochastics"
+    front: "Average gain $1.20, average loss $0.60: RSI?"
+    back: "RS = 2; RSI = 100 − 100 ÷ 3 = 66.7."
+  - id: divergence
+    bite: "RSI and stochastics"
+    front: "What is a divergence?"
+    back: "Price and an oscillator disagree, e.g. price makes a new high but RSI a lower high."
+  - id: bollinger
+    bite: "Bollinger Bands"
+    front: "What are Bollinger Bands?"
+    back: "Lines two standard deviations above and below a 20-day moving average."
+  - id: obv
+    bite: "On-balance volume"
+    front: "How is on-balance volume built?"
+    back: "Add the day's volume when price closes up, subtract it when price closes down."
+  - id: ad
+    bite: "How many shares are taking part"
+    front: "What does a falling advance-decline line in a rising market warn of?"
+    back: "Narrow leadership: few shares are carrying the index."
+  - id: trin
+    bite: "How many shares are taking part"
+    front: "How is the Arms index (TRIN) read?"
+    back: "Below 1.0 bullish (volume favors rising shares); above 1.0 bearish."
+  - id: vix
+    bite: "Reading the crowd"
+    front: "What does the VIX measure?"
+    back: "Expected 30-day volatility of the S&P 500, from S&P 500 option prices."
+  - id: dtc
+    bite: "Reading the crowd"
+    front: "10 million shares short, 2 million traded a day: days to cover?"
+    back: "5 days."
+  - id: traps
+    bite: "From idea to evidence"
+    front: "Name four backtest traps."
+    back: "Any four of: overfitting, look-ahead bias, survivorship bias, ignoring costs, multiple testing."
+  - id: oos
+    bite: "From idea to evidence"
+    front: "What is out-of-sample testing?"
+    back: "Testing the finished rule once on data kept aside and never used to build it."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "Which sentiment readings carry the most evidence?"
+    back: "Extreme readings; everyday readings tell little."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Does an RSI above 70 mean sell?"
+    back: "No. It is a warning; in strong trends RSI can stay overbought for weeks."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name an open question about indicators."
+    back: "Whether edges survive publication, whether machine learning finds real patterns, or what breadth means in concentrated markets."

@@ -1,0 +1,75 @@
+# Flash cards for options-basics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: bull-bear
+    bite: "The four basic positions"
+    front: "Which positions are bullish and which bearish?"
+    back: "Long call and short put are bullish; long put and short call are bearish."
+  - id: break-even
+    bite: "The four basic positions"
+    front: "What is the break-even for a call, and for a put?"
+    back: "Call: strike + premium. Put: strike − premium. (Same for buyer and writer.)"
+  - id: max-loss
+    bite: "The four basic positions"
+    front: "Which basic position has unlimited loss?"
+    back: "The short (uncovered) call."
+  - id: contract
+    bite: "Size, strike, expiration and premium"
+    front: "What does a premium of 3.20 cost for one equity option contract?"
+    back: "$320: the premium is per share and one contract covers 100 shares."
+  - id: style
+    bite: "American, European and cash-settled"
+    front: "American vs European style?"
+    back: "American: exercise any time to expiration (US equity options). European: only at expiration (most broad index options)."
+  - id: cash-settle
+    bite: "American, European and cash-settled"
+    front: "How do index options settle?"
+    back: "In cash: the difference between the index and the strike times the multiplier (usually $100)."
+  - id: itm
+    bite: "In, at and out of the money"
+    front: "When is a call in the money, and when is a put?"
+    back: "A call when the share is above the strike; a put when the share is below the strike."
+  - id: intrinsic
+    bite: "Intrinsic value and time value"
+    front: "Share $52, $50 call at $4: intrinsic and time value?"
+    back: "Intrinsic $2, time value $2."
+  - id: decay
+    bite: "Intrinsic value and time value"
+    front: "What happens to time value as expiration nears?"
+    back: "It decays, faster in the last weeks, to zero at expiration. This helps writers and hurts holders."
+  - id: drivers
+    bite: "What moves the premium"
+    front: "What does higher volatility do to call and put premiums?"
+    back: "Raises both."
+  - id: closing
+    bite: "Opening, closing, exercise and assignment"
+    front: "How do most option positions end?"
+    back: "With a closing transaction or by expiring; few are exercised."
+  - id: occ
+    bite: "Opening, closing, exercise and assignment"
+    front: "How is an exercise notice assigned?"
+    back: "The OCC assigns it at random to a firm with a short position; the firm assigns a customer at random or first in, first out (FINRA Rule 2360)."
+  - id: odd
+    bite: "Disclosure, approval and payment"
+    front: "When must a customer receive the Options Disclosure Document?"
+    back: "At or before the time the account is approved for options trading."
+  - id: margin
+    bite: "Disclosure, approval and payment"
+    front: "Can options with 9 months or less to expiration be bought on margin?"
+    back: "No. They must be paid in full."
+  - id: split
+    bite: "Special cases"
+    front: "What happens to one 50-strike contract in a 2-for-1 split?"
+    back: "It becomes two 25-strike contracts on 100 shares each."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "Where are the US rules for options accounts?"
+    back: "In FINRA rules, especially Rule 2360, and the Federal Reserve's Regulation T."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Is it usually better to exercise or sell an in-the-money option before expiration?"
+    back: "Sell it: exercise throws away the time value."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about options."
+    back: "The effect of same-day options, retail options trading risks, or why some holders exercise early."

@@ -24,15 +24,15 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 1 | [How Bonds Work](how-bonds-work.md) | intro | What a bond is: principal, coupon, maturity, the indenture, call and put features, and why bond prices move against interest rates. |
-| 2 | Bond Markets and Issuers *(planned)* | intro | Who issues bonds and how they trade: Treasuries, agencies, corporates, municipals and foreign bonds, dealers, and price transparency. |
-| 3 | Money Markets and Short-Term Debt *(planned)* | intro | Treasury bills, commercial paper, certificates of deposit, repurchase agreements, and money market funds. |
+| 2 | [Bond Markets and Issuers](bond-markets-and-issuers.md) | intro | Who issues bonds and how they trade: Treasuries, agencies, corporates, municipals and foreign bonds, dealers, and price transparency. |
+| 3 | [Money Markets and Short-Term Debt](money-markets.md) | intro | Treasury bills, commercial paper, certificates of deposit, repurchase agreements, and money market funds. |
 
 ### Tier 2 · Price, Yield and Rate Risk
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 4 | Bond Prices and Yields *(planned)* | intermediate | Pricing a bond by discounting its cash flows, current yield, yield to maturity and to call, accrued interest, and clean and dirty prices. |
-| 5 | The Yield Curve and Interest Rates *(planned)* | intermediate | Spot and forward rates, the shape of the yield curve and what moves it, central banks, inflation and real yields. |
+| 4 | [Bond Prices and Yields](bond-pricing-and-yield.md) | intermediate | Pricing a bond by discounting its cash flows, current yield, yield to maturity and to call, accrued interest, and clean and dirty prices. |
+| 5 | [The Yield Curve and Interest Rates](yield-curve.md) | intermediate | Spot and forward rates, the shape of the yield curve and what moves it, central banks, inflation and real yields. |
 | 6 | Duration, Convexity and Interest Rate Risk *(planned)* | intermediate | How much a bond's price changes when rates move: Macaulay and modified duration, DV01, convexity, and reinvestment risk. |
 
 ### Tier 3 · Credit and Bond Types
