@@ -1,0 +1,79 @@
+# Flash cards for product-design.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: stages
+    bite: "The development stages"
+    front: "What do EVT, DVT and PVT test?"
+    back: "EVT: does the design work. DVT: does it meet every requirement and pass compliance. PVT: can the factory build it at rate."
+  - id: cost-of-fix
+    bite: "The development stages"
+    front: "Why do companies spend so much effort on early reviews?"
+    back: "The cost of a fix grows at each stage: minutes in a schematic review, a recall after production."
+  - id: datasheet
+    bite: "Reading a datasheet"
+    front: "What is the difference between absolute maximum ratings and recommended operating conditions?"
+    back: "Absolute maximums are damage limits never to exceed; the design must stay within the recommended range."
+  - id: typical
+    bite: "Reading a datasheet"
+    front: "Which datasheet values are guaranteed?"
+    back: "Only minimum and maximum values; typical values are not guaranteed."
+  - id: review
+    bite: "Schematics, the bill of materials and reviews"
+    front: "What does a schematic design review check?"
+    back: "Pin numbers, ratings, pull-ups, unused inputs, voltage levels between chips and protection at connectors."
+  - id: pcb
+    bite: "Printed circuit boards"
+    front: "How wide must a 1 A trace be on outer-layer 1 oz copper for a 10 °C rise?"
+    back: "About 0.3 mm (IPC-2221)."
+  - id: gerber
+    bite: "Printed circuit boards"
+    front: "What files go to the board and assembly factories?"
+    back: "Gerber files for each layer, a drill file, a placement file and the BOM."
+  - id: layout
+    bite: "Good layout"
+    front: "Why does a solid ground plane matter?"
+    back: "It gives every signal a short return path right under it, keeping current loops small so they radiate and pick up little noise."
+  - id: decoupling
+    bite: "Good layout"
+    front: "What does a decoupling capacitor do?"
+    back: "Sitting next to a chip's power pin, it supplies the chip's sharp current pulses locally."
+  - id: fcc
+    bite: "EMC: emissions and immunity"
+    front: "How does a product without a radio show FCC Part 15 compliance?"
+    back: "By a Supplier's Declaration of Conformity: the company tests and keeps records. Radios need certification and an FCC ID."
+  - id: safety
+    bite: "Product safety"
+    front: "What is the main idea of UL 62368-1?"
+    back: "It is hazard-based: classify energy sources and put a safeguard between each dangerous source and a person."
+  - id: creepage
+    bite: "Product safety"
+    front: "What are clearance and creepage?"
+    back: "The required separation of mains and low-voltage conductors through air and along the board surface."
+  - id: derating
+    bite: "Reliability"
+    front: "What is derating?"
+    back: "Running each part well below its rating, such as a 25 V capacitor on a 12 V rail, so it lasts longer."
+  - id: mtbf
+    bite: "Reliability"
+    front: "What does an MTBF of 1,000,000 hours mean?"
+    back: "In a large fleet, about 1 in 114 units fails per year during useful life. It is not the life of one unit."
+  - id: production-test
+    bite: "Bring-up, production test and change control"
+    front: "How are boards tested in production?"
+    back: "Optical and X-ray inspection, in-circuit test, and a functional test, judged against IPC-A-610."
+  - id: eco
+    bite: "Bring-up, production test and change control"
+    front: "How are design changes controlled after release?"
+    back: "Each design has a revision, and an engineering change order records what changed, why and which units."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "How is a product's EMC and safety proven?"
+    back: "Accredited labs measure emissions in shielded chambers and apply faults and high voltages; approval rests on measured results."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "If a circuit works on the bench, is the design done?"
+    back: "No. It must work at worst-case limits, pass EMC and safety tests, and be buildable in volume."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question in product design."
+    back: "Designing for supply resilience, controlling EMC with faster edges, or how far AI design tools can be trusted."

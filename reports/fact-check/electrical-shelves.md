@@ -97,3 +97,5 @@ Lesson: for code numbers, check each value against a 2026 change summary, not on
 | Torque specs, NETA acceptance testing, panel schedules, one-lines, RFIs | Already covered |
 | Datasheets, decoupling, ground planes | Already covered (Diodes and Transistors, Amplifiers) |
 | PCB design, design reviews, EMC and safety compliance, product testing, manufacturing | **Missing**. A 14th engineering topic was proposed to wyn. |
+
+**Topic 14 added (2026-12-15).** wyn said "add that". New primer **Designing Electronic Products** (`electrical-engineering.product-design`, tier 2): development stages (EVT, DVT, PVT), datasheets, schematics, BOM and design reviews, PCB layers and IPC-2221 trace width, layout (ground planes, return paths, decoupling), EMC (FCC Part 15, SDoC, CE), safety (UL 62368-1), reliability (derating, bathtub curve, MTBF), and production test (ICT, functional test, IPC-A-610, change control). It was fact-checked and recorded. Electrical Engineering now has 14 topics.

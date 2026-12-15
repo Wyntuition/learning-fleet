@@ -18,7 +18,7 @@ Most computers do not look like computers. A washing machine, a thermostat, a ca
 
 This primer explains what is inside a microcontroller, how it reads switches and voltages and drives LEDs and motors, how timers and interrupts let it respond to events on time, how it talks to other chips, how its software is structured and loaded, and how embedded devices save power and stay safe. It builds on [Digital Electronics](digital-electronics.md).
 
-Sister primers: [Digital Electronics](digital-electronics.md), [Diodes and Transistors](semiconductors.md), [Amplifiers and Op-Amps](analog-electronics.md), [Control Systems](control-systems.md), [Programming Basics](../technology/programming-basics.md)
+Sister primers: [Digital Electronics](digital-electronics.md), [Diodes and Transistors](semiconductors.md), [Amplifiers and Op-Amps](analog-electronics.md), [Control Systems](control-systems.md), [Programming Basics](../technology/programming-basics.md), [Designing Electronic Products](product-design.md)
 
 ---
 
