@@ -4,6 +4,12 @@ title: Valuation with Multiples
 status: review
 node: equity-investing.multiples-valuation
 written: 2026-12-15
+reviews:
+  - date: 2026-12-15
+    by: agent:claude-opus
+    scope: facts
+    notes: Written and checked 2026-12-15; arithmetic recomputed. See
+      reports/fact-check/multiples-valuation.md.
 ---
 
 # Valuation with Multiples

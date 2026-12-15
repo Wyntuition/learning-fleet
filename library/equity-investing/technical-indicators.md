@@ -4,6 +4,12 @@ title: Technical Indicators, Breadth and Sentiment
 status: review
 node: equity-investing.technical-indicators
 written: 2026-12-15
+reviews:
+  - date: 2026-12-15
+    by: agent:claude-opus
+    scope: facts
+    notes: Written and checked 2026-12-15; arithmetic recomputed. See
+      reports/fact-check/technical-indicators.md.
 ---
 
 # Technical Indicators, Breadth and Sentiment

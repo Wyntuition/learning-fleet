@@ -17,7 +17,7 @@ reviews:
 
 Charts are everywhere: in the news, at work, in health apps and in adverts. A good chart shows in a second what a page of numbers would hide. A bad or dishonest chart can make you believe something false just as fast. Reading data well is not about maths. It is a habit of asking a few questions every time: what is measured, how, compared with what, and who is missing? This primer gives that habit, the main chart types, the common tricks, and the difference between a pattern and a cause.
 
-Sister primers: [Everyday Numbers, Percentages and Estimates](everyday-numbers.md), [Probability and Chance](probability-and-chance.md), [News and Media Literacy](news-and-media-literacy.md), [Numbers and Algebra](numbers-and-algebra.md)
+Sister primers: [Everyday Numbers, Percentages and Estimates](everyday-numbers.md), [Probability and Chance](probability-and-chance.md), [News and Media Literacy](news-and-media-literacy.md), [Numbers and Algebra](numbers-and-algebra.md), [Technical Analysis: Charts, Trends and Patterns](../equity-investing/technical-analysis.md)
 
 ---
 

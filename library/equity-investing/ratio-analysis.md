@@ -18,7 +18,7 @@ Financial statements give hundreds of numbers. On their own, most of them say li
 
 This primer teaches. It is not investment advice. Read [Reading Financial Statements](financial-statements.md) first: this primer uses its Harbor Coffee Co. example.
 
-Sister primers: [Reading Financial Statements](financial-statements.md), [Return, Risk and the Time Value of Money](return-and-risk.md), [How Stock Markets Work](how-stock-markets-work.md), [The Analyst's Workflow](analyst-workflow.md), [Business and Industry Analysis](business-and-industry-analysis.md), [Discounted Cash Flow Valuation](discounted-cash-flow.md)
+Sister primers: [Reading Financial Statements](financial-statements.md), [Return, Risk and the Time Value of Money](return-and-risk.md), [How Stock Markets Work](how-stock-markets-work.md), [The Analyst's Workflow](analyst-workflow.md), [Business and Industry Analysis](business-and-industry-analysis.md), [Discounted Cash Flow Valuation](discounted-cash-flow.md), [Valuation with Multiples](multiples-valuation.md)
 
 ---
 
