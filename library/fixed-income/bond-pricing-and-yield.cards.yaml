@@ -1,0 +1,75 @@
+# Flash cards for bond-pricing-and-yield.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: pv
+    bite: "Price is a present value"
+    front: "How is a semiannual bond priced?"
+    back: "Discount half-coupons and par at half the yield over twice the number of years."
+  - id: example
+    bite: "Price is a present value"
+    front: "10-year 5% semiannual bond at a 6% yield: price?"
+    back: "$925.61."
+  - id: spot
+    bite: "Spot rates and matrix pricing"
+    front: "What is a spot rate?"
+    back: "The yield on a zero-coupon bond for one date; each cash flow can be discounted at its own spot rate."
+  - id: matrix
+    bite: "Spot rates and matrix pricing"
+    front: "What is matrix pricing?"
+    back: "Estimating a rarely traded bond's price from yields on similar bonds that did trade."
+  - id: 32nds
+    bite: "Percent of par, 32nds and basis points"
+    front: "What is a Treasury price of 99-16 in dollars per $1,000?"
+    back: "99 16/32 = 99.5, so $995."
+  - id: five
+    bite: "Five yields"
+    front: "Name the five yield measures."
+    back: "Nominal (coupon), current, yield to maturity, yield to call, yield to worst."
+  - id: ytw
+    bite: "Five yields"
+    front: "6% bond at $1,070, callable at par in 3 years: YTM and YTC?"
+    back: "YTM 5.10%, YTC 3.52%; yield to worst 3.52%."
+  - id: seesaw
+    bite: "The yield seesaw"
+    front: "Order the yields of a discount bond."
+    back: "Coupon < current < YTM < YTC."
+  - id: assumptions
+    bite: "What yield to maturity assumes"
+    front: "What does YTM assume?"
+    back: "Hold to maturity, every payment made, coupons reinvested at the same yield."
+  - id: bey
+    bite: "Annual and semiannual yields"
+    front: "A bond yields 3% per half-year. What are its bond-equivalent and effective annual yields?"
+    back: "6.00% and 6.09%."
+  - id: tbill
+    bite: "Treasury bills and the discount yield"
+    front: "180-day bill, $1,000 par, price $980: discount yield and investment yield?"
+    back: "4.00% discount yield; 4.14% investment yield."
+  - id: daycount
+    bite: "Paying the seller their share of the coupon"
+    front: "Which day count do corporate bonds and Treasuries use?"
+    back: "Corporates, munis and agencies: 30/360. Treasuries: actual/actual."
+  - id: accrued
+    bite: "Paying the seller their share of the coupon"
+    front: "Accrued interest runs from when to when?"
+    back: "From the last coupon date up to, but not including, the settlement date."
+  - id: dirty
+    bite: "Clean and dirty prices"
+    front: "What is the dirty price?"
+    back: "Clean (quoted) price plus accrued interest: what the buyer pays."
+  - id: pull
+    bite: "Pull to par"
+    front: "If yields do not change, what happens to premium and discount bond prices over time?"
+    back: "Both move toward par: premium prices fall, discount prices rise."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "How are spot rates estimated?"
+    back: "From Treasury prices, including STRIPS, by bootstrapping and curve fitting."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Is a premium bond a bad deal?"
+    back: "No. At the same yield it earns the same; high coupons offset the price falling to par."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name an open question about bond prices and yields."
+    back: "Pricing illiquid bonds, which yield to show retail investors, or moving beyond T+1 settlement."
