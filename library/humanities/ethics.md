@@ -17,7 +17,7 @@ reviews:
 
 Every day you make moral choices: whether to tell the truth when a lie would be easier, how to treat people you will never see again, what to buy, whom to help. Most of the time you act on habit and instinct. Ethics is the careful study of how we ought to act and what kind of people we ought to be. It does not hand out ready-made answers, but it gives tools: theories that explain why some acts are right and others wrong, tests for spotting weak reasons, and ways to think through hard cases where good values conflict. This primer covers what ethics is, the main moral theories, how to reason about difficult cases, and some of today's big moral questions.
 
-Sister primers: [The Big Questions of Philosophy](big-questions.md), [How Law Works](../society/how-law-works.md), [World Religions](world-religions.md)
+Sister primers: [The Big Questions of Philosophy](big-questions.md), [How Law Works](../society/how-law-works.md), [World Religions](world-religions.md), [Ethics and Standards for Analysts](../equity-investing/professional-ethics.md)
 
 ---
 

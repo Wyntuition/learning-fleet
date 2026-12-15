@@ -1,0 +1,87 @@
+# Flash cards for financial-modeling.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: jobs
+    bite: "From understanding to numbers"
+    front: "What are the three jobs of a financial model?"
+    back: "Discipline thinking, feed valuation, and show which assumptions matter."
+  - id: notpredict
+    bite: "From understanding to numbers"
+    front: "If a model's forecasts will be wrong, what is its value?"
+    back: "Making assumptions visible, consistent and easy to test."
+  - id: links
+    bite: "The links that make a model work"
+    front: "Where does net income go in a three-statement model?"
+    back: "To retained earnings on the balance sheet (minus dividends) and to the top of the cash flow statement."
+  - id: balance
+    bite: "The links that make a model work"
+    front: "What should you do if the balance sheet does not balance?"
+    back: "Find the broken link; never plug the difference."
+  - id: drivers
+    bite: "Revenue from drivers"
+    front: "Give two ways to build revenue from drivers."
+    back: "Volume × price; customers × revenue per customer (also segments, or market size × share)."
+  - id: why-drivers
+    bite: "Revenue from drivers"
+    front: "Why are drivers better than a growth rate?"
+    back: "They make assumptions concrete and testable against store plans, industry data and prices."
+  - id: oplev
+    bite: "Costs and operating leverage"
+    front: "Why is forecasting every cost as a percentage of revenue a mistake?"
+    back: "It ignores fixed costs and operating leverage, so it understates how much profit swings."
+  - id: taxshares
+    bite: "Costs and operating leverage"
+    front: "What should a model use for the tax rate and share count?"
+    back: "The rate the company actually pays, and a share count including buybacks and dilution."
+  - id: dso
+    bite: "Working capital"
+    front: "How is days sales outstanding calculated?"
+    back: "Receivables ÷ revenue × 365."
+  - id: growth-cash
+    bite: "Working capital"
+    front: "Why can a growing company run short of cash while profits rise?"
+    back: "Growth ties up more cash in receivables and inventory (working capital)."
+  - id: ppe
+    bite: "Capital spending and debt"
+    front: "What is the fixed-asset roll-forward?"
+    back: "Ending fixed assets = opening + capex − depreciation."
+  - id: circ
+    bite: "Capital spending and debt"
+    front: "How do analysts avoid circular interest calculations?"
+    back: "Calculate interest on the opening debt balance (or allow the circularity with care)."
+  - id: fcf
+    bite: "Free cash flow"
+    front: "What is a common definition of free cash flow?"
+    back: "Cash from operations minus capital expenditure."
+  - id: fcf-ni
+    bite: "Free cash flow"
+    front: "What does it mean if free cash flow stays far below profit for years?"
+    back: "Either heavy investment for growth, or profits that are not turning into cash; it deserves scrutiny."
+  - id: scen
+    bite: "Scenarios and sensitivity"
+    front: "What is the difference between scenario and sensitivity analysis?"
+    back: "Scenarios are complete, consistent cases (bear, base, bull); sensitivity changes one or two assumptions at a time."
+  - id: consistent
+    bite: "Scenarios and sensitivity"
+    front: "What makes a scenario consistent?"
+    back: "All its assumptions fit the same story, e.g. a recession case with lower volumes, prices, margins and higher DSO."
+  - id: inputs
+    bite: "Checking a model"
+    front: "Why separate inputs from calculations?"
+    back: "So assumptions are visible in one place and no numbers are hidden in formulas, which reduces errors."
+  - id: consensus
+    bite: "Checking a model"
+    front: "What should an analyst do when a forecast is far from consensus?"
+    back: "Know whether it is an insight or a mistake, and have a clear reason."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What have studies found about analysts' forecasts?"
+    back: "They are on average too optimistic, especially at long horizons, with larger errors for small, volatile and loss-making companies."
+  - id: myth
+    bite: "VII. Common Misconceptions"
+    front: "Do rising profits always mean rising cash?"
+    back: "No. Growth ties up cash in working capital and capex; free cash flow can lag profit for years."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why is the long run hard to model?"
+    back: "Detailed forecasts beyond a few years are guesses, yet most of a company's value lies in the distant future."
