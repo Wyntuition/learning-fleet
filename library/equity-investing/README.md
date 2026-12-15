@@ -35,15 +35,15 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 6 | [Reading Financial Statements](financial-statements.md) | intro | The income statement, balance sheet and cash flow statement, how they link, accrual accounting, and where to find them in a company's filings. |
 | 7 | [Financial Ratios and Analysis](ratio-analysis.md) | intermediate | Profitability, efficiency, liquidity and leverage ratios, the DuPont breakdown of return on equity, and comparing a company with its peers. |
-| 8 | Business and Industry Analysis *(planned)* | intermediate | How a business makes money, its industry structure, competitive advantage, the industry life cycle, and management and governance. |
+| 8 | [Business and Industry Analysis](business-and-industry-analysis.md) | intermediate | How a business makes money, its industry structure, competitive advantage, the industry life cycle, and management and governance. |
 | 9 | Earnings Quality and Accounting Red Flags *(planned)* | advanced | How reported earnings can mislead: accruals, revenue recognition, one-off items, non-GAAP measures, and warning signs in the notes. |
 
 ### Tier 3 · Valuing a Share
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 10 | Cost of Capital *(planned)* | intermediate | What investors require: the cost of equity (CAPM and factor models), the cost of debt, and the weighted average cost of capital. |
-| 11 | Discounted Cash Flow Valuation *(planned)* | intermediate | Valuing a company from the free cash flow it will produce: forecasts, discount rates, terminal value and sensitivity. |
+| 10 | [Cost of Capital](cost-of-capital.md) | intermediate | What investors require: the cost of equity (CAPM and factor models), the cost of debt, and the weighted average cost of capital. |
+| 11 | [Discounted Cash Flow Valuation](discounted-cash-flow.md) | intermediate | Valuing a company from the free cash flow it will produce: forecasts, discount rates, terminal value and sensitivity. |
 | 12 | Valuation with Multiples *(planned)* | intermediate | Valuing a share against its peers with P/E, EV/EBITDA, price-to-book and other multiples, and when multiples mislead. |
 | 13 | Dividend and Residual Income Models *(planned)* | advanced | The dividend discount model, the Gordon growth model, and residual income valuation from book value and returns on equity. |
 
