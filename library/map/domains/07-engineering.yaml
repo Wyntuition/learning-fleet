@@ -52,6 +52,7 @@ disciplines:
       - { id: electronics-and-automation.robotics, title: Robotics, level: advanced }
       - { id: electronics-and-automation.signal-processing, title: Signal processing, level: advanced, node: electrical-engineering.signals-and-systems }
       - { id: electronics-and-automation.communication-systems, title: "Communication systems", level: advanced, node: electrical-engineering.communication-systems }
+      - { id: electronics-and-automation.product-design, title: "Designing electronic products (PCB, compliance, test)", level: intermediate, node: electrical-engineering.product-design }
   - code: "0715"
     id: mechanical-engineering
     title: Mechanics and metal trades

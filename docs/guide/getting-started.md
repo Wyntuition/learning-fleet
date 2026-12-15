@@ -20,15 +20,19 @@ Reading alone feels like learning, but recall is what makes you keep it. That is
 **Today** shows, in this order:
 
 - **Your goal**: the set of topics you are working toward, and how many you have read. Tap **Change** to pick a different goal. Your progress on each topic stays.
-- **Reviews due** and **cards due**: do these first. A review that waits too long is harder.
-- **Review schedule**: growing gaps or a fixed plan. Tap **Change** to choose. See [Review schedule](review-schedule.md).
+- **Reviews due** and **cards due**: do these first. A review that waits too long is harder. They come from everything you read, not only your goal.
+  - **Start review** mixes all due topics. When more than one topic is due, Today lists them: tap one to review only that topic.
+  - **Start cards** opens the cards of your goal. Today also lists the shelves that have cards due: tap one to review only its cards, or **All cards**. See [Flash cards](flash-cards.md).
 - **Next topic**: tap **Start reading** (or **Continue reading**). When you have read every section, the button changes to **Self-check**. You can also **Guess first** (a short pretest before you read) or **Self-check now** if you already know the topic.
+- **Build your foundations**: a reminder to keep building the 50 foundation topics next to your goal. It shows how many you have read and the next one. Tap **Read** (or **Continue**) to open it. It does not show when your goal is **Learn the foundations**.
 - **Already know some of this?**: tap **Test out** to skip topics you know. See [Self-checks and reviews](checks-and-reviews.md).
 - **Edited since you learned it**: a topic you learned has changed. Skim the sections it names, then self-check.
 - **Questions that keep tripping you**: questions you missed 3 or more times, with a link to the section to reread.
 - **Progress**: topics read, understood, gaps and shaky.
 
 If you have no goal yet, Today asks you to pick one first.
+
+Settings and overviews are not on Today. Find them under **More**: **Review schedule** (when reviews come back) and **Knowledge** (your map of all topics and profiles).
 
 ## Goals
 

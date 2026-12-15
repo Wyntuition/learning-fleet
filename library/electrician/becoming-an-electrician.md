@@ -10,6 +10,10 @@ reviews:
     scope: facts
     notes: Checked BLS pay, jobs, growth and openings against the BLS OOH page (May
       2025 data), 29 CFR 29.5, Texas TDLR hours, CSI divisions. No errors.
+  - date: 2026-12-15
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked added submittals and NEC 110.3(B) sentence.
 ---
 
 # Becoming an Electrician
@@ -159,7 +163,7 @@ On a commercial job, the work is defined by the construction documents. An appre
 - **Schedules.** Panel schedules list each circuit, its breaker and its load. Fixture schedules list each type of light.
 - **Specifications.** The written specifications say which materials and methods to use. In the CSI MasterFormat system used on most US projects, electrical work is Division 26, communications Division 27, and electronic safety and security (such as fire alarm) Division 28.
 
-When the drawings are unclear or conflict with the code, the contractor sends a request for information (RFI). Changes during the job are recorded, and the final "as-built" drawings show what was really installed.
+Before ordering equipment, the contractor sends **submittals**: the manufacturer's data sheets and shop drawings for each panel, light and device, which the engineer must approve. The equipment then comes with installation instructions, and the NEC requires following the instructions that are part of its listing (NEC 110.3(B)). At the end, the owner gets the operation and maintenance (O&M) manuals. When the drawings are unclear or conflict with the code, the contractor sends a request for information (RFI). Changes during the job are recorded, and the final "as-built" drawings show what was really installed.
 
 ---
 
@@ -275,3 +279,4 @@ Answer each question before you open its answer. Run `bun run learn -- quiz elec
 | **Solar** | Installing photovoltaic panels, inverters and batteries. |
 | **Algebra** | The math used for formulas such as Ohm's law. |
 | **Color** | Normal color vision, needed to identify conductors. |
+| **Submittals** | Manufacturer data and shop drawings sent for the engineer's approval before ordering. |

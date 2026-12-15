@@ -5,7 +5,7 @@ order: 5
 screens: [schedule]
 ---
 
-The review schedule decides when topics and flash cards come back after you learn them. Open it from **More** > **Review schedule**, or tap **Change** on the **Review schedule** line on Today.
+The review schedule decides when topics and flash cards come back after you learn them. Open it from **More** > **Review schedule**.
 
 ## The two choices
 

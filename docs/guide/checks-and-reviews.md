@@ -20,7 +20,7 @@ If you miss a question, the app links to the section that explains the answer. Q
 
 - **Guess first (pretest)**: before you read. Wrong guesses help you remember the answers later. A pretest does not change your score or your reviews.
 - **Self-check**: after you read. It marks the topic read, gives a score, and starts the topic's reviews.
-- **Review**: when a topic is due. Tap **Start review** on Today. One review session mixes questions from all the topics that are due, up to 4 questions for each topic.
+- **Review**: when a topic is due. Tap **Start review** on Today. One review session mixes questions from all the topics that are due, up to 4 questions for each topic. To review one topic only, tap it in the list under **Start review**.
 
 ## Your score
 

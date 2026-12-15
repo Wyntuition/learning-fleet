@@ -10,6 +10,11 @@ reviews:
     scope: facts
     notes: Checked voltage levels, loss math, EIA 5 percent, ERCOT 59.3 Hz, 2003
       blackout and NERC 2007, Uri 20 GW. No errors.
+  - date: 2026-12-15
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: "Checked added per-unit bite: 1,203 A and 20,900 A math, Fortescue 1918,
+      IEEE 1584, IEEE 3000 series replacing Color Books."
 ---
 
 # Power Systems and Grids
@@ -150,6 +155,23 @@ flowchart TD
 A protective **relay** watches the current and voltage through instrument transformers. When it sees a fault in its zone, it signals a **circuit breaker** to open. High-voltage breakers interrupt the current within a few cycles (about 50 to 80 ms) by stretching and cooling the arc in gas or vacuum. Most faults on overhead lines are temporary, such as a lightning flashover, so the breaker recloses after a short pause, and power returns.
 
 Protection must be selective: only the breakers nearest the fault should open. Each zone has backup protection that acts if the primary fails, after a short delay.
+
+### Per-unit values and engineering studies
+
+Power engineers rarely work in raw volts and ohms. They use the **per-unit** system: each quantity is divided by a chosen base, such as 100 MVA and the nominal voltage, so a value near 1.0 is normal everywhere, whatever the voltage level. A transformer nameplate gives its impedance this way, as a percent of its own rating, usually about 5 to 8%.
+
+Per-unit values make a quick fault estimate easy. **Worked example.** A 1,000 kVA, 480 V transformer has an impedance of 5.75%. Its full-load current is 1,000,000 ÷ (1.732 × 480) ≈ 1,203 A. With an unlimited source behind it, a bolted three-phase fault at its terminals draws about 1,203 ÷ 0.0575 ≈ 20,900 A. Every breaker downstream must be able to interrupt that current.
+
+Most faults are not balanced: one line touches ground, or two lines touch. Charles Fortescue showed in 1918 that any unbalanced set of three-phase quantities can be split into three balanced sets, the **symmetrical components** (positive, negative and zero sequence). Engineers use them to calculate single-line-to-ground faults, the most common kind.
+
+In industry, these calculations become formal **engineering studies** that a utility, a plant or a data center keeps on file and updates when the system changes:
+
+- A load-flow study checks voltages and loading in normal operation and in contingencies.
+- A short-circuit study finds the fault current at each bus, so equipment ratings can be checked.
+- A protective-device coordination study plots time-current curves so the nearest device trips first.
+- An arc-flash study calculates the incident energy at each panel by the IEEE 1584 method, and its results go on the labels that NFPA 70E requires (see [Electrical Safety](../electrician/electrical-safety.md)).
+
+Each study starts from a one-line diagram and is done with software such as ETAP, SKM PowerTools or EasyPower. IEEE's 3000 Standards Collection, which replaced its "Color Books", gives the recommended practices.
 
 ### The N-1 rule
 

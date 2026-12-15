@@ -10,6 +10,10 @@ reviews:
     scope: facts
     notes: Checked wavelengths, bands, skin depths, dipole 73 ohm and 2.15 dBi,
       reflection math, Hertz 1887, c defined 1983. No errors.
+  - date: 2026-12-15
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked added Smith chart (Smith 1939) and VNA/S-parameter sentence.
 ---
 
 # Fields, Waves and Antennas
@@ -18,7 +22,7 @@ Circuit theory treats a wire as a perfect path and a voltage as the same everywh
 
 This primer explains electric and magnetic fields, Maxwell's equations in words, how electromagnetic waves form and travel, the spectrum, transmission lines and reflections, the skin effect, how antennas work, how far a radio signal can reach, and how engineers keep devices from interfering with each other. It builds on [AC Circuits](ac-circuits.md) and [Electromagnetism and Light](../science/electromagnetism-and-light.md). It describes the equations in words; the full versions use vector calculus.
 
-Sister primers: [Electromagnetism and Light](../science/electromagnetism-and-light.md), [AC Circuits](ac-circuits.md), [Signals and Systems](signals-and-systems.md), [Motors, Generators and Transformers](electric-machines.md), [Communication Systems](communication-systems.md)
+Sister primers: [Electromagnetism and Light](../science/electromagnetism-and-light.md), [AC Circuits](ac-circuits.md), [Signals and Systems](signals-and-systems.md), [Motors, Generators and Transformers](electric-machines.md), [Communication Systems](communication-systems.md), [Designing Electronic Products](product-design.md)
 
 ---
 
@@ -114,7 +118,7 @@ When a wave on a line reaches a load whose impedance equals Z₀, all its power 
 
 **Worked example.** A 50 Ω line feeds a 75 Ω antenna. Γ = (75 − 50) ÷ (75 + 50) = 0.2. The reflected power is Γ² = 4% of the incident power, which is acceptable. An open end (Z_L infinite) gives Γ = 1, and a short gives Γ = −1: everything bounces back.
 
-The forward and reflected waves add to form a **standing wave** on the line, with fixed peaks and dips. Radio engineers measure the standing wave ratio (SWR) to check a match. **Matching** networks of inductors and capacitors transform a load's impedance to Z₀. In fast digital circuits, mismatched lines cause reflections that ring on signal edges, so long traces are terminated with resistors equal to Z₀.
+The forward and reflected waves add to form a **standing wave** on the line, with fixed peaks and dips. Radio engineers measure the standing wave ratio (SWR) to check a match. **Matching** networks of inductors and capacitors transform a load's impedance to Z₀. In fast digital circuits, mismatched lines cause reflections that ring on signal edges, so long traces are terminated with resistors equal to Z₀. Engineers plot impedances and design matches on a Smith chart, introduced by Phillip Smith in 1939, and measure real parts with a vector network analyzer, which reports their reflection and transmission as S-parameters.
 
 ### The skin effect
 

@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "Stonehenge and the Bronze Age"
+title: Stonehenge and the Bronze Age
 status: review
 node: british-history.stone-and-bronze-age
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-15
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked all dates, numbers, names, ancestry table, quiz answers, 31
+      cards, references. 1 fixed (copper mining start), 3 left for a person; see
+      reports/fact-check/stone-and-bronze-age.md.
 ---
 
 # Stonehenge and the Bronze Age
@@ -130,7 +136,7 @@ In 2002, archaeologists found the grave of a man near Stonehenge, from about 230
 
 ### Copper, tin and bronze
 
-The first metal was **copper**. People in Britain mined it from about 2400 BCE. The largest mine is at the **Great Orme** in north Wales, where miners dug tunnels with stone hammers and bone tools, most of it from about 1700 to 1400 BCE.
+The first metal was **copper**. The first copper in Britain came from Ireland. People in Britain mined it from about 2000 BCE. The largest mine is at the **Great Orme** in north Wales, where miners dug tunnels with stone hammers and bone tools, most of it from about 1700 to 1400 BCE.
 
 Copper is soft. When people mix it with about 10 percent **tin**, they get bronze, which is much harder. Britain had rich tin in Cornwall and Devon, one of the few sources in Europe. From about 2200 BCE, people in Britain made bronze axes, daggers and, later, swords. Metal was valuable and made some people rich.
 
