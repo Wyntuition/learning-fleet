@@ -1,0 +1,107 @@
+# Flash cards for option-pricing.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: parts
+    bite: "Intrinsic value and time value"
+    front: "A share is at $110 and a $100 call costs $17. What are its intrinsic and time values?"
+    back: "Intrinsic value $10, time value $7."
+  - id: tv-max
+    bite: "Intrinsic value and time value"
+    front: "Where is time value highest?"
+    back: "For long-dated options with strikes near the share price (at the money). It falls to zero at expiry."
+  - id: vol
+    bite: "What changes the price"
+    front: "What does a rise in volatility do to calls and puts?"
+    back: "It raises the value of both."
+  - id: rates
+    bite: "What changes the price"
+    front: "What does a rise in interest rates do to calls and puts?"
+    back: "Calls rise and puts fall."
+  - id: pcp
+    bite: "Put-call parity"
+    front: "State put-call parity."
+    back: "Call + present value of the strike = put + share price (European options, same strike and expiry, no dividends)."
+  - id: pcp-why
+    bite: "Put-call parity"
+    front: "Why must put-call parity hold?"
+    back: "The two portfolios have identical payoffs at expiry; otherwise traders could make a risk-free profit (arbitrage)."
+  - id: replicate
+    bite: "Copying an option with shares and borrowing"
+    front: "How is the number of shares in a replicating portfolio found?"
+    back: "Change in the option's payoff ÷ change in the share price (the hedge ratio, or delta)."
+  - id: no-forecast
+    bite: "Copying an option with shares and borrowing"
+    front: "What is missing from the binomial option price?"
+    back: "The real probability of the up move and investors' attitude to risk."
+  - id: rn
+    bite: "Risk-neutral probabilities"
+    front: "What is the formula for the risk-neutral probability in a one-step binomial model?"
+    back: "p = (1 + r − d) ÷ (u − d)."
+  - id: crr
+    bite: "Risk-neutral probabilities"
+    front: "What can binomial trees handle that the Black-Scholes-Merton formula cannot?"
+    back: "Early exercise and dividends."
+  - id: bsm
+    bite: "The formula"
+    front: "In Black-Scholes-Merton, what do N(d₁) and N(d₂) mean?"
+    back: "N(d₁) is the call's delta; N(d₂) is the risk-neutral probability that the call ends in the money."
+  - id: bsm-ex
+    bite: "The formula"
+    front: "What is the gap between a call's value and its intrinsic value?"
+    back: "Time value. It is largest at the money and shrinks as expiry nears."
+  - id: assume
+    bite: "Assumptions and their limits"
+    front: "Name three Black-Scholes-Merton assumptions that are not exactly true."
+    back: "Constant volatility, continuous trading without costs, and lognormal prices without jumps (also a constant rate and European exercise)."
+  - id: iv
+    bite: "Reading volatility from prices"
+    front: "How is implied volatility found?"
+    back: "By solving the pricing formula for the volatility that makes it equal the option's market price."
+  - id: iv-hv
+    bite: "Reading volatility from prices"
+    front: "How has index implied volatility compared with the volatility that followed?"
+    back: "It has usually been a little higher, so option sellers have earned a premium."
+  - id: skew
+    bite: "The smile and the VIX"
+    front: "What is the volatility skew, and when did it appear in index options?"
+    back: "Higher implied volatility for low strikes than high strikes; since the October 1987 crash."
+  - id: vix
+    bite: "The smile and the VIX"
+    front: "What does the VIX measure?"
+    back: "The 30-day implied volatility of S&P 500 index options."
+  - id: delta
+    bite: "Measuring sensitivity"
+    front: "What is delta, and what range does a call's delta have?"
+    back: "The change in option price for a $1 change in the share price; 0 to 1 for calls."
+  - id: theta
+    bite: "Measuring sensitivity"
+    front: "Who does theta hurt, and who does it help?"
+    back: "Time decay hurts option buyers and helps sellers; it speeds up near expiry."
+  - id: hedge
+    bite: "Delta hedging"
+    front: "A market maker sells a call with delta 0.62 on 100 shares. What does it buy to be delta-neutral?"
+    back: "62 shares."
+  - id: shortgamma
+    bite: "Delta hedging"
+    front: "Why does a short-gamma hedger lose when the share moves a lot?"
+    back: "It must buy as the share rises and sell as it falls, buying high and selling low."
+  - id: early
+    bite: "American options and early exercise"
+    front: "When can early exercise of an American call make sense?"
+    back: "Only just before a large dividend; for a share with no dividend, never."
+  - id: early-put
+    bite: "American options and early exercise"
+    front: "Why can early exercise of a deep in-the-money put make sense?"
+    back: "Receiving the strike now and earning interest on it can be worth more than the remaining time value."
+  - id: know
+    bite: "VIII. How We Know"
+    front: "What does the volatility skew show about the Black-Scholes-Merton model?"
+    back: "It misses the risk of large falls."
+  - id: myth
+    bite: "IX. Common Misconceptions"
+    front: "Is a delta-hedged position free of risk?"
+    back: "No. It is protected against small moves only; gamma, volatility and jumps still matter."
+  - id: open
+    bite: "X. Open Questions"
+    front: "Why are same-day-expiry options an open question?"
+    back: "They are a large share of S&P 500 option trading, and dealers' hedging of them might make markets less stable."

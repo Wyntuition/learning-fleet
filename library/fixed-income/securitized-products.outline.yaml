@@ -1,0 +1,55 @@
+# Reference outline for securitized-products.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II fixed income readings on asset-backed security
+# instruments and mortgage-backed securities, Fabozzi's Handbook of Mortgage-Backed Securities,
+# the Series 7 outline items on agency and CMO securities, SIFMA's market statistics, and the
+# Financial Crisis Inquiry Commission report.
+sources:
+  - title: CFA Institute, CFA Program curriculum, Fixed Income, Asset-Backed Security Instruments and Mortgage-Backed Security Instruments
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Fabozzi, F. J. (ed.), The Handbook of Mortgage-Backed Securities, 7th ed. (Oxford, 2016)
+    url: https://global.oup.com/
+  - title: SIFMA, US Mortgage-Backed Securities Statistics (December 2, 2026)
+    url: https://www.sifma.org/research/statistics/us-mortgage-backed-securities-statistics
+  - title: Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report (2011)
+    url: https://www.govinfo.gov/app/details/GPO-FCIC
+  - title: FINRA, Series 7 content outline, and Rule 2216 (communications about CMOs)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2216
+ideas:
+  - id: securitization
+    group: How securitization works
+    idea: Lenders sell pools of loans to a special purpose vehicle that issues securities paid from the loans' cash flows
+    terms: [securitization, special purpose vehicle, servicer]
+    diagram: process
+  - id: agency
+    group: Agency mortgage-backed securities
+    idea: Ginnie Mae, Fannie Mae and Freddie Mac guarantee pass-through securities, so investors bear prepayment risk, not credit risk
+    terms: [agency MBS, pass-through security]
+  - id: tba
+    group: Agency mortgage-backed securities
+    idea: Most agency MBS trade in the TBA market before the pools are known
+    terms: [TBA market]
+  - id: prepay
+    group: Prepayment risk
+    idea: Homeowners can repay early, so cash flows are uncertain; prepayment speed is measured by CPR, SMM and PSA
+    terms: [prepayment risk, conditional prepayment rate]
+  - id: contraction
+    group: Prepayment risk
+    idea: Falling rates bring contraction risk and rising rates extension risk, giving MBS negative convexity
+    terms: [contraction risk, extension risk]
+  - id: cmo
+    group: CMOs
+    idea: CMOs split pool cash flows into tranches such as sequential, PAC and support, Z, and interest-only and principal-only strips
+    terms: [CMO, tranche, PAC tranche, support tranche]
+  - id: credit-tranching
+    group: Non-agency and credit tranching
+    idea: Private-label securities protect senior tranches with subordination, overcollateralization and excess spread
+    terms: [credit enhancement, subordination]
+    diagram: hierarchy
+  - id: cmbs-abs
+    group: Other securitizations
+    idea: CMBS, auto, card and student loan ABS, and CLOs follow the same idea with different collateral
+    terms: [CMBS, asset-backed security, CLO]
+  - id: crisis
+    group: What went wrong in 2008
+    idea: Weak underwriting, ratings failures and CDOs of mortgage tranches spread subprime losses; Dodd-Frank added risk retention
+    terms: [risk retention]

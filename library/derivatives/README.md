@@ -38,7 +38,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 4 | [How Options Work](options-basics.md) | intro | Calls and puts, strike, premium and expiration, in, at and out of the money, intrinsic and time value, exercise and assignment, and the OCC. |
 | 5 | [Option Strategies](option-strategies.md) | intermediate | Covered calls, protective puts, spreads, straddles and uncovered writing: payoff, break-even, maximum gain and loss. |
-| 6 | Option Pricing and the Greeks *(planned)* | advanced | Put-call parity, the binomial model, Black-Scholes-Merton, implied volatility, and delta, gamma, theta and vega. |
+| 6 | [Option Pricing and the Greeks](option-pricing.md) | advanced | Put-call parity, the binomial model, Black-Scholes-Merton, implied volatility, and delta, gamma, theta and vega. |
 
 ### Tier 4 · Using Derivatives Safely
 
