@@ -8,6 +8,18 @@ The library SHALL define masteries in `library/masteries/`, each with an id, tit
 - **WHEN** the tests run
 - **THEN** they fail and name the mastery and the goal
 
+### Requirement: Presets based on a standard
+Each library mastery SHALL name in `based_on` the outside body of knowledge it is modelled on (title and URL of the outline, and the date it was checked), and SHALL have a coverage file that maps each section of that outline to the topics that cover it, or marks it as a gap. The Masteries screen SHALL show the standard's name and the share of its sections covered.
+
+#### Scenario: Investing preset
+- **WHEN** the learner opens Investing professional
+- **THEN** it says "Based on: FINRA SIE and Series 7, NASAA Series 65 outlines" with the share of sections covered, and a link to each outline
+
+#### Scenario: Missing standard
+- **GIVEN** a library mastery with no based_on
+- **WHEN** the tests run
+- **THEN** they fail and name the mastery
+
 ### Requirement: Choose several masteries
 Each learner SHALL be able to choose any number of masteries on the Masteries screen, in an order they set. The screen SHALL show each mastery's goals done of total, topics read of total, and its next goal.
 

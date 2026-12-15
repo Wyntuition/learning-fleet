@@ -19,6 +19,7 @@ A three-level model, each level with one job:
 
 - **Masteries in the library** (`library/masteries/*.yaml`): id, title, description, and an ordered list of goal ids. First set: Foundations, Investing professional, Electrical (engineering + trade), AI builder, History, Well-rounded.
 - **Each mastery has its own set of goals**, and one goal can be in several masteries (Learn the foundations is in Well-rounded and AI builder). A learner can also **make a mastery** from any goals they pick.
+- **Presets based on outside standards** (wyn said ok): each library mastery names the body of knowledge it follows (for example FINRA and NASAA exam outlines, NEC, ACM/IEEE CS2023) and maps its sections to topics, so a finished mastery means the syllabus is covered. Gaps show and become new content.
 - **A learner picks several masteries** (their aims), on a new **Masteries** screen (More > Masteries). Each shows goals done of total, and the next goal.
 - **Still one goal at a time.** Today follows one goal (focus). When a goal is complete, Today suggests the next goal from the learner's masteries, with one tap to set it.
 - **Breadth reminder follows the masteries.** The Build your foundations card on Today (PR 42) becomes a reminder from the learner's masteries: the next topic from a mastery that is not the current goal, taking turns between masteries. With no masteries chosen, it stays as now (foundations).

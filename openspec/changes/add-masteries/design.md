@@ -20,3 +20,9 @@
 
 - **Target level** reuses the topic levels that profiles use (`LEVEL_RANK`). It filters what a mastery counts and suggests; it does not change a goal's path, so a learner who wants the advanced topics of a goal still sees them on Path.
 - **Name clash**: the app already says "mastery" for one topic's self-check state (gap, shaky, solid, durable). The build renames that label in the UI to "how well you know it" so "mastery" means only the new level.
+
+## Presets based on a standard
+
+- `based_on: [{ title, url, checked }]` on each library mastery, and `library/masteries/<id>.coverage.yaml`: one entry per section of the outline (`section`, `topics: [node ids]` or `gap: true`). A test checks that every listed topic exists.
+- First mapping, done as content work (docs/add-content.md) after the code: Foundations = UNESCO ISCED-F; Investing = FINRA SIE and Series 7, NASAA Series 65, CFA body of knowledge for depth; Electrical = NEC (NFPA 70) and ABET EE criteria; AI builder = ACM/IEEE CS2023; History = a survey framework such as AP World History; Well-rounded = ISCED-F breadth. Each outline is opened and cited when mapped; gaps become planned topics or goals.
+- Own masteries have no based_on.

@@ -1,7 +1,8 @@
 ## 1. Library
 
 - [ ] 1.1 Schema + `loadMasteries()` in packages/substrate; test that every goal id exists
-- [ ] 1.2 Write the first masteries: Foundations, Investing professional, Electrical, AI builder, History, Well-rounded
+- [ ] 1.2 `based_on` + coverage file schema and test (every preset names a standard; listed topics exist)
+- [ ] 1.3 Write the first masteries: Foundations, Investing professional, Electrical, AI builder, History, Well-rounded
 
 ## 2. Learner state and rules
 
@@ -20,8 +21,11 @@
 - [ ] 3.5 Knowledge: profile picker under a "Map view" label
 - [ ] 3.6 Phone layout: 390px, touch, no sideways scroll, 44px targets
 
+- [ ] 3.7 Masteries screen: "Based on" line with share of sections covered and links
+
 ## 4. Guide and close
 
 - [ ] 4.1 New guide page masteries.md (screens: masteries); update getting-started and finding-topics
-- [ ] 4.2 scripts/check.sh passes
-- [ ] 4.3 Archive this change (openspec archive add-masteries -y) in the same PR, just before merge
+- [ ] 4.2 Map each preset to its standard (open and cite each outline; list gaps as planned topics)
+- [ ] 4.3 scripts/check.sh passes
+- [ ] 4.4 Archive this change (openspec archive add-masteries -y) in the same PR, just before merge
