@@ -26,14 +26,14 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | 1 | [How Securities Are Regulated](securities-regulation.md) | intro | The Securities Acts of 1933 and 1934, the Investment Company and Advisers Acts, the SEC, FINRA, MSRB and states, and SIPC. |
 | 2 | Investment Advisers and Fiduciary Duty *(planned)* | intermediate | The Investment Advisers Act and state rules, SEC versus state registration, Form ADV, the Series 65 and 66, fiduciary duty, fees, custody and soft dollars. |
 | 3 | Registration, Conduct and Prohibited Practices *(planned)* | intro | Registration and the SIE and Series 7, Form U4, continuing education, outside activities, and prohibited practices such as churning and front-running. |
-| 4 | Communications with the Public *(planned)* | intro | Retail, institutional and correspondence rules, approval and filing, research reports, and quiet periods. |
+| 4 | [Communications with the Public](communications.md) | intro | Retail, institutional and correspondence rules, approval and filing, research reports, and quiet periods. |
 
 ### Tier 2 · Products and Offerings
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 5 | Funds, Annuities and Other Packaged Products *(planned)* | intermediate | Mutual funds, ETFs, unit investment trusts, variable annuities, REITs, direct participation programs and hedge funds: share classes, sales charges, breakpoints and fees. |
-| 6 | New Issues, Underwriting and Exempt Offerings *(planned)* | intermediate | The registration process, cooling-off period and red herring, syndicates and spreads, blue-sky laws, Regulations A, D and S, and Rules 144 and 144A. |
+| 5 | [Funds, Annuities and Other Packaged Products](packaged-products.md) | intermediate | Mutual funds, ETFs, unit investment trusts, variable annuities, REITs, direct participation programs and hedge funds: share classes, sales charges, breakpoints and fees. |
+| 6 | [New Issues, Underwriting and Exempt Offerings](new-issues.md) | intermediate | The registration process, cooling-off period and red herring, syndicates and spreads, blue-sky laws, Regulations A, D and S, and Rules 144 and 144A. |
 
 ### Tier 3 · Customers and Accounts
 

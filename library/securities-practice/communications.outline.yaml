@@ -1,0 +1,51 @@
+# Reference outline for communications.md: the key ideas a complete treatment needs.
+# Groups follow the communications parts of FINRA's SIE and Series 7 outlines, FINRA Rules
+# 2210 (Communications with the Public), 2241 (Research Analysts and Research Reports) and
+# 3230 (Telemarketing), FINRA guidance on social media, the SEC Marketing Rule for
+# investment advisers (Rule 206(4)-1), and FINRA Regulatory Notice 26-24 on projections.
+sources:
+  - title: FINRA Rule 2210 (Communications with the Public)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+  - title: FINRA, Regulatory Notice 26-24 (projections and targeted returns)
+    url: https://www.finra.org/rules-guidance/notices/26-24
+  - title: FINRA Rules 2241 and 3230
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241
+  - title: US SEC, Investment Adviser Marketing Rule (Rule 206(4)-1)
+    url: https://www.sec.gov/rules-regulations/2020/12/investment-adviser-marketing
+  - title: FINRA, Social media key topic page
+    url: https://www.finra.org/rules-guidance/key-topics/social-media
+ideas:
+  - id: types
+    group: Types of communication
+    idea: FINRA sorts communications into retail communications, correspondence and institutional communications by audience and size
+    terms: [retail communication, correspondence, institutional communication]
+    diagram: comparison
+  - id: approval
+    group: Approval, filing and records
+    idea: Retail communications need principal approval before use and some must be filed with FINRA; all must be kept as records
+    terms: [principal approval, filing requirement]
+    diagram: process
+  - id: content
+    group: Content standards
+    idea: All communications must be fair and balanced, with no false, exaggerated or promissory claims; projections are banned except under 2026 conditions
+    terms: [fair and balanced, projection, testimonial]
+  - id: social
+    group: Content standards
+    idea: Social media content is treated as static or interactive, which decides whether it needs approval in advance
+    terms: [static content, interactive content]
+  - id: research
+    group: Research
+    idea: Research reports are protected from investment banking pressure, carry disclosures, and face quiet periods after offerings
+    terms: [research report, quiet period]
+  - id: products
+    group: Content standards
+    idea: Fund performance must be shown in a standardized way, and options communications are tied to the options disclosure document
+    terms: [standardized performance, options disclosure document]
+  - id: marketing
+    group: Advisers and telemarketing
+    idea: Investment advisers follow the SEC Marketing Rule, which allows testimonials with disclosure and requires net performance
+    terms: [Marketing Rule]
+  - id: telemarketing
+    group: Advisers and telemarketing
+    idea: Cold calls are limited to set hours, and firm and national do-not-call lists must be honored
+    terms: [do-not-call list]

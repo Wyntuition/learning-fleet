@@ -1,0 +1,75 @@
+# Flash cards for packaged-products.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: types
+    bite: "Three kinds of pooled fund"
+    front: "Open-end vs closed-end fund: how do investors buy and sell?"
+    back: "Open-end: from and to the fund at NAV, daily. Closed-end: on an exchange at market price, often away from NAV."
+  - id: uit
+    bite: "Three kinds of pooled fund"
+    front: "What is distinctive about a unit investment trust?"
+    back: "A fixed portfolio, no manager, redeemable units, and a set end date."
+  - id: fwd
+    bite: "Net asset value and forward pricing"
+    front: "What is forward pricing?"
+    back: "Fund orders are filled at the next NAV computed after the order is received (SEC Rule 22c-1)."
+  - id: pop
+    bite: "Net asset value and forward pricing"
+    front: "What does a mutual fund buyer pay and a seller receive?"
+    back: "Buyer: public offering price (NAV plus any sales charge). Seller: NAV less any deferred charge."
+  - id: classes
+    bite: "Share classes and fees"
+    front: "Class A vs Class C shares?"
+    back: "A: front-end load, low 12b-1 fee. C: no front load, small one-year deferred charge, higher yearly fee (often 1% 12b-1)."
+  - id: 12b1
+    bite: "Share classes and fees"
+    front: "12b-1 limits, and when can a fund call itself no-load?"
+    back: "0.75% distribution + 0.25% service; no-load only if 12b-1 is 0.25% or less."
+  - id: popf
+    bite: "Share classes and fees"
+    front: "POP formula?"
+    back: "NAV ÷ (1 − sales charge)."
+  - id: loi
+    bite: "Breakpoints"
+    front: "What does a letter of intent do?"
+    back: "Lets the customer pay a breakpoint's lower charge now by promising to reach it within 13 months; shares are held in escrow."
+  - id: bpsell
+    bite: "Breakpoints"
+    front: "What is breakpoint selling?"
+    back: "Recommending a purchase just below a breakpoint, or not telling the customer about LOIs and rights of accumulation; a violation."
+  - id: ap
+    bite: "ETFs and how they track NAV"
+    front: "Why are ETFs usually more tax-efficient than mutual funds?"
+    back: "Redemptions are usually paid in securities through authorized participants, so the fund rarely sells holdings and distributes gains."
+  - id: lev
+    bite: "ETFs and how they track NAV"
+    front: "Index +10% then −10%. What does a 2x daily ETF return?"
+    back: "−4% (100 → 120 → 96), versus −1% for the index."
+  - id: va
+    bite: "Variable annuities"
+    front: "How are variable annuity withdrawals taxed?"
+    back: "Earnings first, as ordinary income; before age 59½ usually with a 10% penalty."
+  - id: 2330
+    bite: "Variable annuities"
+    front: "What does FINRA Rule 2330 require for deferred variable annuities?"
+    back: "A reasonable basis that the customer benefits from features like tax deferral and insurance, and principal review of each sale."
+  - id: reit
+    bite: "REITs, partnerships and hedge funds"
+    front: "What must a REIT pay out to avoid corporate tax?"
+    back: "At least 90% of its taxable income as dividends."
+  - id: dpp
+    bite: "REITs, partnerships and hedge funds"
+    front: "What is a direct participation program, and what limits its losses?"
+    back: "A flow-through partnership; its passive losses generally offset only passive income."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What has research found to be a reliable predictor of better fund returns?"
+    back: "Lower expense ratios."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "Do no-load funds have no fees?"
+    back: "No. They still have an expense ratio and can charge up to 0.25% in 12b-1 fees."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Which retail products are drawing regulatory concern?"
+    back: "Private credit and private equity funds offered to individuals, and indexed and registered index-linked annuities."
