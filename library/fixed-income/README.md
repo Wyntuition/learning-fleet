@@ -46,8 +46,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 9 | Mortgage-Backed and Asset-Backed Securities *(planned)* | advanced | Pooling loans into securities: agency MBS, prepayment risk, CMO tranches, asset-backed securities, and what went wrong in 2008. |
-| 10 | Managing Bond Portfolios *(planned)* | advanced | Bond benchmarks, laddering, immunization and liability matching, bond funds and ETFs, and active bond strategies. |
+| 9 | [Mortgage-Backed and Asset-Backed Securities](securitized-products.md) | advanced | Pooling loans into securities: agency MBS, prepayment risk, CMO tranches, asset-backed securities, and what went wrong in 2008. |
+| 10 | [Managing Bond Portfolios](bond-portfolios.md) | advanced | Bond benchmarks, laddering, immunization and liability matching, bond funds and ETFs, and active bond strategies. |
 
 ---
 
