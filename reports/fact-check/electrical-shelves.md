@@ -71,3 +71,29 @@ While researching the 2026 NEC for the new electrician topic, two errors were fo
 | 5 | Wiring a House | Outdoor emergency disconnect under 230.85 | Adds that in 2026 the service disconnect itself must be outdoors and marked "EMERGENCY DISCONNECT" (230.70) | 2026 NEC change (ECM, "Break the connection"). |
 
 Lesson: for code numbers, check each value against a 2026 change summary, not only against what the code said before.
+
+## 5. Cross-check against university EE programs and industry documents (2026-12-15)
+
+**University programs.** Compared with the required EE core at MIT (6-5: Computation Structures, Electrical Circuits, Dynamical Systems and Control, plus EE tracks) and Georgia Tech (BSEE: Digital Design, Circuit Analysis, Signal Processing, Electromagnetics, Microelectronic Circuits, labs).
+
+| University core course | Primer(s) | Result |
+|---|---|---|
+| Circuit analysis | DC Circuits, AC Circuits | Covered |
+| Digital design and computation structures | Digital Electronics, Microcontrollers | Covered |
+| Signals and signal processing | Signals and Systems | Covered |
+| Electromagnetics | Fields, Waves and Antennas | Smith chart and network analyzer **added** |
+| Microelectronic circuits and devices | Diodes and Transistors, Amplifiers and Op-Amps | Covered |
+| Control | Control Systems | Covered |
+| Power systems elective | Power Systems and Grids | Per-unit system, fault estimate and symmetrical components **added** |
+| Communications elective | Communication Systems | Covered (topic 25) |
+| Math, probability, programming | Thinking and Technology shelves | Outside these shelves |
+
+**Industry documents.** Compared with what companies produce and use: TI and Analog Devices application notes and design guides, schematic and PCB design-review checklists, EMC and product-safety compliance (FCC Part 15, UL/IEC 62368-1), utility and plant engineering studies (IEEE 3000 series, IEEE 1584), and construction documents (submittals, O&M manuals, NETA testing).
+
+| Industry practice | Result |
+|---|---|
+| Engineering studies (load flow, short circuit, coordination, arc flash) | **Added** to Power Systems and Grids |
+| Submittals, manufacturer instructions (NEC 110.3(B)), O&M manuals | **Added** to Becoming an Electrician |
+| Torque specs, NETA acceptance testing, panel schedules, one-lines, RFIs | Already covered |
+| Datasheets, decoupling, ground planes | Already covered (Diodes and Transistors, Amplifiers) |
+| PCB design, design reviews, EMC and safety compliance, product testing, manufacturing | **Missing**. A 14th engineering topic was proposed to wyn. |
