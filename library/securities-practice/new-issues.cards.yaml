@@ -1,0 +1,75 @@
+# Flash cards for new-issues.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: cooling
+    bite: "From filing to effective date"
+    front: "What is allowed during the cooling-off period?"
+    back: "Red herring, non-binding indications of interest, tombstone ads, road shows and due diligence; no sales or orders."
+  - id: redherring
+    bite: "From filing to effective date"
+    front: "What is a red herring?"
+    back: "The preliminary prospectus, with no final price, marked as not yet effective."
+  - id: merit
+    bite: "From filing to effective date"
+    front: "Does the SEC approve the merits of a registered offering?"
+    back: "No. It reviews disclosure only, and every prospectus must say so."
+  - id: bluesky
+    bite: "Blue-sky laws"
+    front: "What did NSMIA (1996) change for state review of offerings?"
+    back: "States cannot review covered securities, such as exchange-listed shares and mutual funds; they may require notice and fees and still police fraud."
+  - id: commit
+    bite: "Firm commitment and best efforts"
+    front: "Who bears the risk of unsold shares in a firm commitment vs best efforts?"
+    back: "Firm commitment: the underwriters. Best efforts: the issuer; the underwriter acts as agent."
+  - id: spread
+    bite: "Syndicates and the spread"
+    front: "Three parts of the underwriting spread?"
+    back: "Manager's fee, underwriting fee, and selling concession (usually the largest)."
+  - id: spread-ex
+    bite: "Syndicates and the spread"
+    front: "Spread $1.40: manager $0.20, underwriting $0.30, concession $0.90. What does a syndicate member earn selling its own shares?"
+    back: "$1.20 ($0.30 + $0.90)."
+  - id: stab
+    bite: "The aftermarket and hot issues"
+    front: "What limit applies to a stabilizing bid?"
+    back: "It may not be above the offering price and must be disclosed."
+  - id: 5130
+    bite: "The aftermarket and hot issues"
+    front: "What does FINRA Rule 5130 bar?"
+    back: "Selling equity IPO shares to restricted persons such as broker-dealer employees and portfolio managers buying for themselves."
+  - id: shelf
+    bite: "Faster and smaller-company offerings"
+    front: "What does shelf registration allow?"
+    back: "Registering once and selling securities in pieces over three years."
+  - id: egc
+    bite: "Faster and smaller-company offerings"
+    front: "What is an emerging growth company?"
+    back: "An issuer with under $1.235 billion of revenue, with lighter IPO rules for up to five years."
+  - id: regd
+    bite: "Raising money without full registration"
+    front: "Rule 506(b) vs 506(c)?"
+    back: "506(b): no general solicitation, up to 35 sophisticated non-accredited buyers. 506(c): general solicitation allowed, accredited only, verified."
+  - id: accred
+    bite: "Raising money without full registration"
+    front: "Accredited investor tests for a person?"
+    back: "Income over $200,000 ($300,000 joint) for two years, net worth over $1 million excluding home, or a Series 7, 65 or 82 license."
+  - id: r144
+    bite: "Rule 144 and Rule 144A"
+    front: "Rule 144 holding period and affiliate volume limit?"
+    back: "6 months (reporting issuer) or 1 year; greater of 1% of shares outstanding or 4-week average weekly volume per 3 months."
+  - id: r144a
+    bite: "Rule 144 and Rule 144A"
+    front: "What does Rule 144A allow?"
+    back: "Resale of restricted securities at any time to qualified institutional buyers."
+  - id: know
+    bite: "V. How We Know"
+    front: "Where can anyone read registration statements and Form D filings?"
+    back: "On the SEC's EDGAR system."
+  - id: misc
+    bite: "VI. Common Misconceptions"
+    front: "Can restricted stock ever be sold publicly?"
+    back: "Yes, under Rule 144 after the holding period."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Why is the accredited investor test debated?"
+    back: "Income and wealth are imperfect proxies for sophistication."
