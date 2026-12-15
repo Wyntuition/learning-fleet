@@ -22,6 +22,7 @@ A three-level model, each level with one job:
 - **A learner picks several masteries** (their aims), on a new **Masteries** screen (More > Masteries). Each shows goals done of total, and the next goal.
 - **Still one goal at a time.** Today follows one goal (focus). When a goal is complete, Today suggests the next goal from the learner's masteries, with one tap to set it.
 - **Breadth reminder follows the masteries.** The Build your foundations card on Today (PR 42) becomes a reminder from the learner's masteries: the next topic from a mastery that is not the current goal, taking turns between masteries. With no masteries chosen, it stays as now (foundations).
+- **Target level per mastery** (wyn said yes): "Investing to intermediate" leaves the advanced topics as "to go deeper" in progress, reminders and suggestions.
 - **Own goals.** A learner can make a goal by picking topics on the Topics screen ("Make a goal from these"). The app adds the missing prerequisites in order, as for library goals. Own goals are stored per learner and can join an own mastery.
 - **Map profiles stay as the Knowledge screen's lens** (how wide the map view is). The profile picker moves under a "Map view" label so it does not read as a second goal.
 

@@ -7,7 +7,9 @@
 
 - [ ] 2.1 `masteries`, `own_goals`, `own_masteries` in state (old files load with empty lists)
 - [ ] 2.2 Mastery progress, next-goal suggestion, breadth reminder rule, with tests
-- [ ] 2.3 Own goals: create, list, delete; path via `buildPath`
+- [ ] 2.3 Target level per mastery (default from library, learner can change); progress, reminder and suggestions skip topics above it
+- [ ] 2.4 Rename the per-topic "mastery" label in the UI so the word means only the new level
+- [ ] 2.5 Own goals: create, list, delete; path via `buildPath`
 
 ## 3. Web
 

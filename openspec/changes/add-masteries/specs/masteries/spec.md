@@ -56,6 +56,17 @@ A learner SHALL be able to make a mastery from any goals they pick (library goal
 - **WHEN** the learner completes it
 - **THEN** both masteries count it as done
 
+### Requirement: Target level per mastery
+Each mastery SHALL have a target level (intro, intermediate or advanced). A library mastery SHALL set a default, and the learner SHALL be able to change it for each chosen mastery. Topics above the target level SHALL count as "to go deeper": left out of the mastery's progress, the breadth reminder and the next-goal suggestion (a goal with only such topics is skipped). The current goal's path on Today SHALL NOT change.
+
+#### Scenario: Investing to intermediate
+- **GIVEN** the Investing professional mastery set to intermediate
+- **THEN** its progress counts only intro and intermediate topics, and the advanced topics show as to go deeper
+
+#### Scenario: Raise the level
+- **WHEN** the learner changes it to advanced
+- **THEN** the advanced topics count again, and progress goes down to match
+
 ### Requirement: Works on phones
 The Masteries screen, the Today suggestions and Make a goal SHALL work at 390px wide with touch: no sideways page scroll, and tap targets at least 44px.
 
