@@ -15,7 +15,7 @@
 
 ## 2. Next batches (one PR each, 3 primers)
 - [x] 2.1 The Analyst's Workflow, Return/Risk/Time Value, Financial Ratios
-- [ ] 2.2 How Bonds Work, What Derivatives Are, How Securities Are Regulated
+- [x] 2.2 How Bonds Work, What Derivatives Are, How Securities Are Regulated
 - [ ] 2.2a Investment Policy Statement, Asset Allocation, Performance Measurement
 - [ ] 2.3 Business and Industry Analysis, Cost of Capital, Discounted Cash Flow
 - [ ] 2.4 How Options Work, Option Strategies, Bond Prices and Yields
@@ -24,4 +24,4 @@
 - [x] 2.7 One goal file per shelf (end topics only), for the goal picker
 
 ## 3. Finish
-- [x] 3.1 Archive this change (content-only work no longer uses OpenSpec; remaining primers are the planned nodes on the shelf)
+- [ ] 3.1 Archive this change

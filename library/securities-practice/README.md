@@ -23,7 +23,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 1 | How Securities Are Regulated *(planned)* | intro | The Securities Acts of 1933 and 1934, the Investment Company and Advisers Acts, the SEC, FINRA, MSRB and states, and SIPC. |
+| 1 | [How Securities Are Regulated](securities-regulation.md) | intro | The Securities Acts of 1933 and 1934, the Investment Company and Advisers Acts, the SEC, FINRA, MSRB and states, and SIPC. |
 | 2 | Investment Advisers and Fiduciary Duty *(planned)* | intermediate | The Investment Advisers Act and state rules, SEC versus state registration, Form ADV, the Series 65 and 66, fiduciary duty, fees, custody and soft dollars. |
 | 3 | Registration, Conduct and Prohibited Practices *(planned)* | intro | Registration and the SIE and Series 7, Form U4, continuing education, outside activities, and prohibited practices such as churning and front-running. |
 | 4 | Communications with the Public *(planned)* | intro | Retail, institutional and correspondence rules, approval and filing, research reports, and quiet periods. |

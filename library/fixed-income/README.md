@@ -23,7 +23,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 1 | How Bonds Work *(planned)* | intro | What a bond is: principal, coupon, maturity, the indenture, call and put features, and why bond prices move against interest rates. |
+| 1 | [How Bonds Work](how-bonds-work.md) | intro | What a bond is: principal, coupon, maturity, the indenture, call and put features, and why bond prices move against interest rates. |
 | 2 | Bond Markets and Issuers *(planned)* | intro | Who issues bonds and how they trade: Treasuries, agencies, corporates, municipals and foreign bonds, dealers, and price transparency. |
 | 3 | Money Markets and Short-Term Debt *(planned)* | intro | Treasury bills, commercial paper, certificates of deposit, repurchase agreements, and money market funds. |
 

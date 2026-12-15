@@ -23,7 +23,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 1 | What Derivatives Are *(planned)* | intro | Contracts whose value comes from something else: forwards, futures, options and swaps, exchange-traded versus over-the-counter, and clearing. |
+| 1 | [What Derivatives Are](what-derivatives-are.md) | intro | Contracts whose value comes from something else: forwards, futures, options and swaps, exchange-traded versus over-the-counter, and clearing. |
 
 ### Tier 2 · Forwards, Futures and Swaps
 
