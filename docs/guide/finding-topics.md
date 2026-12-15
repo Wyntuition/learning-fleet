@@ -27,6 +27,8 @@ Topics that you turned off are not shown here. See [Manage topics](manage-topics
 - **All fields** lists each field and its topics. A dashed topic is planned: its primer is not written yet. A blue border marks a foundation topic.
 - Tick **Show topics outside this profile** to see all topics.
 
+A profile only shows how much of a field you have covered. It does not change what Today asks you to do: your goal does that. To work through the foundations, pick the goal **Learn the foundations** on Today. With any other goal, Today shows a small **Build your foundations** reminder with the next foundation topic to read.
+
 **Topic graph ↗** (under **More**) opens a graph of topics and the links between them.
 
 ## Search

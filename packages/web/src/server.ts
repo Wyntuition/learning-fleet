@@ -296,7 +296,6 @@ function groundwork(next: Node, goal: { target_node_ids: string[] }, path: Node[
 function overview() {
   const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
-  const kv = knowledgeView(state, loadMap(root), loadProfiles(root), nodes);
   const goals = loadGoals(root);
   const disciplines = loadDisciplines(root);
   const goal = goals.find((g) => g.id === state.current_goal_id) ?? null;
@@ -345,9 +344,11 @@ function overview() {
       const q = node && questionsFor(node).questions.find((x) => x.id === t.qid);
       return { ...t, title: node?.title ?? t.nodeId, prompt: q?.prompt ?? t.qid, section: node && q ? sectionRef(node, q) : null };
     }),
-    knowledge: { profile: kv.profile.title, ...kv.summary },
     notes_open: state.notes.filter((n) => !n.resolved).length,
     cards_due: dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes)).total,
+    goal_cards_due: goal ? dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes), new Set(path.map((n) => n.id))).total : 0,
+    foundations: goal?.id === FOUNDATIONS_GOAL ? null : foundationsNudge(state, nodes, new Set(path.map((n) => n.id))),
+    cards_by_shelf: cardsByShelf(dueCards(loadCards(learner(), root), today, Infinity, hiddenTopicIds(state, nodes)).keys, nodes, disciplines),
     review_plan: state.review_plan ?? DEFAULT_PLAN,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
@@ -404,10 +405,11 @@ function quizItems(nodeId: string, mode: string, max?: number) {
   return { mode, fallback, items: toItems(node, picked) };
 }
 
-function reviewItems(perTopic: number, maxTopics: number) {
+/** Questions for the due topics, mixed. With `topic`, only that topic (one tap from Today's list). */
+function reviewItems(perTopic: number, maxTopics: number, topic: string | null = null) {
   const nodes = loadNodes(root);
   const state = loadOrCreateState(learner(), root);
-  const chosen = dueTopics(state, nodes).slice(0, maxTopics);
+  const chosen = dueTopics(state, nodes).filter((d) => !topic || d.node.id === topic).slice(0, maxTopics);
   const groups = chosen.map((d) => toItems(d.node, selectQuestions(questionsFor(d.node).questions, d.topic, perTopic)));
   const items: ReturnType<typeof toItems> = [];
   const longest = Math.max(0, ...groups.map((g) => g.length));
@@ -542,7 +544,30 @@ function biteRead(nodeId: string, biteId: string) {
   return { added, section_done: section, bites_read: state.topics[nodeId].bites_read.length, bites_total: deck.bites.length };
 }
 
-function cardsDue() {
+const FOUNDATIONS_GOAL = "learn-the-foundations";
+/** A small reminder on Today to keep building the foundations: progress and the next unread foundation topic off the goal's path. */
+function foundationsNudge(state: State, nodes: Node[], onGoal: Set<string>) {
+  const kv = knowledgeView(state, loadMap(root), loadProfiles(root), nodes, "foundations", Infinity);
+  const open = kv.next.filter((t) => t.foundation && t.primer_path && !onGoal.has(t.node_id!));
+  // A foundation topic already started comes first, so the reminder continues it.
+  const next = open.find((t) => t.status === "reading") ?? open[0];
+  if (!next) return null;
+  const f = kv.summary.foundations;
+  return { read: f.read, topics: f.topics, next: { id: next.node_id, title: next.title, primer_path: next.primer_path, reading: next.status === "reading" } };
+}
+
+/** Due cards counted per shelf, most first, so Today can open one shelf's cards. */
+function cardsByShelf(keys: string[], nodes: Node[], disciplines: { id: string; title: string }[]) {
+  const counts = new Map<string, number>();
+  for (const k of keys) {
+    const shelf = nodes.find((n) => n.id === splitKey(k).nodeId)?.discipline;
+    if (shelf) counts.set(shelf, (counts.get(shelf) ?? 0) + 1);
+  }
+  return [...counts].map(([id, due]) => ({ id, title: disciplines.find((d) => d.id === id)?.title ?? id, due })).sort((a, b) => b.due - a.due);
+}
+
+/** Cards due now. scope "goal" keeps only the cards of topics on the learner's goal path; "shelf:<id>" only one shelf's cards. */
+function cardsDue(scope: string | null = null) {
   const nodes = loadNodes(root);
   const cards = loadCards(learner(), root);
   const lookup = (nodeId: string) => {
@@ -551,11 +576,18 @@ function cardsDue() {
     return deck ? { deck, own: ownCards(cards, nodeId) } : null;
   };
   if (refreshDeck(cards, lookup)) saveCards(learner(), cards, root);
-  const due = dueCards(cards, undefined, undefined, hiddenTopicIds(loadOrCreateState(learner(), root), nodes));
+  const state = loadOrCreateState(learner(), root);
+  const goal = scope === "goal" ? loadGoals(root).find((g) => g.id === state.current_goal_id) : undefined;
+  const shelfId = scope?.startsWith("shelf:") ? scope.slice(6) : null;
+  const shelf = shelfId ? loadDisciplines(root).find((d) => d.id === shelfId) : undefined;
+  const only = goal ? new Set(pathForGoal(goal, nodes).map((n) => n.id)) : shelfId ? new Set(nodes.filter((n) => n.discipline === shelfId).map((n) => n.id)) : undefined;
+  const due = dueCards(cards, undefined, undefined, hiddenTopicIds(state, nodes), only);
   const items = due.keys.map((k) => cardView(k, cards.deck[k], cards, nodes)).filter((x) => x !== null);
   return {
     items,
     total: due.total,
+    goal: goal ? { id: goal.id, title: goal.title } : null,
+    shelf: shelfId ? { id: shelfId, title: shelf?.title ?? shelfId } : null,
     minutes: Math.max(1, Math.round((items.length * SECONDS_PER_CARD) / 60)),
     deck: Object.values(cards.deck).filter((c) => !c.suspended).length,
     done: Object.values(cards.deck).filter((c) => !c.suspended && c.done).length,
@@ -754,7 +786,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
   }
   if (p === "/api/review") {
     return Response.json(
-      reviewItems(Number(url.searchParams.get("perTopic") ?? 4), Number(url.searchParams.get("maxTopics") ?? 5)),
+      reviewItems(Number(url.searchParams.get("perTopic") ?? 4), Number(url.searchParams.get("maxTopics") ?? 5), url.searchParams.get("topic")),
     );
   }
   if (p === "/api/placement") {
@@ -842,7 +874,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const b = await body<{ nodeId: string; bite: string }>();
     return Response.json(biteRead(String(b.nodeId), String(b.bite)));
   }
-  if (p === "/api/cards/due") return Response.json(cardsDue());
+  if (p === "/api/cards/due") return Response.json(cardsDue(url.searchParams.get("scope")));
   if ((p === "/api/cards/grade" || p === "/api/cards/recall") && req.method === "POST") {
     const b = await body<{ key: string; grade: string }>();
     const grade = CardGradeSchema.safeParse(b.grade);

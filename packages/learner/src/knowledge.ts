@@ -68,6 +68,8 @@ export function knowledgeView(
   profiles: Profile[],
   nodes: Node[],
   profileId: string | undefined = state.map_profile,
+  /** How many "next" topics to list (Today's foundations reminder asks for all). */
+  nextCount = 5,
 ): KnowledgeView {
   const profile = chosenProfile(profiles, profileId);
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -113,7 +115,7 @@ export function knowledgeView(
         Number(prereqsRead(b.t)) - Number(prereqsRead(a.t)) ||
         a.i - b.i,
     )
-    .slice(0, 5)
+    .slice(0, nextCount)
     .map(({ t }) => t);
 
   return {

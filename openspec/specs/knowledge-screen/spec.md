@@ -32,11 +32,16 @@ The screen SHALL list up to 5 written topics from the profile that the learner h
 - **THEN** the list says so and gives the number of planned topics still to come
 
 ### Requirement: Progress on Today
-The Today screen SHALL show how many topics of the chosen profile the learner has read, out of the written and the total, with a link to the Knowledge screen.
+When the learner's goal is not Learn the foundations, Today SHALL show a small Build your foundations reminder: how many of the foundation topics the learner has read, the next foundation topic to read (one already started comes first, and topics on the goal path are left out), and a Read or Continue action for it. Today SHALL NOT show the reminder when no foundation topic is left to read. The chosen map profile SHALL stay on the Knowledge screen only.
 
 #### Scenario: Today line
-- **WHEN** the learner opens Today with the foundations profile
-- **THEN** it shows "Foundations: N read of M written, 50 in all" and links to Knowledge
+- **GIVEN** the goal Think, reason and learn better
+- **WHEN** the learner opens Today
+- **THEN** it shows "Build your foundations", "N of 50 foundation topics read. Next: <topic>", and Read opens that topic
+
+#### Scenario: Goal is the foundations
+- **GIVEN** the goal Learn the foundations
+- **THEN** Today does not show the reminder
 
 ### Requirement: Works on phones
 The Knowledge screen SHALL work at 390px wide with touch: no sideways page scroll, and tap targets at least 44px.

@@ -248,12 +248,17 @@ export interface DueList {
 }
 
 /** Cards to review today: due reviews first (most overdue first), then new cards up to the daily cap. */
-export function dueCards(cards: LearnerCards, today = localToday(), max = SESSION_CARDS, hidden: Set<string> = new Set()): DueList {
+/**
+ * Cards due today. `hidden` topics are left out. With `only`, just the due cards of those topics (such as the goal's
+ * path or one shelf), picked from the same due list, so the counts add up to the total and the new-card cap stays shared.
+ */
+export function dueCards(cards: LearnerCards, today = localToday(), max = SESSION_CARDS, hidden: Set<string> = new Set(), only?: Set<string>): DueList {
   const entries = Object.entries(cards.deck).filter(([k, cs]) => !cs.suspended && !cs.done && cs.due <= today && !hidden.has(splitKey(k).nodeId));
   const startedToday = Object.values(cards.deck).filter((cs) => cs.first_review === today).length;
   const newLeft = Math.max(0, NEW_CARDS_PER_DAY - startedToday);
-  const reviews = entries.filter(([, cs]) => cs.reps > 0).sort((a, b) => a[1].due.localeCompare(b[1].due));
-  const fresh = entries.filter(([, cs]) => cs.reps === 0).sort((a, b) => a[1].added.localeCompare(b[1].added)).slice(0, newLeft);
+  const keep = ([k]: [string, unknown]) => !only || only.has(splitKey(k).nodeId);
+  const reviews = entries.filter(([, cs]) => cs.reps > 0).sort((a, b) => a[1].due.localeCompare(b[1].due)).filter(keep);
+  const fresh = entries.filter(([, cs]) => cs.reps === 0).sort((a, b) => a[1].added.localeCompare(b[1].added)).slice(0, newLeft).filter(keep);
   return { keys: [...reviews, ...fresh].slice(0, max).map(([k]) => k), total: reviews.length + fresh.length, newLeft };
 }
 

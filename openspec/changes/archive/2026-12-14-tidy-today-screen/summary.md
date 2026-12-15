@@ -1,0 +1,1 @@
+Today is now only about what to do today for your goal. **Start cards** opens the cards of your goal. Cards from other topics you read are one tap away. The knowledge map and the review schedule left Today; find them under More.
