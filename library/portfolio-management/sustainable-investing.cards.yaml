@@ -1,0 +1,79 @@
+# Flash cards for sustainable-investing.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: esg
+    bite: "A spectrum of approaches"
+    front: "What does ESG stand for, with one example of each?"
+    back: "Environmental (emissions), social (labor practices, safety), governance (board independence, pay)."
+  - id: screen-vs-integrate
+    bite: "A spectrum of approaches"
+    front: "How does ESG integration differ from exclusionary screening?"
+    back: "Integration adds material ESG factors to financial analysis; screening removes companies or sectors."
+  - id: material
+    bite: "What is material"
+    front: "Why do material ESG issues differ by industry?"
+    back: "Different issues affect value in different businesses: water for a beverage maker, data security for a bank, safety for a miner."
+  - id: double
+    bite: "What is material"
+    front: "What is double materiality?"
+    back: "Counting both effects on the company's value and the company's impact on people and the environment."
+  - id: additionality
+    bite: "Thematic and impact investing"
+    front: "What is additionality?"
+    back: "Whether the outcome would have happened without the investment."
+  - id: thematic
+    bite: "Thematic and impact investing"
+    front: "What risk did clean energy thematic funds show after 2020?"
+    back: "Popular themes get expensive; clean energy stocks fell by more than half as rates rose."
+  - id: stewardship
+    bite: "Stewardship: engagement and voting"
+    front: "What are the two tools of stewardship?"
+    back: "Engagement (dialogue with companies) and proxy voting."
+  - id: escalate
+    bite: "Stewardship: engagement and voting"
+    front: "What is the last resort in engagement escalation?"
+    back: "Reducing or selling the holding."
+  - id: ratings
+    bite: "ESG ratings and data"
+    front: "How closely do major ESG ratings agree?"
+    back: "Correlations of only 0.38 to 0.71, against about 0.99 for credit ratings (Berg, Kölbel and Rigobon 2022)."
+  - id: scope3
+    bite: "Measuring climate risk"
+    front: "What are scope 3 emissions?"
+    back: "Emissions in a company's value chain, such as from suppliers and customers using its products."
+  - id: footprint
+    bite: "Measuring climate risk"
+    front: "A portfolio holds 0.5% of a company emitting 200,000 tonnes. How many tonnes does it own?"
+    back: "1,000 tonnes."
+  - id: sin
+    bite: "Does it cost returns?"
+    front: "What did Hong and Kacperczyk (2009) find about sin stocks?"
+    back: "They earned higher returns than comparable stocks, possibly because shunning made them cheaper."
+  - id: green
+    bite: "Does it cost returns?"
+    front: "Why can green stocks have high past returns but lower expected returns?"
+    back: "Rising demand raised their prices once, which lowers expected returns from then on."
+  - id: names
+    bite: "Greenwashing and the rules"
+    front: "What does the SEC Names Rule require?"
+    back: "A fund whose name suggests a focus, including ESG, must invest at least 80% of assets accordingly."
+  - id: sfdr2
+    bite: "Greenwashing and the rules"
+    front: "What three categories does the SFDR 2.0 proposal create?"
+    back: "Transition, ESG Basics and Sustainable, each with at least 70% of investments meeting its aim."
+  - id: pecuniary
+    bite: "Fiduciary duty and politics"
+    front: "How may ERISA fiduciaries use ESG factors?"
+    back: "Only as pecuniary factors that affect risk and return."
+  - id: know
+    bite: "V. How We Know"
+    front: "Why is return evidence on ESG hard to settle?"
+    back: "Results are sensitive to the period and the rating used, even after adjusting for factors."
+  - id: miscon
+    bite: "VI. Common Misconceptions"
+    front: "Does a high ESG rating mean a company does good for the world?"
+    back: "Not necessarily; many ratings measure risk to the company's value, not impact."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question in sustainable investing."
+    back: "Whether engagement works, whether ratings should be regulated, whether climate risk is priced, or how to serve diverging US and EU rules."

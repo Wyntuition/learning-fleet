@@ -1,0 +1,71 @@
+# Flash cards for trading-and-rebalancing.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: implicit
+    bite: "The costs of trading"
+    front: "Name the implicit costs of trading."
+    back: "Bid-ask spread, market impact, delay cost and opportunity cost."
+  - id: sqrt
+    bite: "The costs of trading"
+    front: "What does the square-root law say about market impact?"
+    back: "Impact ≈ daily volatility × √(order size ÷ daily volume)."
+  - id: is
+    bite: "Implementation shortfall"
+    front: "What is implementation shortfall?"
+    back: "The gap between a paper portfolio traded instantly and free at the decision price and the real portfolio's return."
+  - id: is-parts
+    bite: "Implementation shortfall"
+    front: "What are the parts of implementation shortfall?"
+    back: "Execution cost (including delay), opportunity cost on unfilled shares, and explicit costs such as commissions."
+  - id: tradeoff
+    bite: "Executing trades"
+    front: "What trade-off does a trader balance?"
+    back: "Market impact from trading fast against the risk of the price moving away while trading slowly."
+  - id: bestex
+    bite: "Executing trades"
+    front: "What is best execution (FINRA Rule 5310)?"
+    back: "Using reasonable diligence to get the most favorable terms for the customer under the circumstances."
+  - id: drift
+    bite: "Why and how to rebalance"
+    front: "Why does an unrebalanced portfolio tend to get riskier?"
+    back: "Higher-returning assets, usually the riskier ones, grow to a larger share."
+  - id: rules
+    bite: "Why and how to rebalance"
+    front: "What are the two main rebalancing rules?"
+    back: "Calendar (fixed dates) and threshold (when a weight leaves its range)."
+  - id: ranges
+    bite: "Setting rebalancing ranges"
+    front: "When should a rebalancing range be wider?"
+    back: "When trading costs, volatility, correlation with the rest of the portfolio or risk tolerance are high."
+  - id: contrarian
+    bite: "Setting rebalancing ranges"
+    front: "Why is rebalancing called contrarian?"
+    back: "It sells what has risen and buys what has fallen."
+  - id: drag
+    bite: "Managing cash"
+    front: "How is cash drag removed?"
+    back: "By equitizing the cash with equity index futures or ETFs."
+  - id: transition
+    bite: "Transitions between managers"
+    front: "What tools does transition management use?"
+    back: "In-kind transfers, internal crossing, futures hedges during the move, and shortfall reporting against a pre-trade estimate."
+  - id: lots
+    bite: "Tax-aware implementation"
+    front: "Which tax lots do investors usually sell first?"
+    back: "Those with the highest cost (smallest gain) or those that qualify for lower long-term rates."
+  - id: taxrebal
+    bite: "Tax-aware implementation"
+    front: "What is the order of tax-aware rebalancing?"
+    back: "Use cash flows first, then trade in tax-deferred accounts, and only then sell in taxable accounts."
+  - id: know
+    bite: "V. How We Know"
+    front: "Is the square-root law of market impact an exact law?"
+    back: "No. It is a strong empirical regularity from studies of institutional orders."
+  - id: miscon
+    bite: "VI. Common Misconceptions"
+    front: "Do zero commissions make trading free?"
+    back: "No. Spreads, market impact and opportunity cost remain and are usually larger."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question about trading and rebalancing."
+    back: "Off-exchange market structure, valuation-aware rebalancing, direct indexing at scale, or AI in trading."
