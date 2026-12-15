@@ -1,0 +1,53 @@
+# Reference outline for opening-accounts.md: the key ideas a complete treatment needs.
+# Groups follow the "Opens Accounts after Obtaining and Evaluating Customers' Financial
+# Profile and Investment Objectives" function of FINRA's Series 7 outline, the customer
+# account parts of the SIE outline, FINRA Rules 2090, 2165, 3260, 4512, the customer
+# identification and due diligence rules under the Bank Secrecy Act, and Regulation S-P.
+sources:
+  - title: FINRA, Series 7 and SIE content outlines (customer accounts)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: FINRA Rules 2090 (Know Your Customer), 4512 (Customer Account Information), 2165, 3260
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512
+  - title: FinCEN, Customer Identification Program and Customer Due Diligence rules
+    url: https://www.fincen.gov/resources/statutes-and-regulations/cdd-final-rule
+  - title: US SEC, Regulation S-P (privacy of consumer financial information)
+    url: https://www.sec.gov/rules-regulations/2024/05/s7-05-23
+ideas:
+  - id: kyc
+    group: Knowing the customer
+    idea: Firms must know the essential facts about every customer and collect a profile before recommending
+    terms: [know your customer, new account form, trusted contact person]
+    diagram: process
+  - id: cip
+    group: Identity and money laundering
+    idea: The customer identification program verifies identity, checks sanctions lists, and identifies beneficial owners of legal entities
+    terms: [customer identification program, OFAC, beneficial owner]
+  - id: registrations
+    group: Account registrations
+    idea: Individual, joint, transfer-on-death, custodial, trust, entity and estate accounts differ in who owns and controls them
+    terms: [account registration, joint tenants with right of survivorship, tenants in common, transfer on death]
+    diagram: comparison
+  - id: custodial
+    group: Account registrations
+    idea: Custodial accounts under UGMA or UTMA hold irrevocable gifts for one minor, managed by one custodian
+    terms: [UGMA, UTMA, custodian]
+  - id: entities
+    group: Account registrations
+    idea: Entity accounts need documents showing who may act, such as a corporate resolution or trust agreement
+    terms: [corporate resolution]
+  - id: types
+    group: Account types
+    idea: Cash and margin accounts differ in credit; margin and options accounts need extra agreements
+    terms: [cash account, margin account, hypothecation]
+  - id: discretion
+    group: Authority
+    idea: Discretion over asset, action or amount needs written authority accepted by the firm; time and price discretion lasts only the day granted
+    terms: [discretionary authority, power of attorney, time and price discretion]
+  - id: exploitation
+    group: Protecting customers
+    idea: Firms may place temporary holds when they suspect financial exploitation of seniors or vulnerable adults
+    terms: [financial exploitation]
+  - id: privacy
+    group: Protecting customers
+    idea: Regulation S-P requires privacy notices, safeguards and breach notification
+    terms: [Regulation S-P]

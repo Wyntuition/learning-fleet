@@ -24,8 +24,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 1 | [How Securities Are Regulated](securities-regulation.md) | intro | The Securities Acts of 1933 and 1934, the Investment Company and Advisers Acts, the SEC, FINRA, MSRB and states, and SIPC. |
-| 2 | Investment Advisers and Fiduciary Duty *(planned)* | intermediate | The Investment Advisers Act and state rules, SEC versus state registration, Form ADV, the Series 65 and 66, fiduciary duty, fees, custody and soft dollars. |
-| 3 | Registration, Conduct and Prohibited Practices *(planned)* | intro | Registration and the SIE and Series 7, Form U4, continuing education, outside activities, and prohibited practices such as churning and front-running. |
+| 2 | [Investment Advisers and Fiduciary Duty](investment-advisers.md) | intermediate | The Investment Advisers Act and state rules, SEC versus state registration, Form ADV, the Series 65 and 66, fiduciary duty, fees, custody and soft dollars. |
+| 3 | [Registration, Conduct and Prohibited Practices](professional-conduct.md) | intro | Registration and the SIE and Series 7, Form U4, continuing education, outside activities, and prohibited practices such as churning and front-running. |
 | 4 | Communications with the Public *(planned)* | intro | Retail, institutional and correspondence rules, approval and filing, research reports, and quiet periods. |
 
 ### Tier 2 · Products and Offerings
@@ -39,7 +39,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Opening Customer Accounts *(planned)* | intro | Know your customer and customer identification, account types and registrations, discretionary authority, powers of attorney, and privacy. |
+| 7 | [Opening Customer Accounts](opening-accounts.md) | intro | Know your customer and customer identification, account types and registrations, discretionary authority, powers of attorney, and privacy. |
 | 8 | Suitability and Best Interest *(planned)* | intermediate | The customer's investment profile, Regulation Best Interest and Form CRS, FINRA suitability, and the care obligations. |
 | 9 | Retirement and Education Accounts *(planned)* | intermediate | IRAs and Roth IRAs, 401(k), 403(b) and 457 plans, ERISA, rollovers and distributions, and 529 and ABLE accounts. |
 | 10 | How Investments Are Taxed *(planned)* | intermediate | Dividends, interest and capital gains, cost basis and wash sales, tax-exempt income, and gift and estate tax. |
