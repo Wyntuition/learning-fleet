@@ -1,0 +1,59 @@
+# Flash cards for multiples-valuation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: relative
+    bite: "Valuing by comparison"
+    front: "What is relative valuation, and its main weakness?"
+    back: "Valuing a company by comparing its multiples with similar companies. If the whole sector is mispriced, so is the answer."
+  - id: pe
+    bite: "Price-to-earnings"
+    front: "Price $20, EPS $1.35: trailing P/E?"
+    back: "14.8."
+  - id: peg
+    bite: "Price-to-earnings"
+    front: "What is the PEG ratio?"
+    back: "P/E ÷ expected growth rate in percent."
+  - id: pb
+    bite: "Other price multiples"
+    front: "Which kind of company suits price-to-book, and which price-to-sales?"
+    back: "P/B: banks and asset-heavy firms. P/S: firms with no or unstable profits."
+  - id: ev
+    bite: "EV/EBITDA"
+    front: "How is enterprise value calculated?"
+    back: "Market value of equity + debt − cash (+ preferred and minority interests)."
+  - id: match
+    bite: "EV/EBITDA"
+    front: "Why can't you divide EV by net income?"
+    back: "EV belongs to all investors; net income is after interest and belongs to shareholders only. Numerator and denominator must match."
+  - id: method
+    bite: "Valuing against peers"
+    front: "Why use the median of peer multiples?"
+    back: "One unusual peer can pull the mean far off."
+  - id: implied
+    bite: "Valuing against peers"
+    front: "Peer median EV/EBITDA 10, EBITDA $250k, net debt $145k, 100,000 shares: value per share?"
+    back: "(2,500 − 145) ÷ 100 = $23.55."
+  - id: justified
+    bite: "The justified P/E"
+    front: "What is the justified forward P/E formula?"
+    back: "Payout ratio ÷ (required return − growth)."
+  - id: drivers
+    bite: "The justified P/E"
+    front: "What raises and lowers a justified multiple?"
+    back: "Higher value-creating growth and returns on capital raise it; a higher required return lowers it."
+  - id: cyclical
+    bite: "Common pitfalls"
+    front: "What is CAPE, and why use it?"
+    back: "Price ÷ 10-year average of inflation-adjusted earnings; it smooths the business cycle."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "Which multiples value companies most accurately in studies?"
+    back: "Forward earnings multiples using industry peers (Liu, Nissim and Thomas 2002)."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Is EBITDA cash flow?"
+    back: "No. It ignores capital spending, working capital and taxes."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name an open question about multiples."
+    back: "Intangible-heavy firms, whether CAPE still works, or how multiples should respond to interest rates."

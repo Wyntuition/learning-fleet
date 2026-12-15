@@ -1,0 +1,53 @@
+# Reference outline for professional-conduct.md: the key ideas a complete treatment needs.
+# Groups follow the "Understanding Trading, Customer Accounts and Prohibited Activities" and
+# "Overview of the Regulatory Framework" parts of FINRA's SIE outline, the Series 7 outline,
+# and FINRA rules on registration (1200 series), supervision (3110), outside activities
+# (3270, 3280), gifts (3220), and the Code of Procedure (9000 series).
+sources:
+  - title: FINRA, SIE and Series 7 content outlines
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam
+  - title: FINRA Rules 1210-1240 (registration and continuing education)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210
+  - title: FINRA Rules 3110, 3210, 3220, 3240, 3270, 3280 (supervision and outside activities)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/3270
+  - title: FINRA Rule 2111 and Regulation Best Interest (quantitative suitability, excessive trading)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2111
+ideas:
+  - id: who
+    group: Registration
+    idea: People who do securities business for a firm must register; clerical staff need not
+    terms: [associated person, registered representative]
+  - id: exams
+    group: Registration
+    idea: The SIE plus a top-off exam such as the Series 7, and usually the Series 63, qualify a representative
+    terms: [SIE, Series 7, top-off exam, Series 63]
+    diagram: process
+  - id: u4
+    group: Registration
+    idea: Form U4 registers a person and must be kept current; Form U5 reports leaving; some events cause statutory disqualification
+    terms: [Form U4, Form U5, statutory disqualification]
+  - id: ce
+    group: Staying registered
+    idea: Continuing education has a yearly regulatory element and a firm element
+    terms: [continuing education]
+  - id: supervision
+    group: Staying registered
+    idea: Every representative is supervised by a principal under written supervisory procedures
+    terms: [principal, written supervisory procedures]
+  - id: outside
+    group: Outside activities
+    idea: Outside business, private securities transactions, outside accounts, gifts and loans with customers all need notice or approval
+    terms: [outside business activity, selling away, gifts]
+    diagram: comparison
+  - id: prohibited
+    group: Prohibited practices
+    idea: Churning, unauthorized trading, front-running, guarantees, sharing in accounts, misrepresentation and manipulation are prohibited
+    terms: [churning, unauthorized trading, front-running, guarantee against loss, market manipulation]
+  - id: churning-test
+    group: Prohibited practices
+    idea: Excessive trading is judged by turnover and cost-to-equity ratios
+    terms: [turnover ratio, cost-to-equity ratio]
+  - id: discipline
+    group: Discipline
+    idea: FINRA can censure, fine, suspend, bar or expel; disputes between members and with customers go to arbitration
+    terms: [bar, arbitration]

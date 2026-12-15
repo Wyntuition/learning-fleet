@@ -1,0 +1,71 @@
+# Flash cards for asset-allocation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: asset-class
+    bite: "Dividing the portfolio among asset classes"
+    front: "What makes a useful asset class?"
+    back: "Similar assets inside it, low correlation with other classes, and enough size and liquidity to invest at low cost."
+  - id: saa-taa
+    bite: "Strategic and tactical allocation"
+    front: "What is the difference between strategic and tactical allocation?"
+    back: "Strategic is the long-term policy mix in the IPS. Tactical is a short-term departure from it based on a market view."
+  - id: bhb
+    bite: "How much allocation matters"
+    front: "What did the 93.6% in Brinson, Hood and Beebower (1986) measure?"
+    back: "How much of the variation of a plan's returns over time its policy allocation explained."
+  - id: ik
+    bite: "How much allocation matters"
+    front: "Ibbotson and Kaplan (2000): what share of variation over time, of differences between funds, and of the level of return comes from policy?"
+    back: "About 90%, about 40% and about 100%."
+  - id: frontier
+    bite: "The efficient frontier"
+    front: "What is the efficient frontier?"
+    back: "The set of mixes with the highest expected return for each level of risk."
+  - id: diversify
+    bite: "The efficient frontier"
+    front: "Why does risk rise more slowly than return when shares are first added to bonds?"
+    back: "Shares and bonds are not perfectly correlated, so part of their risk cancels out."
+  - id: error-max
+    bite: "Why optimizers mislead"
+    front: "Why is a mean-variance optimizer called an error maximizer?"
+    back: "It puts the most weight in assets whose expected returns were overestimated, so small input errors give extreme mixes."
+  - id: fixes
+    bite: "Why optimizers mislead"
+    front: "Name three fixes for optimizer problems."
+    back: "Constraints, Black-Litterman, and resampling."
+  - id: risk-parity
+    bite: "Risk budgets and risk parity"
+    front: "In a 60/40 portfolio, about how much of the risk comes from shares?"
+    back: "About 90%. Risk parity instead gives each asset class an equal risk contribution."
+  - id: surplus
+    bite: "Liability-relative allocation"
+    front: "What is surplus, and why do pension funds hold long bonds?"
+    back: "Assets minus the present value of liabilities. Long bonds move with the liabilities when rates change."
+  - id: goals
+    bite: "Goals-based allocation"
+    front: "How does goals-based allocation work?"
+    back: "Each goal gets its own sub-portfolio: low risk for near, essential goals, more shares for far, flexible ones."
+  - id: glide
+    bite: "Life cycle and target-date funds"
+    front: "What does a target-date fund's glide path do?"
+    back: "It moves the fund from mostly shares toward bonds as the target retirement year nears."
+  - id: rebalance
+    bite: "Rebalancing"
+    front: "$1,000,000 at 60/40; shares rise 20%, bonds flat. What trade restores 60/40?"
+    back: "Sell $48,000 of shares and buy $48,000 of bonds."
+  - id: home-bias
+    bite: "Real-world constraints"
+    front: "What is home bias?"
+    back: "Holding more of your home country's assets than their share of the world market."
+  - id: how-know
+    bite: "V. How We Know"
+    front: "Why can allocations built on past correlations fail?"
+    back: "Correlations change: shares and bonds were mostly negatively correlated 2000–2020 but positive in the 1970s–80s and 2022."
+  - id: misconception
+    bite: "VI. Common Misconceptions"
+    front: "Is a 60/40 portfolio balanced?"
+    back: "In money terms only. About 90% of its risk comes from shares."
+  - id: open-questions
+    bite: "VII. Open Questions"
+    front: "Name an open question in asset allocation."
+    back: "The future stock-bond correlation, how much to hold in private markets, or whether tactical allocation works."
