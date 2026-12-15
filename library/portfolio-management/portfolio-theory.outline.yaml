@@ -1,0 +1,58 @@
+# Reference outline for portfolio-theory.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I portfolio management readings (portfolio risk and
+# return parts I and II), the Level II and III readings on multifactor models, and the
+# founding papers of Markowitz (1952), Tobin (1958), Sharpe (1964), Ross (1976) and
+# Fama and French (1993).
+sources:
+  - title: CFA Institute, Portfolio Risk and Return Part I and Part II (Level I, 2026); Using Multifactor Models (Level II, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Markowitz, Portfolio Selection (Journal of Finance, 1952)
+    url: https://doi.org/10.1111/j.1540-6261.1952.tb01525.x
+  - title: Sharpe, Capital Asset Prices (Journal of Finance, 1964)
+    url: https://doi.org/10.1111/j.1540-6261.1964.tb02865.x
+  - title: Fama and French, Common Risk Factors in the Returns on Stocks and Bonds (Journal of Financial Economics, 1993)
+    url: https://doi.org/10.1016/0304-405X(93)90023-5
+ideas:
+  - id: twoasset
+    group: Mean-variance analysis
+    idea: Portfolio return is a weighted average but portfolio risk depends on covariance, so combining imperfectly correlated assets lowers risk
+    terms: [mean-variance analysis, covariance, portfolio variance]
+  - id: frontier
+    group: Mean-variance analysis
+    idea: The efficient frontier is the set of portfolios with the highest return for each level of risk, starting at the global minimum-variance portfolio
+    terms: [efficient frontier, global minimum-variance portfolio]
+    diagram: graph
+  - id: manyassets
+    group: Mean-variance analysis
+    idea: With many assets, portfolio variance approaches the average covariance, so only systematic risk remains
+    terms: [diversifiable risk]
+  - id: cal
+    group: Adding a risk-free asset
+    idea: Combining a risk-free asset with a risky portfolio gives a straight capital allocation line; the best line touches the frontier at the tangency portfolio
+    terms: [capital allocation line, tangency portfolio, two-fund separation]
+    diagram: process
+  - id: cml
+    group: Adding a risk-free asset
+    idea: If all investors agree, the tangency portfolio is the market portfolio and the line is the capital market line
+    terms: [capital market line, market portfolio]
+  - id: capm
+    group: The CAPM
+    idea: The CAPM says expected return equals the risk-free rate plus beta times the market risk premium
+    terms: [capital asset pricing model, beta, security market line]
+  - id: alpha
+    group: The CAPM
+    idea: Alpha is return above what the security market line predicts; assets plotting above it look undervalued
+    terms: [Jensen's alpha]
+    diagram: comparison
+  - id: tests
+    group: The CAPM
+    idea: Tests find the CAPM's beta explains returns poorly, and low-beta stocks have done better than it predicts
+    terms: [low-beta anomaly]
+  - id: apt
+    group: Multifactor models
+    idea: Arbitrage pricing theory and factor models explain returns with several risk factors, such as size and value
+    terms: [arbitrage pricing theory, factor model, Fama-French model]
+  - id: limits
+    group: Using the theory
+    idea: Optimizers magnify errors in expected returns; practitioners use constraints, resampling and the Black-Litterman model
+    terms: [estimation error, Black-Litterman model]

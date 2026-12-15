@@ -18,7 +18,7 @@ A bond is a loan that you can buy and sell. Governments, companies and cities bo
 
 This primer teaches. It is not investment advice. Examples use US markets and US rules.
 
-Sister primers: [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [Return, Risk and the Time Value of Money](../equity-investing/return-and-risk.md), [Personal Finance](../society/personal-finance.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md), [Bond Markets and Issuers](bond-markets-and-issuers.md), [Money Markets and Short-Term Debt](money-markets.md), [The Yield Curve and Interest Rates](yield-curve.md), [Swaps](../derivatives/swaps.md), [Cost of Capital](../equity-investing/cost-of-capital.md), [Bond Prices and Yields](bond-pricing-and-yield.md)
+Sister primers: [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [Return, Risk and the Time Value of Money](../equity-investing/return-and-risk.md), [Personal Finance](../society/personal-finance.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md), [Capital Market Expectations](../portfolio-management/capital-market-expectations.md), [Bond Markets and Issuers](bond-markets-and-issuers.md), [Money Markets and Short-Term Debt](money-markets.md), [The Yield Curve and Interest Rates](yield-curve.md), [Swaps](../derivatives/swaps.md), [Cost of Capital](../equity-investing/cost-of-capital.md), [Bond Prices and Yields](bond-pricing-and-yield.md)
 
 ---
 

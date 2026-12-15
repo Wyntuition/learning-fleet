@@ -31,9 +31,9 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 4 | Portfolio Theory and Asset Pricing *(planned)* | advanced | Modern portfolio theory, correlation and the efficient frontier, the capital market line, CAPM and beta, and arbitrage pricing theory. |
+| 4 | [Portfolio Theory and Asset Pricing](portfolio-theory.md) | advanced | Modern portfolio theory, correlation and the efficient frontier, the capital market line, CAPM and beta, and arbitrage pricing theory. |
 | 5 | Factor Investing and Investment Styles *(planned)* | intermediate | Value, size, momentum, quality and low volatility; growth versus value styles; smart beta; and how factor exposures explain returns. |
-| 6 | Capital Market Expectations *(planned)* | intermediate | Forecasting returns, risks and correlations of asset classes from economic growth, inflation, interest rates, valuations and the business cycle. |
+| 6 | [Capital Market Expectations](capital-market-expectations.md) | intermediate | Forecasting returns, risks and correlations of asset classes from economic growth, inflation, interest rates, valuations and the business cycle. |
 
 ### Tier 3 · Building the Portfolio
 
@@ -50,7 +50,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 12 | Trading, Rebalancing and Tax Management *(planned)* | intermediate | Implementation costs and trade execution, rebalancing rules, cash management, tax-loss harvesting and asset location. |
-| 13 | Portfolio Risk Management *(planned)* | advanced | Measuring and controlling risk: volatility and tracking error, value at risk and expected shortfall, stress tests, drawdowns, liquidity and leverage, and hedging overlays. |
+| 13 | [Portfolio Risk Management](risk-management.md) | advanced | Measuring and controlling risk: volatility and tracking error, value at risk and expected shortfall, stress tests, drawdowns, liquidity and leverage, and hedging overlays. |
 | 14 | [Performance Measurement, Attribution and GIPS](performance-evaluation.md) | intermediate | Time-weighted and money-weighted returns, benchmarks, risk-adjusted measures, return attribution, and the Global Investment Performance Standards. |
 | 15 | Selecting Investment Managers *(planned)* | intermediate | Investment and operational due diligence, fees and fee structures, separating skill from luck, and monitoring and firing managers. |
 
