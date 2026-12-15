@@ -1,0 +1,87 @@
+# Flash cards for money-markets.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: mm
+    bite: "Cash that must stay safe"
+    front: "What do money market users care about most?"
+    back: "Getting their money back and having it available (liquidity), more than a high return."
+  - id: instruments
+    bite: "Cash that must stay safe"
+    front: "Name four money market instruments."
+    back: "Any four of: Treasury bills, commercial paper, certificates of deposit, repurchase agreements, federal funds."
+  - id: dy
+    bite: "Treasury bills and their yields"
+    front: "Discount yield formula for a T-bill?"
+    back: "(Face − price) ÷ face × 360 ÷ days to maturity."
+  - id: bey
+    bite: "Treasury bills and their yields"
+    front: "Why is the bond-equivalent yield higher than the discount yield?"
+    back: "It divides by the price paid, not face value, and uses 365 days instead of 360."
+  - id: cp
+    bite: "Commercial paper"
+    front: "Why does commercial paper usually mature in 270 days or less?"
+    back: "That keeps it exempt from SEC registration under section 3(a)(3) of the 1933 Act."
+  - id: cp-risk
+    bite: "Commercial paper"
+    front: "What backs commercial paper?"
+    back: "Nothing; it is unsecured. Issuers keep bank credit lines in case they cannot roll it over."
+  - id: fdic
+    bite: "Certificates of deposit"
+    front: "FDIC insurance limit?"
+    back: "$250,000 per depositor, per insured bank, per ownership category."
+  - id: brokered
+    bite: "Certificates of deposit"
+    front: "What risk does a brokered CD have if sold before maturity?"
+    back: "Its price moves with interest rates, like a bond's."
+  - id: repo
+    bite: "Repurchase agreements"
+    front: "What is a repo, economically?"
+    back: "A short loan secured by securities: sell them now, buy them back later at a slightly higher price."
+  - id: haircut
+    bite: "Repurchase agreements"
+    front: "What is a haircut in repo?"
+    back: "Extra collateral beyond the loan amount, which protects the lender if the collateral falls in value."
+  - id: ffr
+    bite: "How the Fed sets short-term rates"
+    front: "What federal funds target range did the FOMC set on December 9, 2026?"
+    back: "4.00% to 4.25%, a quarter-point rise."
+  - id: tools
+    bite: "How the Fed sets short-term rates"
+    front: "Which two tools hold the federal funds rate in its range?"
+    back: "Interest on reserve balances and the overnight reverse repo facility."
+  - id: 2a7
+    bite: "How money funds work"
+    front: "Key Rule 2a-7 limits on money market funds?"
+    back: "High-quality short debt; no security over 397 days; weighted average maturity ≤ 60 days; 25% daily and 50% weekly liquid assets."
+  - id: nav
+    bite: "How money funds work"
+    front: "Which money funds may keep a stable $1 NAV?"
+    back: "Government funds and retail funds. Institutional prime and tax-exempt funds float."
+  - id: buck
+    bite: "Runs and reforms"
+    front: "What is breaking the buck, and when did it famously happen?"
+    back: "A money fund's NAV falling below $1; the Reserve Primary Fund fell to $0.97 in September 2008 after Lehman failed."
+  - id: fee
+    bite: "Runs and reforms"
+    front: "What did the 2023 money fund reforms require of institutional prime funds?"
+    back: "A liquidity fee when daily net redemptions exceed 5% of assets; gates were removed."
+  - id: know
+    bite: "V. How We Know"
+    front: "Which SEC form shows each money fund's monthly holdings?"
+    back: "Form N-MFP."
+  - id: misc
+    bite: "VI. Common Misconceptions"
+    front: "Is a money market fund FDIC insured?"
+    back: "No. It is a mutual fund and can lose value."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What happened in the repo market in September 2019?"
+    back: "Repo rates spiked when bank reserves were scarce."
+  - id: other
+    bite: "Other short-term instruments"
+    front: "What are Eurodollar deposits, and are they FDIC insured?"
+    back: "US dollar deposits in banks outside the United States; they are not FDIC insured."
+  - id: munotes
+    bite: "Other short-term instruments"
+    front: "What are tax and bond anticipation notes?"
+    back: "Short-term municipal borrowing ahead of expected tax or bond revenue, usually federally tax-exempt."

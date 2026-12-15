@@ -1,0 +1,51 @@
+# Reference outline for money-markets.md: the key ideas a complete treatment needs.
+# Groups follow the money market parts of the CFA Program Level I fixed income readings
+# (short-term funding, repurchase agreements, money market yields), the debt and packaged
+# product parts of FINRA's SIE and Series 7 outlines, SEC Rule 2a-7 and its 2023
+# amendments, and Federal Reserve material on policy rates.
+sources:
+  - title: CFA Institute, Fixed-Income Markets for Corporate Issuers and Fixed-Income Bond Valuation (money market yields), Level I, 2026
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: US SEC, Money Market Fund Reforms (Release 33-11211, 2023)
+    url: https://www.sec.gov/rules-regulations/2023/07/s7-22-21
+  - title: Federal Reserve, Policy tools and the December 2026 FOMC statement
+    url: https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+  - title: ICI, Money Market Fund Assets (weekly)
+    url: https://www.ici.org/research/stats/mmf
+  - title: Federal Reserve Bank of New York, SOFR and repo reference rates
+    url: https://www.newyorkfed.org/markets/reference-rates/sofr
+ideas:
+  - id: role
+    group: What money markets are
+    idea: Money markets lend and borrow for a year or less, giving safety and liquidity for cash rather than high returns
+    terms: [money market, liquidity]
+    diagram: comparison
+  - id: tbills
+    group: Instruments
+    idea: Treasury bills are quoted on a discount yield, which understates the true return; the bond-equivalent yield corrects it
+    terms: [discount yield, bond-equivalent yield]
+  - id: cp
+    group: Instruments
+    idea: Commercial paper is short-term unsecured company debt, usually under 270 days so it need not be registered
+    terms: [commercial paper]
+  - id: cds
+    group: Instruments
+    idea: Certificates of deposit are bank time deposits; small ones are FDIC insured and large ones trade
+    terms: [certificate of deposit, FDIC insurance]
+  - id: repo
+    group: Instruments
+    idea: A repurchase agreement is a short loan secured by securities, with a haircut protecting the lender
+    terms: [repurchase agreement, haircut, reverse repo]
+    diagram: process
+  - id: policy
+    group: Policy rates
+    idea: The Federal Reserve steers short-term rates with a target range for the federal funds rate, using interest on reserves and its reverse repo facility
+    terms: [federal funds rate, interest on reserve balances]
+  - id: mmf
+    group: Money market funds
+    idea: Money market funds follow Rule 2a-7 limits on maturity, quality and liquidity, and most keep a stable $1 share price
+    terms: [money market fund, Rule 2a-7, net asset value]
+  - id: crises
+    group: Money market funds
+    idea: Runs in 2008 and 2020 led to floating prices for institutional prime funds and, in 2023, mandatory liquidity fees
+    terms: [breaking the buck, liquidity fee]

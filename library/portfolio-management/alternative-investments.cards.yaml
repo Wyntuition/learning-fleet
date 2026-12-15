@@ -1,0 +1,87 @@
+# Flash cards for alternative-investments.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: what
+    bite: "Common features"
+    front: "What is an alternative investment?"
+    back: "Any investment outside publicly traded shares, bonds and cash."
+  - id: manager
+    bite: "Common features"
+    front: "Why does manager choice matter more in alternatives than in public markets?"
+    back: "Results vary much more between managers."
+  - id: smooth
+    bite: "Smoothed returns"
+    front: "What two things does return smoothing make look lower than they are?"
+    back: "Volatility and correlation with public markets."
+  - id: unsmooth
+    bite: "Smoothed returns"
+    front: "What happens if a portfolio is built with reported (smoothed) alternative returns?"
+    back: "Too much is put into alternatives, because their risk looks lower than it is."
+  - id: types
+    bite: "A map of alternatives"
+    front: "What are the three return sources of commodity futures, and which alternatives are most liquid?"
+    back: "Spot, roll yield and collateral; commodities (futures, ETFs), REITs and listed infrastructure are the most liquid."
+  - id: crypto
+    bite: "A map of alternatives"
+    front: "When did the SEC allow the first spot bitcoin ETFs?"
+    back: "January 2024."
+  - id: cap
+    bite: "Valuing property"
+    front: "How is property value found from NOI and the cap rate?"
+    back: "Value = NOI ÷ cap rate."
+  - id: cap-rates
+    bite: "Valuing property"
+    front: "What happens to property values when cap rates rise?"
+    back: "They fall, even with no change in rents; cap rates act like yields."
+  - id: reit
+    bite: "Ways to own it"
+    front: "What must a REIT pay out?"
+    back: "At least 90% of taxable income as dividends."
+  - id: core
+    bite: "Ways to own it"
+    front: "What are the three real estate strategy levels by risk?"
+    back: "Core, value-add and opportunistic."
+  - id: twenty
+    bite: "Strategies and fees"
+    front: "What does 2 and 20 mean?"
+    back: "A 2% management fee on assets and a 20% incentive fee on profits."
+  - id: hwm
+    bite: "Strategies and fees"
+    front: "What is a high-water mark?"
+    back: "Incentive fees are paid only on profits above the fund's previous peak."
+  - id: surv
+    bite: "Measuring hedge fund returns"
+    front: "What is backfill bias?"
+    back: "Funds join databases after good results and add their past returns, flattering index returns."
+  - id: surv2
+    bite: "Measuring hedge fund returns"
+    front: "Why do hedge fund indexes overstate investor returns?"
+    back: "Survivorship, backfill and self-selection biases (and smoothing)."
+  - id: contango
+    bite: "How commodity returns work"
+    front: "What is contango, and what does it do to a long futures position?"
+    back: "Later contracts cost more than nearer ones; rolling loses money (negative roll yield)."
+  - id: inflation
+    bite: "How commodity returns work"
+    front: "When have commodities helped portfolios most?"
+    back: "During unexpected inflation from supply shocks, when shares and bonds can both fall, as in 2022."
+  - id: dd
+    bite: "Deciding whether and how much"
+    front: "What does operational due diligence check?"
+    back: "Who holds the assets, who values them, who audits the fund, conflicts of interest and back-office controls."
+  - id: lockup
+    bite: "Deciding whether and how much"
+    front: "What is a lock-up?"
+    back: "A period during which investors cannot withdraw money from a fund."
+  - id: know
+    bite: "VII. How We Know"
+    front: "What do factor-replication studies of hedge funds often find?"
+    back: "Much of the return is exposure to known risks rather than skill."
+  - id: myth
+    bite: "VIII. Common Misconceptions"
+    front: "Do hedge funds always hedge?"
+    back: "No. Many take large directional risks; the name refers to flexibility."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "What changed for alternatives in 401(k) plans in 2025?"
+    back: "The US government moved to allow them, raising questions about fees and liquidity for individuals."

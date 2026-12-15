@@ -1,0 +1,107 @@
+# Flash cards for retirement-accounts.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: trade
+    bite: "The trade: a tax break for a promise"
+    front: "What three kinds of rules come with the tax break of a retirement or education account?"
+    back: "Limits on how much goes in, penalties if money comes out early or for the wrong use, and (in some accounts) required withdrawals."
+  - id: wrapper
+    bite: "Where the money is held"
+    front: "Why does a tax-free municipal bond rarely belong in an IRA?"
+    back: "The IRA already shelters income from tax, so the bond's main advantage is wasted."
+  - id: trad
+    bite: "Traditional IRA"
+    front: "What income lets a person contribute to an IRA?"
+    back: "Earned income: wages, salary or self-employment income (or a spouse's, for a spousal IRA). Investment income and pensions do not count."
+  - id: trad-tax
+    bite: "Traditional IRA"
+    front: "How are traditional IRA withdrawals taxed?"
+    back: "Deductible contributions and all earnings are taxed as ordinary income when withdrawn."
+  - id: roth
+    bite: "Roth IRA"
+    front: "When is a Roth IRA distribution qualified (tax-free)?"
+    back: "When the account is at least five years old and the owner is 59 and a half or older, disabled or dead, or uses up to $10,000 for a first home."
+  - id: roth-rmd
+    bite: "Roth IRA"
+    front: "Does the original owner of a Roth IRA have to take required minimum distributions?"
+    back: "No."
+  - id: compare
+    bite: "Traditional or Roth?"
+    front: "When does a traditional account beat a Roth?"
+    back: "When the tax rate in retirement is lower than the rate today. With equal rates the results are the same."
+  - id: limit
+    bite: "Limits and early withdrawals"
+    front: "What is the 2027 IRA contribution limit?"
+    back: "$7,500 for all IRAs together, plus a $1,100 catch-up at age 50 or older."
+  - id: penalty
+    bite: "Limits and early withdrawals"
+    front: "What is the penalty on a taxable IRA withdrawal before 59 and a half?"
+    back: "10%, on top of income tax, unless an exception applies (death, disability, 72(t) payments, education, first home and others)."
+  - id: dbdc
+    bite: "Defined benefit and defined contribution"
+    front: "Who bears the investment risk in a defined benefit plan and in a defined contribution plan?"
+    back: "The employer in a defined benefit plan; the employee in a defined contribution plan."
+  - id: 457
+    bite: "Defined benefit and defined contribution"
+    front: "What is special about a governmental 457 plan?"
+    back: "Withdrawals after leaving the employer pay no 10% early withdrawal penalty, at any age."
+  - id: simple
+    bite: "Plans for small employers"
+    front: "What must an employer give in a SIMPLE IRA?"
+    back: "A match up to 3% of pay, or 2% of pay to every eligible employee."
+  - id: erisa
+    bite: "ERISA and fiduciaries"
+    front: "Which plans does ERISA not cover?"
+    back: "IRAs (outside employer plans), government plans and most church plans."
+  - id: qdia
+    bite: "ERISA and fiduciaries"
+    front: "What is a qualified default investment alternative?"
+    back: "The investment, usually a target-date fund, used for plan participants who make no choice."
+  - id: indirect
+    bite: "Rollovers and transfers"
+    front: "What happens in an indirect rollover from a 401(k)?"
+    back: "The plan withholds 20% and pays the rest to the worker, who has 60 days to deposit the full amount in an IRA."
+  - id: once
+    bite: "Rollovers and transfers"
+    front: "How often can a person do an indirect IRA-to-IRA rollover?"
+    back: "Once in any 12 months, across all their IRAs. Trustee-to-trustee transfers are not limited."
+  - id: rmd
+    bite: "Required minimum distributions"
+    front: "How is a required minimum distribution calculated?"
+    back: "The balance at the end of the year before, divided by the life expectancy factor from the IRS Uniform Lifetime Table."
+  - id: rmd-age
+    bite: "Required minimum distributions"
+    front: "At what age do RMDs start?"
+    back: "73, or 75 for people born in 1960 or later."
+  - id: ten
+    bite: "Inherited accounts"
+    front: "What is the 10-year rule?"
+    back: "Most non-spouse beneficiaries must empty an inherited account by the end of the tenth year after the owner's death."
+  - id: bene
+    bite: "Inherited accounts"
+    front: "What decides who inherits an IRA?"
+    back: "The beneficiary form on the account, not the will."
+  - id: 529
+    bite: "529 plans and Coverdell accounts"
+    front: "Why do MSRB rules apply to 529 savings plans?"
+    back: "Their interests are municipal fund securities, because states run the plans."
+  - id: 529-roth
+    bite: "529 plans and Coverdell accounts"
+    front: "How much 529 money can roll into a Roth IRA, and when?"
+    back: "Up to $35,000 lifetime for the beneficiary, if the 529 has been open 15 years, within each year's IRA limit."
+  - id: able
+    bite: "ABLE accounts and Trump accounts"
+    front: "Who can have an ABLE account since 2026?"
+    back: "A person whose disability began before age 46."
+  - id: trump
+    bite: "ABLE accounts and Trump accounts"
+    front: "What does the Treasury put in a Trump account?"
+    back: "$1,000 for children born from 2025 to 2028."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What did research on automatic enrollment show, and what law followed?"
+    back: "The default option strongly affects how many people save; SECURE 2.0 added automatic enrollment rules for new plans."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why do some economists worry about laws that push savers toward Roth accounts?"
+    back: "Roth contributions bring tax revenue forward, which makes budgets look better today, not necessarily better for savers."

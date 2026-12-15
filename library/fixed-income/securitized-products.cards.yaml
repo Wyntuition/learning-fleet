@@ -1,0 +1,91 @@
+# Flash cards for securitized-products.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: spv
+    bite: "From loans to securities"
+    front: "What does the special purpose vehicle do in a securitization?"
+    back: "It buys the loans and issues the securities; it is bankruptcy remote from the originator."
+  - id: link
+    bite: "From loans to securities"
+    front: "What incentive problem can securitization create?"
+    back: "A lender that sells every loan has less reason to check borrowers carefully."
+  - id: agencies
+    bite: "Ginnie Mae, Fannie Mae and Freddie Mac"
+    front: "How does Ginnie Mae's guarantee differ from Fannie Mae's and Freddie Mac's?"
+    back: "Ginnie Mae's carries the full faith and credit of the US government; the GSEs' guarantee is not legally backed, though the Treasury has supported them since 2008."
+  - id: passthrough
+    bite: "Ginnie Mae, Fannie Mae and Freddie Mac"
+    front: "What is the main risk in an agency pass-through?"
+    back: "Prepayment risk: not whether investors will be paid, but when."
+  - id: tba
+    bite: "The TBA market"
+    front: "What is not agreed when a TBA trade is made?"
+    back: "Which pools will be delivered; the seller announces them two days before settlement."
+  - id: tba-why
+    bite: "The TBA market"
+    front: "How does the TBA market help US home buyers?"
+    back: "Lenders can lock in the price at which they will sell loans not yet made, so borrowers get fixed rates set weeks in advance."
+  - id: cpr
+    bite: "Measuring prepayments"
+    front: "How do you convert a CPR to an SMM?"
+    back: "SMM = 1 − (1 − CPR)^(1/12). A 6% CPR is about 0.514% a month."
+  - id: avglife
+    bite: "Measuring prepayments"
+    front: "Why are MBS described by average life instead of maturity?"
+    back: "Principal can come back at any time, so maturity says little; average life is the weighted average time until principal is repaid."
+  - id: contraction
+    bite: "Contraction and extension risk"
+    front: "What is extension risk?"
+    back: "When rates rise, prepayments slow and the MBS lasts longer, just when the investor would rather reinvest at higher rates."
+  - id: lockin
+    bite: "Contraction and extension risk"
+    front: "Why have MBS prepayments been slow since 2022?"
+    back: "Most homeowners have loans at rates far below current mortgage rates (7.21% in early December 2026), so few refinance or move."
+  - id: seq
+    bite: "Slicing the cash flows"
+    front: "How does a sequential-pay CMO distribute principal?"
+    back: "All principal goes to the first tranche until it is repaid, then to the next, and so on."
+  - id: pac
+    bite: "Slicing the cash flows"
+    front: "What makes a PAC tranche predictable, and who pays for it?"
+    back: "A fixed principal schedule within a band of prepayment speeds; the support tranche absorbs the variation."
+  - id: io
+    bite: "Slicing the cash flows"
+    front: "What happens to an IO strip when prepayments speed up?"
+    back: "It loses value, because interest stops on every repaid dollar."
+  - id: enhance
+    bite: "Protecting senior investors"
+    front: "Name three forms of credit enhancement."
+    back: "Subordination, overcollateralization and excess spread (also reserve accounts)."
+  - id: waterfall
+    bite: "Protecting senior investors"
+    front: "In a credit waterfall, which tranche takes losses first?"
+    back: "The lowest (equity) tranche; a tranche takes losses only after all tranches below it are wiped out."
+  - id: cmbs
+    bite: "Commercial mortgages, consumer loans and CLOs"
+    front: "Why do CMBS have less prepayment risk than residential MBS?"
+    back: "Commercial loans often have prepayment penalties or defeasance rules."
+  - id: clo
+    bite: "Commercial mortgages, consumer loans and CLOs"
+    front: "What does a CLO hold?"
+    back: "A managed portfolio of leveraged corporate loans, usually rated B, divided into tranches."
+  - id: cdo
+    bite: "Subprime and the crisis"
+    front: "How did CDOs spread subprime losses?"
+    back: "They pooled mezzanine tranches of subprime MBS and issued AAA-rated senior tranches, so losses passed through when defaults rose."
+  - id: retention
+    bite: "Subprime and the crisis"
+    front: "What is risk retention?"
+    back: "The Dodd-Frank rule that securitization sponsors keep at least 5% of the credit risk."
+  - id: know
+    bite: "VIII. How We Know"
+    front: "Why can MBS prepayment models be tested well?"
+    back: "Prepayments, delinquencies and losses on every agency pool are published each month."
+  - id: myth
+    bite: "IX. Common Misconceptions"
+    front: "Does securitization make risk disappear?"
+    back: "No. It moves and divides risk; some tranches get less risk only because others get more."
+  - id: open
+    bite: "X. Open Questions"
+    front: "Why does the future of Fannie Mae and Freddie Mac matter to borrowers?"
+    back: "Whether the government guarantees their securities affects mortgage rates for every US borrower."

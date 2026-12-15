@@ -1,0 +1,59 @@
+# Reference outline for performance-evaluation.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Institute's CIPM program and the CFA Program readings on
+# performance measurement, attribution and appraisal, and the GIPS standards; the SEC
+# Marketing Rule; and the S&P SPIVA scorecards.
+sources:
+  - title: CFA Institute, Portfolio Performance Evaluation; Investment Manager Selection (CFA Program Level III, 2026) and the CIPM curriculum
+    url: https://www.cfainstitute.org/programs/cipm
+  - title: CFA Institute, Global Investment Performance Standards (GIPS) for Firms, 2020 edition
+    url: https://www.gipsstandards.org/
+  - title: Bacon, C. Practical Portfolio Performance Measurement and Attribution, 3rd ed. (Wiley, 2023)
+    url: https://www.wiley.com/
+  - title: US SEC, Investment Adviser Marketing Rule (Rule 206(4)-1, 2020)
+    url: https://www.sec.gov/
+  - title: S&P Dow Jones Indices, SPIVA U.S. Scorecard Year-End 2025
+    url: https://www.spglobal.com/spdji/en/spiva/article/spiva-us-year-end-2025/
+ideas:
+  - id: three-steps
+    group: What performance evaluation is
+    idea: Performance evaluation has three parts - measurement, attribution and appraisal
+    terms: [performance measurement, attribution, appraisal]
+    diagram: process
+  - id: twr
+    group: Measuring return
+    idea: Managers are judged by time-weighted returns, because clients control cash flows; returns are shown gross and net of fees
+    terms: [time-weighted return, money-weighted return, net of fees]
+  - id: benchmark
+    group: Benchmarks
+    idea: A valid benchmark is specified in advance, appropriate, measurable, unambiguous and investable; peer groups fail several tests
+    terms: [benchmark, peer group]
+  - id: risk-adjusted
+    group: Risk-adjusted measures
+    idea: Sharpe, Treynor, Jensen's alpha and the information ratio adjust return for different kinds of risk
+    terms: [Sharpe ratio, Treynor ratio, Jensen's alpha, beta]
+    diagram: comparison
+  - id: active
+    group: Risk-adjusted measures
+    idea: Active return divided by tracking error is the information ratio, the main measure of active skill
+    terms: [active return, tracking error, information ratio]
+  - id: downside
+    group: Risk-adjusted measures
+    idea: Downside measures such as the Sortino ratio and maximum drawdown focus on losses
+    terms: [Sortino ratio, maximum drawdown]
+  - id: attribution
+    group: Attribution
+    idea: Brinson attribution splits active return into allocation, selection and interaction effects
+    terms: [allocation effect, selection effect, interaction effect]
+  - id: luck
+    group: Skill or luck
+    idea: Most active funds trail their benchmarks, few winners persist, and proving skill takes many years
+    terms: [persistence]
+    level: intermediate
+  - id: gips
+    group: Presenting performance
+    idea: GIPS are voluntary global standards for fair, full presentation of a firm's performance using composites
+    terms: [GIPS, composite, verification]
+  - id: marketing
+    group: Presenting performance
+    idea: The SEC Marketing Rule requires advisers to show net performance alongside gross and set periods
+    terms: [Marketing Rule]

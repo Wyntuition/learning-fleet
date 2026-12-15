@@ -1,0 +1,139 @@
+# Flash cards for multi-agent-ux.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: two-questions
+    bite: "Two questions: the split and the person"
+    front: What two questions does every multi-agent design answer?
+    back: How the work is split (roles, context, tools, flow) and where the person is (what they see, when the system stops for them, what they must do).
+  - id: role-unit
+    bite: "Roles, not only agents"
+    front: Why design around roles rather than agents?
+    back: A role is a job with a clear output. One agent can play many roles and one role can use many agents, so the role is the useful unit.
+  - id: actor-critic
+    bite: "Actor and critic in reinforcement learning"
+    front: In actor-critic RL, what do the actor and the critic do?
+    back: The actor chooses actions. A separate critic estimates how good the situation is and sends a learning signal back to the actor.
+  - id: constitutional-loop
+    bite: "Generate, critique, revise"
+    front: What loop did Constitutional AI make well known?
+    back: Generate, critique against written principles, revise. The revised outputs then train the model (RLAIF).
+  - id: self-refine-weakness
+    bite: "Generate, critique, revise"
+    front: What is the weak point of Self-Refine's critic?
+    back: The critic is the same model in the same context as the writer.
+  - id: degeneration
+    bite: "Reflexion and multi-agent debate"
+    front: What is degeneration of thought, and what fixes it?
+    back: A confident model seldom changes its answer when asked to reflect alone. A second agent with another view, as in debate, can change it.
+  - id: reflexion-grounding
+    bite: "Reflexion and multi-agent debate"
+    front: Why is Reflexion's critic often stronger on coding tasks?
+    back: Its signal often comes from running tests, so it is grounded in an outside fact, not only the model's opinion.
+  - id: self-check-biases
+    bite: "A model checking itself"
+    front: Which two biases weaken a same-thread self-check?
+    back: Sycophancy (agreeing with what the conversation already says) and self-preference (rating its own outputs higher). The builder's reasoning also anchors the review.
+  - id: fresh-context-inputs
+    bite: "The fresh-context subagent"
+    front: What does a fresh-context reviewer get, and what does it not get?
+    back: It gets the spec and the artifact (for code, the diff). It does not get the builder's chat history or scratchpad.
+  - id: read-only-why
+    bite: "The read-only reviewer"
+    front: Why keep a reviewer read-only?
+    back: So it cannot fix problems quietly and hide the finding, and so its output stays a list of findings for the builder or person to act on.
+  - id: worktree
+    bite: "The read-only reviewer"
+    front: What isolation does a git worktree give parallel agents?
+    back: Each agent works in its own checkout, so agents do not overwrite each other's files.
+  - id: cross-model-why
+    bite: "Cross-model verification"
+    front: Why use a critic from a different model family?
+    back: Models from one family share training data and habits, so they share blind spots. Another family is less likely to make the same mistake or favour the first model's style.
+  - id: composite-name
+    bite: "Standard terms for the pattern"
+    front: Is "isolated critic thread" a formal industry term?
+    back: No. It is a descriptive phrase. Search for generator-critic, evaluator-optimizer, adversarial review, fresh-context subagent or read-only reviewer, and cross-model verification.
+  - id: eval-opt-stop
+    bite: "Evaluator–optimizer loop"
+    front: What must every evaluator-optimizer loop have?
+    back: A stop rule, with a maximum number of rounds and a path to a person when it does not converge.
+  - id: adversarial-framing
+    bite: "Adversarial review"
+    front: Why does the critic's prompt framing matter?
+    back: A prompt that asks for a review gets a summary such as "looks good". A prompt that asks for ways it can fail, each with a triggering input, gets findings you can check.
+  - id: best-of-n-fit
+    bite: "Parallel attempts: best-of-N"
+    front: When does best-of-N fit?
+    back: When one try often fails, trying is cheap, and checking is easy, such as code with good tests.
+  - id: council-steps
+    bite: "Debate, council and jury"
+    front: What are the three steps of an LLM council?
+    back: Each model answers; each ranks the others' answers with names hidden; a chairman model writes the final answer.
+  - id: research-system
+    bite: "Orchestrator with parallel workers"
+    front: What did Anthropic report for its multi-agent research system?
+    back: It beat a single agent by 90.2% on its internal research eval but used about 15 times the tokens of a chat.
+  - id: gate-where
+    bite: "The human gate"
+    front: Where should a human gate go, and where should it not?
+    back: Before steps that cannot be undone (deploy, payment, customer email, bulk delete). Not on steps that can be undone and are checked by an agent.
+  - id: code-pattern
+    bite: "Writing code"
+    front: What is the common pattern for code changes?
+    back: Plan, build in a worktree, fresh-context read-only review against spec and diff, fix, then tests and a person merges.
+  - id: test-writer
+    bite: "Writing code"
+    front: Why should a test-writer agent write tests before it sees the code?
+    back: So the tests do not copy the code's mistakes.
+  - id: research-pattern
+    bite: "Research"
+    front: What is the research pattern?
+    back: An orchestrator splits the question, searchers work in parallel, the lead combines, and a citation checker confirms each claim matches its source.
+  - id: fact-checker-notes
+    bite: "Writing and fact checking"
+    front: Why must the fact-checker not see the drafter's notes?
+    back: It would tend to trust the same source that caused the error.
+  - id: decision-role
+    bite: "Decisions and analysis"
+    front: In a decision pattern, what is the agents' job, and who decides?
+    back: To make the trade-off clear with independent views and disagreement. The person decides.
+  - id: ops-pattern
+    bite: "Operations and risky actions"
+    front: What are the five steps for a change to a live system?
+    back: Propose, check, approve, execute, verify. No single actor both proposes and approves (the two-person rule).
+  - id: handoff-ux
+    bite: "Support and conversation"
+    front: What UX rule applies to a handoff between support specialists?
+    back: The user must not repeat themselves, so the handoff carries a summary, and there is always a path to a person.
+  - id: choose-decision
+    bite: "Choosing a pattern"
+    front: Which pattern fits a decision where groupthink is the main risk?
+    back: A council, a debate or a devil's advocate, with the person making the decision.
+  - id: loop-levels
+    bite: "Where the person sits"
+    front: What is the difference between human-in-the-loop and human-on-the-loop?
+    back: In the loop, the system stops and waits for the person. On the loop, the system acts and the person watches and can stop or correct it.
+  - id: one-place
+    bite: "Surfaces: where the work shows up"
+    front: What is the rule for surfaces?
+    back: One task, one place, so the person knows where to look for a result and where to answer a question.
+  - id: attention
+    bite: "Attention is the scarce resource"
+    front: When should a background agent ask for the person?
+    back: Only when it needs a decision, has a result, or is blocked, and with the question, the options and a recommendation.
+  - id: automation-bias
+    bite: "Automation bias and rubber-stamping"
+    front: How do you counter automation bias at a human gate?
+    back: Show the evidence, not only the verdict (what was checked, found, and not checked), and make the person confirm the risky part.
+  - id: structured-finding
+    bite: "Make the critic's verdict legible"
+    front: What does a structured finding contain?
+    back: A location, a severity, the evidence, and if possible a test or input that shows the problem.
+  - id: start-small
+    bite: "VII. Where to Start"
+    front: What is the first independent check to add to a single builder agent?
+    back: One fresh-context, read-only reviewer that gets only the spec and the artifact and returns structured findings.
+  - id: measure-reviewer
+    bite: "VII. Where to Start"
+    front: What should you measure before adding cross-model review, best-of-N or a council?
+    back: How many of the reviewer's findings were real, and how many real bugs it missed.

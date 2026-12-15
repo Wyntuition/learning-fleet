@@ -1,0 +1,52 @@
+# Reference outline for alternative-investments.md: the key ideas a complete treatment needs.
+# Groups follow the CAIA Level I curriculum, the CFA Program Level I and III readings on
+# alternative investments, Swensen's Pioneering Portfolio Management, HFR industry data, and
+# SEC investor bulletins on hedge funds, REITs and crypto asset products.
+sources:
+  - title: CAIA Association, CAIA Level I curriculum
+    url: https://caia.org/programs/caia
+  - title: CFA Institute, CFA Program curriculum, Alternative Investments (Levels I and III)
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Swensen, D. F. Pioneering Portfolio Management, revised ed. (Free Press, 2009)
+    url: https://www.simonandschuster.com/
+  - title: HFR, Global Hedge Fund Industry Report, third quarter 2026 (as reported by Hedgeweek)
+    url: https://hedgeweek.com/news/hedge-fund-assets-reach-record-5-64tn-as-investor-inflows-offset-losses
+ideas:
+  - id: what
+    group: What alternatives are
+    idea: Alternatives are investments outside public shares, bonds and cash; they share illiquidity, high fees, less transparency and harder valuation
+    terms: [alternative investment, illiquidity]
+  - id: smoothing
+    group: What alternatives are
+    idea: Appraisal-based returns are smoothed, which understates risk and correlation
+    terms: [return smoothing]
+  - id: types
+    group: The main types
+    idea: Real estate, hedge funds, commodities, infrastructure, private equity and digital assets differ in return source, risk and liquidity
+    terms: [real estate, hedge fund, commodities, infrastructure, digital assets]
+    diagram: comparison
+  - id: real-estate
+    group: Real estate
+    idea: Real estate is valued with net operating income and cap rates, which move like yields
+    terms: [cap rate]
+  - id: re-own
+    group: Real estate
+    idea: Real estate is held directly, through private funds or through REITs, in core, value-add or opportunistic strategies
+    terms: [REIT]
+  - id: hedge
+    group: Hedge funds
+    idea: Hedge funds use strategies such as long/short, event-driven, relative value and macro, and charge management and incentive fees with high-water marks
+    terms: [incentive fee, high-water mark]
+    diagram: graph
+  - id: hf-bias
+    group: Hedge funds
+    idea: Hedge fund index returns are flattered by survivorship and backfill bias
+    terms: [survivorship bias]
+  - id: commodity
+    group: Commodities and real assets
+    idea: Commodity futures returns come from spot changes, roll yield and collateral; contango hurts and backwardation helps
+    terms: [roll yield, contango]
+  - id: role
+    group: Alternatives in a portfolio
+    idea: Alternatives can diversify, hedge inflation or add return, but need due diligence, liquidity planning and a long horizon
+    terms: [due diligence, lock-up]

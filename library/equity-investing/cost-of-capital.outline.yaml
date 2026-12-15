@@ -1,0 +1,56 @@
+# Reference outline for cost-of-capital.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II readings "Cost of Capital: Foundational
+# Topics" and "Cost of Capital: Advanced Topics", Koller et al., Valuation, Damodaran's
+# equity risk premium data, Sharpe (1964), Fama and French (1993) and Modigliani and
+# Miller (1958).
+sources:
+  - title: CFA Institute, Cost of Capital - Foundational Topics; Cost of Capital - Advanced Topics (CFA Program, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Koller, T., Goedhart, M. and Wessels, D. Valuation, 7th ed. (McKinsey, Wiley, 2020)
+    url: https://www.wiley.com/
+  - title: Damodaran, A. Equity Risk Premiums - Determinants, Estimation and Implications (2026 edition) and data pages
+    url: https://pages.stern.nyu.edu/~adamodar/
+  - title: Sharpe, W. Capital Asset Prices, Journal of Finance (1964)
+    url: https://doi.org/10.1111/j.1540-6261.1964.tb02865.x
+ideas:
+  - id: what
+    group: What the cost of capital is
+    idea: The cost of capital is the return investors require for the risk, an opportunity cost, and the discount rate and hurdle rate for the firm
+    terms: [cost of capital, opportunity cost, hurdle rate]
+  - id: capm
+    group: Cost of equity
+    idea: CAPM sets the cost of equity as the risk-free rate plus beta times the equity risk premium
+    terms: [cost of equity, CAPM, risk-free rate, beta, equity risk premium]
+  - id: beta-est
+    group: Cost of equity
+    idea: Beta is estimated by regression and is noisy, so analysts adjust it or use peers' unlevered betas
+    terms: [adjusted beta, unlevered beta]
+    level: intermediate
+  - id: erp
+    group: Cost of equity
+    idea: The equity risk premium can be estimated from history or implied from today's prices, and the choice matters
+    terms: [implied equity risk premium]
+  - id: alternatives
+    group: Cost of equity
+    idea: Factor models, build-up methods and the dividend growth model are other ways to estimate the cost of equity
+    terms: [Fama-French model, dividend growth model]
+    level: intermediate
+  - id: debt
+    group: Cost of debt
+    idea: The cost of debt is the yield the firm would pay to borrow now, taken after tax because interest is deductible
+    terms: [cost of debt, after-tax cost of debt]
+  - id: wacc
+    group: WACC
+    idea: WACC weights the costs of equity and debt by their market values
+    terms: [WACC, market value weights, capital structure]
+    diagram: process
+  - id: mm
+    group: WACC
+    idea: More debt does not lower WACC freely - Modigliani and Miller show costs shift to equity, and debt's tax benefit is limited by distress costs
+    terms: [Modigliani-Miller, financial distress]
+    diagram: graph
+    level: intermediate
+  - id: uses
+    group: Using the cost of capital
+    idea: Use a rate that matches the risk of the cash flows - a project or division may need its own rate - and test sensitivity
+    terms: [project risk]

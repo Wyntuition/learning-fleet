@@ -1,0 +1,95 @@
+# Flash cards for professional-ethics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: trust
+    bite: "Trust and the information gap"
+    front: "Why does investing depend so much on trust?"
+    back: "Professionals know far more than clients, who cannot easily check skill, motives or execution (information asymmetry)."
+  - id: fiduciary
+    bite: "Trust and the information gap"
+    front: "What is a fiduciary?"
+    back: "A person with a legal duty to act in another's best interest, with loyalty and care, putting the client first."
+  - id: stricter
+    bite: "The Code and the seven Standards"
+    front: "What must a member do when the law and the CFA Standards differ?"
+    back: "Follow the stricter of the two."
+  - id: seven
+    bite: "The Code and the seven Standards"
+    front: "Name the seven groups of CFA Standards."
+    back: "Professionalism; Integrity of Capital Markets; Duties to Clients; Duties to Employers; Investment Analysis, Recommendations and Actions; Conflicts of Interest; Responsibilities as a CFA Member or Candidate."
+  - id: framework
+    bite: "Reasoning through hard cases"
+    front: "What are the four steps of the ethical decision framework?"
+    back: "Identify, consider, act, reflect."
+  - id: pressure
+    bite: "Reasoning through hard cases"
+    front: "How do most ethical failures happen?"
+    back: "Good people under pressure take a small step, then another, talking themselves into it."
+  - id: gifts
+    bite: "Independence and objectivity"
+    front: "Who should pay for an analyst's travel to a company site visit?"
+    back: "Where possible, the analyst's own firm, to protect independence."
+  - id: plagiarism
+    bite: "Misrepresentation and competence"
+    front: "Is plagiarism a breach of the Standards?"
+    back: "Yes. Using others' research or words without credit is misrepresentation (Standard I(C))."
+  - id: material
+    bite: "The rule and the mosaic theory"
+    front: "When is information material?"
+    back: "When its disclosure would likely affect the price, or reasonable investors would want it before deciding."
+  - id: mosaic
+    bite: "The rule and the mosaic theory"
+    front: "What does the mosaic theory allow?"
+    back: "Acting on a conclusion built from public information and non-material nonpublic information."
+  - id: theories
+    bite: "Insider trading law and Regulation FD"
+    front: "What is the misappropriation theory of insider trading?"
+    back: "An outsider who takes confidential information from a source they owe a duty to, and trades on it, is liable (O'Hagan, 1997)."
+  - id: fd
+    bite: "Insider trading law and Regulation FD"
+    front: "What does Regulation FD require?"
+    back: "Companies must disclose material nonpublic information to the public at the same time as to analysts or investors."
+  - id: fair
+    bite: "Loyalty, fair dealing and suitability"
+    front: "How should a scarce hot IPO be allocated?"
+    back: "Among all suitable clients by a fair, written method such as pro rata."
+  - id: plan-client
+    bite: "Loyalty, fair dealing and suitability"
+    front: "Who is the client of a pension plan's manager?"
+    back: "The plan's beneficiaries, not the company that hires the manager."
+  - id: priority
+    bite: "Disclosure and the order of trades"
+    front: "What is front running?"
+    back: "Trading for oneself ahead of a client order or one's own recommendation."
+  - id: 204a1
+    bite: "Disclosure and the order of trades"
+    front: "Which SEC rule requires advisers to have a code of ethics covering personal trading?"
+    back: "Rule 204A-1."
+  - id: 2241
+    bite: "Reasonable basis and independent research"
+    front: "Name two things FINRA Rule 2241 bars."
+    back: "Investment bankers supervising or approving research, and analysts joining banking pitches or roadshows."
+  - id: quiet
+    bite: "Reasonable basis and independent research"
+    front: "What are the research quiet periods after an offering?"
+    back: "10 days after an IPO and 3 days after a secondary offering, for firms that underwrote it."
+  - id: grs
+    bite: "Cases that changed the rules"
+    front: "What was the Global Research Analyst Settlement?"
+    back: "The 2003 settlement in which 10 firms paid about $1.4 billion and separated research from banking."
+  - id: madoff
+    bite: "Cases that changed the rules"
+    front: "What warning signs did Madoff's fund show?"
+    back: "Returns too smooth to be real, a tiny unknown auditor, and the manager acting as his own custodian and broker."
+  - id: know
+    bite: "IX. How We Know"
+    front: "What did studies find about analysts after the 2003 reforms?"
+    back: "Ratings became less optimistic and more spread across buy, hold and sell, though conflicts did not disappear."
+  - id: myth
+    bite: "X. Common Misconceptions"
+    front: "Does fair dealing mean treating every client the same?"
+    back: "No. Different service levels are allowed if disclosed and available to all who pay."
+  - id: open
+    bite: "XI. Open Questions"
+    front: "Why are expert networks an ethical risk?"
+    back: "Paid expert calls can pass on confidential information, which has led to insider trading cases."

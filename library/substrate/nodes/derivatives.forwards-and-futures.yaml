@@ -7,3 +7,4 @@ prerequisites:
   - derivatives.what-derivatives-are
   - equity-investing.return-and-risk
 discipline: derivatives
+primer_path: library/derivatives/forwards-and-futures.md

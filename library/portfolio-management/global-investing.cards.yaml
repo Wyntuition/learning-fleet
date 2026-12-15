@@ -1,0 +1,79 @@
+# Flash cards for global-investing.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: homebias
+    bite: "Home bias"
+    front: "What is home bias?"
+    back: "Holding far more of one's home market than its share of world markets."
+  - id: homebias-why
+    bite: "Home bias"
+    front: "Name two reasons investors give for home bias."
+    back: "Familiarity and a feeling of better information; also currency risk, extra costs and taxes abroad, and home-currency liabilities."
+  - id: diversify
+    bite: "Diversifying across countries"
+    front: "Why does global diversification lower risk?"
+    back: "Country markets have correlations below 1, so combining them lowers risk without lowering expected return."
+  - id: crisis
+    bite: "Diversifying across countries"
+    front: "When does global diversification help least?"
+    back: "In crises, when correlations rise and markets fall together, as in late 2008."
+  - id: combine
+    bite: "Local return and currency return"
+    front: "How do local return and currency return combine?"
+    back: "By multiplying: (1 + local) × (1 + currency) − 1."
+  - id: combine-calc
+    bite: "Local return and currency return"
+    front: "Shares rise 8% in euros and the euro falls 5% against the dollar. What is the dollar return?"
+    back: "1.08 × 0.95 − 1 = 2.6%."
+  - id: cip
+    bite: "Forward rates and covered interest parity"
+    front: "What is the covered interest parity formula?"
+    back: "F = S × (1 + r domestic) ÷ (1 + r foreign)."
+  - id: hedge-gain
+    bite: "Forward rates and covered interest parity"
+    front: "Roughly, what is the hedged return on a foreign asset?"
+    back: "Local return + (domestic rate − foreign rate)."
+  - id: ratio
+    bite: "Hedge ratios and currency overlays"
+    front: "What is a hedge ratio, and which assets are usually hedged most?"
+    back: "The share of foreign currency exposure that is hedged; foreign bonds are usually mostly or fully hedged."
+  - id: overlay
+    bite: "Hedge ratios and currency overlays"
+    front: "What is a currency overlay?"
+    back: "A specialist program that manages a whole portfolio's currency hedges, passively to policy or actively within limits."
+  - id: em
+    bite: "Emerging and frontier markets"
+    front: "What three tests does MSCI use to classify markets?"
+    back: "Economic development, size and liquidity of the market, and accessibility for foreign investors."
+  - id: growth
+    bite: "Emerging and frontier markets"
+    front: "Does faster economic growth mean higher stock returns?"
+    back: "Not necessarily: growth may go to new companies and shares, and the price may already reflect it."
+  - id: countryrisk
+    bite: "Country risk and capital controls"
+    front: "What are capital controls?"
+    back: "Government limits on moving money into or out of a country, which can stop foreign investors from selling."
+  - id: russia
+    bite: "Country risk and capital controls"
+    front: "How did index providers treat Russia in 2022?"
+    back: "They removed it from emerging market indexes at an effectively zero price."
+  - id: adr
+    bite: "Ways to invest abroad"
+    front: "Does an ADR remove currency risk?"
+    back: "No. It trades in dollars, but the investor still bears the currency risk of the underlying shares."
+  - id: ftc
+    bite: "Taxes on foreign investments"
+    front: "Why is foreign withholding tax lost in an IRA?"
+    back: "There is no US tax to offset, so the foreign tax credit cannot be used."
+  - id: know
+    bite: "V. How We Know"
+    front: "Are forward rates good forecasts of future spot rates?"
+    back: "No. High-interest currencies have on average not fallen as much as forwards imply (Fama 1984)."
+  - id: miscon
+    bite: "VI. Common Misconceptions"
+    front: "Does owning US multinationals give global diversification?"
+    back: "No. Their shares still move mostly with the US market."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question about global investing."
+    back: "How much home bias is right, whether to hedge equities, US concentration in world indexes, or capital fragmentation."

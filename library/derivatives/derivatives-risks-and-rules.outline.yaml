@@ -1,0 +1,60 @@
+# Reference outline for derivatives-risks-and-rules.md: the key ideas a complete treatment needs.
+# Groups follow the options parts of FINRA's Series 7 content outline (opening options accounts,
+# options margin, position limits, exercise and assignment), FINRA Rules 2360 and 4210, the
+# OCC's Characteristics and Risks of Standardized Options, CFTC and NFA rules on futures
+# margin, the Dodd-Frank Act Title VII, and case studies of large derivative losses.
+sources:
+  - title: FINRA, Series 7 content outline; Rule 2360 (Options) and Rule 4210 (Margin Requirements)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360
+  - title: Options Clearing Corporation, Characteristics and Risks of Standardized Options
+    url: https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document
+  - title: CFTC, Dodd-Frank Act Title VII and swaps regulation
+    url: https://www.cftc.gov/LawRegulation/DoddFrankAct/index.htm
+  - title: Hull, J. C. Options, Futures, and Other Derivatives, 11th ed. (Pearson, 2021), chapter on derivatives mishaps
+    url: https://www.pearson.com/
+  - title: Paul, Weiss for the Special Committee of Credit Suisse, Report on Archegos Capital Management (2021)
+    url: https://www.sec.gov/Archives/edgar/data/1159510/000137036821000064/a210729-ex99d1.htm
+ideas:
+  - id: leverage
+    group: The risks
+    idea: Derivatives give large exposure for little money, so small price moves make large gains and losses
+    terms: [leverage, notional value]
+  - id: counterparty
+    group: The risks
+    idea: Counterparty risk is the risk the other side fails; clearing houses and collateral reduce it
+    terms: [counterparty risk, central counterparty, collateral]
+  - id: other
+    group: The risks
+    idea: Liquidity, basis, model and operational risks can turn a hedge into a loss
+    terms: [basis risk, liquidity risk]
+  - id: account
+    group: Opening an options account
+    idea: Options accounts need approval by a principal, the options disclosure document, and a signed agreement within 15 days, with approval levels by strategy
+    terms: [options disclosure document, options agreement]
+    diagram: process
+  - id: limits
+    group: Opening an options account
+    idea: Position and exercise limits, large position reports, and exercise and assignment rules govern listed options
+    terms: [position limit, assignment]
+  - id: option-margin
+    group: Margin
+    idea: Long options are paid in full; uncovered short options need margin of premium plus a share of the underlying minus any out-of-the-money amount
+    terms: [uncovered option]
+  - id: futures-margin
+    group: Margin
+    idea: Futures accounts post initial margin, are marked to market daily, and get margin calls below maintenance margin
+    terms: [initial margin, maintenance margin, variation margin]
+    diagram: graph
+  - id: regulators
+    group: Regulation
+    idea: The SEC and FINRA oversee securities options, and the CFTC and NFA oversee futures and most swaps
+    terms: [CFTC]
+  - id: dodd-frank
+    group: Regulation
+    idea: Dodd-Frank moved standard swaps to clearing, platforms and reporting, and set margin for uncleared swaps
+    terms: [swap clearing]
+  - id: losses
+    group: Famous losses
+    idea: Barings, LTCM, AIG, the London Whale and Archegos show the same failures of leverage, concentration and oversight
+    terms: [concentration risk]
+    diagram: comparison

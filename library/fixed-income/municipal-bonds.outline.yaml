@@ -1,0 +1,62 @@
+# Reference outline for municipal-bonds.md: the key ideas a complete treatment needs.
+# Groups follow the municipal securities parts of FINRA's Series 7 content outline, the MSRB
+# rulebook and its investor education pages (EMMA), SIFMA's municipal market statistics, and
+# Feldstein and Fabozzi's Handbook of Municipal Bonds.
+sources:
+  - title: MSRB, About the Municipal Securities Market and EMMA
+    url: https://www.msrb.org/
+  - title: SIFMA, US Municipal Bonds Statistics (December 11, 2026)
+    url: https://www.sifma.org/research/statistics/us-municipal-bonds-statistics
+  - title: FINRA, Series 7 content outline
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: Feldstein, S. G., and F. J. Fabozzi (eds.), The Handbook of Municipal Bonds (Wiley, 2008)
+    url: https://www.wiley.com/
+  - title: US SEC, Rule 15c2-12 and Municipal Continuing Disclosure
+    url: https://www.sec.gov/municipal
+ideas:
+  - id: what
+    group: What municipal bonds are
+    idea: States, cities and their agencies borrow to build schools, roads and utilities; the market is large and mostly held by individuals
+    terms: [municipal bond]
+  - id: go-revenue
+    group: What municipal bonds are
+    idea: General obligation bonds are backed by taxing power; revenue bonds only by the revenue of a project
+    terms: [general obligation bond, revenue bond]
+    diagram: hierarchy
+  - id: notes
+    group: What municipal bonds are
+    idea: Short-term notes bridge gaps until taxes, revenues or bond money arrive
+    terms: [anticipation notes]
+  - id: tax
+    group: Taxes
+    idea: Interest is usually free of federal tax and of home-state tax, so the right comparison is tax-equivalent yield
+    terms: [tax-exempt, tax-equivalent yield]
+  - id: tax-details
+    group: Taxes
+    idea: Private activity bonds can be subject to AMT, taxable munis exist, and discounts beyond the de minimis amount are taxed as ordinary income
+    terms: [private activity bond, de minimis rule]
+  - id: issue
+    group: Issuing and trading
+    idea: Issuers sell bonds by competitive bid or negotiated sale through a syndicate, with an official statement and a bond counsel opinion
+    terms: [competitive sale, negotiated sale, official statement, legal opinion]
+    diagram: process
+  - id: trade
+    group: Issuing and trading
+    idea: Most issues are serial bonds quoted on a yield basis and trade rarely over the counter; prices are reported on EMMA
+    terms: [serial bond, EMMA]
+  - id: credit
+    group: Credit analysis
+    idea: GO analysis looks at the tax base, debt burden and pensions; revenue bond analysis looks at debt service coverage and the bond covenants
+    terms: [debt service coverage]
+  - id: defaults
+    group: Credit analysis
+    idea: Defaults are rare but real, as Detroit and Puerto Rico showed; states cannot use bankruptcy but some local governments can under Chapter 9
+    terms: [Chapter 9]
+  - id: rules
+    group: Rules
+    idea: The MSRB writes the rules and FINRA and bank regulators enforce them; Rule G-37 limits pay-to-play
+    terms: [MSRB, Rule G-37]
+  - id: disclosure
+    group: Rules
+    idea: Rule 15c2-12 makes issuers agree to continuing disclosure of annual information and event notices, posted on EMMA
+    terms: [continuing disclosure]

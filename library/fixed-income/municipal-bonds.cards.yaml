@@ -1,0 +1,107 @@
+# Flash cards for municipal-bonds.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: who
+    bite: "Who borrows and why"
+    front: "Who issues municipal bonds?"
+    back: "US states, local governments (cities, counties, school districts) and public agencies such as water authorities, airports and toll roads; also territories."
+  - id: size
+    bite: "Who borrows and why"
+    front: "How large was the municipal market in 2026, and who holds most of it?"
+    back: "About $4.4 trillion outstanding (3Q 2026); individuals hold most of it, directly or through funds."
+  - id: go
+    bite: "General obligation and revenue bonds"
+    front: "What backs a general obligation bond?"
+    back: "The issuer's full faith and credit: its promise to use its taxing power."
+  - id: rev
+    bite: "General obligation and revenue bonds"
+    front: "What is a rate covenant in a revenue bond?"
+    back: "A promise to set fees high enough to cover operating costs and debt service with a margin."
+  - id: idr
+    bite: "General obligation and revenue bonds"
+    front: "Whose credit stands behind an industrial development revenue bond?"
+    back: "The private company that uses the project and makes the lease payments."
+  - id: notes
+    bite: "Short-term notes"
+    front: "What repays a bond anticipation note (BAN)?"
+    back: "A long-term bond to be sold later."
+  - id: exempt
+    bite: "The tax exemption"
+    front: "Which municipal bonds are free of tax in every state?"
+    back: "Bonds of Puerto Rico, Guam and the US Virgin Islands (triple tax-exempt)."
+  - id: tey
+    bite: "The tax exemption"
+    front: "Why do municipal bonds rarely belong in an IRA?"
+    back: "The IRA already shelters income, so the tax exemption is wasted and the investor accepts a lower yield for nothing."
+  - id: amt
+    bite: "Exceptions and special cases"
+    front: "Which municipal bonds can pay interest subject to the AMT?"
+    back: "Private activity bonds."
+  - id: deminimis
+    bite: "Exceptions and special cases"
+    front: "What is the de minimis rule for municipal market discount?"
+    back: "A discount under 0.25 point per full year to maturity is taxed as capital gain; above that, the whole discount is ordinary income."
+  - id: comp
+    bite: "How new bonds are sold"
+    front: "How is a competitive municipal sale won?"
+    back: "By the syndicate whose sealed bid gives the lowest true interest cost to the issuer."
+  - id: priority
+    bite: "How new bonds are sold"
+    front: "In what order does a syndicate usually fill municipal orders?"
+    back: "Pre-sale, group net, designated, then member orders."
+  - id: os
+    bite: "How new bonds are sold"
+    front: "Is a municipal official statement filed with the SEC?"
+    back: "No. Municipal issuers are exempt from registration, but anti-fraud rules apply and underwriters must deliver it."
+  - id: serial
+    bite: "Serial bonds and secondary trading"
+    front: "What is a serial bond issue?"
+    back: "One issue with bonds maturing in successive years, each with its own coupon and yield."
+  - id: emma
+    bite: "Serial bonds and secondary trading"
+    front: "What can investors find on EMMA?"
+    back: "Municipal trade prices (reported within 15 minutes), official statements and continuing disclosures, free."
+  - id: go-credit
+    bite: "Judging a municipal issuer"
+    front: "Name four things analysts study for a GO bond."
+    back: "The economy and tax base, the debt burden, finances and reserves, and pension liabilities (and governance)."
+  - id: dsc
+    bite: "Judging a municipal issuer"
+    front: "How is debt service coverage calculated?"
+    back: "Net revenues (revenues minus operating costs) ÷ annual principal and interest."
+  - id: ch9
+    bite: "Defaults and bankruptcy"
+    front: "Can a state file for bankruptcy?"
+    back: "No. Local governments can file under Chapter 9, only if their state allows it."
+  - id: detroit
+    bite: "Defaults and bankruptcy"
+    front: "Name two large municipal defaults."
+    back: "Detroit's 2013 bankruptcy (about $18 billion of debts) and Puerto Rico's restructuring under PROMESA (about $70 billion of bonds)."
+  - id: msrb
+    bite: "The MSRB and its rules"
+    front: "Who enforces MSRB rules?"
+    back: "FINRA for broker-dealers and bank regulators for bank dealers; the MSRB only writes them."
+  - id: g37
+    bite: "The MSRB and its rules"
+    front: "What is the penalty under Rule G-37?"
+    back: "A two-year ban on negotiated business with the issuer after a political contribution to one of its officials, above the $250 exception."
+  - id: 15c212
+    bite: "Continuing disclosure"
+    front: "How does Rule 15c2-12 make issuers disclose?"
+    back: "Underwriters may not deal in most new issues unless the issuer has agreed to file annual information and event notices."
+  - id: events
+    bite: "Continuing disclosure"
+    front: "How soon must a municipal issuer file an event notice?"
+    back: "Within 10 business days."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What did studies of EMMA trade data find about small trades?"
+    back: "Small retail trades paid much higher markups than large trades, which led to the markup disclosure rule."
+  - id: myth
+    bite: "VII. Common Misconceptions"
+    front: "Are revenue bonds backed by the city's taxes?"
+    back: "No. Only the project's revenue backs them, unless they are double-barreled."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why do some economists call the municipal tax exemption inefficient?"
+    back: "Part of the tax break goes to high-bracket investors rather than to the issuers it is meant to help."
