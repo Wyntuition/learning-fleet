@@ -18,7 +18,7 @@ A derivative is a contract whose value comes from something else: a share, a bon
 
 This primer teaches. It is not investment advice. Derivatives use leverage, and some positions can lose more than the money put in.
 
-Sister primers: [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [Return, Risk and the Time Value of Money](../equity-investing/return-and-risk.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md)
+Sister primers: [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [Return, Risk and the Time Value of Money](../equity-investing/return-and-risk.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md), [Technical Indicators, Breadth and Sentiment](../equity-investing/technical-indicators.md), [How Options Work](options-basics.md), [Option Strategies](option-strategies.md)
 
 ---
 

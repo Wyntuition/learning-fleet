@@ -1,0 +1,66 @@
+# Reference outline for asset-allocation.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III asset allocation readings ("Overview of Asset
+# Allocation", "Principles of Asset Allocation", "Asset Allocation with Real-World
+# Constraints"), Markowitz (1952), Brinson, Hood and Beebower (1986), Ibbotson and Kaplan
+# (2000), and the strategy parts of NASAA's Series 65 outline.
+sources:
+  - title: CFA Institute, Overview of Asset Allocation; Principles of Asset Allocation (CFA Program Level III, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Markowitz, H. Portfolio Selection, Journal of Finance (1952)
+    url: https://doi.org/10.1111/j.1540-6261.1952.tb01525.x
+  - title: Brinson, G., Hood, L. and Beebower, G. Determinants of Portfolio Performance, Financial Analysts Journal (1986)
+    url: https://doi.org/10.2469/faj.v42.n4.39
+  - title: Ibbotson, R. and Kaplan, P. Does Asset Allocation Policy Explain 40, 90, or 100 Percent of Performance? Financial Analysts Journal (2000)
+    url: https://doi.org/10.2469/faj.v56.n1.2327
+  - title: NASAA, Series 65 content outline (investment strategies)
+    url: https://www.nasaa.org/
+ideas:
+  - id: what
+    group: What asset allocation is
+    idea: Asset allocation divides a portfolio among asset classes and is the main decision about risk
+    terms: [asset allocation, asset class]
+  - id: saa-taa
+    group: What asset allocation is
+    idea: Strategic allocation is the long-term policy mix; tactical allocation is a short-term departure from it
+    terms: [strategic asset allocation, tactical asset allocation]
+    diagram: comparison
+  - id: importance
+    group: What asset allocation is
+    idea: Policy allocation explains most of the variation of a fund's returns over time, but not most of the difference between funds
+    terms: [policy portfolio]
+  - id: mvo
+    group: Mean-variance optimization
+    idea: Mean-variance optimization finds the portfolios with the highest expected return for each level of risk, the efficient frontier
+    terms: [mean-variance optimization, efficient frontier, correlation]
+    diagram: graph
+  - id: mvo-limits
+    group: Mean-variance optimization
+    idea: Optimizers are very sensitive to inputs and give extreme mixes; constraints, Black-Litterman and resampling help
+    terms: [estimation error, Black-Litterman]
+    level: intermediate
+  - id: risk-budget
+    group: Other approaches
+    idea: A 60/40 portfolio gets about 90% of its risk from shares; risk parity balances risk instead of money
+    terms: [risk contribution, risk parity]
+    level: intermediate
+  - id: liability
+    group: Other approaches
+    idea: Liability-relative allocation manages assets against what is owed, measuring surplus risk
+    terms: [liability-relative, surplus]
+  - id: goals
+    group: Other approaches
+    idea: Goals-based allocation gives each goal its own sub-portfolio with its own horizon and risk
+    terms: [goals-based]
+  - id: lifecycle
+    group: Other approaches
+    idea: Allocation changes over a life as human capital is used up; target-date funds follow a glide path
+    terms: [human capital, glide path, target-date fund]
+  - id: rebalancing
+    group: Putting it into practice
+    idea: Rebalancing brings weights back to the policy mix, using calendar or range rules
+    terms: [rebalancing, rebalancing range]
+    diagram: process
+  - id: constraints
+    group: Putting it into practice
+    idea: Real-world limits - size, liquidity, taxes, home bias and client preferences - shape the final mix
+    terms: [home bias]
