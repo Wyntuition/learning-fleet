@@ -1,0 +1,55 @@
+# Reference outline for institutional-investors.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III readings on institutional investors and
+# liability-driven investing, the CAIA curriculum on asset owners, Milliman pension funding
+# research, the NACUBO-Commonfund Study of Endowments, and the Santiago Principles.
+sources:
+  - title: CFA Institute, CFA Program Level III curriculum, Portfolio Management for Institutional Investors and Liability-Driven Investing
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Milliman, Pension Funding Index, December 2026
+    url: https://www.milliman.com/en/insight/pension-funding-index-december-2026
+  - title: NACUBO and Commonfund, 2025 NACUBO-Commonfund Study of Endowments (as reported by ai-CIO)
+    url: https://www.ai-cio.com/news/turbulent-year-university-endowments-report-average-return/
+  - title: Norges Bank Investment Management, Half-year report 2026
+    url: https://www.nbim.no/en/news-and-insights/reports/2026/half-year-report-2026/
+  - title: Foley and Lardner, Changes to the College and University Endowment Tax (July 2025)
+    url: https://www.foley.com/insights/publications/2025/07/changes-to-the-college-and-university-endowment-tax/
+ideas:
+  - id: types
+    group: Who they are
+    idea: Institutional investors such as pensions, endowments, insurers and sovereign funds invest for what they owe, so their liabilities shape their portfolios
+    terms: [institutional investor, liabilities]
+    diagram: comparison
+  - id: db
+    group: Pension funds
+    idea: A defined benefit plan's funded ratio compares assets with the present value of promised benefits, which rises when discount rates fall
+    terms: [defined benefit plan, funded ratio, discount rate]
+  - id: ldi
+    group: Pension funds
+    idea: Liability-driven investing matches the interest rate sensitivity of liabilities with a hedging portfolio and seeks return with the rest
+    terms: [liability-driven investing, surplus, hedging portfolio]
+    diagram: process
+  - id: glidepath
+    group: Pension funds
+    idea: As funded status improves, plans move along a glide path toward more hedging and often transfer the risk to an insurer
+    terms: [glide path, pension risk transfer]
+    diagram: graph
+  - id: leverage
+    group: Pension funds
+    idea: The 2022 UK gilt crisis showed that leveraged hedges need cash for collateral calls when rates jump
+    terms: [collateral call]
+  - id: endowments
+    group: Endowments, insurers and sovereign funds
+    idea: Endowments and foundations have very long horizons and spending rules, which let them hold illiquid, equity-like assets
+    terms: [endowment, spending rule, intergenerational equity]
+  - id: insurers
+    group: Endowments, insurers and sovereign funds
+    idea: Insurers invest mainly in bonds matched to policy liabilities, within regulatory capital rules
+    terms: [asset-liability management, risk-based capital]
+  - id: swf
+    group: Endowments, insurers and sovereign funds
+    idea: Sovereign wealth funds invest national wealth for stabilization, saving for future generations or development
+    terms: [sovereign wealth fund]
+  - id: governance
+    group: Governance
+    idea: Boards and investment committees set policy and delegate to staff, consultants or an outsourced CIO, under fiduciary duty
+    terms: [fiduciary duty, outsourced chief investment officer]

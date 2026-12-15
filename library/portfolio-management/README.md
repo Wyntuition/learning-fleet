@@ -24,8 +24,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 1 | [Clients, Objectives and the Investment Policy Statement](investment-policy.md) | intro | Profiling a client: return objectives, risk tolerance, time horizon, liquidity, taxes, legal and unique needs, and writing them into an investment policy statement. |
-| 2 | Managing Private Wealth *(planned)* | intermediate | Advising individuals and families: the life cycle, human capital, tax-aware investing, trusts and estate planning, concentrated positions, and behavioral coaching. |
-| 3 | Institutional Investors and Liability-Driven Investing *(planned)* | intermediate | How pension funds, endowments, foundations, insurers and sovereign funds invest, and how liability-driven investing matches assets to what is owed. |
+| 2 | [Managing Private Wealth](private-wealth.md) | intermediate | Advising individuals and families: the life cycle, human capital, tax-aware investing, trusts and estate planning, concentrated positions, and behavioral coaching. |
+| 3 | [Institutional Investors and Liability-Driven Investing](institutional-investors.md) | intermediate | How pension funds, endowments, foundations, insurers and sovereign funds invest, and how liability-driven investing matches assets to what is owed. |
 
 ### Tier 2 · Theory and Expectations
 
@@ -52,7 +52,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | 12 | Trading, Rebalancing and Tax Management *(planned)* | intermediate | Implementation costs and trade execution, rebalancing rules, cash management, tax-loss harvesting and asset location. |
 | 13 | [Portfolio Risk Management](risk-management.md) | advanced | Measuring and controlling risk: volatility and tracking error, value at risk and expected shortfall, stress tests, drawdowns, liquidity and leverage, and hedging overlays. |
 | 14 | [Performance Measurement, Attribution and GIPS](performance-evaluation.md) | intermediate | Time-weighted and money-weighted returns, benchmarks, risk-adjusted measures, return attribution, and the Global Investment Performance Standards. |
-| 15 | Selecting Investment Managers *(planned)* | intermediate | Investment and operational due diligence, fees and fee structures, separating skill from luck, and monitoring and firing managers. |
+| 15 | [Selecting Investment Managers](manager-selection.md) | intermediate | Investment and operational due diligence, fees and fee structures, separating skill from luck, and monitoring and firing managers. |
 
 ---
 

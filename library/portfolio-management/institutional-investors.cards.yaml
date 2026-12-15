@@ -1,0 +1,75 @@
+# Flash cards for institutional-investors.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: liabilities
+    bite: "Investing for what is owed"
+    front: "What shapes an institutional investor's whole portfolio?"
+    back: "Its liabilities: the size, timing and certainty of the payments it owes or plans to make."
+  - id: cash-risky
+    bite: "Investing for what is owed"
+    front: "Why is cash risky for a pension that owes payments in 30 years?"
+    back: "If rates fall, the value of its promises rises while cash earns less."
+  - id: funded
+    bite: "Defined benefit pensions and the funded ratio"
+    front: "What is the funded ratio?"
+    back: "Market value of assets ÷ present value of liabilities."
+  - id: milliman
+    bite: "Defined benefit pensions and the funded ratio"
+    front: "What was the Milliman 100 funded ratio at the end of November 2026?"
+    back: "111.2% ($1.258 trillion of assets against $1.131 trillion of liabilities, discount rate 6.21%)."
+  - id: ldi
+    bite: "Liability-driven investing"
+    front: "What does LDI aim to control?"
+    back: "The volatility of surplus (assets minus liabilities), not of assets alone."
+  - id: ldi-math
+    bite: "Liability-driven investing"
+    front: "Liabilities of $1,000M have a duration of 12. How much of a duration-15 bond portfolio hedges them fully?"
+    back: "1,000 × 12 ÷ 15 = $800 million."
+  - id: glide
+    bite: "Glide paths and pension risk transfer"
+    front: "What is a pension glide path?"
+    back: "A plan to raise the hedge ratio and move from growth assets to hedging assets as the funded ratio rises."
+  - id: prt
+    bite: "Glide paths and pension risk transfer"
+    front: "What is pension risk transfer?"
+    back: "An insurer takes over promised pension payments in return for a premium."
+  - id: gilt
+    bite: "When hedging goes wrong: the 2022 gilt crisis"
+    front: "What was the real problem for UK LDI funds in 2022?"
+    back: "Liquidity: leveraged hedges needed cash for collateral calls when gilt yields jumped."
+  - id: boe
+    bite: "When hedging goes wrong: the 2022 gilt crisis"
+    front: "What did the Bank of England do on 28 September 2022?"
+    back: "It offered to buy up to £65 billion of long-dated gilts to restore order."
+  - id: spending
+    bite: "Endowments and foundations"
+    front: "What is a spending rule, and what idea guides it?"
+    back: "A rule paying out a set share, often 4% to 5%, of a smoothed asset value; it serves intergenerational equity."
+  - id: endow-tax
+    bite: "Endowments and foundations"
+    front: "What is the top US endowment excise tax rate from 2026?"
+    back: "8%, for the richest schools per student (the old flat rate was 1.4%)."
+  - id: rbc
+    bite: "Insurance companies"
+    front: "How do risk-based capital rules shape insurers' portfolios?"
+    back: "Riskier assets need more capital, so equities and low-rated bonds are costly to hold."
+  - id: swf
+    bite: "Sovereign wealth funds"
+    front: "Name the three main types of sovereign wealth fund."
+    back: "Stabilization, savings and development funds."
+  - id: ocio
+    bite: "Boards, committees and delegation"
+    front: "What is fiduciary duty?"
+    back: "The duty to act prudently and solely in the interest of beneficiaries."
+  - id: know
+    bite: "V. How We Know"
+    front: "Where do US endowment return data come from?"
+    back: "The annual NACUBO-Commonfund Study of Endowments."
+  - id: miscon
+    bite: "VI. Common Misconceptions"
+    front: "Did LDI fail in 2022 because the hedges were wrong?"
+    back: "No. The hedges matched liabilities; the problem was cash for collateral calls on leveraged positions."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What return do many US public pension plans assume?"
+    back: "About 7% a year; whether it is realistic is debated."

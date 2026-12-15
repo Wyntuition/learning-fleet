@@ -1,0 +1,79 @@
+# Flash cards for private-wealth.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: goals
+    bite: "Goals and the life cycle"
+    front: "In goals-based investing, how are essential and aspirational goals funded?"
+    back: "Essential goals with low-risk assets; aspirational goals can take more risk."
+  - id: lifecycle
+    bite: "Goals and the life cycle"
+    front: "What changes for a client near and in retirement?"
+    back: "They stop adding money and start drawing it down, and the risk of running out becomes central."
+  - id: hc
+    bite: "Human capital"
+    front: "What is total wealth?"
+    back: "Human capital (present value of future earnings) plus financial capital."
+  - id: hc-type
+    bite: "Human capital"
+    front: "Who should hold more bonds: someone with bond-like or stock-like income?"
+    back: "Someone with stock-like income, because their human capital already carries market risk."
+  - id: capacity
+    bite: "Ability and willingness to take risk"
+    front: "What are the two parts of risk tolerance an adviser assesses?"
+    back: "Risk capacity (ability to bear losses) and willingness to bear them."
+  - id: conflict
+    bite: "Ability and willingness to take risk"
+    front: "When capacity and willingness disagree, which do advisers usually lean toward?"
+    back: "The lower of the two."
+  - id: location
+    bite: "Tax-aware investing"
+    front: "Where do taxable bonds and REITs often go under asset location?"
+    back: "In tax-deferred accounts, because their income is taxed at ordinary rates."
+  - id: washsale
+    bite: "Tax-aware investing"
+    front: "What is the wash sale rule?"
+    back: "A loss is disallowed for now if a substantially identical security is bought within 30 days before or after the sale."
+  - id: trusts
+    bite: "Trusts and estate planning"
+    front: "Does a revocable trust remove assets from the taxable estate?"
+    back: "No. Its benefits are probate avoidance, privacy and management; an irrevocable trust is used to move assets out."
+  - id: exemption
+    bite: "Trusts and estate planning"
+    front: "What are the 2027 federal estate exemption and annual gift exclusion?"
+    back: "$15.48 million per person and $20,000 per recipient a year."
+  - id: collar
+    bite: "Concentrated positions"
+    front: "What is a collar on a concentrated stock?"
+    back: "Buying a put and selling a call, which limits losses below the put strike and gains above the call strike."
+  - id: exchange
+    bite: "Concentrated positions"
+    front: "How does an exchange fund help a concentrated holder?"
+    back: "Shares are pooled with others' stocks; after at least seven years the investor can take a diversified basket without a taxable sale."
+  - id: sequence
+    bite: "Turning wealth into income"
+    front: "What is sequence-of-returns risk?"
+    back: "The risk that poor returns early in retirement, while withdrawals are made, do lasting damage."
+  - id: bengen
+    bite: "Turning wealth into income"
+    front: "What did Bengen (1994) find?"
+    back: "4% of the starting portfolio, raised for inflation, lasted at least 30 years in every US period he tested."
+  - id: family
+    bite: "Families and family offices"
+    front: "What is a family office?"
+    back: "A private firm that manages a wealthy family's investments, taxes, legal affairs and philanthropy."
+  - id: gap
+    bite: "Behavioral coaching"
+    front: "What is the behavior gap?"
+    back: "The difference between funds' returns and their investors' returns, caused by buying and selling at the wrong times."
+  - id: know
+    bite: "V. How We Know"
+    front: "How is the behavior gap measured?"
+    back: "By comparing funds' time-weighted returns with dollar-weighted investor returns, using monthly flows."
+  - id: miscon
+    bite: "VI. Common Misconceptions"
+    front: "Do average returns alone decide whether retirement money lasts?"
+    back: "No. The order of returns matters; early losses during withdrawals do lasting harm."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What is the annuity puzzle?"
+    back: "Many economists see annuities as valuable, yet few retirees buy them."
