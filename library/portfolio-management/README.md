@@ -43,13 +43,13 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | 8 | [Alternative Investments](alternative-investments.md) | intermediate | Real estate, hedge funds, commodities, infrastructure and digital assets: their returns, risks, fees, liquidity and role in a portfolio. |
 | 9 | [Private Equity, Private Credit and Private Markets](private-markets.md) | advanced | Fund structures, general and limited partners, the J-curve, buyouts and venture capital, private debt, valuation and due diligence. |
 | 10 | [Global Investing and Currency Management](global-investing.md) | intermediate | Investing across countries, emerging markets, currency risk and return, and hedging currency exposure with forwards. |
-| 11 | Sustainable and ESG Investing *(planned)* | intermediate | ESG integration, screening, thematic and impact investing, stewardship and proxy voting, ratings and their limits, and greenwashing rules. |
+| 11 | [Sustainable and ESG Investing](sustainable-investing.md) | intermediate | ESG integration, screening, thematic and impact investing, stewardship and proxy voting, ratings and their limits, and greenwashing rules. |
 
 ### Tier 4 · Running the Portfolio
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 12 | Trading, Rebalancing and Tax Management *(planned)* | intermediate | Implementation costs and trade execution, rebalancing rules, cash management, tax-loss harvesting and asset location. |
+| 12 | [Trading, Rebalancing and Tax Management](trading-and-rebalancing.md) | intermediate | Implementation costs and trade execution, rebalancing rules, cash management, tax-loss harvesting and asset location. |
 | 13 | [Portfolio Risk Management](risk-management.md) | advanced | Measuring and controlling risk: volatility and tracking error, value at risk and expected shortfall, stress tests, drawdowns, liquidity and leverage, and hedging overlays. |
 | 14 | [Performance Measurement, Attribution and GIPS](performance-evaluation.md) | intermediate | Time-weighted and money-weighted returns, benchmarks, risk-adjusted measures, return attribution, and the Global Investment Performance Standards. |
 | 15 | [Selecting Investment Managers](manager-selection.md) | intermediate | Investment and operational due diligence, fees and fee structures, separating skill from luck, and monitoring and firing managers. |

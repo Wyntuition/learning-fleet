@@ -1,0 +1,49 @@
+# Reference outline for trading-and-rebalancing.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III readings on trade strategy and execution and on
+# rebalancing, the CIPM curriculum, FINRA's best execution rule, Perold's implementation
+# shortfall, and Vanguard research on rebalancing.
+sources:
+  - title: CFA Institute, CFA Program Level III curriculum, Trade Strategy and Execution; Portfolio Rebalancing
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: FINRA Rule 5310, Best Execution and Interpositioning
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/5310
+  - title: Perold, A. F. The Implementation Shortfall, Paper versus Reality (Journal of Portfolio Management, 1988)
+  - title: Jaconetti, C. M., F. M. Kinniry and Y. Zilbering. Best Practices for Portfolio Rebalancing (Vanguard, 2010)
+  - title: IRS, Publication 550, Investment Income and Expenses
+    url: https://www.irs.gov/publications/p550
+ideas:
+  - id: costs
+    group: Trading costs
+    idea: Trading costs include explicit costs, the bid-ask spread, market impact, delay and the opportunity cost of trades not done
+    terms: [explicit costs, bid-ask spread, market impact]
+  - id: shortfall
+    group: Trading costs
+    idea: Implementation shortfall measures all of these costs against the price when the decision was made
+    terms: [implementation shortfall, decision price]
+  - id: execution
+    group: Trading costs
+    idea: Traders balance market impact against the risk of waiting, using algorithms such as VWAP, under a duty of best execution
+    terms: [trading algorithm, VWAP, best execution]
+    diagram: process
+  - id: drift
+    group: Rebalancing
+    idea: Without rebalancing, a portfolio drifts toward its best-performing, usually riskiest, assets; calendar and threshold rules bring it back
+    terms: [rebalancing, drift]
+    diagram: graph
+  - id: ranges
+    group: Rebalancing
+    idea: The best rebalancing range depends on costs, volatility, correlation and risk tolerance, and rebalancing is a contrarian strategy
+    terms: [rebalancing range]
+    diagram: comparison
+  - id: cash
+    group: Cash and transitions
+    idea: Uninvested cash creates cash drag, which index futures or ETFs can remove by equitizing it
+    terms: [cash drag, equitization]
+  - id: transitions
+    group: Cash and transitions
+    idea: Transition managers move portfolios between managers or allocations at low cost with in-kind transfers, crossing and hedging
+    terms: [transition management]
+  - id: tax
+    group: Tax management
+    idea: Tax-aware implementation chooses tax lots, harvests losses, places assets by account and rebalances with cash flows first
+    terms: [tax lot, tax-loss harvesting, asset location]
