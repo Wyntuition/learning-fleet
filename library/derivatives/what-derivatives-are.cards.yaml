@@ -1,0 +1,87 @@
+# Flash cards for what-derivatives-are.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: derivative
+    bite: "A contract on something else"
+    front: "What is a derivative?"
+    back: "A contract whose value depends on the price or level of something else, the underlying."
+  - id: underlying
+    bite: "A contract on something else"
+    front: "Give three kinds of underlying."
+    back: "Any three of: a share, bond or currency; an interest rate or stock index; a commodity; an event such as a default."
+  - id: families
+    bite: "Two families: commitments and choices"
+    front: "What is the difference between a forward commitment and a contingent claim?"
+    back: "In a forward commitment both sides must act. In a contingent claim one side has a choice (an option)."
+  - id: forward
+    bite: "Forwards"
+    front: "What is a forward contract, and what is its main risk?"
+    back: "A private agreement to trade later at a price fixed today. Its main risk is counterparty risk: the losing side may not pay."
+  - id: long-short
+    bite: "Forwards"
+    front: "Who gains if the price rises: the long or the short?"
+    back: "The long (the buyer)."
+  - id: futures
+    bite: "Futures"
+    front: "What two features of futures remove most counterparty risk?"
+    back: "Margin deposits and daily mark-to-market settlement, with a clearinghouse between the sides."
+  - id: call-put
+    bite: "Options"
+    front: "What rights do a call and a put give their buyer?"
+    back: "A call: the right to buy at the strike price. A put: the right to sell at the strike price. Both until expiration, for a premium."
+  - id: payoff
+    bite: "What an option buyer can win or lose"
+    front: "You buy a $50 call for $3. What is your break-even and your most you can lose?"
+    back: "Break-even $53. The most you can lose is the $3 premium."
+  - id: swap
+    bite: "Swaps"
+    front: "In an interest rate swap, what is swapped and what is not?"
+    back: "Fixed interest payments are swapped for floating ones on a notional amount. The notional itself is not exchanged."
+  - id: venues
+    bite: "Exchanges, over the counter, and clearing"
+    front: "What does a clearinghouse do?"
+    back: "It becomes the buyer to every seller and the seller to every buyer, holds margin, and pays if one side fails."
+  - id: size
+    bite: "How big the market is"
+    front: "At end-June 2025, how did OTC notional compare with gross market value?"
+    back: "Notional about $846 trillion; gross market value about $21.8 trillion."
+  - id: uses
+    bite: "Hedging, speculation and arbitrage"
+    front: "What are the three uses of derivatives?"
+    back: "Hedging (reducing a risk you have), speculation (taking risk for profit) and arbitrage (riskless profit from prices out of line)."
+  - id: leverage
+    bite: "Leverage"
+    front: "A futures position of $70,000 with $7,000 margin: what does a 5% price move do?"
+    back: "A $3,500 gain or loss: 50% of the margin."
+  - id: zero-sum
+    bite: "Zero-sum before costs"
+    front: "Why are derivatives called zero-sum?"
+    back: "Before costs, one side's gain is exactly the other side's loss."
+  - id: history
+    bite: "An old idea with a modern market"
+    front: "What happened in 1973 for options?"
+    back: "The Chicago Board Options Exchange opened, and Black and Scholes published their option pricing model."
+  - id: regulators
+    bite: "Who regulates derivatives"
+    front: "Which US agencies regulate derivatives?"
+    back: "The CFTC (futures, options on futures, most swaps) and the SEC (options on securities, security-based swaps)."
+  - id: dodd-frank
+    bite: "Who regulates derivatives"
+    front: "What did the Dodd-Frank Act (2010) change for swaps?"
+    back: "Standard swaps must be cleared and traded on regulated platforms, trades reported, and swap dealers registered."
+  - id: failures
+    bite: "When derivatives go wrong"
+    front: "Name two famous derivatives losses."
+    back: "Any two of: Barings 1995, LTCM 1998, AIG 2008, Archegos 2021."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "Who collects data on the OTC derivatives market?"
+    back: "The Bank for International Settlements, every six months since 1998; in the US, swap data repositories since Dodd-Frank."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Can buying an option lose more than you paid?"
+    back: "No. A bought option can lose only the premium. Writing options and trading futures can lose much more."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about derivatives."
+    back: "Clearinghouse resources in a crisis, same-day-expiry options, hidden leverage through swaps, or whether derivatives stabilize markets."

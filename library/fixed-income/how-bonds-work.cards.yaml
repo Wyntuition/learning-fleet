@@ -1,0 +1,107 @@
+# Flash cards for how-bonds-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: three-numbers
+    bite: "A loan you can trade"
+    front: "What three numbers describe a plain bond?"
+    back: "Par value (amount repaid), coupon (yearly interest as a % of par) and maturity (date of repayment)."
+  - id: coupon-pay
+    bite: "A loan you can trade"
+    front: "How much does a 5% coupon pay on a $1,000 bond each year?"
+    back: "$50 a year."
+  - id: semiannual
+    bite: "Cash flows known in advance"
+    front: "How do most US bonds pay their coupons?"
+    back: "Semiannually: a 5% $1,000 bond pays $25 every six months, then the principal at maturity."
+  - id: debt-equity
+    bite: "Debt and equity"
+    front: "How does a bondholder's claim differ from a shareholder's?"
+    back: "A bondholder is a creditor with a fixed claim, paid first. A shareholder is an owner with a residual claim, paid last."
+  - id: covenant
+    bite: "Indenture, covenants and trustee"
+    front: "What do the indenture, covenants and trustee do?"
+    back: "The indenture sets the terms, covenants are promises that protect lenders, and the trustee enforces them for all bondholders."
+  - id: seniority
+    bite: "Seniority: who is paid first"
+    front: "In a default, what is the order of payment?"
+    back: "Secured bonds, senior unsecured, subordinated, preferred shares, then common shares."
+  - id: zero
+    bite: "Fixed, floating and zero coupons"
+    front: "What does a $1,000 zero-coupon bond due in 10 years cost at a 5% yield?"
+    back: "$1,000 ÷ 1.05^10 = $613.91."
+  - id: floater
+    bite: "Fixed, floating and zero coupons"
+    front: "What reference rate do most new US floating-rate notes use?"
+    back: "SOFR, the Secured Overnight Financing Rate, which replaced USD LIBOR (ended 30 June 2023)."
+  - id: callable
+    bite: "Bonds with options"
+    front: "Why does a callable bond pay a higher yield?"
+    back: "The issuer will call it when rates fall, so the investor must reinvest at lower rates."
+  - id: putable
+    bite: "Bonds with options"
+    front: "Who holds the option in a putable bond and in a convertible bond?"
+    back: "The investor in both: sell back to the issuer (putable) or swap for shares (convertible)."
+  - id: tips
+    bite: "Inflation-linked bonds"
+    front: "How do TIPS protect against inflation?"
+    back: "Their principal rises with the CPI, and the coupon is paid on the adjusted principal."
+  - id: quote
+    bite: "Quoting prices: premium and discount"
+    front: "What does a bond price of 98.50 mean?"
+    back: "98.50% of par: $985 for a $1,000 bond. It trades at a discount."
+  - id: inverse
+    bite: "Why prices fall when rates rise"
+    front: "A 10-year 5% bond is at par. Yields rise to 6%. About what is its price?"
+    back: "$926.40. When yields rise, prices fall."
+  - id: rate-risk
+    bite: "Why prices fall when rates rise"
+    front: "What is interest rate risk?"
+    back: "The risk that a bond's price falls because market rates rise. It matters if you sell before maturity."
+  - id: ytm
+    bite: "Current yield and yield to maturity"
+    front: "What is the difference between current yield and yield to maturity?"
+    back: "Current yield = coupon ÷ price. YTM is the discount rate that makes all cash flows equal the price, so it includes the gain or loss at maturity."
+  - id: duration
+    bite: "Longer bonds move more"
+    front: "What does a duration of 7.7 mean?"
+    back: "A 1 percentage point rise in yield lowers the price by about 7.7%."
+  - id: sensitivity
+    bite: "Longer bonds move more"
+    front: "Which two features make a bond more sensitive to rates?"
+    back: "A longer maturity and a lower coupon."
+  - id: ig
+    bite: "Default and credit ratings"
+    front: "Where is the line between investment grade and high yield?"
+    back: "BBB− (S&P, Fitch) or Baa3 (Moody's) and above is investment grade; below is high yield."
+  - id: spread
+    bite: "Credit spreads"
+    front: "What is a credit spread?"
+    back: "A bond's yield minus the yield on a government bond of the same maturity."
+  - id: reinvest
+    bite: "Inflation, reinvestment, call and liquidity risk"
+    front: "What is reinvestment risk?"
+    back: "When rates fall, coupons and repaid principal must be reinvested at lower rates."
+  - id: trace
+    bite: "How bonds trade"
+    front: "Where do most bonds trade, and how are corporate bond prices made public?"
+    back: "Over-the-counter through dealers. Trades are reported to FINRA's TRACE and published."
+  - id: issuers
+    bite: "Who issues bonds"
+    front: "What are Treasury bills, notes and bonds?"
+    back: "Bills: one year or less. Notes: 2 to 10 years. Bonds: 20 and 30 years."
+  - id: role
+    bite: "Why investors hold bonds"
+    front: "What three roles do bonds play in a portfolio?"
+    back: "Income, stability and diversification (not guaranteed: in 2022 shares and bonds fell together)."
+  - id: how-know
+    bite: "VIII. How We Know"
+    front: "How do we know that credit ratings rank default risk?"
+    back: "Rating agencies publish yearly studies that follow every rated issuer and count defaults by rating class."
+  - id: misconception
+    bite: "IX. Common Misconceptions"
+    front: "If rates rise, do you lose money on a bond you hold to maturity?"
+    back: "No, if the issuer pays you receive what was promised. The loss is in market value and in missing the higher new rates."
+  - id: open-questions
+    bite: "X. Open Questions"
+    front: "Name an open question about the bond market."
+    back: "Liquidity in a crisis, the issuer-pays rating model, central clearing of Treasuries, or whether bonds still hedge shares."

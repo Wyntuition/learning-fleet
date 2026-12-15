@@ -15,7 +15,7 @@
 
 ## 2. Next batches (one PR each, 3 primers)
 - [x] 2.1 The Analyst's Workflow, Return/Risk/Time Value, Financial Ratios
-- [ ] 2.2 How Bonds Work, What Derivatives Are, How Securities Are Regulated
+- [x] 2.2 How Bonds Work, What Derivatives Are, How Securities Are Regulated
 - [ ] 2.2a Investment Policy Statement, Asset Allocation, Performance Measurement
 - [ ] 2.3 Business and Industry Analysis, Cost of Capital, Discounted Cash Flow
 - [ ] 2.4 How Options Work, Option Strategies, Bond Prices and Yields

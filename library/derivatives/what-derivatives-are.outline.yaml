@@ -1,0 +1,84 @@
+# Reference outline for what-derivatives-are.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I Derivatives readings ("Derivative Instrument and
+# Derivative Market Features", "Forward Commitment and Contingent Claim Features and
+# Instruments", "Derivative Benefits, Risks, and Issuer and Investor Uses"), Hull, Options,
+# Futures, and Other Derivatives, the BIS OTC derivatives statistics, and the options and
+# futures parts of FINRA's SIE and Series 7 outlines.
+sources:
+  - title: CFA Institute, Derivative Instrument and Derivative Market Features (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Hull, J. Options, Futures, and Other Derivatives, 11th ed. (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: BIS, OTC derivatives statistics at end-June 2025
+    url: https://www.bis.org/publ/otc_hy2511.htm
+  - title: CFTC, Basics of Futures Trading and Dodd-Frank Act pages
+    url: https://www.cftc.gov/
+  - title: FINRA, Series 7 and SIE content outlines (options)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+ideas:
+  - id: what
+    group: What a derivative is
+    idea: A derivative is a contract whose value comes from an underlying asset, rate or index
+    terms: [derivative, underlying]
+  - id: two-kinds
+    group: What a derivative is
+    idea: Derivatives are forward commitments (both sides must act) or contingent claims (one side has a choice)
+    terms: [forward commitment, contingent claim]
+    diagram: hierarchy
+  - id: forward
+    group: The four main contracts
+    idea: A forward is a private agreement to buy or sell later at a price fixed today, with counterparty risk
+    terms: [forward contract, counterparty risk, long, short]
+  - id: futures
+    group: The four main contracts
+    idea: Futures are standardized forwards traded on exchanges, with margin and daily settlement
+    terms: [futures contract, margin, mark-to-market]
+    diagram: comparison
+  - id: options
+    group: The four main contracts
+    idea: An option gives the buyer the right, not the duty, to buy (call) or sell (put) at the strike price, for a premium
+    terms: [call option, put option, premium, strike price, expiration]
+  - id: payoff
+    group: The four main contracts
+    idea: An option buyer's loss is limited to the premium while the gain can be large
+    terms: [break even]
+    diagram: graph
+  - id: swaps
+    group: The four main contracts
+    idea: A swap exchanges one stream of cash flows for another, such as fixed for floating interest
+    terms: [swap, interest rate swap, notional amount]
+  - id: venues
+    group: Markets
+    idea: Derivatives trade on exchanges or over the counter, and central clearing reduces counterparty risk
+    terms: [exchange-traded, over-the-counter, clearinghouse]
+    diagram: process
+  - id: size
+    group: Markets
+    idea: Notional amounts are huge but the market value at risk is much smaller
+    terms: [gross market value]
+    level: intermediate
+  - id: uses
+    group: Why people use derivatives
+    idea: Derivatives are used to hedge, to speculate and for arbitrage
+    terms: [hedging, speculation, arbitrage]
+  - id: leverage
+    group: Why people use derivatives
+    idea: Derivatives give leverage, so small price moves give large gains or losses
+    terms: [leverage]
+  - id: zero-sum
+    group: Why people use derivatives
+    idea: Before costs, one side's gain is the other side's loss
+    terms: [zero-sum]
+  - id: history
+    group: History and rules
+    idea: Derivatives are old, but modern markets grew after 1970 with financial futures, listed options and pricing models
+    terms: [Chicago Board Options Exchange, Black and Scholes]
+  - id: regulation
+    group: History and rules
+    idea: The CFTC and SEC regulate derivatives in the US; Dodd-Frank moved standard swaps to central clearing
+    terms: [CFTC, Dodd-Frank Act]
+  - id: failures
+    group: History and rules
+    idea: Large losses at Barings, LTCM, AIG and Archegos show how leverage and hidden positions spread risk
+    terms: [Barings, LTCM, Archegos]
+    level: intermediate

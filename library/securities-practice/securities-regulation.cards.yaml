@@ -1,0 +1,91 @@
+# Flash cards for securities-regulation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: tools
+    bite: "Disclosure and anti-fraud"
+    front: "What two main tools did Congress choose to regulate securities?"
+    back: "Disclosure (issuers tell the material facts) and anti-fraud rules (lies and omissions of material facts are illegal)."
+  - id: merits
+    bite: "Disclosure and anti-fraud"
+    front: "Does the SEC approve an investment as a good one?"
+    back: "No. The SEC does not judge the merits of any investment."
+  - id: howey
+    bite: "What counts as a security"
+    front: "What are the four parts of the Howey test?"
+    back: "An investment of money, in a common enterprise, with an expectation of profits, from the efforts of others."
+  - id: act-33
+    bite: "The Securities Act of 1933: new issues"
+    front: "What does the Securities Act of 1933 require of a public offering?"
+    back: "A registration statement filed with the SEC and a prospectus given to investors, with a cooling-off period of at least 20 days."
+  - id: exempt
+    bite: "The Securities Act of 1933: new issues"
+    front: "Is an exempt security free of the anti-fraud rules?"
+    back: "No. It is exempt from registration only."
+  - id: act-34
+    bite: "The Securities Exchange Act of 1934: trading and the SEC"
+    front: "Name three things the Securities Exchange Act of 1934 did."
+    back: "Any three of: created the SEC; registers exchanges and broker-dealers; requires 10-K, 10-Q and 8-K reports; bans manipulation and insider trading (Rule 10b-5); gives the Fed margin powers; allows SROs."
+  - id: insider
+    bite: "The Securities Exchange Act of 1934: trading and the SEC"
+    front: "What is insider trading?"
+    back: "Buying or selling while holding material non-public information, in breach of a duty."
+  - id: acts-40
+    bite: "The Trust Indenture Act and the 1940 Acts"
+    front: "Which 1940 laws cover funds and advisers?"
+    back: "The Investment Company Act (funds) and the Investment Advisers Act (advisers)."
+  - id: later
+    bite: "Later laws"
+    front: "What did Sarbanes-Oxley (2002) require?"
+    back: "CEO and CFO certification of financial reports, and the PCAOB to oversee auditors of public companies."
+  - id: sro
+    bite: "The SEC and the self-regulatory organizations"
+    front: "What is FINRA?"
+    back: "The self-regulatory organization for US broker-dealers, formed in 2007, overseen by the SEC. Not a government agency."
+  - id: msrb
+    bite: "The SEC and the self-regulatory organizations"
+    front: "Who enforces MSRB rules?"
+    back: "FINRA, the SEC and bank regulators. The MSRB writes rules but has no enforcement staff."
+  - id: states
+    bite: "The states"
+    front: "What are blue-sky laws, and who coordinates state regulators?"
+    back: "State securities laws, most based on the Uniform Securities Act. NASAA coordinates state regulators."
+  - id: reg-t
+    bite: "Other regulators"
+    front: "What does Regulation T do?"
+    back: "It limits broker-dealer credit for buying securities: generally 50% of the price for shares on margin."
+  - id: aml
+    bite: "Other regulators"
+    front: "What must a broker-dealer do under anti-money laundering law?"
+    back: "Have an AML program, verify new customers' identity, report cash over $10,000, and file suspicious activity reports."
+  - id: u4
+    bite: "Registration of firms and representatives"
+    front: "What is Form U4?"
+    back: "The form that registers a representative with FINRA and records their history, including discipline and complaints."
+  - id: brokercheck
+    bite: "Registration of firms and representatives"
+    front: "Where can the public check a broker's record?"
+    back: "FINRA's BrokerCheck website."
+  - id: bi-fiduciary
+    bite: "Best interest and fiduciary duty"
+    front: "Regulation Best Interest versus fiduciary duty: when does each apply?"
+    back: "Reg BI: broker-dealer recommendations to retail customers, at the time of each recommendation. Fiduciary duty: advisers, for the whole relationship."
+  - id: sipc
+    bite: "SIPC"
+    front: "What does SIPC protect, and what does it not?"
+    back: "Missing cash and securities when a broker-dealer fails, up to $500,000 including $250,000 cash. Not market losses."
+  - id: arbitration
+    bite: "Enforcement and disputes"
+    front: "Where do most customer-broker disputes go?"
+    back: "To arbitration through FINRA's dispute resolution forum."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "Where can you read company filings and adviser records?"
+    back: "SEC filings in EDGAR; brokers in BrokerCheck; advisers in the SEC's Investment Adviser Public Disclosure site."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Is FINRA a government agency?"
+    back: "No. It is a private, not-for-profit self-regulatory organization overseen by the SEC."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question in securities regulation."
+    back: "Which crypto tokens are securities, whether disclosure works, access to private markets, or whether self-regulation works."
