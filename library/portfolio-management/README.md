@@ -32,7 +32,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 4 | [Portfolio Theory and Asset Pricing](portfolio-theory.md) | advanced | Modern portfolio theory, correlation and the efficient frontier, the capital market line, CAPM and beta, and arbitrage pricing theory. |
-| 5 | Factor Investing and Investment Styles *(planned)* | intermediate | Value, size, momentum, quality and low volatility; growth versus value styles; smart beta; and how factor exposures explain returns. |
+| 5 | [Factor Investing and Investment Styles](factor-investing.md) | intermediate | Value, size, momentum, quality and low volatility; growth versus value styles; smart beta; and how factor exposures explain returns. |
 | 6 | [Capital Market Expectations](capital-market-expectations.md) | intermediate | Forecasting returns, risks and correlations of asset classes from economic growth, inflation, interest rates, valuations and the business cycle. |
 
 ### Tier 3 · Building the Portfolio

@@ -53,8 +53,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 14 | [The Analyst's Workflow](analyst-workflow.md) | intro | How a professional analyst works from idea to decision: screening, research, the model, the thesis, earnings seasons, and monitoring a position. |
 | 15 | [Forecasting and Financial Models](financial-modeling.md) | intermediate | Building a three-statement model: revenue drivers, margins, working capital, capital spending, scenarios and checks. |
-| 16 | Building an Investment Thesis *(planned)* | intermediate | Why a share is mispriced and what will correct it: the thesis, catalysts, target price, risks, and the structure of a research report. |
-| 17 | Building an Equity Portfolio *(planned)* | intermediate | Position sizing, diversification, benchmarks, factor exposure, rebalancing, and measuring performance and risk. |
+| 16 | [Building an Investment Thesis](investment-thesis.md) | intermediate | Why a share is mispriced and what will correct it: the thesis, catalysts, target price, risks, and the structure of a research report. |
+| 17 | [Building an Equity Portfolio](portfolio-construction.md) | intermediate | Position sizing, diversification, benchmarks, factor exposure, rebalancing, and measuring performance and risk. |
 | 18 | [Ethics and Standards for Analysts](professional-ethics.md) | intro | The CFA Institute Code and Standards, conflicts of interest, insider information, fair dealing, and independence in research. |
 
 ---

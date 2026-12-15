@@ -18,7 +18,7 @@ The other primers on this shelf each teach one tool: reading statements, ratios,
 
 This primer teaches. It is not investment advice. It describes common practice at US and European firms; each firm has its own process.
 
-Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Reading Financial Statements](financial-statements.md), [Financial Ratios and Analysis](ratio-analysis.md), [Ethics and Standards for Analysts](professional-ethics.md), [Forecasting and Financial Models](financial-modeling.md), [Managing Bond Portfolios](../fixed-income/bond-portfolios.md), [Market Efficiency and Investor Behavior](market-efficiency.md), [Earnings Quality and Accounting Red Flags](earnings-quality.md), [Business and Industry Analysis](business-and-industry-analysis.md), [Technical Analysis: Charts, Trends and Patterns](technical-analysis.md)
+Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Reading Financial Statements](financial-statements.md), [Financial Ratios and Analysis](ratio-analysis.md), [Building an Investment Thesis](investment-thesis.md), [Building an Equity Portfolio](portfolio-construction.md), [Ethics and Standards for Analysts](professional-ethics.md), [Forecasting and Financial Models](financial-modeling.md), [Managing Bond Portfolios](../fixed-income/bond-portfolios.md), [Market Efficiency and Investor Behavior](market-efficiency.md), [Earnings Quality and Accounting Red Flags](earnings-quality.md), [Business and Industry Analysis](business-and-industry-analysis.md), [Technical Analysis: Charts, Trends and Patterns](technical-analysis.md)
 
 ---
 
