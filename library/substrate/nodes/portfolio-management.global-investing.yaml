@@ -7,3 +7,4 @@ prerequisites:
   - portfolio-management.asset-allocation
   - derivatives.forwards-and-futures
 discipline: portfolio-management
+primer_path: library/portfolio-management/global-investing.md

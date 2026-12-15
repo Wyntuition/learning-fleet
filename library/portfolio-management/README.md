@@ -40,9 +40,9 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 7 | [Asset Allocation](asset-allocation.md) | intermediate | Strategic and tactical asset allocation, mean-variance and its limits, liability-relative and goals-based allocation, and real-world constraints. |
-| 8 | Alternative Investments *(planned)* | intermediate | Real estate, hedge funds, commodities, infrastructure and digital assets: their returns, risks, fees, liquidity and role in a portfolio. |
-| 9 | Private Equity, Private Credit and Private Markets *(planned)* | advanced | Fund structures, general and limited partners, the J-curve, buyouts and venture capital, private debt, valuation and due diligence. |
-| 10 | Global Investing and Currency Management *(planned)* | intermediate | Investing across countries, emerging markets, currency risk and return, and hedging currency exposure with forwards. |
+| 8 | [Alternative Investments](alternative-investments.md) | intermediate | Real estate, hedge funds, commodities, infrastructure and digital assets: their returns, risks, fees, liquidity and role in a portfolio. |
+| 9 | [Private Equity, Private Credit and Private Markets](private-markets.md) | advanced | Fund structures, general and limited partners, the J-curve, buyouts and venture capital, private debt, valuation and due diligence. |
+| 10 | [Global Investing and Currency Management](global-investing.md) | intermediate | Investing across countries, emerging markets, currency risk and return, and hedging currency exposure with forwards. |
 | 11 | Sustainable and ESG Investing *(planned)* | intermediate | ESG integration, screening, thematic and impact investing, stewardship and proxy voting, ratings and their limits, and greenwashing rules. |
 
 ### Tier 4 · Running the Portfolio

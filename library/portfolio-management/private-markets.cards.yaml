@@ -1,0 +1,79 @@
+# Flash cards for private-markets.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: gp-lp
+    bite: "Partners, commitments and capital calls"
+    front: "In a private fund, who are the general partner and the limited partners?"
+    back: "The GP is the private equity or credit firm that runs the fund and makes the decisions; the LPs are the investors, with limited liability and no say in single deals."
+  - id: call
+    bite: "Partners, commitments and capital calls"
+    front: "What is a capital call, and why must LPs keep liquid assets?"
+    back: "A demand from the GP for part of the LP's commitment when it finds a deal; an LP that cannot pay faces heavy penalties."
+  - id: fees
+    bite: "Fees, carry and the waterfall"
+    front: "What are the traditional management fee, carry and hurdle rate?"
+    back: "About 2% a year of committed capital, 20% of profits, paid after LPs get their money back plus a preferred return of commonly 8% a year."
+  - id: waterfall
+    bite: "Fees, carry and the waterfall"
+    front: "What does a clawback clause do?"
+    back: "It requires the GP to return carry if later losses mean it was overpaid."
+  - id: jcurve
+    bite: "The J-curve"
+    front: "Why do LPs' cumulative cash flows follow a J-curve?"
+    back: "Early on they pay fees and capital calls before investments grow; later, distributions flow back as investments are sold."
+  - id: lbo
+    bite: "Buyouts"
+    front: "What are the three return levers of a leveraged buyout?"
+    back: "Earnings growth, debt paydown and multiple expansion."
+  - id: lbo-math
+    bite: "Buyouts"
+    front: "$400M of equity and $600M of debt buy a company for $1,000M. It is sold for $1,500M with $400M debt left. What is the multiple of money?"
+    back: "Equity = $1,500M − $400M = $1,100M; $1,100M ÷ $400M = 2.75 times."
+  - id: vc
+    bite: "Venture capital, growth equity and secondaries"
+    front: "Why does access to the best managers matter so much in venture capital?"
+    back: "Returns follow a power law: a fund's result often depends on one or two big winners."
+  - id: secondaries
+    bite: "Venture capital, growth equity and secondaries"
+    front: "What are secondaries, and what conflict do continuation funds raise?"
+    back: "Trades in existing private fund interests; in a continuation fund the GP is on both sides of the price."
+  - id: credit
+    bite: "Private credit"
+    front: "What is direct lending?"
+    back: "A fund lends directly to a mid-sized company, usually PE-owned, with a senior secured, floating-rate loan."
+  - id: credit-2026
+    bite: "Private credit"
+    front: "What happened to several semi-liquid private credit funds in 2026?"
+    back: "Withdrawal requests went above their quarterly limits and they had to limit redemptions."
+  - id: irr
+    bite: "IRR, multiples and public market equivalents"
+    front: "What is a weakness of IRR, and what does TVPI ignore?"
+    back: "IRR can be raised by returning cash early or delaying calls and says nothing about how much money was made; TVPI ignores time."
+  - id: pme
+    bite: "IRR, multiples and public market equivalents"
+    front: "What does a public market equivalent answer?"
+    back: "Whether the fund beat a public index, by investing the same cash flows in the index at the same times."
+  - id: nav
+    bite: "Valuation and reported risk"
+    front: "Why do private fund NAVs understate risk?"
+    back: "They are GP estimates that lag public markets and are smoothed, so reported volatility and correlation look too low."
+  - id: pacing
+    bite: "Selection, pacing and access"
+    front: "What is commitment pacing?"
+    back: "Planning how much to commit each year, across vintage years, with models of when capital is called and returned."
+  - id: spread
+    bite: "Selection, pacing and access"
+    front: "Why does manager selection dominate private market results?"
+    back: "The gap between top- and bottom-quartile funds is very large, often over 10 percentage points a year of IRR for buyouts."
+  - id: know
+    bite: "V. How We Know"
+    front: "How were private fund valuation lags measured?"
+    back: "By comparing reported NAVs with later sale prices and with public market moves over the same period."
+  - id: miscon
+    bite: "VI. Common Misconceptions"
+    front: "Is a fund that looks bad in year 2 a bad fund?"
+    back: "Not necessarily; the J-curve makes early returns negative, so judge funds later in their life."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question about private credit."
+    back: "How it will perform in a recession, since it has grown enormously without a deep downturn at its current size."

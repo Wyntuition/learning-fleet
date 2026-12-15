@@ -7,3 +7,4 @@ prerequisites:
   - portfolio-management.alternative-investments
   - equity-investing.discounted-cash-flow
 discipline: portfolio-management
+primer_path: library/portfolio-management/private-markets.md
