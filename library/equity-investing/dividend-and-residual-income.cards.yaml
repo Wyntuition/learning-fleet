@@ -1,0 +1,71 @@
+# Flash cards for dividend-and-residual-income.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: ddm
+    bite: "Value as the present value of dividends"
+    front: "What does the dividend discount model say?"
+    back: "A share is worth the present value of all expected future dividends, discounted at the required return."
+  - id: seller
+    bite: "Value as the present value of dividends"
+    front: "Why does the DDM still apply to an investor who will sell in five years?"
+    back: "The sale price depends on the dividends the next owner expects."
+  - id: gordon
+    bite: "The Gordon growth model"
+    front: "Gordon growth model formula?"
+    back: "Value = D₁ ÷ (r − g), with D₁ = D₀ × (1 + g)."
+  - id: implied
+    bite: "The Gordon growth model"
+    front: "Implied required return from the Gordon model?"
+    back: "D₁ ÷ price + g: dividend yield plus growth."
+  - id: multi
+    bite: "Multistage models"
+    front: "How does a multistage DDM work?"
+    back: "Forecast dividends through a high-growth period, add a terminal (Gordon) value at its end, and discount everything to today."
+  - id: multi-ex
+    bite: "Multistage models"
+    front: "D₀ $2, 10% growth for 3 years then 4%, r = 9%. Value?"
+    back: "About $48.87."
+  - id: sgr
+    bite: "Where growth comes from, and when it adds value"
+    front: "Sustainable growth rate formula?"
+    back: "g = retention ratio × ROE."
+  - id: pvgo
+    bite: "Where growth comes from, and when it adds value"
+    front: "When is PVGO positive?"
+    back: "When reinvested earnings earn ROE above the required return."
+  - id: pe
+    bite: "The justified P/E"
+    front: "Justified forward P/E formula?"
+    back: "Payout ratio ÷ (r − g)."
+  - id: ri
+    bite: "Valuing from book value"
+    front: "Residual income formula and the model's value?"
+    back: "RI = earnings − r × starting book value; value = book value + PV of future residual income."
+  - id: pb
+    bite: "Valuing from book value"
+    front: "Justified P/B formula?"
+    back: "1 + (ROE − r) ÷ (r − g)."
+  - id: clean
+    bite: "Valuing from book value"
+    front: "What is the clean surplus relation?"
+    back: "Ending book value = starting book value + earnings − dividends."
+  - id: fade
+    bite: "Fading residual income"
+    front: "What does a persistence factor near 0 imply?"
+    back: "Residual income fades fast, as in a competitive industry."
+  - id: choose
+    bite: "Which model fits which company"
+    front: "When is residual income better than a DDM?"
+    back: "For firms with no dividends, negative free cash flow for years, or mostly financial assets such as banks and insurers."
+  - id: know
+    bite: "V. How We Know"
+    front: "Which model explained prices best in Francis, Olsson and Oswald (2000)?"
+    back: "Residual income, mainly because less value depends on terminal values."
+  - id: misc
+    bite: "VI. Common Misconceptions"
+    front: "Does more growth always mean more value?"
+    back: "No. Only when ROE exceeds the required return."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Why do buybacks complicate dividend models?"
+    back: "Many companies return more cash by buybacks than dividends, so dividends understate payouts."
