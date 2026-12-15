@@ -1,0 +1,54 @@
+# Reference outline for forwards-and-futures.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II derivatives readings on forward commitments
+# (pricing and valuation of forwards and futures), Hull's Options, Futures, and Other
+# Derivatives chapters on futures markets and forward and futures prices, and CFTC and
+# CME Group education on margin, settlement and delivery.
+sources:
+  - title: CFA Institute, Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities (Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Hull, Options, Futures, and Other Derivatives, 11th ed. (2021), chapters 2 and 5
+    url: https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938
+  - title: CME Group Education, Understanding Futures Margin and Futures Expiration and Settlement
+    url: https://www.cmegroup.com/education/courses/introduction-to-futures.html
+  - title: CFTC, Basics of Futures Trading
+    url: https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm
+ideas:
+  - id: contracts
+    group: The contracts
+    idea: A futures contract is a standardized forward with set size, quality, delivery months and tick value, traded on an exchange
+    terms: [contract specification, contract multiplier, open interest]
+    diagram: comparison
+  - id: clearing
+    group: The contracts
+    idea: A clearinghouse becomes buyer to every seller and seller to every buyer, which removes most counterparty risk
+    terms: [clearinghouse, novation]
+  - id: margin
+    group: Margin and marking to market
+    idea: Futures margin is a performance bond; daily settlement moves gains and losses and a call restores the account to initial margin
+    terms: [initial margin, maintenance margin, variation margin, marking to market]
+    diagram: process
+  - id: closeout
+    group: Margin and marking to market
+    idea: Most futures are closed out by an offsetting trade; the rest are settled by delivery or in cash
+    terms: [offsetting trade, cash settlement, physical delivery]
+  - id: carry
+    group: Pricing
+    idea: The no-arbitrage forward price is the spot price grown at the financing rate, plus storage costs, minus income and convenience yield
+    terms: [cost of carry, convenience yield]
+  - id: arbitrage
+    group: Pricing
+    idea: If the futures price is too high or low, cash-and-carry or reverse cash-and-carry arbitrage pushes it back
+    terms: [cash-and-carry arbitrage]
+  - id: value
+    group: Pricing
+    idea: A forward is worth zero when made; later its value is the discounted difference between the new and the original forward price
+    terms: [forward value]
+  - id: basis
+    group: Basis and the futures curve
+    idea: The basis is spot minus futures, and it converges to zero at expiry
+    terms: [basis, convergence]
+  - id: curve
+    group: Basis and the futures curve
+    idea: Futures curves are in contango when they slope up and backwardation when they slope down; rolling contracts earns or loses roll yield
+    terms: [contango, backwardation, roll yield]
+    diagram: graph

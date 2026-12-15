@@ -1,0 +1,83 @@
+# Flash cards for best-interest.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: rec
+    bite: "Knowing what the customer needs"
+    front: "What makes a communication a recommendation?"
+    back: "Given its content and context, it would reasonably be seen as a call to action: buy, sell, hold, follow a strategy or open an account type."
+  - id: profile
+    bite: "Knowing what the customer needs"
+    front: "Name six items of a customer's investment profile."
+    back: "Any six of: age, other investments, financial situation and needs, tax status, objectives, experience, time horizon, liquidity needs, risk tolerance."
+  - id: regbi
+    bite: "What Reg BI requires"
+    front: "When did firms have to comply with Reg BI, and whom does it protect?"
+    back: "From June 30, 2020; retail customers: natural persons using advice mainly for personal purposes, with no wealth test."
+  - id: monitor
+    bite: "What Reg BI requires"
+    front: "Does Reg BI require a broker to monitor the account?"
+    back: "No, unless the firm agrees to; it applies at the time of each recommendation."
+  - id: four
+    bite: "The four obligations"
+    front: "What are the four component obligations of Reg BI?"
+    back: "Disclosure, care, conflict of interest and compliance."
+  - id: advisor-title
+    bite: "The four obligations"
+    front: "What is presumed if a broker-only representative calls themselves an 'advisor'?"
+    back: "A violation of the Reg BI disclosure obligation."
+  - id: care
+    bite: "Three bases and the alternatives"
+    front: "What are the three parts of the care obligation?"
+    back: "Reasonable basis, customer-specific basis, and a reasonable (not excessive) series of transactions."
+  - id: alternatives
+    bite: "Three bases and the alternatives"
+    front: "What must always be considered under the care obligation?"
+    back: "Costs, along with reasonably available alternatives offered by the firm."
+  - id: turnover
+    bite: "Excessive trading"
+    front: "How are turnover and cost-to-equity calculated?"
+    back: "Turnover = yearly purchases ÷ average equity. Cost-to-equity = yearly costs ÷ average equity."
+  - id: churn-signs
+    bite: "Excessive trading"
+    front: "What levels have FINRA cases often treated as strong signs of churning?"
+    back: "Turnover above 6 or cost-to-equity above 20%."
+  - id: eliminate
+    bite: "Identifying and managing conflicts"
+    front: "Which conflicts must be eliminated under Reg BI?"
+    back: "Sales contests, quotas, bonuses and non-cash compensation for selling specific securities within a limited period."
+  - id: first-case
+    bite: "Identifying and managing conflicts"
+    front: "What was the SEC's first Reg BI enforcement action?"
+    back: "June 2022, against Western International Securities and five brokers, over high-risk illiquid bonds sold to retail customers."
+  - id: crs
+    bite: "The relationship summary"
+    front: "Form CRS: page limit and broker-dealer delivery time?"
+    back: "Two pages (four for dual registrants); before or at the earliest of a recommendation, an order or opening an account."
+  - id: suit
+    bite: "Where FINRA Rule 2111 still applies"
+    front: "Where does FINRA Rule 2111 still apply after Reg BI?"
+    back: "To recommendations to customers who are not retail customers, chiefly businesses and institutions."
+  - id: inst
+    bite: "Where FINRA Rule 2111 still applies"
+    front: "When is a firm excused from customer-specific suitability for an institution?"
+    back: "When it reasonably believes the institution can evaluate risks itself and the institution says it is using its own judgment."
+  - id: fid
+    bite: "Fiduciaries and rollovers"
+    front: "What duties make up an adviser's fiduciary duty?"
+    back: "A duty of care and a duty of loyalty over the whole relationship."
+  - id: rollover
+    bite: "Fiduciaries and rollovers"
+    front: "What happened to the DOL's 2024 Retirement Security Rule?"
+    back: "Courts blocked it in July 2024 and vacated it; the DOL removed it in March 2026. PTE 2020-02 rollover documentation still applies to ERISA fiduciaries."
+  - id: know
+    bite: "VII. How We Know"
+    front: "Where does FINRA publish common Reg BI exam findings?"
+    back: "In its annual regulatory oversight report."
+  - id: misc
+    bite: "VIII. Common Misconceptions"
+    front: "Does best interest mean the cheapest product?"
+    back: "No. Cost is always considered, but a higher-cost product can be in the customer's best interest if there is a reason."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "What is the main debate about one standard for brokers and advisers?"
+    back: "Some want one fiduciary duty for all; others say commission-based advice serves small investors who would not pay advisory fees."

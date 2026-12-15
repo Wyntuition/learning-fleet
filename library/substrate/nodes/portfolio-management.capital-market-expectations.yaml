@@ -8,3 +8,4 @@ prerequisites:
   - fixed-income.yield-curve
   - society.macroeconomics-basics
 discipline: portfolio-management
+primer_path: library/portfolio-management/capital-market-expectations.md

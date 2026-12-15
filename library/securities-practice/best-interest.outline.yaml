@@ -1,0 +1,52 @@
+# Reference outline for best-interest.md: the key ideas a complete treatment needs.
+# Groups follow the "Provides Customers with Information about Investments, Makes Suitable
+# Recommendations" function of FINRA's Series 7 outline, SEC Regulation Best Interest and
+# Form CRS (2019), FINRA Rule 2111 (Suitability) and its supplementary material.
+sources:
+  - title: FINRA, Series 7 content outline (recommendations)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: US SEC, Regulation Best Interest, Form CRS and related interpretations
+    url: https://www.sec.gov/regulation-best-interest
+  - title: FINRA Rule 2111 (Suitability) and FAQ
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2111
+  - title: FINRA, Regulation Best Interest topic page and exam findings
+    url: https://www.finra.org/rules-guidance/key-topics/regulation-best-interest
+ideas:
+  - id: profile
+    group: The customer's profile
+    idea: Every recommendation starts from the customer's investment profile, which the representative must gather and keep current
+    terms: [investment profile, recommendation, risk tolerance]
+  - id: regbi
+    group: Regulation Best Interest
+    idea: Since June 2020, a broker-dealer recommending to a retail customer must act in the customer's best interest and not put its own interest ahead
+    terms: [Regulation Best Interest, retail customer]
+    diagram: comparison
+  - id: four
+    group: Regulation Best Interest
+    idea: Reg BI has four obligations, disclosure, care, conflict of interest and compliance
+    terms: [disclosure obligation, care obligation, conflict of interest obligation, compliance obligation]
+  - id: care
+    group: The care obligation
+    idea: The care obligation needs a reasonable basis, a customer-specific basis and a reasonable series of trades, considering costs and reasonably available alternatives
+    terms: [reasonable basis, customer-specific, reasonably available alternatives]
+    diagram: process
+  - id: excessive
+    group: The care obligation
+    idea: Excessive trading is judged by turnover and cost-to-equity ratios
+    terms: [churning, turnover rate, cost-to-equity ratio]
+  - id: conflicts
+    group: Conflicts
+    idea: Firms must identify and disclose or remove conflicts, mitigate incentives on representatives, and eliminate sales contests tied to specific products
+    terms: [sales contest]
+  - id: crs
+    group: Form CRS
+    idea: Form CRS is a short relationship summary given to retail investors at the start of the relationship
+    terms: [Form CRS]
+  - id: suitability
+    group: FINRA suitability
+    idea: FINRA Rule 2111 applies its three suitability obligations where Reg BI does not, such as most institutional customers
+    terms: [suitability, quantitative suitability, institutional customer]
+  - id: fiduciary
+    group: Other standards
+    idea: Investment advisers owe a fiduciary duty over the whole relationship; rollover advice can bring in other standards
+    terms: [fiduciary duty, rollover]

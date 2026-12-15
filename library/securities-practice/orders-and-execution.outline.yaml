@@ -1,0 +1,65 @@
+# Reference outline for orders-and-execution.md: the key ideas a complete treatment needs.
+# Groups follow the "Obtains and Verifies Customers' Purchase and Sales Instructions and
+# Agreements; Processes, Completes and Confirms Transactions" function of FINRA's Series 7
+# outline, the trading parts of the SIE outline, FINRA Rules 2121, 5310, 5320 and 5330,
+# SEC Regulation NMS, Regulation SHO, Rules 10b-10, 605 and 606, and FINRA trade reporting rules.
+sources:
+  - title: FINRA, Series 7 and SIE content outlines (orders and transactions)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: FINRA Rules 2121 (Fair Prices and Commissions), 5310 (Best Execution), 5320, 5330
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/5310
+  - title: US SEC, Regulation NMS amendments on tick sizes and access fees (2024)
+    url: https://www.sec.gov/files/34-101070-fact-sheet.pdf
+  - title: US SEC, Regulation SHO (short sales)
+    url: https://www.sec.gov/investor/pubs/regsho.htm
+  - title: FINRA, Regulatory Notice 25-17 (TRACE reporting)
+    url: https://www.finra.org/rules-guidance/notices/25-17
+ideas:
+  - id: quotes
+    group: Quotes
+    idea: Firm quotes bind the dealer for a normal size; subject and workout quotes do not
+    terms: [firm quote, subject quote]
+  - id: nms
+    group: Quotes
+    idea: Regulation NMS links US exchanges; the order protection rule bars trading through the best protected quotes
+    terms: [national best bid and offer, order protection rule]
+  - id: types
+    group: Order types
+    idea: Market, limit, stop and stop-limit orders trade off certainty of execution against control of price
+    terms: [market order, limit order, stop order, stop-limit order]
+    diagram: comparison
+  - id: stops
+    group: Order types
+    idea: Buy stops sit above the market and sell stops below; a stop becomes a market order when triggered
+    terms: [buy stop]
+    diagram: process
+  - id: qualifiers
+    group: Order types
+    idea: Time and size qualifiers such as day, GTC, IOC, FOK and AON set how long and how much of an order may fill
+    terms: [good til canceled, fill or kill, all or none]
+  - id: adjust
+    group: Order types
+    idea: On the ex-dividend date, open buy limit and sell stop orders are reduced by the dividend
+    terms: [ex-dividend date]
+  - id: capacity
+    group: Capacity and prices
+    idea: A firm acts as agent for a commission or as principal for a markup or markdown, and must disclose which on the confirmation
+    terms: [agency trade, principal trade, riskless principal]
+    diagram: comparison
+  - id: markups
+    group: Capacity and prices
+    idea: Markups must be fair, measured from the prevailing market price; FINRA's 5% policy is a guide, not a safe harbor
+    terms: [markup, markdown, prevailing market price]
+  - id: bestex
+    group: Execution
+    idea: Firms must use reasonable diligence to get the best market for customer orders and may not trade ahead of them
+    terms: [best execution, payment for order flow]
+  - id: short
+    group: Execution
+    idea: Short sales need a locate, must be marked, must close out fails, and face a price test after a 10% drop
+    terms: [Regulation SHO]
+  - id: confirm
+    group: Settlement and reporting
+    idea: Confirmations go out by settlement; regular-way trades settle T+1; trades are reported to the tape within set times
+    terms: [trade confirmation, settlement date, trade reporting]
+    diagram: process

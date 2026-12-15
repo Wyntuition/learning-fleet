@@ -1,0 +1,71 @@
+# Flash cards for business-and-industry-analysis.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: why
+    bite: "From numbers to reasons"
+    front: "What do business and industry analysis add to financial statements?"
+    back: "They explain why results happened and whether they will last, which become the forecast's assumptions."
+  - id: drivers
+    bite: "Business model and revenue drivers"
+    front: "How do analysts break down a café chain's revenue?"
+    back: "Stores × customers per day × average ticket × days open: volume times price."
+  - id: unit
+    bite: "Business model and revenue drivers"
+    front: "What are unit economics?"
+    back: "The profit of one unit, such as one store or one customer; e.g. payback of a new store."
+  - id: industry
+    bite: "Defining the industry"
+    front: "Why does the industry definition matter?"
+    back: "Too narrow hides competitors; too wide hides what matters. Define it by products competing for the same customers."
+  - id: five-forces
+    bite: "Porter's five forces"
+    front: "What are Porter's five forces?"
+    back: "Rivalry, threat of new entrants, threat of substitutes, buyer power and supplier power."
+  - id: barriers
+    bite: "Porter's five forces"
+    front: "Give three barriers to entry."
+    back: "Any three of: large capital needs, economies of scale, brands, patents, rules."
+  - id: hhi
+    bite: "Concentration"
+    front: "Four firms with 25% each: what is the HHI?"
+    back: "4 × 25² = 2,500. Above 1,800 is highly concentrated under US guidelines."
+  - id: life-cycle
+    bite: "The industry life cycle"
+    front: "What are the stages of the industry life cycle?"
+    back: "Embryonic, growth, shakeout, mature, decline."
+  - id: cyclical
+    bite: "The economy and outside forces"
+    front: "Cyclical or defensive: cars, food, utilities, travel?"
+    back: "Cars and travel are cyclical; food and utilities are defensive."
+  - id: strategies
+    bite: "Cost leadership and differentiation"
+    front: "What are Porter's two basic strategies for advantage?"
+    back: "Cost leadership (lowest costs) and differentiation (something customers pay more for)."
+  - id: moats
+    bite: "Moats"
+    front: "Name three sources of a moat."
+    back: "Any three of: network effects, switching costs, intangible assets, cost advantages, efficient scale."
+  - id: roic
+    bite: "Evidence: return on invested capital"
+    front: "When does growth create value?"
+    back: "When ROIC on new investment is above the cost of capital."
+  - id: fade
+    bite: "Evidence: return on invested capital"
+    front: "What is mean reversion of ROIC?"
+    back: "High returns tend to fade toward the average as rivals copy success, more slowly for firms with real moats."
+  - id: capital
+    bite: "Capital allocation and governance"
+    front: "What are management's capital allocation choices?"
+    back: "Reinvest, acquire, pay down debt, pay dividends or buy back shares."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "Where do analysts get business facts?"
+    back: "10-K business section and risk factors, earnings calls, industry data, and checks with customers, suppliers and former staff."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Does a fast-growing industry mean profitable companies?"
+    back: "No. Structure matters more than growth; early airlines grew fast but made little for investors."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question in business analysis."
+    back: "Whether moats last as long as before, how to treat intangibles in ROIC, or what rising concentration means."

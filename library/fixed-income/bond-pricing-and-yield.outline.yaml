@@ -1,0 +1,63 @@
+# Reference outline for bond-pricing-and-yield.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I reading "Fixed-Income Bond Valuation: Prices and
+# Yields" and "Yield and Yield Spread Measures", Fabozzi, Bond Markets, Analysis, and
+# Strategies, and the debt yield and accrued interest parts of FINRA's Series 7 outline.
+sources:
+  - title: CFA Institute, Fixed-Income Bond Valuation - Prices and Yields; Yield and Yield Spread Measures (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Fabozzi, F. Bond Markets, Analysis, and Strategies, 10th ed. (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: FINRA, Series 7 content outline (debt securities)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: TreasuryDirect, Treasury bills and auction results
+    url: https://www.treasurydirect.gov/marketable-securities/treasury-bills/
+ideas:
+  - id: pricing
+    group: Pricing a bond
+    idea: A bond's price is the present value of its coupons and principal at the market discount rate, usually with semiannual periods
+    terms: [present value, discount rate]
+  - id: spot
+    group: Pricing a bond
+    idea: Each cash flow can be discounted at its own spot rate; matrix pricing values bonds that rarely trade
+    terms: [spot rate, matrix pricing]
+    level: intermediate
+  - id: quotes
+    group: Price quotes
+    idea: Prices are quoted as a percent of par, Treasuries in 32nds, and yield changes in basis points
+    terms: [basis point, thirty-seconds]
+  - id: yields
+    group: Yield measures
+    idea: Nominal yield, current yield, yield to maturity, yield to call and yield to worst each answer a different question
+    terms: [nominal yield, current yield, yield to maturity, yield to call, yield to worst]
+  - id: seesaw
+    group: Yield measures
+    idea: For a premium bond the yields fall from coupon to current to YTM to YTC; for a discount bond they rise
+    terms: [premium, discount]
+    diagram: comparison
+  - id: ytm-assumptions
+    group: Yield measures
+    idea: Yield to maturity assumes holding to maturity, no default and reinvesting coupons at the same yield
+    terms: [reinvestment risk]
+  - id: compounding
+    group: Yield measures
+    idea: Bond-equivalent yields double the semiannual rate; the effective annual yield compounds it
+    terms: [bond-equivalent yield, effective annual yield]
+    level: intermediate
+  - id: bills
+    group: Money market yields
+    idea: Treasury bills are quoted on a discount yield, which understates the investment return
+    terms: [discount yield]
+  - id: accrued
+    group: Accrued interest
+    idea: Buyers pay sellers accrued interest from the last coupon to settlement, counted 30/360 for corporates and munis and actual/actual for Treasuries
+    terms: [accrued interest, day count, settlement date]
+    diagram: process
+  - id: clean-dirty
+    group: Accrued interest
+    idea: Quoted prices are clean; the buyer pays the dirty (full) price, clean plus accrued
+    terms: [clean price, dirty price]
+  - id: pull-to-par
+    group: Price over time
+    idea: If yields do not change, a premium bond's price falls and a discount bond's rises toward par as maturity nears
+    terms: [pull to par]
+    diagram: graph

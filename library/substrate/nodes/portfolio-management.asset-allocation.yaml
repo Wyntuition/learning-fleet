@@ -7,3 +7,4 @@ prerequisites:
   - portfolio-management.investment-policy
   - portfolio-management.capital-market-expectations
 discipline: portfolio-management
+primer_path: library/portfolio-management/asset-allocation.md
