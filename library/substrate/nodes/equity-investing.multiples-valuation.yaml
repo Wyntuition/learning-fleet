@@ -6,3 +6,4 @@ level: intermediate
 prerequisites:
   - equity-investing.ratio-analysis
 discipline: equity-investing
+primer_path: library/equity-investing/multiples-valuation.md
