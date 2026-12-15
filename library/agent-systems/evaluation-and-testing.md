@@ -12,7 +12,7 @@ Evals are not a nice-to-have. They are the single highest-leverage investment a 
 
 Hands-on lab: [Evaluation and Testing Lab](labs/evaluation-and-testing-lab.md)
 
-Sister primers: [Agentic Harness Engineering](agentic-harness-engineering.md), [Agentic Memory Systems](agentic-memory-systems.md), [Agent Swarms and Fleets](agent-swarms-and-fleets.md)
+Sister primers: [Agentic Harness Engineering](agentic-harness-engineering.md), [Agentic Memory Systems](agentic-memory-systems.md), [Agent Swarms and Fleets](agent-swarms-and-fleets.md), [Multi-Agent UX: Roles, Review and Patterns](multi-agent-ux.md)
 
 Background — how the models underneath work: [Why Models Hallucinate and Fail](../ai-foundations/hallucination-and-limits.md).
 

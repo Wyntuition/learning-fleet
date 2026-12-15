@@ -18,7 +18,7 @@ Every investment decision trades three things against each other: how much you e
 
 This primer teaches. It is not investment advice. The historical figures are US figures and describe the past, not the future.
 
-Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Personal Finance](../society/personal-finance.md), [Probability and Chance](../thinking/probability-and-chance.md), [Financial Ratios and Analysis](ratio-analysis.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [Cost of Capital](cost-of-capital.md), [Discounted Cash Flow Valuation](discounted-cash-flow.md), [Technical Indicators, Breadth and Sentiment](technical-indicators.md)
+Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Personal Finance](../society/personal-finance.md), [Probability and Chance](../thinking/probability-and-chance.md), [Financial Ratios and Analysis](ratio-analysis.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [Cost of Capital](cost-of-capital.md), [Discounted Cash Flow Valuation](discounted-cash-flow.md), [Technical Indicators, Breadth and Sentiment](technical-indicators.md), [Bond Prices and Yields](../fixed-income/bond-pricing-and-yield.md), [Clients, Objectives and the Investment Policy Statement](../portfolio-management/investment-policy.md), [Asset Allocation](../portfolio-management/asset-allocation.md), [Performance Measurement, Attribution and GIPS](../portfolio-management/performance-evaluation.md)
 
 ---
 
