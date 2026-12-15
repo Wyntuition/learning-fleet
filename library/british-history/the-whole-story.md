@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "Britain in 5,000 Years"
+title: Britain in 5,000 Years
 status: review
 node: british-history.the-whole-story
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-15
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked all dates, numbers, names, quiz answers, 41 cards, references;
+      2026 politics and ONS mid-2025 population by web search. 4 fixed, 3 left
+      for a person; see reports/fact-check/the-whole-story.md.
 ---
 
 # Britain in 5,000 Years
@@ -124,7 +130,7 @@ Kings needed money for wars, so they called meetings of lords, and later of knig
 
 ### Wars of the island
 
-**Edward I** of England conquered Wales in 1282 and 1283, and built great castles there. He then tried to take Scotland. The Scots fought back under William Wallace and Robert the Bruce, who defeated the English at **Bannockburn** in 1314. Scotland stayed an independent kingdom for almost 300 more years.
+**Edward I** of England conquered Wales in 1282 and 1283, and built great castles there. He then tried to take Scotland. The Scots fought back under William Wallace and Robert the Bruce, who defeated the English at **Bannockburn** in 1314. Scotland stayed an independent kingdom, with its own kings until 1603 and its own Parliament until 1707.
 
 ### Plague, revolt and the Wars of the Roses
 
@@ -198,7 +204,7 @@ England had ruled much of **Ireland** since the 1100s, and planted Protestant se
 
 ### The world wars
 
-In the **First World War** (1914 to 1918), about three-quarters of a million soldiers from the UK died, many in the trenches of France and Belgium. In the **Second World War** (1939 to 1945), Britain fought on alone against Nazi Germany in 1940 and 1941. German bombs killed about 40,000 people in the Blitz of 1940 and 1941. About 450,000 people from the UK died in the war (Commonwealth War Graves Commission). Britain won both wars, but the wars made it poor.
+In the **First World War** (1914 to 1918), about three-quarters of a million soldiers from the UK died, many in the trenches of France and Belgium. The **Second World War** lasted from 1939 to 1945. From June 1940 to June 1941, Britain and its empire fought Nazi Germany without other major allies. German bombs killed about 40,000 people in the Blitz of 1940 and 1941. About 450,000 people from the UK died in the war (Commonwealth War Graves Commission). Britain won both wars, but the wars made it poor.
 
 ### The welfare state and the end of empire
 
@@ -218,7 +224,7 @@ In 2016, the UK voted by 52 to 48 percent to leave the European Union. This was 
 
 ### The United Kingdom in 2026
 
-Queen Elizabeth II died in 2022 after 70 years on the throne, and Charles III became king. The UK has about 69 million people (ONS 2025). Labour won the general election of 2024 under Keir Starmer. In July 2026, Andy Burnham replaced him as prime minister, without a general election. In the elections of May 2026, the SNP stayed the largest party in Scotland, Plaid Cymru became the largest party in Wales, and **Reform UK**, a party that wants much less immigration, won many seats in both.
+Queen Elizabeth II died in 2022 after 70 years on the throne, and Charles III became king. The UK has about 69.5 million people (ONS 2026). Labour won the general election of 2024 under Keir Starmer. In July 2026, Andy Burnham replaced him as prime minister, without a general election. In the elections of May 2026, the SNP stayed the largest party in Scotland, Plaid Cymru became the largest party in Wales, and **Reform UK**, a party that wants much less immigration, won many seats in both.
 
 | Nation | People (about) | Largest party in its parliament after May 2026 |
 |---|---|---|
@@ -331,7 +337,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz brit
 - **Colley, L.** *Britons: Forging the Nation 1707–1837.* Yale University Press, 1992.
 - **Allen, R. C.** *The British Industrial Revolution in Global Perspective.* Cambridge University Press, 2009.
 - **SlaveVoyages.** Trans-Atlantic Slave Trade Database, 2024. https://www.slavevoyages.org/
-- **Office for National Statistics (ONS).** Population estimates for the UK, mid-2024, 2025. https://www.ons.gov.uk/
+- **Office for National Statistics (ONS).** Population estimates for the UK, mid-2025, 2026. https://www.ons.gov.uk/
 - **Commonwealth War Graves Commission.** Annual report figures on war dead. https://www.cwgc.org/
 
 ---

@@ -45,7 +45,7 @@ Rules for `verify`:
 
 ## A. New discipline
 
-A new discipline is a bigger change. First propose it as an OpenSpec change in `openspec/changes/` (see [`openspec.md`](openspec.md)), and get approval for the topic list. Then do these steps.
+A new discipline is a bigger piece of work, but it is content only, so it does **not** use OpenSpec (OpenSpec is for changes to how the app behaves, see [`openspec.md`](openspec.md)). Do steps 1 to 4 first and get the owner's approval for the boundary and the topic list. The discipline file, the shelf index and the planned nodes are the plan: the topics with no primer yet are the work that is left. Then do these steps.
 
 1. **Set the boundary and the topics.** Follow [LEARNING-STRATEGY.md §II Steps 1–3](../LEARNING-STRATEGY.md#ii-the-process): what is in and out, 8–15 topics, and four tiers. A tier is a subject area, not a difficulty.
 2. **Add the discipline file.** `library/substrate/disciplines/<id>.yaml`:

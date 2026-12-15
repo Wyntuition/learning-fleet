@@ -1,0 +1,19 @@
+# Fact check: Britain in 5,000 Years
+Checked: 2026-12-15 by agent:fact-checker · File: library/british-history/the-whole-story.md
+Summary: 4 fixed · 3 left for a person
+
+Scope: every date, number, name and attribution in sections I–XII, the timeline, the 8 Check Your Understanding answers, all 41 cards in `the-whole-story.cards.yaml`, and the Key References. The 2026 facts were checked with web search on 2026-12-15.
+
+## Fixes to check by hand
+- **Scotland after Bannockburn.** Was: "Scotland stayed an independent kingdom for almost 300 more years." That counts to 1603, but Scotland stayed a separate kingdom after 1603; it only shared a king with England. Now: "Scotland stayed an independent kingdom, with its own kings until 1603 and its own Parliament until 1707." Source: Act of Union 1707; Davies 1999.
+- **Second World War, "alone".** Was: "Britain fought on alone against Nazi Germany in 1940 and 1941." The empire and dominions fought too, and the USSR joined in June 1941. Now: "From June 1940 to June 1941, Britain and its empire fought Nazi Germany without other major allies." Source: fall of France (June 1940) and German invasion of the USSR (22 June 1941).
+- **UK population.** Was: "about 69 million (ONS 2025)", mid-2024 estimate. Now: "about 69.5 million (ONS 2026)". ONS mid-2025 estimates (published 1 October 2026): UK 69,483,900; England 58.8 m, Scotland 5.5 m, Wales 3.2 m, Northern Ireland 1.9 m (the table is still right). Key Reference updated to "mid-2025, 2026". https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest
+- **Card `civil-wars`.** Was: "England became a republic under Cromwell until 1660." Cromwell ruled only from 1653 and died in 1658. Now: "England became a republic until 1660, ruled from 1653 by Cromwell." (Matches the primer text.)
+
+## Not verified
+- **"England had ruled much of Ireland since the 1100s."** The English invasion began in 1169, but for long periods English rule held only a small area round Dublin (the Pale). "Much of" may overstate it. Left as written; a person should decide on the wording.
+- **2026 politics will change.** Confirmed on 2026-12-15: Burnham became prime minister on 20 July 2026 (AP/NPR reports); Scottish Parliament 7 May 2026: SNP 58, Labour 17, Reform UK 17 (politicshome.com); Senedd: Plaid Cymru 43, Reform UK 34 (Senedd Research); Sinn Féin is still the largest party in the Northern Ireland Assembly (next election 2027). Refresh "The United Kingdom in 2026" at each review.
+- **Citations not machine-checked.** `learn check --citations` cannot reach Crossref from cloud sessions. The journal references (Brace 2019, Olalde 2018, Patterson 2022, Clarke 2024) match their volume and page numbers as far as I could check by hand.
+
+## Confirmed correct (sample)
+Caesar 55/54 BCE; Claudius 43 CE; Boudica 60/61; Hadrian's Wall 122 CE, about 118 km; Rome leaves about 410; Augustine 597; Bede 731; Lindisfarne 793; Great Army 865; Alfred 871–899; Athelstan 927; Hastings 1066; Domesday 1086; Magna Carta 1215; Edward I and Wales 1282–83; Bannockburn 1314; Black Death 1348; Peasants' Revolt 1381; Hundred Years' War 1337–1453; Wars of the Roses 1455–1487; Bosworth 1485; Act of Supremacy 1534; Scottish Reformation 1560; Armada 1588; 1603; Civil Wars 1639–1651; execution 1649; Restoration 1660; 1688/1689; Union 1707; British ships carried over 3 million enslaved Africans (SlaveVoyages); 1807, 1833; American independence 1783; Reform Acts 1832/1867/1884; women's vote 1918/1928; Union with Ireland 1801; Famine 1845–1852; Ireland 1922; WWI about 750,000 UK military dead; Blitz about 40,000; WWII about 450,000; NHS 1948; India and Pakistan 1947; EEC 1973; Good Friday Agreement 1998, about 3,500 deaths in the Troubles; devolution 1999; Scotland 2014 55–45; Brexit 52–48, left 31 January 2020; Elizabeth II died 2022 after 70 years.

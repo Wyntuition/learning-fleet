@@ -1,0 +1,13 @@
+id: electrical-engineering.product-design
+title: Designing Electronic Products
+one_liner: "How companies turn a circuit into a product: requirements, datasheets, schematics, PCB layout, design reviews, EMC and safety compliance, testing and manufacturing."
+tier: 2
+level: intermediate
+prerequisites:
+  - electrical-engineering.analog-electronics
+  - electrical-engineering.digital-electronics
+related:
+  - electrical-engineering.microcontrollers
+  - electrical-engineering.electromagnetics
+discipline: electrical-engineering
+primer_path: library/electrical-engineering/product-design.md

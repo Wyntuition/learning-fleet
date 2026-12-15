@@ -17,7 +17,18 @@ Each topic has a primer: a short text that explains it. The app shows a primer i
 
 ## Listen
 
-Tap **Listen** to hear the bite read aloud with your device's own voice. The app marks each paragraph as it reads it, and goes on to the next bite by itself. Use the bar above **Back** and **Next** to pause or to change the speed (0.8× to 2×).
+Tap **Listen** to hear the bite read aloud with your device's own voice. The app marks each paragraph as it reads it, and goes on to the next bite by itself. To choose the voice, see [Listen voice](listen-voice.md).
+
+While it reads, a bar shows above **Back** and **Next**:
+
+- **↺** starts the bite again from the top.
+- **⏮** and **⏭** go to the previous or the next paragraph. **⏭** on the last paragraph goes on to the next bite.
+- **❚❚** pauses and **▶** plays again from the same paragraph.
+- **3/9** tells you which paragraph it reads.
+- **Voice** opens the voice list. **1×** changes the speed (0.8× to 2×).
+- You can also tap a paragraph to read from there.
+
+The app keeps your place. When you tap **Stop**, go to another screen or close the app, the button changes to **▶ Resume**. The next time you open the topic, it opens at that bite, and **▶ Resume** reads from the paragraph where you stopped. When you finish the topic, the place is cleared.
 
 The screen stays on while you listen, because phones stop the voice when the screen locks. A bite you listen to counts as read. Its cards wait for your next card review.
 

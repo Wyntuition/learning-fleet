@@ -1,0 +1,53 @@
+# Reference outline for product-design.md: the key ideas a complete treatment needs.
+# Groups follow the stages of a hardware product in industry, as described in
+# IPC-2221 and IPC-A-610, FCC 47 CFR Part 15, UL/IEC 62368-1, TI and Analog Devices
+# application notes, and Horowitz and Hill, The Art of Electronics (3rd ed.).
+sources:
+  - title: IPC-2221B Generic Standard on Printed Board Design (IPC, 2012)
+    url: https://www.ipc.org/
+  - title: FCC 47 CFR Part 15, Radio Frequency Devices
+    url: https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15
+  - title: UL 62368-1, Audio/video, information and communication technology equipment - Safety
+  - title: Horowitz, P. and Hill, W. The Art of Electronics, 3rd ed. (Cambridge University Press, 2015)
+  - title: Texas Instruments and Analog Devices application notes on layout and grounding
+ideas:
+  - id: lifecycle
+    group: From idea to product
+    idea: A product moves through requirements, design, prototypes (EVT, DVT, PVT) and production; fixing errors costs more at each stage
+    terms: [requirements, prototype, EVT]
+    diagram: process
+    level: intro
+  - id: datasheets
+    group: From idea to product
+    idea: Choosing parts from datasheets - absolute maximum versus recommended ratings, typical versus guaranteed values, lifecycle and second sources
+    terms: [datasheet, absolute maximum ratings, second source]
+  - id: schematic
+    group: Schematic and board
+    idea: The schematic, bill of materials and simulation; design reviews catch errors before boards are built
+    terms: [schematic, bill of materials, design review]
+  - id: pcb
+    group: Schematic and board
+    idea: PCB layers, traces and vias; trace width from current (IPC-2221); manufacturing files
+    terms: [printed circuit board, trace, via, Gerber]
+    diagram: structure
+  - id: layout
+    group: Schematic and board
+    idea: Good layout - ground planes, short return paths, decoupling capacitors next to each chip
+    terms: [ground plane, return path, decoupling capacitor]
+  - id: emc
+    group: Compliance
+    idea: EMC - emissions and immunity; FCC Part 15 Class A and B, SDoC versus certification; CE marking
+    terms: [EMC, FCC Part 15, Class B]
+    diagram: comparison
+  - id: safety
+    group: Compliance
+    idea: Product safety - UL/IEC 62368-1 hazard-based safeguards, isolation, creepage and clearance
+    terms: [UL 62368-1, safeguard, creepage]
+  - id: reliability
+    group: Test and production
+    idea: Reliability - derating, the bathtub curve, MTBF, thermal design
+    terms: [derating, MTBF, bathtub curve]
+  - id: test
+    group: Test and production
+    idea: Bring-up, production test (ICT, functional test), assembly standards (IPC-A-610) and change control
+    terms: [bring-up, functional test, IPC-A-610, revision]

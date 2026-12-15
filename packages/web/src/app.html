@@ -97,7 +97,9 @@
   .bitebar > button { flex:1; min-height:48px; font-size:1rem; }
   .player { flex-basis:100%; display:flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.35rem .5rem; }
   .player .grow { min-width:0; flex:1 1 auto !important; font-size:.82rem; }
-  .player button { flex:none; min-height:40px !important; min-width:4.2rem; }
+  .player { gap:.35rem; }
+  .player button { flex:none; min-height:44px !important; min-width:44px; padding:0 .55rem; }
+  .player .ctl { font-size:1.05rem; line-height:1; }
   .player .btn { flex:none; min-height:40px; display:inline-flex; align-items:center; }
   @media (max-width: 480px) { .player .wide { display:none; } }
   .voicelist { margin-top:.5rem; display:grid; gap:.4rem; }
@@ -202,6 +204,9 @@
   .kc.out { opacity:.4; }
   .kc .g { font-size:.95rem; }
   .kc .lv { font-size:.72rem; color:var(--muted); }
+  .duelist { margin-top:.6rem; border-top:1px solid var(--line); }
+  .duelist a { display:flex; justify-content:space-between; align-items:center; min-height:44px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit; }
+  .duelist a:last-child { border-bottom:0; }
   .kbar { display:flex; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
   .kbar i { display:block; height:100%; } .kbar .r { background:var(--good); } .kbar .w { background:var(--accent); opacity:.35; }
   .knext li { margin:.4rem 0; }
@@ -428,26 +433,39 @@ document.addEventListener("click", (e) => { for (const d of document.querySelect
 function viewToday() {
   const s = O.summary, n = O.next;
   let h = "";
-  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>${reviewPlanLine()}`;
+  if (!O.goal) return `<div class="card"><h2 style="margin-top:0">Pick a goal</h2><p class="muted">A goal turns the topic graph into an ordered path.</p>${goalPicker()}</div>`;
   h += `<div class="card goalcard"><div class="row"><div class="grow"><div class="eyebrow">Your goal</div><b>${esc(O.goal.title)}</b>
       <div class="muted">${s.read} of ${s.total} topics read</div></div>
       <button class="small" onclick="$('#goalChange').hidden=!$('#goalChange').hidden">Change</button></div>
     <div id="goalChange" hidden style="margin-top:.6rem"><div class="muted">Pick a new goal. Your progress on each topic is kept.</div>${goalPicker()}</div></div>`;
   if (O.due.length) {
     h += `<div class="card"><div class="row"><div class="grow"><b>${O.due.length} review${O.due.length > 1 ? "s" : ""} due</b>
-      <div class="muted">${O.due.map((d) => esc(d.title) + (d.overdue_days ? ` (${d.overdue_days}d late)` : "")).join(" · ")}</div></div>
-      <a class="btn primary" href="#review">Start review</a></div></div>`;
+      <div class="muted">${O.due.length > 1 ? "Start review mixes them all, or tap one topic." : esc(O.due[0].title)}</div></div>
+      <a class="btn primary" href="#review">Start review</a></div>
+      ${O.due.length > 1 ? `<div class="duelist">${O.due.map((d) => `<a href="#review=${encodeURIComponent(d.id)}"><span>${esc(d.title)}</span>${d.overdue_days ? `<span class="pill warn">${d.overdue_days}d late</span>` : ""}</a>`).join("")}</div>` : ""}</div>`;
   }
   if (O.cards_due) {
-    h += `<div class="card"><div class="row"><div class="grow"><b>${O.cards_due} card${O.cards_due > 1 ? "s" : ""} due</b>
-      <div class="muted">Flash cards from what you read. About ${Math.max(1, Math.round(O.cards_due * 8 / 60))} min.</div></div>
-      <a class="btn primary" href="#cards">Start cards</a></div></div>`;
+    // Goal cards first (Start cards); every shelf with cards due is one tap away.
+    const g = O.goal_cards_due ?? 0, all = O.cards_due;
+    const mins = (n) => Math.max(1, Math.round(n * 8 / 60));
+    const shelves = O.cards_by_shelf ?? [];
+    h += `<div class="card"><div class="row"><div class="grow"><b>${all} card${all > 1 ? "s" : ""} due</b>
+      <div class="muted">${g ? `${g} for your goal. About ${mins(g)} min.` : `None from your goal today. About ${mins(all)} min.`}</div></div>
+      <a class="btn primary" href="${g ? "#cards=goal" : "#cards"}">Start cards</a></div>
+      ${shelves.length > 1 || (g && g < all) ? `<div class="duelist">${shelves.map((x) => `<a href="#cards=shelf:${encodeURIComponent(x.id)}"><span>${esc(x.title)}</span><span class="pill">${x.due}</span></a>`).join("")}<a href="#cards"><span>All cards</span><span class="pill">${all}</span></a></div>` : ""}</div>`;
   }
   if (n) h += nextUpCard(n);
   else if (O.path_off_left) h += `<div class="card"><b>The rest of this goal is turned off.</b>
     <div class="muted">${O.path_off_left} topic${O.path_off_left > 1 ? "s" : ""} on this path ${O.path_off_left > 1 ? "are" : "is"} off. Turn ${O.path_off_left > 1 ? "them" : "it"} on again, or pick a new goal above.</div>
     <a class="btn" href="#manage" style="margin-top:.5rem">Manage topics</a></div>`;
   else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
+  if (O.foundations) {
+    // A nudge to keep building the foundations alongside the goal (not a second goal).
+    const f = O.foundations;
+    h += `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Build your foundations</div>
+      <div class="muted">${f.read} of ${f.topics} foundation topics read. Next: <b>${esc(f.next.title)}</b></div></div>
+      <a class="btn" href="${readHref(f.next.primer_path)}">${f.next.reading ? "Continue" : "Read"}</a></div></div>`;
+  }
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
       <div class="muted">Test out of topics you know: 2 questions on each of the ${O.placement} topic${O.placement > 1 ? "s" : ""} you have not checked. Score 85% or more and that topic counts as read.</div></div>
@@ -461,12 +479,6 @@ function viewToday() {
     h += `<div class="card"><b>Questions that keep tripping you</b><div class="muted">Missed at least 3 times. Often the doc is unclear, not you; leave a note if so.</div><ul>
       ${O.trouble.map((t) => `<li>${esc(t.prompt)} <span class="muted">(${esc(t.title)}, missed ${t.misses}/${t.attempts})</span>${rereadLink(t.section)}</li>`).join("")}</ul></div>`;
   }
-  if (O.knowledge) {
-    const k = O.knowledge;
-    h += `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Your map of knowledge</div><b>${esc(k.profile)}</b>
-      <div class="muted">${k.read} read · ${k.written} ready to read · ${k.topics} in all</div>${kbar(k)}</div>
-      <a class="btn small" href="#knowledge">Open</a></div></div>`;
-  }
   if (O.notes_open) h += `<div class="card"><a href="#library">${O.notes_open} open confusion note(s)</a> <span class="muted">are listed under Library health.</span></div>`;
   h += `<h2>Progress</h2><div class="stats">
     <div class="card stat"><b>${s.read}/${s.total}</b>read${bar(s.read, s.total)}</div>
@@ -477,7 +489,6 @@ function viewToday() {
   if (s.overconfident.length) notes.push(`<span class="pill warn">Overconfident</span> ${s.overconfident.map(esc).join(", ")}: you felt surer than you scored`);
   if (s.unchecked.length) notes.push(`<span class="pill warn">Never self-checked</span> ${s.unchecked.map(esc).join(", ")}`);
   if (notes.length) h += `<div class="card">${notes.map((x) => `<div>${x}</div>`).join("")}</div>`;
-  h += reviewPlanLine();
   return h;
 }
 
@@ -490,14 +501,6 @@ const reviewPlan = () => O?.review_plan ?? { mode: "growing", gaps_days: PRESET_
 /** When the first review of something learned today comes: "tomorrow" or "in 5 days". */
 const firstReviewText = () => { const rp = reviewPlan(); return rp.mode === "fixed" && rp.gaps_days[0] !== 1 ? `in ${daysText(rp.gaps_days[0])}` : "tomorrow"; };
 const shortDate = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-/** One line on Today; the setting itself is its own screen. */
-function reviewPlanLine() {
-  const rp = reviewPlan();
-  return `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Review schedule</div>
-    <b>${rp.mode === "fixed" ? "Fixed plan" : "Growing gaps"}</b>
-    <div class="muted">${rp.mode === "fixed" ? esc(planText(rp.gaps_days)) : "Each review you pass makes the next gap longer."}</div></div>
-    <a class="btn small" href="#schedule">Change</a></div></div>`;
-}
 let RP = null; // draft of the review schedule screen: { mode, gaps }
 function viewSchedule() {
   const rp = reviewPlan();
@@ -730,10 +733,11 @@ async function startPlacement() {
   Q = { ...d, mode: "placement", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Placement: ${d.topics} topic(s), mixed` };
   renderQuiz();
 }
-async function startReview() {
-  const d = await api("/api/review");
+async function startReview(topic = "") {
+  const d = await api(`/api/review${topic ? `?topic=${encodeURIComponent(topic)}` : ""}`);
   if (!d.items.length) { $("#main").innerHTML = `<div class="card">Nothing due.</div>`; return; }
-  Q = { ...d, mode: "quiz", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Review: ${d.topics} topic(s), mixed` };
+  const one = topic && O.due.find((x) => x.id === topic);
+  Q = { ...d, mode: "quiz", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: one ? `Review: ${one.title}` : `Review: ${d.topics} topic(s), mixed` };
   renderQuiz();
 }
 function renderQuiz() {
@@ -1082,7 +1086,8 @@ async function drawDiagrams(el) {
 let B = null; // primer being read in bites
 async function viewBites(path, at) {
   const d = await api(`/api/bites?path=${encodeURIComponent(path)}`);
-  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : d.start;
+  const saved = listenPlace(d.path), si = saved ? d.bites.findIndex((b) => b.id === saved.bite) : -1;
+  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : si >= 0 ? si : d.start;
   B = { ...d, i, phase: "read", ci: 0, show: false, added: 0 };
   D = { path: d.path, nodeId: d.nodeId, notes: [], sections: [] };
   renderBite();
@@ -1092,7 +1097,7 @@ function renderBite() {
   if (B.phase === "done") return renderBitesDone(m);
   const read = B.bites.filter((x) => x.read).length;
   const top = `<div class="bitehead"><div style="flex:1;min-width:0"><b>${esc(B.title)}</b><div class="muted">${B.i + 1} of ${n} · ${esc(b.section.title)}</div></div>
-    ${canListen() ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${L.on ? "Stop" : `${SPEAKER} Listen`}</button>` : ""}
+    ${canListen() ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${listenLabel()}</button>` : ""}
     <a class="btn" href="${docHref(B.path, b.section.slug)}">Full page</a></div>${bar(read, n)}`;
   if (B.phase === "cards") {
     const c = b.cards[B.ci];
@@ -1117,7 +1122,7 @@ function renderBite() {
   drawDiagrams($(".doc.bite"));
   history.replaceState(null, "", bitesHref(B.path, b.id));
   scrollTo(0, 0);
-  if (L.on) speakBite(0);
+  if (L.on) speakBite(resumeIdx());
 }
 const gradeButtons = (fn) => `<div class="grades">
   <button class="again" onclick="${fn}('again')">Again<small>missed it</small></button>
@@ -1150,7 +1155,7 @@ async function biteNext() {
 }
 function nextBite() {
   B.phase = "read";
-  if (B.i + 1 >= B.bites.length) B.phase = "done"; else B.i++;
+  if (B.i + 1 >= B.bites.length) { B.phase = "done"; localStorage.removeItem(`listen:place:${B.path}`); } else B.i++;
   renderBite();
 }
 async function recallBite(grade) {
@@ -1243,8 +1248,11 @@ if (deviceEngine.available()) {
   speechSynthesis.addEventListener?.("voiceschanged", () => { if (location.hash === "#voice" && !V.trying) route(); });
 }
 const playerBar = () => `<div class="player" role="group" aria-label="Listening">
-  <button onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶ Play" : "❚❚ Pause"}</button>
-  <span class="muted grow">${L.paused ? "Paused" : "Reading"}<span class="wide"> aloud</span><span class="wide"> · next bite plays by itself</span></span>
+  <button class="ctl" onclick="listenJump(0)" aria-label="Start this bite again" title="Start this bite again">↺</button>
+  <button class="ctl" onclick="listenJump(L.idx - 1)" aria-label="Previous paragraph" title="Previous paragraph" ${L.idx <= 0 ? "disabled" : ""}>⏮</button>
+  <button class="ctl" onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}" title="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶" : "❚❚"}</button>
+  <button class="ctl" onclick="listenJump(L.idx + 1)" aria-label="Next paragraph" title="Next paragraph">⏭</button>
+  <span class="muted grow">${L.blocks.length ? `<span class="wide">${L.paused ? "Paused · " : ""}paragraph </span>${Math.min(L.idx + 1, L.blocks.length)}/${L.blocks.length}` : ""}</span>
   <a class="btn" href="#voice" aria-label="Choose a voice">Voice</a>
   <button onclick="listenRate()" aria-label="Speed">${L.rate}×</button></div>`;
 function renderPlayer() { const p = $(".player"); if (p) p.outerHTML = playerBar(); }
@@ -1253,24 +1261,40 @@ function speechText(el) {
   if (el.tagName === "TR") return [...el.children].map((td) => (td.dataset.label && td !== el.firstElementChild ? `${td.dataset.label}: ` : "") + td.textContent.trim()).join(". ");
   return el.textContent.replace(/(✓ read|mark read)$/, "").trim();
 }
+/** Where Listen stopped in a topic: { bite, idx }. Kept on this device until the topic is finished. */
+function listenPlace(path) { try { return JSON.parse(localStorage.getItem(`listen:place:${path}`) ?? "null"); } catch { return null; } }
+function saveListenPlace(idx) { if (B?.bites?.[B.i]) localStorage.setItem(`listen:place:${B.path}`, JSON.stringify({ bite: B.bites[B.i].id, idx })); }
+/** The paragraph to start from in this bite: the saved place if it is in this bite, else the top. */
+function resumeIdx() { const p = B && listenPlace(B.path); return p && p.bite === B.bites[B.i]?.id ? p.idx : 0; }
+const listenLabel = () => (L.on ? "Stop" : resumeIdx() > 0 ? "▶ Resume" : `${SPEAKER} Listen`);
 function speakBite(from) {
   const doc = $(".doc.bite"); if (!doc) return;
   const all = [...doc.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,tbody tr,dt,dd")]
     .filter((el) => !el.closest(".diagram,pre") && !el.querySelector("p,li,blockquote"));
   L.blocks = all.filter((el) => speechText(el));
-  speakFrom(from);
+  // While listening, tap a paragraph to read from there.
+  L.blocks.forEach((el, i) => { el.onclick = (e) => { if (L.on && !e.target.closest("a,button") && !getSelection()?.toString().trim()) listenJump(i); }; });
+  speakFrom(Math.min(from, Math.max(0, L.blocks.length - 1)));
+}
+/** Go to paragraph i of this bite and read from there (past the last one goes on to the next bite). */
+function listenJump(i) {
+  if (!L.on) return;
+  L.paused = false;
+  speakFrom(Math.max(0, i));
 }
 function speakFrom(i) {
   const token = ++L.token;
   stopSpeech();
   for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
   L.idx = i;
+  renderPlayer();
   if (L.paused) return;
   const el = L.blocks[i];
   if (!el) { // end of this bite: go on to the next one
     setTimeout(() => { if (token === L.token && L.on && B && B.phase === "read") biteNext(); }, 600);
     return;
   }
+  saveListenPlace(i);
   el.classList.add("speaking");
   el.scrollIntoView({ block: "center", behavior: "smooth" });
   const voice = chosenVoice();
@@ -1296,7 +1320,7 @@ async function listen(on) {
 }
 /** Update the head and the bottom bar without re-rendering (and re-scrolling) the bite. */
 function renderBiteChrome() {
-  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = L.on ? "Stop" : `${SPEAKER} Listen`; btn.setAttribute("aria-pressed", L.on); }
+  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = listenLabel(); btn.setAttribute("aria-pressed", L.on); }
   const p = $(".player"); if (p && !L.on) p.remove();
 }
 function listenToggle() {
@@ -1365,13 +1389,20 @@ function tryVoice(id) {
 
 /* ---------- Flash card review ---------- */
 let C = null;
-async function viewCards() {
-  const d = await api("/api/cards/due");
+async function viewCards(scope = C?.scope ?? "") {
+  const d = await api(`/api/cards/due${scope ? `?scope=${encodeURIComponent(scope)}` : ""}`);
+  d.scope = scope;
   C = { ...d, i: 0, show: false, tally: { again: 0, good: 0, easy: 0 }, missed: [] };
   renderCards();
 }
 function renderCards() {
   const m = $("#main");
+  if (!C.items.length && C.scope) {
+    m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due ${C.shelf ? `in ${esc(C.shelf.title)}` : "for your goal"}</h2>
+      <p class="muted">Cards from other topics you read may still be due.</p>
+      <a class="btn primary" href="#cards">All cards</a> <a class="btn" href="#today">Today</a></div>`;
+    return;
+  }
   if (!C.items.length) {
     m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due</h2>
       <p class="muted">${C.deck ? (C.done === C.deck ? `All ${C.deck} card${C.deck > 1 ? "s" : ""} in your deck are done with your review plan.` : `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck${C.done ? `, ${C.done} done` : ""}. They come back when they are due.`) : "Your deck is empty. Cards join it as you read primers in bites."}</p>
@@ -1382,7 +1413,7 @@ function renderCards() {
   if (C.i >= C.items.length) return renderCardsDone(m);
   const c = C.items[C.i];
   const from = c.bite ? `<a href="${bitesHref(c.bite.path, c.bite.id)}">${esc(c.bite.title)}</a>` : "";
-  m.innerHTML = `<div class="muted">Cards · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
+  m.innerHTML = `<div class="muted">${C.goal ? `Cards for ${esc(C.goal.title)}` : C.shelf ? `Cards: ${esc(C.shelf.title)}` : "Cards"} · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
     <div class="bar" style="margin:.4rem 0"><i style="width:${100 * C.i / C.items.length}%"></i></div>
     <div class="card fcard"><div class="row"><span class="pill blue">${esc(c.topic)}</span>${c.updated ? `<span class="pill warn">Updated</span>` : ""}
       <span class="pill">${{ glossary: "term", check: "question", authored: "card", mine: "your card" }[c.source] ?? c.source}</span></div>
@@ -1422,7 +1453,7 @@ function renderCardsDone(m) {
     ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
       <p class="muted">${reviewPlan().mode === "fixed" ? `Your plan starts again for these: they come back ${firstReviewText()}.` : "They come back tomorrow."}</p>`
       : `<p class="muted">${reviewPlan().mode === "fixed" ? "Each card you recalled moves on to its next review, or is done after the last one." : "Each card you recalled now waits longer before it comes back."}</p>`}
-    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}<a class="btn" href="#today">Today</a></div>`;
+    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}${C.scope && C.total <= C.items.length ? `<a class="btn" href="#cards">All cards due</a> ` : ""}<a class="btn" href="#today">Today</a></div>`;
   refresh();
 }
 
@@ -1872,11 +1903,11 @@ async function route() {
       const [p, ...q] = arg.split("&");
       await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
     }
-    else if (name === "cards") await viewCards();
+    else if (name === "cards") await viewCards(decodeURIComponent(arg));
     else if (name === "teach") { const [id, ...q] = arg.split("&"); const part = new URLSearchParams(q.join("&")).get("part"); await viewTeach(id, part ?? undefined); }
     else if (name === "schedule") { main.innerHTML = viewSchedule(); renderSchedule(); }
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
-    else if (name === "review") { await refresh(); await startReview(); }
+    else if (name === "review") { await refresh(); await startReview(decodeURIComponent(arg)); }
     else if (name === "placement") { await refresh(); await startPlacement(); }
     else if (name === "quiz") { const p = new URLSearchParams(arg.replace("&", "&")); const id = arg.split("&")[0]; await startQuiz(id, p.get("mode") || "quiz"); }
     else main.innerHTML = viewToday();
