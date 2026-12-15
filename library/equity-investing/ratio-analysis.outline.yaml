@@ -1,0 +1,95 @@
+# Reference outline for ratio-analysis.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I reading "Financial Analysis Techniques",
+# Penman, Financial Statement Analysis and Security Valuation (ch. 11-12), Koller,
+# Goedhart and Wessels, Valuation (ch. 11, ROIC), and Wahlen, Baginski and Bradshaw,
+# Financial Reporting, Financial Statement Analysis and Valuation.
+sources:
+  - title: CFA Institute, Financial Analysis Techniques (CFA Program Level I refresher reading, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Penman, S. Financial Statement Analysis and Security Valuation, 5th ed. (McGraw Hill, 2013), ch. 11-12
+    url: https://www.mheducation.com/
+  - title: Koller, T., Goedhart, M. and Wessels, D. Valuation, 7th ed. (Wiley, 2020), ch. on return on invested capital
+    url: https://www.wiley.com/
+  - title: Wahlen, J., Baginski, S. and Bradshaw, M. Financial Reporting, Financial Statement Analysis and Valuation, 10th ed. (Cengage, 2022)
+    url: https://www.cengage.com/
+ideas:
+  - id: purpose
+    group: Why ratios
+    idea: Ratios scale numbers so that companies of different size and different years can be compared against a benchmark
+    terms: [ratio, benchmark]
+  - id: common-size
+    group: Why ratios
+    idea: Common-size statements show each line as a percentage of revenue or of total assets
+    terms: [common-size statement]
+    diagram: comparison
+  - id: trend-peer
+    group: Why ratios
+    idea: A ratio means something only against the company's own trend and a peer group
+    terms: [trend analysis, peer group]
+    diagram: comparison
+  - id: margins
+    group: Profitability
+    idea: Gross, operating and net margins show how much of each dollar of sales becomes profit
+    terms: [gross margin, operating margin, net margin]
+  - id: returns
+    group: Profitability
+    idea: Return on assets and return on equity relate profit to the capital used
+    terms: [return on assets, return on equity]
+  - id: roic
+    group: Profitability
+    idea: Return on invested capital measures the business itself and is compared with the cost of capital
+    terms: [return on invested capital, NOPAT]
+  - id: dupont
+    group: Profitability
+    idea: DuPont analysis splits ROE into margin, asset turnover and leverage
+    terms: [DuPont analysis, asset turnover, equity multiplier]
+    diagram: hierarchy
+  - id: dupont-5
+    group: Profitability
+    idea: The five-part DuPont adds tax burden and interest burden
+    terms: [tax burden, interest burden]
+    level: intermediate
+  - id: activity
+    group: Efficiency
+    idea: Turnover ratios and days measure how fast the company collects, sells and pays
+    terms: [receivables turnover, inventory turnover, days sales outstanding]
+  - id: ccc
+    group: Efficiency
+    idea: The cash conversion cycle is the days cash is tied up in operations
+    terms: [cash conversion cycle, days payables outstanding]
+    diagram: process
+  - id: liquidity
+    group: Liquidity and solvency
+    idea: Current, quick and cash ratios test whether the company can pay its near-term bills
+    terms: [current ratio, quick ratio]
+  - id: solvency
+    group: Liquidity and solvency
+    idea: Debt-to-equity and interest coverage test whether the company can carry its debt
+    terms: [debt-to-equity, interest coverage]
+  - id: net-debt
+    group: Liquidity and solvency
+    idea: Net debt to EBITDA is the leverage measure lenders and analysts use most
+    terms: [net debt, EBITDA]
+    level: intermediate
+  - id: cash-ratios
+    group: Cash flow and per share
+    idea: Comparing operating cash flow with net income tests earnings quality; free cash flow margin shows cash profitability
+    terms: [cash flow to net income, free cash flow margin]
+  - id: payout
+    group: Cash flow and per share
+    idea: Payout ratio and the sustainable growth rate link profit, dividends and growth
+    terms: [payout ratio, sustainable growth rate]
+    level: intermediate
+  - id: per-share
+    group: Cash flow and per share
+    idea: Per-share and valuation ratios link the accounts to the share price
+    terms: [book value per share, price-to-earnings]
+  - id: industry-kpis
+    group: Using ratios well
+    idea: Each industry has its own key ratios, such as same-store sales or net interest margin
+    terms: [key performance indicator, same-store sales]
+    level: intermediate
+  - id: limits
+    group: Using ratios well
+    idea: Ratios depend on accounting choices, seasons and window dressing; they raise questions rather than answer them
+    terms: [window dressing]

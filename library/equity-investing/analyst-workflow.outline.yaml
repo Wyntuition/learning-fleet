@@ -1,0 +1,96 @@
+# Reference outline for analyst-workflow.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program reading "Equity Valuation: Applications and Processes"
+# (the five-step valuation process), the CFA Institute's Equity Research Report Essentials,
+# the CFA Standards of Practice Handbook (Standards II(A), V(A), V(B)), SEC Regulation FD and
+# Regulation AC, FINRA Rule 2241, and practitioner texts (Valentine, Best Practices for Equity
+# Research Analysts; Steinhardt and Mauboussin on variant perception).
+sources:
+  - title: CFA Institute, Equity Valuation - Applications and Processes (CFA Program Level II refresher reading, 2025)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2025/equity-valuation-applications-and-processes
+  - title: CFA Institute, Equity Research Report Essentials (CFA Institute Research Challenge)
+    url: https://www.cfainstitute.org/-/media/documents/support/research-challenge/challenge/rc-equity-research-report-essentials.pdf
+  - title: CFA Institute, Standards of Practice Handbook, 11th ed. (2014)
+    url: https://www.cfainstitute.org/standards/professionals/code-ethics-standards
+  - title: Valentine, J. Best Practices for Equity Research Analysts (McGraw Hill, 2011)
+    url: https://www.mheducation.com/
+  - title: US SEC, Regulation FD (2000) and Regulation Analyst Certification (2003); FINRA Rule 2241
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241
+ideas:
+  - id: roles
+    group: Who does the work
+    idea: Sell-side analysts publish research for clients; buy-side analysts research for their own fund and its portfolio manager
+    terms: [sell-side analyst, buy-side analyst, portfolio manager]
+    diagram: hierarchy
+  - id: process
+    group: The research process
+    idea: The work is a cycle - find an idea, understand the business, forecast, value, decide, then monitor and repeat
+    terms: [research process]
+    diagram: cycle
+  - id: ideas
+    group: The research process
+    idea: Ideas come from screens, news, industry knowledge and other investors; most are rejected quickly
+    terms: [idea generation, stock screen]
+  - id: coverage
+    group: The research process
+    idea: An analyst covers a universe of companies in one or a few industries and builds deep knowledge of them
+    terms: [coverage universe]
+  - id: primary-research
+    group: Gathering information
+    idea: Filings and earnings calls are the base; management meetings, channel checks and expert calls add primary research
+    terms: [earnings call, channel check, expert network]
+  - id: mosaic
+    group: Gathering information
+    idea: Analysts combine public and non-material information (mosaic theory) but must never use material non-public information; Regulation FD bans selective disclosure
+    terms: [mosaic theory, Regulation FD]
+  - id: model
+    group: Analysis
+    idea: The financial model turns the analyst's view of the business into forecasts that are compared with consensus
+    terms: [financial model, consensus estimate]
+  - id: valuation
+    group: Analysis
+    idea: Valuation with more than one method gives a target price and a range of values
+    terms: [target price, valuation range]
+  - id: thesis
+    group: Forming a view
+    idea: A thesis says why the market is wrong (variant perception) and what will make it see so (catalyst)
+    terms: [investment thesis, variant perception, catalyst]
+  - id: scenarios
+    group: Forming a view
+    idea: Bull, base and bear cases and a pre-mortem test the thesis and size the risk
+    terms: [bull case, bear case, pre-mortem]
+  - id: report
+    group: Communicating
+    idea: Sell-side research is published as reports with a rating and a target price, starting with an initiation of coverage
+    terms: [initiation of coverage, rating]
+  - id: pitch
+    group: Communicating
+    idea: On the buy side, an analyst pitches to a portfolio manager or investment committee, who decide on the position
+    terms: [pitch, investment committee]
+  - id: earnings-season
+    group: The yearly rhythm
+    idea: Each quarter, earnings season brings previews, results, calls and model updates in a few weeks
+    terms: [earnings season, earnings preview]
+    diagram: process
+  - id: monitoring
+    group: The yearly rhythm
+    idea: Monitoring checks the thesis against new facts; a sell discipline says in advance when to exit
+    terms: [sell discipline, thesis drift]
+  - id: decision-journal
+    group: The yearly rhythm
+    idea: A decision journal records the reasons for each decision so that process can be judged apart from outcome
+    terms: [decision journal]
+    level: intermediate
+  - id: rules
+    group: Rules and independence
+    idea: Regulation AC and FINRA Rule 2241 require analysts to certify their views and manage conflicts of interest
+    terms: [Regulation AC, conflicts of interest]
+    level: intermediate
+  - id: research-payment
+    group: Rules and independence
+    idea: How research is paid for changed with MiFID II unbundling in Europe
+    terms: [MiFID II, unbundling]
+    level: intermediate
+  - id: tools
+    group: Tools of the trade
+    idea: Data terminals, spreadsheets, filings databases and now AI tools support each step
+    terms: [data terminal, spreadsheet]
