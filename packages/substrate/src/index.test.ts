@@ -6,7 +6,7 @@ describe("substrate", () => {
     const root = repoRoot();
     const nodes = loadNodes(root);
     const disciplines = loadDisciplines(root);
-    expect(nodes.filter((n) => n.discipline === "ai-engineering").length).toBe(12);
+    expect(nodes.filter((n) => n.discipline === "ai-engineering").length).toBe(13);
     expect(nodes.filter((n) => n.discipline === "science").length).toBe(16);
     expect(nodes.filter((n) => n.discipline === "ai-foundations").length).toBe(9);
     const goals = loadGoals(root);

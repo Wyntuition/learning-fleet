@@ -6,3 +6,4 @@ level: intermediate
 prerequisites:
   - equity-investing.return-and-risk
 discipline: equity-investing
+primer_path: library/equity-investing/cost-of-capital.md

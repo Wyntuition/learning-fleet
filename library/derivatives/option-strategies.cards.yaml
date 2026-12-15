@@ -1,0 +1,67 @@
+# Flash cards for option-strategies.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: method
+    bite: "Maximum gain, maximum loss and break-even"
+    front: "How do you find a strategy's maximum gain, loss and break-even?"
+    back: "List every cash flow, then check the result at zero, at each strike and at a very high share price."
+  - id: covered-call
+    bite: "Covered calls"
+    front: "Buy shares at $50, write a $55 call for $2: max gain, max loss, break-even?"
+    back: "Max gain $7, max loss $48, break-even $48."
+  - id: covered-view
+    bite: "Covered calls"
+    front: "What does a covered call writer give up?"
+    back: "Gains above the strike, in return for the premium."
+  - id: protective
+    bite: "Protective puts"
+    front: "Own shares at $50, buy a $45 put for $1.50: max loss and break-even?"
+    back: "Max loss $6.50; break-even $51.50."
+  - id: collar
+    bite: "Collars"
+    front: "What is a collar?"
+    back: "Owning shares, buying a put below the price and writing a call above it, so the call premium pays for the put."
+  - id: debit-credit
+    bite: "Debit and credit spreads"
+    front: "What is the difference between a debit and a credit spread?"
+    back: "Debit: pay a net premium, want the spread to widen. Credit: receive a net premium, want the options to expire."
+  - id: bull-call
+    bite: "Debit and credit spreads"
+    front: "Buy $50 call at $3, sell $55 call at $1: max gain, max loss, break-even?"
+    back: "Max gain $3, max loss $2, break-even $52."
+  - id: spread-be
+    bite: "Debit and credit spreads"
+    front: "Quick rule for spread break-evens?"
+    back: "Call spread: lower strike + net premium. Put spread: higher strike − net premium."
+  - id: straddle
+    bite: "Straddles and strangles"
+    front: "Buy a $50 call for $3 and a $50 put for $2.50: break-evens?"
+    back: "$55.50 and $44.50."
+  - id: strangle
+    bite: "Straddles and strangles"
+    front: "How does a strangle differ from a straddle?"
+    back: "Different strikes, usually both out of the money: cheaper, but the share must move further."
+  - id: naked-call
+    bite: "Uncovered writing"
+    front: "What is the maximum loss on an uncovered call?"
+    back: "Unlimited."
+  - id: naked-put
+    bite: "Uncovered writing"
+    front: "Write a $45 put for $1.50: max gain, max loss, break-even?"
+    back: "Max gain $1.50; max loss $43.50; break-even $43.50."
+  - id: choose
+    bite: "Matching strategy to outlook"
+    front: "Big move expected, direction unknown: which strategy?"
+    back: "A long straddle or strangle."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "What does the Cboe BXM index track?"
+    back: "A covered call strategy on the S&P 500."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Does a covered call protect against a fall?"
+    back: "Only by the premium. Below break-even the loss is almost as large as with the share alone."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about option strategies."
+    back: "Whether covered call funds pay off over full cycles, the size of the volatility premium, or retail use of complex strategies."

@@ -1,0 +1,54 @@
+# Reference outline for hedging.md: the key ideas a complete treatment needs.
+# Groups follow Hull's Options, Futures, and Other Derivatives chapters on hedging
+# strategies using futures, the CFA Program Level III readings on currency management and
+# derivatives for equity, fixed income and currency risk, and corporate risk management
+# research (Froot, Scharfstein and Stein 1993).
+sources:
+  - title: Hull, Options, Futures, and Other Derivatives, 11th ed. (2021), chapter 3 (hedging strategies using futures)
+    url: https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938
+  - title: CFA Institute, Swaps, Forwards, and Futures Strategies and Currency Management (Level III, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Froot, Scharfstein and Stein, Risk Management (Journal of Finance, 1993)
+    url: https://doi.org/10.1111/j.1540-6261.1993.tb05123.x
+  - title: CME Group, Hedging with futures (agricultural and energy hedging guides)
+    url: https://www.cmegroup.com/education/courses/introduction-to-futures.html
+ideas:
+  - id: why
+    group: Why hedge
+    idea: Hedging reduces the variability of outcomes rather than raising expected returns; firms hedge to avoid distress costs and plan with confidence
+    terms: [hedge, financial distress]
+  - id: shortlong
+    group: Hedging with futures
+    idea: A short hedge protects an asset owned or to be sold; a long hedge protects an asset to be bought
+    terms: [short hedge, long hedge]
+    diagram: graph
+  - id: basisrisk
+    group: Hedging with futures
+    idea: A futures hedge locks in the futures price plus the basis at the end, so it leaves basis risk
+    terms: [basis risk, cross hedge]
+  - id: ratio
+    group: Hedge ratios
+    idea: The minimum-variance hedge ratio scales futures by correlation and relative volatility
+    terms: [minimum-variance hedge ratio, hedge ratio]
+  - id: beta
+    group: Hedge ratios
+    idea: Stock index futures change a portfolio's beta; the number of contracts uses beta, portfolio value and contract value
+    terms: [beta]
+  - id: duration
+    group: Hedge ratios
+    idea: Interest rate futures and swaps change a bond portfolio's duration
+    terms: [duration hedge, basis point value]
+  - id: currency
+    group: Currency and options hedges
+    idea: Currency forwards lock an exchange rate; currency options cap the cost while keeping upside, for a premium
+    terms: [currency forward, transaction exposure]
+  - id: options
+    group: Currency and options hedges
+    idea: Options hedges such as protective puts and collars trade premium for keeping upside
+    terms: [protective put, collar]
+    diagram: comparison
+  - id: practice
+    group: Hedging in practice
+    idea: Hedge programs need policies, hedge accounting and liquidity for margin calls; badly designed hedges can fail
+    terms: [hedge accounting, rolling hedge]
+    diagram: process

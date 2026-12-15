@@ -1,0 +1,99 @@
+# Flash cards for orders-and-execution.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: firm-quote
+    bite: "Firm and subject quotes"
+    front: "Firm quote vs subject quote?"
+    back: "A firm quote binds the dealer to trade at least the size shown. A subject quote is a non-binding start for negotiation."
+  - id: backing-away
+    bite: "Firm and subject quotes"
+    front: "What is backing away?"
+    back: "A dealer refusing to honor its own firm quote; a violation."
+  - id: nbbo
+    bite: "The national market system"
+    front: "What does the Regulation NMS order protection rule forbid?"
+    back: "Executing a trade at a price worse than a protected quote shown on another exchange (a trade-through)."
+  - id: tick
+    bite: "The national market system"
+    front: "What did the 2024 Regulation NMS amendments change from November 2025?"
+    back: "Half-cent ticks for stocks with average quoted spreads of 1.5 cents or less, and an access fee cap of $0.001 per share."
+  - id: types
+    bite: "Market, limit, stop and stop-limit orders"
+    front: "Which order types guarantee execution, and which control price?"
+    back: "Market and (once triggered) stop orders give execution, not price. Limit and stop-limit orders give price, not execution."
+  - id: limit-side
+    bite: "Market, limit, stop and stop-limit orders"
+    front: "Where are buy limit and sell limit orders placed?"
+    back: "Buy limits below the current price; sell limits above it."
+  - id: stops
+    bite: "Buy stops and sell stops"
+    front: "Where are buy stops and sell stops placed, and what are they used for?"
+    back: "Buy stops above the market (protect a short, buy a breakout); sell stops below (protect a gain or limit a loss on a long)."
+  - id: gap
+    bite: "Buy stops and sell stops"
+    front: "What is the main risk of a stop order?"
+    back: "Once triggered it is a market order, so it can fill well past the stop price if the stock gaps."
+  - id: fok-aon
+    bite: "Time and size qualifiers"
+    front: "Fill or kill vs all or none?"
+    back: "FOK: fill the whole order at once or cancel. AON: fill the whole order or none, but the order may wait."
+  - id: day
+    bite: "Time and size qualifiers"
+    front: "How long does an order last if the customer gives no time qualifier?"
+    back: "It is a day order and expires at the end of the trading day."
+  - id: adjust
+    bite: "Adjusting open orders for dividends"
+    front: "Which open orders are reduced by the dividend on the ex-dividend date?"
+    back: "Orders below the market: buy limits, sell stops and sell stop-limits (unless marked do not reduce)."
+  - id: capacity
+    bite: "Agent or principal"
+    front: "How is a firm paid as agent vs as principal?"
+    back: "Agent: a commission. Principal: a markup or markdown. Never both on the same trade."
+  - id: riskless
+    bite: "Agent or principal"
+    front: "What is a riskless principal trade?"
+    back: "The firm buys only after getting a customer order and immediately sells to the customer (or the reverse), bearing almost no risk."
+  - id: five-pct
+    bite: "Fair markups and the 5% policy"
+    front: "Is a markup under 5% always fair?"
+    back: "No. The 5% policy is a guide, not a safe harbor; fairness depends on all the facts."
+  - id: pmp
+    bite: "Fair markups and the 5% policy"
+    front: "From what price is a markup measured?"
+    back: "The prevailing market price, usually the dealer's own contemporaneous cost, otherwise the inside market."
+  - id: bestex
+    bite: "Best execution and trading ahead"
+    front: "What does FINRA Rule 5310 require?"
+    back: "Reasonable diligence to find the best market so the customer gets the most favorable price possible."
+  - id: pfof
+    bite: "Best execution and trading ahead"
+    front: "Is payment for order flow legal in the US, and how is it disclosed?"
+    back: "Yes. Brokers disclose routing and payments in quarterly Rule 606 reports."
+  - id: sho
+    bite: "Short sales"
+    front: "What are the four main parts of Regulation SHO?"
+    back: "Locate, marking orders long or short, closing out fails, and the Rule 201 price test."
+  - id: rule201
+    bite: "Short sales"
+    front: "When does the Rule 201 price test start, and what does it do?"
+    back: "After a 10% drop from the prior close; for the rest of that day and the next, short sales cannot execute at or below the national best bid."
+  - id: settle
+    bite: "Confirmations, settlement and the tape"
+    front: "When do regular-way US stock trades settle?"
+    back: "T+1, one business day after the trade date, since May 28, 2024."
+  - id: report
+    bite: "Confirmations, settlement and the tape"
+    front: "Reporting time limits for OTC stock trades and corporate bond trades?"
+    back: "Stocks: within 10 seconds to a trade reporting facility. Bonds: within 15 minutes to TRACE."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Which public reports let you measure execution quality and routing?"
+    back: "SEC Rule 605 (execution quality) and Rule 606 (order routing and payments) reports."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "Does a stop order guarantee the stop price?"
+    back: "No. It becomes a market order when triggered and can fill well past the stop."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What happened to the SEC's 2022 order competition proposal?"
+    back: "It was withdrawn in 2025; the debate over payment for order flow continues."
