@@ -69,3 +69,7 @@ cards:
     bite: "VIII. Open Questions"
     front: "Name one open question in electromagnetics."
     back: "Sharing crowded spectrum, practical metamaterials, or long-term low-level radio exposure research."
+  - id: smith-chart
+    bite: "Reflections and matching"
+    front: "What tools do engineers use to design and measure impedance matches?"
+    back: "The Smith chart (Phillip Smith, 1939) and a vector network analyzer, which reports S-parameters."

@@ -1,6 +1,6 @@
 id: learn-electrical-engineering
 title: Learn electrical engineering
-description: "The Electrical Engineering shelf: circuits, electronics, signals and control, power and machines. Most primers are still planned."
+description: "The Electrical Engineering shelf: circuits, electronics, product design, signals, control and communication, power and machines. All 14 primers are written."
 target_node_ids:
   - electrical-engineering.microcontrollers
   - electrical-engineering.analog-electronics

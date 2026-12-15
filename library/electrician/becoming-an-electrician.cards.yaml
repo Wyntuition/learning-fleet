@@ -73,3 +73,7 @@ cards:
     bite: "Reading plans"
     front: "What does a one-line diagram show, and what CSI division is electrical work?"
     back: "The whole distribution system, one line per circuit, with equipment sizes. Electrical is Division 26."
+  - id: submittals
+    bite: "Reading plans"
+    front: "What are submittals, and what does NEC 110.3(B) require?"
+    back: "Manufacturer data and shop drawings the engineer approves before ordering; equipment must be installed by the instructions in its listing."

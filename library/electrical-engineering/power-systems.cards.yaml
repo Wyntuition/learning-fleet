@@ -69,3 +69,15 @@ cards:
     bite: "VIII. Open Questions"
     front: "Name one open question about power grids."
     back: "Keeping low-inertia grids stable, building transmission faster, or how much to spend on resilience to extreme weather."
+  - id: per-unit
+    bite: "Per-unit values and engineering studies"
+    front: "What is the fault current at a 1,000 kVA, 480 V, 5.75% transformer?"
+    back: "Full-load current ≈ 1,203 A; fault ≈ 1,203 ÷ 0.0575 ≈ 20,900 A (infinite source)."
+  - id: studies
+    bite: "Per-unit values and engineering studies"
+    front: "Name the four engineering studies a facility keeps for its power system."
+    back: "Load flow, short circuit, protective-device coordination, and arc flash (IEEE 1584)."
+  - id: symmetrical
+    bite: "Per-unit values and engineering studies"
+    front: "What are symmetrical components used for?"
+    back: "Splitting unbalanced three-phase quantities into positive, negative and zero sequence sets, to calculate unbalanced faults (Fortescue 1918)."
