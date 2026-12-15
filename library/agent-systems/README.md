@@ -7,7 +7,7 @@ reviews: []
 ---
 # AI Engineering Primer Library
 
-A comprehensive reference for building production AI agent systems. Twelve primers covering the full discipline — from the runtime that wraps a model to the evals that tell you if it's working.
+A comprehensive reference for building production AI agent systems. Thirteen primers covering the full discipline — from the runtime that wraps a model to the evals that tell you if it's working.
 
 Written April 2026. Each primer is opinionated, practical, and focused on engineering decisions rather than academic theory.
 
@@ -57,6 +57,7 @@ The primers are self-contained but cross-referenced. Start wherever your current
 | 10 | [Agent Swarms and Fleets](agent-swarms-and-fleets.md) | Multi-agent architectures, orchestration patterns, MCP/A2A/AG-UI protocols, frameworks, failure modes, fleet operations. |
 | 11 | [Fine-Tuning and Training](fine-tuning-and-training.md) | When to fine-tune vs prompt, SFT/DPO/GRPO, LoRA/QLoRA, data preparation, distillation, deployment of fine-tuned models. |
 | 12 | [Computer Use and Browser Agents](computer-use-and-browser-agents.md) | Vision vs DOM approaches, browser automation, reliability challenges, security, hybrid API+GUI agents. |
+| 13 | [Multi-Agent UX: Roles, Review and Patterns](multi-agent-ux.md) | The critic role, fresh-context and read-only reviewers, cross-model checks, patterns per kind of work, and where the person sits. |
 
 ---
 
@@ -154,5 +155,6 @@ Primers reference each other where concepts overlap. This map shows the stronges
 | Secure an agent for production | Safety (8) → Evals (7) |
 | Reduce costs | Model (3) → Fine-Tune (11) → Embeddings (5) |
 | Coordinate multiple agents | Swarms (10) → Harness (1) |
+| Add an independent reviewer or design the human side | Multi-Agent UX (13) → Evals (7) |
 | Automate GUI workflows | Computer Use (12) → Safety (8) |
-| Understand the full stack | Read 1 through 12 in order |
+| Understand the full stack | Read 1 through 13 in order |
