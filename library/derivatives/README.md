@@ -45,7 +45,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 7 | [Hedging with Derivatives](hedging.md) | intermediate | Hedging stock, bond, currency and commodity risk with futures, options and swaps; hedge ratios and basis risk. |
-| 8 | Derivative Risks, Margin and Rules *(planned)* | intermediate | Leverage, counterparty and liquidity risk, options account approval and the ODD, futures and options margin, and famous losses. |
+| 8 | [Derivative Risks, Margin and Rules](derivatives-risks-and-rules.md) | intermediate | Leverage, counterparty and liquidity risk, options account approval and the ODD, futures and options margin, and famous losses. |
 
 ---
 

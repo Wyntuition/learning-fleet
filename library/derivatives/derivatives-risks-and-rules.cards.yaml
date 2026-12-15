@@ -1,0 +1,95 @@
+# Flash cards for derivatives-risks-and-rules.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: lev
+    bite: "Leverage"
+    front: "A trader posts $20,000 of margin on a $300,000 futures contract. What does a 1% move do to the margin?"
+    back: "$3,000, a 15% gain or loss on the money posted."
+  - id: uncovered
+    bite: "Leverage"
+    front: "What is the payoff profile of an uncovered call writer?"
+    back: "A small, capped gain (the premium) and an unlimited possible loss."
+  - id: ccp
+    bite: "Counterparty risk"
+    front: "How do OTC derivative users manage counterparty risk?"
+    back: "With an ISDA master agreement (default rules and netting) and collateral posted under a credit support annex."
+  - id: aig
+    bite: "Counterparty risk"
+    front: "Why did AIG need a rescue in 2008?"
+    back: "It sold credit protection on mortgage securities and could not post the collateral it owed when their value fell."
+  - id: basis
+    bite: "Other risks"
+    front: "What is basis risk?"
+    back: "The risk that a hedge does not move exactly like the thing it hedges."
+  - id: mg
+    bite: "Other risks"
+    front: "What did Metallgesellschaft's 1993 loss show?"
+    back: "A hedge that is right in the long run can still cause a crisis through margin calls that need cash now (liquidity risk)."
+  - id: odd
+    bite: "Approval, disclosure and agreement"
+    front: "When must the options disclosure document be delivered?"
+    back: "At or before the time the options account is approved."
+  - id: agreement
+    bite: "Approval, disclosure and agreement"
+    front: "What happens if the options agreement is not returned within 15 days?"
+    back: "The customer may only close positions until it is returned."
+  - id: limits
+    bite: "Limits, exercise and assignment"
+    front: "What is the latest exercise cut-off for expiring equity options?"
+    back: "5:30 p.m. Eastern time on the expiry date."
+  - id: assign
+    bite: "Limits, exercise and assignment"
+    front: "How are exercises assigned?"
+    back: "The OCC assigns at random to a clearing firm; the firm assigns to a customer by a fair, disclosed method such as random or FIFO."
+  - id: long-opt
+    bite: "Margin for options"
+    front: "How much must be paid to buy a listed option with less than nine months to expiry?"
+    back: "100% of the premium."
+  - id: naked
+    bite: "Margin for options"
+    front: "What is the margin for an uncovered equity option?"
+    back: "Premium + 20% of the underlying value − any out-of-the-money amount, with a minimum of premium + 10% (of share value for calls, strike value for puts)."
+  - id: fut-margin
+    bite: "Margin for futures"
+    front: "What is futures margin, if not a loan down payment?"
+    back: "A performance bond: collateral showing both sides can meet their obligations."
+  - id: call
+    bite: "Margin for futures"
+    front: "After a futures margin call, to what level must the account be restored?"
+    back: "The initial margin level, not just maintenance."
+  - id: who
+    bite: "Securities regulators and commodities regulators"
+    front: "Who regulates futures firms, and what exam do their staff need?"
+    back: "The CFTC, with the NFA as self-regulatory organization; the Series 3."
+  - id: sbs
+    bite: "Securities regulators and commodities regulators"
+    front: "Who regulates security-based swaps?"
+    back: "The SEC."
+  - id: df
+    bite: "Swaps after the 2008 crisis"
+    front: "Name four Dodd-Frank Title VII swap reforms."
+    back: "Clearing of standard swaps, trading on swap execution facilities, reporting to swap data repositories, and registration and margin rules for swap dealers."
+  - id: ccp-conc
+    bite: "Swaps after the 2008 crisis"
+    front: "What new risk did swap clearing create?"
+    back: "Risk is concentrated in a few large clearing houses."
+  - id: failures
+    bite: "When derivatives go wrong"
+    front: "What four failures recur in famous derivative losses?"
+    back: "Leverage, concentration, liquidity and weak oversight."
+  - id: archegos
+    bite: "When derivatives go wrong"
+    front: "How did Archegos hide its positions?"
+    back: "It used total return swaps at many banks, none of which saw the whole picture."
+  - id: know
+    bite: "VI. How We Know"
+    front: "How do we know most interest rate swaps are now cleared?"
+    back: "From swap repository data and reports by the Financial Stability Board and BIS."
+  - id: myth
+    bite: "VII. Common Misconceptions"
+    front: "Can derivatives lose more than the money put in?"
+    back: "Bought options cannot, but futures and written options can lose far more than the margin."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why are clearing houses an open question?"
+    back: "Post-2008 rules concentrated trillions of dollars of swaps in a few of them; how to prevent and handle a failure is debated."
