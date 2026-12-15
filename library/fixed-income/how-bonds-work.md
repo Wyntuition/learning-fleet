@@ -18,7 +18,7 @@ A bond is a loan that you can buy and sell. Governments, companies and cities bo
 
 This primer teaches. It is not investment advice. Examples use US markets and US rules.
 
-Sister primers: [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [Return, Risk and the Time Value of Money](../equity-investing/return-and-risk.md), [Personal Finance](../society/personal-finance.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md)
+Sister primers: [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [Return, Risk and the Time Value of Money](../equity-investing/return-and-risk.md), [Personal Finance](../society/personal-finance.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [How Securities Are Regulated](../securities-practice/securities-regulation.md), [Swaps](../derivatives/swaps.md)
 
 ---
 

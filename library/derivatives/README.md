@@ -29,8 +29,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 2 | Forwards and Futures *(planned)* | intermediate | Forward and futures contracts, margin and marking to market, pricing by cost of carry, basis, and contango and backwardation. |
-| 3 | Swaps *(planned)* | intermediate | Interest rate, currency and credit default swaps: how they work, how they are valued, and why companies use them. |
+| 2 | [Forwards and Futures](forwards-and-futures.md) | intermediate | Forward and futures contracts, margin and marking to market, pricing by cost of carry, basis, and contango and backwardation. |
+| 3 | [Swaps](swaps.md) | intermediate | Interest rate, currency and credit default swaps: how they work, how they are valued, and why companies use them. |
 
 ### Tier 3 · Options
 
@@ -44,7 +44,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Hedging with Derivatives *(planned)* | intermediate | Hedging stock, bond, currency and commodity risk with futures, options and swaps; hedge ratios and basis risk. |
+| 7 | [Hedging with Derivatives](hedging.md) | intermediate | Hedging stock, bond, currency and commodity risk with futures, options and swaps; hedge ratios and basis risk. |
 | 8 | Derivative Risks, Margin and Rules *(planned)* | intermediate | Leverage, counterparty and liquidity risk, options account approval and the ODD, futures and options margin, and famous losses. |
 
 ---
