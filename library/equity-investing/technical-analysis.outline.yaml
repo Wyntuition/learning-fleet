@@ -1,0 +1,59 @@
+# Reference outline for technical-analysis.md: the key ideas a complete treatment needs.
+# Groups follow the CMT Association's Level I body of knowledge (the CFA Program dropped its
+# technical analysis reading in 2024), Murphy, Technical Analysis of the Financial Markets,
+# Edwards, Magee and Bassetti, Technical Analysis of Stock Trends, the technical analysis
+# items in FINRA's Series 7 outline, and the academic tests of technical rules.
+sources:
+  - title: CMT Association, CMT Program Level I curriculum (2026)
+    url: https://cmtassociation.org/cmt-program/
+  - title: Murphy, J. Technical Analysis of the Financial Markets (New York Institute of Finance, 1999)
+    url: https://www.penguinrandomhouse.com/
+  - title: Edwards, R., Magee, J. and Bassetti, W. Technical Analysis of Stock Trends, 11th ed. (CRC Press, 2018)
+    url: https://www.routledge.com/
+  - title: Lo, A., Mamaysky, H. and Wang, J. Foundations of Technical Analysis, Journal of Finance (2000)
+    url: https://doi.org/10.1111/0022-1082.00265
+ideas:
+  - id: what
+    group: What technical analysis is
+    idea: Technical analysis studies prices, volume and investor behavior to judge supply and demand and time trades, unlike fundamental analysis
+    terms: [technical analysis, fundamental analysis]
+    diagram: comparison
+  - id: premises
+    group: What technical analysis is
+    idea: Its premises are that prices reflect known information, move in trends, and repeat patterns because people behave alike
+    terms: [trend]
+  - id: dow
+    group: Dow theory
+    idea: Dow theory describes primary, secondary and minor trends, phases of a trend, and confirmation by two averages and volume
+    terms: [Dow theory, primary trend, confirmation]
+  - id: charts
+    group: Charts
+    idea: Line, bar, candlestick and point-and-figure charts show price; logarithmic scales show percentage moves
+    terms: [bar chart, candlestick, logarithmic scale]
+  - id: trendlines
+    group: Trends
+    idea: Uptrends make higher highs and higher lows; trendlines and channels mark them
+    terms: [uptrend, downtrend, trendline]
+  - id: support
+    group: Trends
+    idea: Support and resistance are prices where buying or selling has stopped moves before, and broken levels often switch roles
+    terms: [support, resistance, breakout]
+    diagram: graph
+  - id: volume
+    group: Trends
+    idea: Volume confirms a move when it rises in the direction of the trend
+    terms: [volume]
+  - id: patterns
+    group: Patterns
+    idea: Reversal patterns such as head and shoulders and double tops, and continuation patterns such as triangles and flags, are used to forecast moves
+    terms: [reversal pattern, head and shoulders, double top, continuation pattern]
+    diagram: process
+  - id: evidence
+    group: Evidence
+    idea: Tests find some trend-following and momentum effects, but many rules fail after costs and out of sample; data snooping is a major risk
+    terms: [momentum, data snooping]
+    level: intermediate
+  - id: practice
+    group: Evidence
+    idea: Professionals often combine technical tools with fundamental views for timing and risk control
+    terms: [stop-loss]

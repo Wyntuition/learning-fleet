@@ -1,0 +1,53 @@
+# Reference outline for private-wealth.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III readings on private wealth management, the CFP Board
+# topic list (investment, tax, retirement and estate planning), IRS guidance on 2027 limits,
+# and research on human capital (Ibbotson et al. 2007) and withdrawal rates (Bengen 1994).
+sources:
+  - title: CFA Institute, CFA Program Level III curriculum, Private Wealth Management pathway
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: CFP Board, Principal Knowledge Topics
+    url: https://www.cfp.net/
+  - title: Ibbotson, R. G., M. A. Milevsky, P. Chen and K. X. Zhu. Lifetime Financial Advice, Human Capital, Asset Allocation, and Insurance (CFA Institute Research Foundation, 2007)
+  - title: Bengen, W. P. Determining Withdrawal Rates Using Historical Data (Journal of Financial Planning, 1994)
+  - title: IRS, Publication 550, Investment Income and Expenses (wash sales, capital losses)
+    url: https://www.irs.gov/publications/p550
+ideas:
+  - id: lifecycle
+    group: Knowing the client
+    idea: Private clients invest for goals that change over the life cycle, so advisers plan by goal and time horizon
+    terms: [life cycle, goals-based investing]
+  - id: humancap
+    group: Knowing the client
+    idea: Human capital, the present value of future earnings, shrinks with age and should shape the financial portfolio
+    terms: [human capital, total wealth]
+    diagram: graph
+  - id: risk
+    group: Knowing the client
+    idea: Risk tolerance combines the ability to bear losses and the willingness to bear them
+    terms: [risk capacity, risk tolerance]
+  - id: tax
+    group: Tax and estate
+    idea: Tax-aware investing places assets in the right accounts, harvests losses within wash sale rules and defers gains
+    terms: [asset location, tax-loss harvesting, wash sale]
+  - id: estate
+    group: Tax and estate
+    idea: Estate planning uses wills, revocable and irrevocable trusts, gifts and the step-up in basis within the estate tax exemption
+    terms: [revocable trust, irrevocable trust, step-up in basis, estate tax exemption]
+    diagram: comparison
+  - id: concentrated
+    group: Special situations
+    idea: Concentrated stock positions are reduced with staged sales, collars, exchange funds and charitable trusts
+    terms: [concentrated position, exchange fund, collar]
+  - id: income
+    group: Special situations
+    idea: In retirement, sequence-of-returns risk, withdrawal rates, annuities and Social Security timing decide how long wealth lasts
+    terms: [sequence-of-returns risk, safe withdrawal rate, annuity]
+    diagram: process
+  - id: family
+    group: Special situations
+    idea: Wealthy families add governance, education of heirs and sometimes a family office
+    terms: [family office]
+  - id: behavior
+    group: The adviser's role
+    idea: Behavioral coaching helps clients avoid costly mistakes such as selling after falls, which cause a behavior gap
+    terms: [behavioral coaching, behavior gap]

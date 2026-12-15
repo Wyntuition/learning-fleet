@@ -1,0 +1,59 @@
+# Reference outline for discounted-cash-flow.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level II reading "Free Cash Flow Valuation", Koller et al.,
+# Valuation (McKinsey), Damodaran, Investment Valuation, and Williams, The Theory of
+# Investment Value (1938).
+sources:
+  - title: CFA Institute, Free Cash Flow Valuation (CFA Program Level II, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Koller, T., Goedhart, M. and Wessels, D. Valuation, 7th ed. (McKinsey, Wiley, 2020)
+    url: https://www.wiley.com/
+  - title: Damodaran, A. Investment Valuation, 3rd ed. (Wiley, 2012)
+    url: https://pages.stern.nyu.edu/~adamodar/
+  - title: Williams, J. B. The Theory of Investment Value (Harvard University Press, 1938)
+    url: https://www.hup.harvard.edu/
+ideas:
+  - id: idea
+    group: The idea
+    idea: A business is worth the present value of the cash it will produce for its investors
+    terms: [discounted cash flow, intrinsic value]
+    diagram: process
+  - id: fcff
+    group: Free cash flow
+    idea: Free cash flow to the firm is after-tax operating profit plus depreciation minus capital spending and the increase in working capital
+    terms: [free cash flow to the firm, capital expenditure, working capital]
+  - id: fcfe
+    group: Free cash flow
+    idea: Free cash flow to equity is what is left for shareholders after debt holders; it is discounted at the cost of equity
+    terms: [free cash flow to equity]
+    level: intermediate
+  - id: forecast
+    group: The forecast
+    idea: An explicit forecast of 5 to 10 years builds cash flows from revenue drivers, margins and reinvestment
+    terms: [explicit forecast period]
+  - id: consistency
+    group: The forecast
+    idea: Growth needs reinvestment - growth equals reinvestment rate times return on new capital - so forecasts must be consistent
+    terms: [reinvestment rate]
+    level: intermediate
+  - id: terminal
+    group: Terminal value
+    idea: Terminal value captures all cash flows after the forecast, usually with the Gordon growth formula, and is often most of the value
+    terms: [terminal value, perpetual growth rate, exit multiple]
+    diagram: graph
+  - id: bridge
+    group: From enterprise value to share price
+    idea: Enterprise value minus net debt and other claims gives equity value, divided by diluted shares
+    terms: [enterprise value, net debt, equity value, diluted shares]
+  - id: sensitivity
+    group: Testing the result
+    idea: Values are very sensitive to the discount rate and growth, so analysts show sensitivity tables and scenarios
+    terms: [sensitivity analysis, scenario analysis]
+    diagram: comparison
+  - id: reverse
+    group: Testing the result
+    idea: A reverse DCF asks what the current price assumes
+    terms: [reverse DCF]
+  - id: pitfalls
+    group: Testing the result
+    idea: Common errors include hockey-stick forecasts, growth without reinvestment, and terminal growth above the economy
+    terms: [hockey stick]

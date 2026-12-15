@@ -1,0 +1,53 @@
+# Reference outline for financial-modeling.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level II equity reading on industry and company analysis
+# (forecasting revenue, costs, working capital, capital spending and the balance sheet),
+# Koller, Goedhart and Wessels' Valuation (McKinsey), Benninga's Financial Modeling, and
+# common practice in sell-side and buy-side equity research.
+sources:
+  - title: CFA Institute, CFA Program curriculum, Level II Equity, Industry and Company Analysis
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Koller, T., M. Goedhart and D. Wessels. Valuation, Measuring and Managing the Value of Companies, 7th ed. (Wiley, 2020)
+    url: https://www.wiley.com/
+  - title: Benninga, S. Financial Modeling, 5th ed. (MIT Press, 2022)
+    url: https://mitpress.mit.edu/
+  - title: FAST Standard Organisation, The FAST Standard for financial modelling
+    url: https://www.fast-standard.org/
+ideas:
+  - id: purpose
+    group: What a model is for
+    idea: A financial model turns assumptions about a business into forecast statements, so an analyst can value it and test what matters
+    terms: [financial model, assumptions]
+  - id: links
+    group: How the three statements link
+    idea: Net income flows to the cash flow statement and retained earnings, cash flow ties to the balance sheet, and the balance sheet must balance
+    terms: [three-statement model]
+    diagram: process
+  - id: revenue
+    group: Forecasting the income statement
+    idea: Revenue is built from drivers such as volume and price, segments or market share, not just a growth rate
+    terms: [revenue driver]
+  - id: costs
+    group: Forecasting the income statement
+    idea: Costs are split into variable and fixed parts; operating leverage makes profit move more than sales
+    terms: [operating leverage]
+  - id: wc
+    group: Forecasting the balance sheet and cash flow
+    idea: Working capital is forecast with days receivable, inventory and payable; growth ties up cash
+    terms: [working capital, days sales outstanding]
+  - id: capex
+    group: Forecasting the balance sheet and cash flow
+    idea: Capital spending and depreciation are forecast together in a fixed-asset schedule; debt and interest in a debt schedule
+    terms: [capital expenditure, debt schedule]
+  - id: fcf
+    group: Forecasting the balance sheet and cash flow
+    idea: The model gives free cash flow, which feeds valuation
+    terms: [free cash flow]
+  - id: scenarios
+    group: Scenarios and checks
+    idea: Scenarios and sensitivity tables show how much the answer depends on key assumptions
+    terms: [scenario analysis, sensitivity analysis]
+    diagram: graph
+  - id: checks
+    group: Scenarios and checks
+    idea: Good models separate inputs from calculations, include checks, and are compared with history, peers and consensus
+    terms: [model check, consensus]

@@ -1,0 +1,50 @@
+# Reference outline for risk-management.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I reading Introduction to Risk Management, the
+# Level III readings on measuring and managing market risk and on risk management for
+# individuals and institutions, the FRM Part I outline (valuation and risk models), and
+# the Basel Committee's market risk framework (FRTB).
+sources:
+  - title: CFA Institute, Introduction to Risk Management (Level I) and Measuring and Managing Market Risk (Level II/III), 2026
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: GARP, FRM Part I and II exam outlines (valuation and risk models, market risk)
+    url: https://www.garp.org/frm
+  - title: Basel Committee on Banking Supervision, Minimum capital requirements for market risk (2019)
+    url: https://www.bis.org/bcbs/publ/d457.htm
+  - title: Bank of England, Financial Stability Report on the 2022 LDI episode
+    url: https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022
+ideas:
+  - id: framework
+    group: The risk framework
+    idea: Risk management sets how much risk to take, measures it, and keeps it within a risk budget agreed with the client or board
+    terms: [risk budget, risk governance]
+    diagram: process
+  - id: te
+    group: Measuring risk
+    idea: Absolute risk is measured by volatility; risk against a benchmark by tracking error
+    terms: [tracking error]
+  - id: var
+    group: Measuring risk
+    idea: Value at risk gives a loss that should be exceeded only with a set probability over a set period, by parametric, historical or Monte Carlo methods
+    terms: [value at risk, historical simulation, Monte Carlo simulation]
+    diagram: comparison
+  - id: es
+    group: Measuring risk
+    idea: Expected shortfall averages the losses beyond VaR and captures tail risk better
+    terms: [expected shortfall, tail risk]
+  - id: stress
+    group: Beyond the models
+    idea: Stress tests and scenario analysis show losses in historical or imagined crises; reverse stress tests ask what would break the portfolio
+    terms: [stress test, reverse stress test]
+  - id: drawdown
+    group: Beyond the models
+    idea: Drawdowns measure peak-to-trough losses, and recovery needs a larger percentage gain
+    terms: [maximum drawdown]
+    diagram: graph
+  - id: liquidity
+    group: Liquidity and leverage
+    idea: Liquidity risk and leverage turn price falls into forced selling, as in 1998 and the 2022 UK pension crisis
+    terms: [liquidity risk, leverage]
+  - id: controls
+    group: Controlling risk
+    idea: Managers control risk with limits, risk contributions and derivative overlays
+    terms: [risk contribution, overlay]

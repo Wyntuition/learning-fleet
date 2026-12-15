@@ -1,0 +1,47 @@
+# Reference outline for factor-investing.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level II and III readings on multifactor models and equity
+# investment styles, the original factor papers (Fama and French 1992, 1993, 2015; Carhart
+# 1997; Jegadeesh and Titman 1993; Asness, Frazzini and Pedersen 2019), Ang's Asset
+# Management, and Kenneth French's data library.
+sources:
+  - title: Fama, E. F., and K. R. French. Common Risk Factors in the Returns on Stocks and Bonds (Journal of Financial Economics, 1993)
+    url: https://doi.org/10.1016/0304-405X(93)90023-5
+  - title: Ang, A. Asset Management, A Systematic Approach to Factor Investing (Oxford University Press, 2014)
+    url: https://global.oup.com/
+  - title: Kenneth R. French Data Library
+    url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  - title: CFA Institute, CFA Program curriculum, Multifactor Models and Equity Investment Styles
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: McLean, R. D., and J. Pontiff. Does Academic Research Destroy Stock Return Predictability? (Journal of Finance, 2016)
+    url: https://doi.org/10.1111/jofi.12365
+ideas:
+  - id: what
+    group: What factors are
+    idea: A factor is a common characteristic that explains why groups of shares earn different returns; the market is the first factor
+    terms: [factor, factor premium]
+  - id: main
+    group: The main equity factors
+    idea: Value, size, momentum, quality and low volatility are the best-documented factors, each with a long history and periods of failure
+    terms: [value factor, size factor, momentum factor, quality factor, low volatility factor]
+    diagram: comparison
+  - id: why
+    group: Why factors might pay
+    idea: Factor premiums may be pay for risk, the result of investor behavior, or the effect of constraints; the explanation decides whether they last
+    terms: [risk premium, behavioral explanation]
+  - id: models
+    group: Factor models
+    idea: Factor models regress a portfolio's returns on factor returns; what is left is alpha
+    terms: [factor model, factor loading, alpha]
+    diagram: graph
+  - id: styles
+    group: Investment styles
+    idea: Growth and value, large and small, define style boxes and style indexes used to classify managers
+    terms: [investment style, style box]
+  - id: smart-beta
+    group: Using factors
+    idea: Smart beta funds give rules-based factor exposure at low cost; multi-factor funds combine factors
+    terms: [smart beta]
+  - id: limits
+    group: Using factors
+    idea: Data mining, crowding, decay after publication and long droughts limit factor investing
+    terms: [data mining, factor crowding]

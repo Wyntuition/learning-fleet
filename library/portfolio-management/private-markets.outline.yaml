@@ -1,0 +1,55 @@
+# Reference outline for private-markets.md: the key ideas a complete treatment needs.
+# Groups follow the CAIA Level I and II curriculum on private equity and private credit, the
+# CFA Program readings on private capital, the ILPA Principles, and research on private equity
+# performance (Kaplan and Schoar 2005; Harris, Jenkinson and Kaplan 2014).
+sources:
+  - title: CAIA Association, CAIA Level I and II curriculum (private equity, private credit)
+    url: https://caia.org/programs/caia
+  - title: CFA Institute, CFA Program curriculum, Private Capital and Private Equity Investments
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Institutional Limited Partners Association, ILPA Principles 3.0
+    url: https://ilpa.org/industry-guidance/ilpa-principles/
+  - title: Kaplan, S. N., and A. Schoar. Private Equity Performance, Returns, Persistence, and Capital Flows (Journal of Finance, 2005)
+    url: https://doi.org/10.1111/j.1540-6261.2005.00775.x
+  - title: FactSet Insight, Credit Crunched, Surveying the State of Private Credit in 2026
+    url: https://insight.factset.com/credit-crunched-surveying-the-state-of-private-credit-in-2026
+ideas:
+  - id: structure
+    group: How private funds work
+    idea: Limited partners commit capital to a fund run by a general partner, which calls it over years, invests, and distributes proceeds over a life of about ten years
+    terms: [limited partner, general partner, capital call, commitment]
+    diagram: process
+  - id: fees
+    group: How private funds work
+    idea: Funds charge management fees and carried interest above a hurdle, with a waterfall that decides who is paid when
+    terms: [carried interest, hurdle rate]
+  - id: jcurve
+    group: How private funds work
+    idea: Fees and early investments make cash flows negative at first and positive later, the J-curve
+    terms: [J-curve]
+    diagram: graph
+  - id: buyouts
+    group: Strategies
+    idea: Buyouts use debt to buy mature companies and add value through growth, operations and multiple changes; returns come from these levers
+    terms: [leveraged buyout, multiple expansion]
+  - id: venture
+    group: Strategies
+    idea: Venture capital funds young firms in stages, with returns dominated by a few big winners; growth equity and secondaries sit in between
+    terms: [venture capital, secondaries]
+  - id: credit
+    group: Strategies
+    idea: Private credit lends directly to mid-sized companies at floating rates with covenants; semi-liquid funds face redemption pressure
+    terms: [private credit, direct lending]
+  - id: measures
+    group: Measuring returns
+    idea: IRR, multiples (TVPI, DPI) and public market equivalents measure private fund returns, each with limits
+    terms: [internal rate of return, TVPI, public market equivalent]
+    diagram: comparison
+  - id: valuation
+    group: Measuring returns
+    idea: Fund NAVs are manager estimates that lag markets, so reported risk is understated
+    terms: [net asset value]
+  - id: diligence
+    group: Investing in private markets
+    idea: Manager selection, pacing commitments and due diligence decide results; access for individuals is widening
+    terms: [commitment pacing]

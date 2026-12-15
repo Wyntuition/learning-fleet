@@ -1,0 +1,79 @@
+# Flash cards for portfolio-theory.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: var2
+    bite: "Two assets"
+    front: "Two-asset portfolio variance formula?"
+    back: "w²σA² + (1 − w)²σB² + 2w(1 − w)Cov(A, B), with Cov = ρσAσB."
+  - id: div-ex
+    bite: "Two assets"
+    front: "A: 10%, 20% risk; B: 6%, 10% risk; ρ = 0.3. Risk of a 50/50 mix?"
+    back: "12.45%, below the 15% weighted average, with an 8% expected return."
+  - id: gmv
+    bite: "The efficient frontier"
+    front: "What is the global minimum-variance portfolio?"
+    back: "The risky portfolio with the least risk; for two assets, weight in A = (σB² − Cov) ÷ (σA² + σB² − 2Cov)."
+  - id: ef
+    bite: "The efficient frontier"
+    front: "What is the efficient frontier?"
+    back: "The upper part of the risk-return curve: the highest expected return for each level of risk."
+  - id: many
+    bite: "Many assets"
+    front: "What does portfolio variance approach as the number of assets grows?"
+    back: "The average covariance; diversifiable risk disappears and systematic risk remains."
+  - id: cal
+    bite: "The capital allocation line"
+    front: "What is the slope of a capital allocation line?"
+    back: "The risky portfolio's Sharpe ratio."
+  - id: sep
+    bite: "The capital allocation line"
+    front: "What is two-fund separation?"
+    back: "Everyone holds the same tangency portfolio; risk tolerance only sets the mix with the risk-free asset."
+  - id: cml
+    bite: "The capital market line and the market portfolio"
+    front: "Why is the tangency portfolio the market portfolio if everyone agrees?"
+    back: "All investors hold it, and all risky assets must be held by someone, so it must contain every asset at market weight."
+  - id: capm
+    bite: "Beta and the security market line"
+    front: "CAPM formula?"
+    back: "Expected return = risk-free rate + β × (expected market return − risk-free rate)."
+  - id: beta
+    bite: "Beta and the security market line"
+    front: "How is beta calculated?"
+    back: "Cov(asset, market) ÷ market variance = ρ × σasset ÷ σmarket."
+  - id: alpha
+    bite: "Alpha"
+    front: "An asset plots above the SML. What is its alpha and what does it suggest?"
+    back: "Positive alpha; it looks undervalued."
+  - id: tests
+    bite: "What the tests show"
+    front: "Name two empirical problems for the CAPM."
+    back: "Any two: beta explains little after size and value (Fama and French 1992); the low-beta anomaly; the market portfolio cannot be observed (Roll 1977)."
+  - id: apt
+    bite: "APT and factor models"
+    front: "What does arbitrage pricing theory say, and what does it leave open?"
+    back: "Expected returns are linear in factor sensitivities, or arbitrage is possible; it does not name the factors."
+  - id: ff
+    bite: "APT and factor models"
+    front: "What two factors did the Fama-French model add to the market?"
+    back: "Size (small minus big) and value (high minus low book-to-market)."
+  - id: est
+    bite: "Estimation error and how practitioners cope"
+    front: "Why are optimizers called error maximizers?"
+    back: "They put the most money in assets whose expected returns were overestimated, magnifying input errors."
+  - id: bl
+    bite: "Estimation error and how practitioners cope"
+    front: "How does the Black-Litterman model work?"
+    back: "Starts from returns implied by market weights, then blends in the investor's views weighted by confidence."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Where do researchers get published factor returns?"
+    back: "Ken French's data library (stock returns from CRSP since 1926 underlie most tests)."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "CML vs SML?"
+    back: "CML: return vs total risk, for efficient portfolios. SML: return vs beta, for every asset."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why are many reported factors doubted?"
+    back: "Hundreds have been reported; many are likely false discoveries from data mining."

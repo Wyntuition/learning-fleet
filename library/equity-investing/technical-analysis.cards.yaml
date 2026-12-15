@@ -1,0 +1,71 @@
+# Flash cards for technical-analysis.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: what
+    bite: "Prices and people, not balance sheets"
+    front: "How does technical analysis differ from fundamental analysis?"
+    back: "It studies prices, volume and behavior to time trades; fundamental analysis studies the business to estimate value."
+  - id: premises
+    bite: "The three premises"
+    front: "What are the three premises of technical analysis?"
+    back: "Price reflects everything known; prices trend; history repeats."
+  - id: dow
+    bite: "Trends, phases and confirmation"
+    front: "What are Dow theory's three kinds of trend?"
+    back: "Primary (a year or more), secondary (weeks to months, against it) and minor (day to day)."
+  - id: confirm
+    bite: "Trends, phases and confirmation"
+    front: "What is confirmation in Dow theory?"
+    back: "The Industrial and Transportation averages both make new highs (or lows); volume rises with the trend."
+  - id: candle
+    bite: "Kinds of charts and scales"
+    front: "What does a candlestick body show?"
+    back: "The range from open to close, hollow or green if the close is higher, filled or red if lower."
+  - id: log
+    bite: "Kinds of charts and scales"
+    front: "Why use a logarithmic scale?"
+    back: "Equal percentage changes take equal space, which suits long periods."
+  - id: uptrend
+    bite: "Uptrends, downtrends and trendlines"
+    front: "What defines an uptrend?"
+    back: "Higher highs and higher lows."
+  - id: support
+    bite: "Support and resistance"
+    front: "What often happens to resistance after a breakout?"
+    back: "It becomes support."
+  - id: volume
+    bite: "Volume"
+    front: "How does volume confirm a breakout?"
+    back: "A breakout on high volume is more convincing than one on low volume."
+  - id: hs
+    bite: "Reversal and continuation patterns"
+    front: "When is a head and shoulders top complete?"
+    back: "When price falls through the neckline under the two troughs."
+  - id: continuation
+    bite: "Reversal and continuation patterns"
+    front: "Name two continuation patterns."
+    back: "Triangles and flags (or pennants)."
+  - id: snooping
+    bite: "What the evidence shows"
+    front: "What is data snooping?"
+    back: "Testing many rules on the same data until some look profitable by chance."
+  - id: momentum
+    bite: "What the evidence shows"
+    front: "What did Jegadeesh and Titman (1993) find?"
+    back: "Shares that rose most over the past 3–12 months kept outperforming for several months: momentum."
+  - id: practice
+    bite: "How professionals use it"
+    front: "How do many professionals use technical tools?"
+    back: "For timing purchases, setting stop-losses, checking the market trend, and managing trading positions."
+  - id: how-know
+    bite: "VII. How We Know"
+    front: "What makes a good test of a technical rule?"
+    back: "Rule set in advance, tested on new data, with trading costs and correction for the number of rules tried."
+  - id: misconception
+    bite: "VIII. Common Misconceptions"
+    front: "Are support and resistance exact prices?"
+    back: "No. They are zones; prices often move a little through them before turning."
+  - id: open-questions
+    bite: "IX. Open Questions"
+    front: "Name an open question about technical analysis."
+    back: "Why momentum persists, whether algorithms have killed simple patterns, or whether signals are self-fulfilling."

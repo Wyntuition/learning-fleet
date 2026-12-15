@@ -1,0 +1,54 @@
+# Reference outline for manager-selection.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III reading on manager selection, the CAIA curriculum on
+# due diligence, the CIPM curriculum on manager selection and monitoring, S&P Dow Jones SPIVA
+# and Persistence Scorecards, and research on hiring and firing (Goyal and Wahal 2008).
+sources:
+  - title: CFA Institute, CFA Program Level III curriculum, Investment Manager Selection
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: S&P Dow Jones Indices, SPIVA U.S. Mid-Year 2026 (as reported by Advisor Perspectives)
+    url: https://www.advisorperspectives.com/commentaries/2026/09/21/active-managers-struggle-market-expands-spiva
+  - title: S&P Dow Jones Indices, U.S. Persistence Scorecard Year-End 2025
+    url: https://www.spglobal.com/spdji/en/documents/spiva/persistence-scorecard-year-end-2025.pdf
+  - title: Goyal, A., and S. Wahal. The Selection and Termination of Investment Management Firms by Plan Sponsors (Journal of Finance, 2008)
+  - title: CAIA Association, CAIA Level II curriculum, due diligence
+    url: https://caia.org/programs/caia
+ideas:
+  - id: process
+    group: Choosing managers
+    idea: Manager selection defines the need, screens a manager universe, does due diligence, then hires and monitors
+    terms: [manager selection, manager universe]
+    diagram: process
+  - id: activepassive
+    group: Choosing managers
+    idea: Most active managers lag their index after fees, so the first choice is where active management is worth paying for
+    terms: [active management, passive management]
+  - id: skill
+    group: Choosing managers
+    idea: Past performance is a weak guide because luck is large; skill shows in long records, high information ratios and persistence
+    terms: [skill, information ratio]
+    diagram: graph
+  - id: idd
+    group: Due diligence
+    idea: Investment due diligence studies philosophy, process, people, portfolio and whether results fit the stated style and capacity
+    terms: [investment due diligence, style drift, capacity]
+  - id: odd
+    group: Due diligence
+    idea: Operational due diligence checks custody, valuation, compliance and service providers, because operational failures cause total losses
+    terms: [operational due diligence, custodian]
+  - id: fees
+    group: Fees and terms
+    idea: Fee structures include asset-based and performance fees with high-water marks and hurdles; performance fees act like options
+    terms: [performance fee, high-water mark]
+    diagram: comparison
+  - id: vehicles
+    group: Fees and terms
+    idea: Investors can hold managers through separately managed accounts or commingled funds, with different control and cost
+    terms: [separately managed account, commingled fund]
+  - id: lineup
+    group: Monitoring
+    idea: Combining managers with a core-satellite structure avoids paying active fees for an index-like total
+    terms: [core-satellite]
+  - id: monitor
+    group: Monitoring
+    idea: Managers are monitored against expectations and put on a watch list; firing after poor recent results often fails
+    terms: [watch list]

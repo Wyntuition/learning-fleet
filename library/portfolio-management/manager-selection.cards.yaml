@@ -1,0 +1,75 @@
+# Flash cards for manager-selection.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: define
+    bite: "The selection process"
+    front: "What is the first and most often skipped step in manager selection?"
+    back: "Defining the need: the manager's role, benchmark, active risk budget and fee budget."
+  - id: universe
+    bite: "The selection process"
+    front: "What is the manager universe?"
+    back: "The set of managers in an asset class, screened from databases by size, record, style, fees and ownership."
+  - id: spiva
+    bite: "Active or passive"
+    front: "What share of active US large-cap funds lagged the S&P 500 in 2025?"
+    back: "79% (and 67% in the first half of 2026)."
+  - id: sharpe
+    bite: "Active or passive"
+    front: "Why must the average active dollar lag after fees?"
+    back: "Before costs, active management is zero-sum, so the average active dollar earns the market return; fees make it lag."
+  - id: ir
+    bite: "Skill or luck"
+    front: "How many years does a manager with an information ratio of 0.5 need to show skill at about 95% confidence?"
+    back: "About 16: (2 ÷ 0.5)² = 16, since t ≈ IR × √years."
+  - id: persist
+    bite: "Skill or luck"
+    front: "Of 505 top-quartile US equity funds in 2021, how many stayed top-quartile every year to 2025?"
+    back: "None."
+  - id: ps
+    bite: "Investment due diligence"
+    front: "Name the five Ps of investment due diligence."
+    back: "Philosophy, process, people, portfolio and performance."
+  - id: capacity
+    bite: "Investment due diligence"
+    front: "What is capacity?"
+    back: "How much money a strategy can manage before its returns suffer."
+  - id: odd
+    bite: "Operational due diligence"
+    front: "What operational warning signs did Madoff's firm show?"
+    back: "It acted as its own broker and custodian and used a tiny auditor."
+  - id: odd-checks
+    bite: "Operational due diligence"
+    front: "Name three operational due diligence checks."
+    back: "Independent custody, independent valuation and administration, reputable auditor, compliance, technology and key-person risk."
+  - id: hwm
+    bite: "Fees and fee structures"
+    front: "What is a high-water mark?"
+    back: "Performance fees are paid only on gains above the fund's previous peak value."
+  - id: fee-calc
+    bite: "Fees and fee structures"
+    front: "Fee: 0.5% plus 20% of excess return on $100M. The manager beats the benchmark by 4%. What is the fee?"
+    back: "$0.5M + 20% × 4% × $100M = $1.3 million."
+  - id: sma
+    bite: "Vehicles and terms"
+    front: "What does a separately managed account give that a commingled fund does not?"
+    back: "Direct ownership, full transparency, control of custody, custom guidelines and tax harvesting."
+  - id: core
+    bite: "Building a manager line-up"
+    front: "What is a core-satellite structure?"
+    back: "A low-cost index core with a few higher-conviction active managers as satellites."
+  - id: watch
+    bite: "Monitoring and firing"
+    front: "What did Goyal and Wahal (2008) find about fired managers?"
+    back: "After being fired, they did about as well as or better than their replacements."
+  - id: know
+    bite: "V. How We Know"
+    front: "Why do SPIVA scorecards correct for funds that close or merge?"
+    back: "Survivorship bias would otherwise make active managers look better."
+  - id: miscon
+    bite: "VI. Common Misconceptions"
+    front: "Does hiring more active managers always add diversification?"
+    back: "No. Too many can add up to an expensive index fund."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question in manager selection."
+    back: "Whether skill can be identified in advance, index concentration, fee pressure, or AI in selection."

@@ -7,3 +7,4 @@ prerequisites:
   - portfolio-management.investment-policy
   - equity-investing.return-and-risk
 discipline: portfolio-management
+primer_path: library/portfolio-management/alternative-investments.md

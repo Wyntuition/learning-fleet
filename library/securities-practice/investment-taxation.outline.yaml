@@ -1,0 +1,66 @@
+# Reference outline for investment-taxation.md: the key ideas a complete treatment needs.
+# Groups follow the tax parts of FINRA's Series 7 content outline (function 3 and 4) and the
+# Series 65 outline (taxation), IRS Publication 550 (Investment Income and Expenses), IRS
+# Publication 551 (Basis of Assets), and the IRS inflation adjustments for tax year 2027.
+sources:
+  - title: IRS, Publication 550, Investment Income and Expenses
+    url: https://www.irs.gov/publications/p550
+  - title: IRS, Publication 551, Basis of Assets
+    url: https://www.irs.gov/publications/p551
+  - title: Tax Foundation, 2027 Tax Brackets (from the IRS inflation adjustments)
+    url: https://taxfoundation.org/data/all/federal/2027-tax-brackets/
+  - title: FINRA, Series 7 content outline
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: IRS, Estate and gift taxes
+    url: https://www.irs.gov/businesses/small-businesses-self-employed/estate-and-gift-taxes
+ideas:
+  - id: brackets
+    group: How income is taxed
+    idea: Ordinary income is taxed at rising bracket rates; the marginal rate applies to the next dollar and the average rate is total tax divided by income
+    terms: [marginal tax rate, average tax rate]
+    diagram: comparison
+  - id: investment-income
+    group: How income is taxed
+    idea: Interest and non-qualified dividends are ordinary income; qualified dividends get the lower capital gains rates; the net investment income tax adds 3.8% for high earners
+    terms: [qualified dividend, net investment income tax]
+  - id: bonds
+    group: How income is taxed
+    idea: Treasury interest is free of state tax, municipal interest is usually free of federal tax, and tax-equivalent yield compares them
+    terms: [tax-equivalent yield]
+  - id: gains
+    group: Capital gains and losses
+    idea: A gain is sale proceeds minus cost basis; held more than a year it is long-term and taxed at 0, 15 or 20%
+    terms: [cost basis, capital gain, long-term]
+  - id: losses
+    group: Capital gains and losses
+    idea: Losses offset gains, then up to $3,000 of ordinary income a year, and the rest carries forward
+    terms: [capital loss carryforward]
+  - id: wash
+    group: Capital gains and losses
+    idea: A wash sale disallows a loss if substantially identical securities are bought within 30 days before or after, and adds the loss to the new basis
+    terms: [wash sale]
+    diagram: process
+  - id: basis-methods
+    group: Cost basis
+    idea: FIFO, specific identification and average cost decide which shares are sold; brokers report basis on Form 1099-B
+    terms: [specific identification, Form 1099-B]
+  - id: basis-events
+    group: Cost basis
+    idea: Reinvested dividends, return of capital, bond premium and discount, inheritance (step-up) and gifts (carryover) change basis
+    terms: [step-up in basis, return of capital]
+  - id: funds
+    group: Funds and special cases
+    idea: Funds pass income and capital gain distributions to holders, who are taxed even if they reinvest
+    terms: [capital gain distribution]
+  - id: harvest
+    group: Funds and special cases
+    idea: Tax-loss harvesting and asset location reduce tax legally
+    terms: [tax-loss harvesting, asset location]
+  - id: gifts
+    group: Gift and estate tax
+    idea: The annual gift exclusion covers most gifts; larger gifts use up part of the unified lifetime exemption before any tax is owed
+    terms: [annual exclusion, lifetime exemption]
+  - id: estates
+    group: Gift and estate tax
+    idea: The estate tax applies above the exemption at up to 40%; spouses have an unlimited marital deduction and portability
+    terms: [marital deduction]
