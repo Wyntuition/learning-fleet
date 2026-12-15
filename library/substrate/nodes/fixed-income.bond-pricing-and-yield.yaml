@@ -7,3 +7,4 @@ prerequisites:
   - fixed-income.how-bonds-work
   - equity-investing.return-and-risk
 discipline: fixed-income
+primer_path: library/fixed-income/bond-pricing-and-yield.md
