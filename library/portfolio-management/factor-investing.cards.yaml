@@ -1,0 +1,75 @@
+# Flash cards for factor-investing.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: factor
+    bite: "Common drivers of return"
+    front: "What did Fama and French add to the market factor in 1993?"
+    back: "Size and value factors, which explained returns much better than beta alone."
+  - id: premium
+    bite: "Common drivers of return"
+    front: "How is a factor premium usually measured?"
+    back: "With a long-short portfolio, such as buying the cheapest 30% of shares and selling the most expensive 30%."
+  - id: five
+    bite: "Value, size, momentum, quality and low volatility"
+    front: "Name the five best-documented equity factors."
+    back: "Value, size, momentum, quality and low volatility."
+  - id: lowvol
+    bite: "Value, size, momentum, quality and low volatility"
+    front: "Why is the low volatility factor a puzzle for CAPM?"
+    back: "Low-volatility shares have earned about as much as the market with less risk, while CAPM says they should earn less."
+  - id: mom-crash
+    bite: "Value, size, momentum, quality and low volatility"
+    front: "When is momentum prone to crashes?"
+    back: "After sharp market rebounds, as in 2009."
+  - id: risk
+    bite: "Risk, behavior or constraints"
+    front: "Name the three kinds of explanation for factor premiums."
+    back: "Pay for risk, investor behavioral errors, and constraints (such as limits on leverage)."
+  - id: constraint
+    bite: "Risk, behavior or constraints"
+    front: "How can leverage constraints explain the low volatility factor?"
+    back: "Investors who cannot borrow buy high-beta shares for more market exposure, bidding up their prices and lowering their returns."
+  - id: alpha
+    bite: "Breaking returns into parts"
+    front: "In a factor model, what is alpha?"
+    back: "The part of return not explained by the portfolio's factor exposures."
+  - id: loading
+    bite: "Breaking returns into parts"
+    front: "What is a factor loading?"
+    back: "How much a portfolio leans toward a factor: its coefficient in the regression."
+  - id: stylebox
+    bite: "Growth, value and the style box"
+    front: "What is the style box?"
+    back: "A 3 × 3 grid of size (large, mid, small) by style (value, blend, growth)."
+  - id: drift
+    bite: "Growth, value and the style box"
+    front: "What is style drift, and why does it matter?"
+    back: "A manager moving away from their stated style; it confuses evaluation and leaves clients with unintended exposures."
+  - id: smartbeta
+    bite: "Smart beta and multi-factor funds"
+    front: "What is a smart beta fund?"
+    back: "A rules-based, index-like fund that weights shares by factor traits instead of market value."
+  - id: combine
+    bite: "Smart beta and multi-factor funds"
+    front: "Why combine value and momentum?"
+    back: "They tend to work at different times, giving a smoother result."
+  - id: mining
+    bite: "Limits of factor investing"
+    front: "What t-statistic did Harvey, Liu and Zhu suggest new factors should exceed?"
+    back: "About 3."
+  - id: decay
+    bite: "Limits of factor investing"
+    front: "What was the quant quake?"
+    back: "Sudden losses in August 2007 when many crowded factor investors rushed for the exit at once."
+  - id: know
+    bite: "VII. How We Know"
+    front: "Why is data mining a less likely explanation for the main factors?"
+    back: "They work in many countries, asset classes and periods, including before they were discovered."
+  - id: myth
+    bite: "VIII. Common Misconceptions"
+    front: "Does a fund that beats the market necessarily have skill?"
+    back: "No. Its return may come from cheap factor exposure; alpha is what is left after factors."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "What is one explanation offered for value's 2007-2020 drought?"
+    back: "Intangible assets that are not on balance sheets make book value a poor measure of value."
