@@ -1,0 +1,99 @@
+# Flash cards for investment-taxation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: marginal
+    bite: "Brackets, marginal and average rates"
+    front: "Which tax rate should guide a decision about earning one more dollar?"
+    back: "The marginal tax rate: the rate on the next dollar."
+  - id: average
+    bite: "Brackets, marginal and average rates"
+    front: "A single filer with $80,000 of taxable income pays $12,141.50 of tax in 2027. What is their average rate?"
+    back: "$12,141.50 ÷ $80,000 = 15.2%. Their marginal rate is 22%."
+  - id: qualified
+    bite: "Interest and dividends"
+    front: "How is a qualified dividend taxed?"
+    back: "At the long-term capital gains rates, if the shares were held more than 60 days in the 121-day period around the ex-dividend date."
+  - id: niit
+    bite: "Interest and dividends"
+    front: "What is the net investment income tax?"
+    back: "3.8% on investment income above $200,000 of modified AGI (single) or $250,000 (joint). The thresholds are not indexed."
+  - id: tey
+    bite: "Treasury, municipal and corporate bonds"
+    front: "What is the formula for tax-equivalent yield?"
+    back: "Municipal yield ÷ (1 − marginal tax rate)."
+  - id: treasury
+    bite: "Treasury, municipal and corporate bonds"
+    front: "Which tax does Treasury interest avoid?"
+    back: "State and local income tax. It is taxed federally."
+  - id: lt
+    bite: "Cost basis and holding period"
+    front: "What are the long-term capital gains rates?"
+    back: "0%, 15% or 20%, by taxable income, plus 3.8% net investment income tax for high earners. Short-term gains are taxed as ordinary income."
+  - id: loss-limit
+    bite: "Capital losses"
+    front: "How much net capital loss can offset ordinary income each year?"
+    back: "$3,000 ($1,500 married filing separately). The rest carries forward with no time limit."
+  - id: wash
+    bite: "Wash sales"
+    front: "What is the wash sale window?"
+    back: "30 days before or after the sale (61 days). Buying substantially identical securities in it puts off the loss."
+  - id: wash-basis
+    bite: "Wash sales"
+    front: "What happens to a loss disallowed by the wash sale rule?"
+    back: "It is added to the basis of the new shares, and recognized when they are sold."
+  - id: fifo
+    bite: "Which shares are sold"
+    front: "What is the default method for choosing which shares are sold?"
+    back: "FIFO: first in, first out."
+  - id: 1099b
+    bite: "Which shares are sold"
+    front: "What does Form 1099-B report?"
+    back: "Sale proceeds, cost basis of covered securities, and whether each gain is short- or long-term."
+  - id: stepup
+    bite: "Events that change basis"
+    front: "What is a step-up in basis?"
+    back: "Inherited property's basis is reset to its value at the date of death, so earlier gains are never taxed."
+  - id: roc
+    bite: "Events that change basis"
+    front: "How is a return of capital taxed?"
+    back: "Not taxed when received, but it lowers basis, which raises the gain at sale."
+  - id: cgd
+    bite: "How funds are taxed"
+    front: "How are a fund's capital gain distributions taxed to the holder?"
+    back: "As long-term gains, in the year paid, even if reinvested and however long the holder has owned the fund."
+  - id: etf
+    bite: "How funds are taxed"
+    front: "Why do most ETFs pay smaller capital gain distributions than mutual funds?"
+    back: "They can remove low-basis shares through in-kind redemptions, which do not trigger gains."
+  - id: harvest
+    bite: "Reducing tax legally"
+    front: "What is tax-loss harvesting?"
+    back: "Selling investments at a loss to offset gains, then buying something similar but not substantially identical."
+  - id: location
+    bite: "Reducing tax legally"
+    front: "What is asset location?"
+    back: "Holding tax-inefficient assets (taxable bonds, REITs) in tax-deferred accounts and tax-efficient ones in taxable accounts."
+  - id: annual
+    bite: "Gifts"
+    front: "What is the annual gift exclusion for 2027?"
+    back: "$20,000 per recipient ($40,000 for a married couple splitting gifts)."
+  - id: unlimited
+    bite: "Gifts"
+    front: "Which gifts are unlimited?"
+    back: "Tuition and medical bills paid directly to the provider, gifts to a US citizen spouse, and gifts to charity."
+  - id: estate
+    bite: "Estates"
+    front: "What is the 2027 federal estate and gift exemption, and the top rate above it?"
+    back: "$15,480,000 per person; 40%."
+  - id: portability
+    bite: "Estates"
+    front: "What is portability?"
+    back: "A surviving spouse can use the unused estate exemption of the spouse who died."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Why did Congress add cost basis reporting by brokers in 2011?"
+    back: "So the IRS can match what investors report against what brokers report."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "How can the very wealthy avoid tax on gains without selling?"
+    back: "Borrow against shares and hold them until death, when the step-up in basis wipes out the gain."

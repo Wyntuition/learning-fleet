@@ -1,0 +1,49 @@
+# Reference outline for new-issues.md: the key ideas a complete treatment needs.
+# Groups follow the underwriting and new issue parts of FINRA's SIE and Series 7 outlines,
+# the Securities Act of 1933 and SEC Rules 144, 144A, 415 and Regulation M, Regulations A,
+# D, S and Crowdfunding, FINRA Rules 5110, 5130 and 5131, and state blue-sky laws.
+sources:
+  - title: FINRA, Series 7 and SIE content outlines (new issues and underwriting)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: US SEC, Overview of capital-raising exemptions
+    url: https://www.sec.gov/resources-small-businesses/exempt-offerings
+  - title: US SEC, Rule 144 (Selling Restricted and Control Securities)
+    url: https://www.sec.gov/about/reports-publications/investorpubsrule144
+  - title: FINRA Rules 5130 and 5131 (IPO allocations)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/5130
+ideas:
+  - id: process
+    group: The registration process
+    idea: A public offering is registered with the SEC; during the cooling-off period only a preliminary prospectus and indications of interest are allowed
+    terms: [registration statement, cooling-off period, red herring, due diligence]
+    diagram: process
+  - id: bluesky
+    group: The registration process
+    idea: States also regulate offerings under blue-sky laws, though federal law preempts state review of listed securities
+    terms: [blue-sky laws]
+  - id: commitments
+    group: Underwriting
+    idea: Underwriters buy a whole issue in a firm commitment or only try to sell it in a best efforts deal
+    terms: [firm commitment, best efforts]
+  - id: syndicate
+    group: Underwriting
+    idea: A syndicate shares the risk and a selling group helps sell; the underwriting spread is split into fees and the selling concession
+    terms: [syndicate, selling group, underwriting spread, selling concession]
+    diagram: hierarchy
+  - id: aftermarket
+    group: Underwriting
+    idea: Underwriters may stabilize the price and use an overallotment option; FINRA bars sales of hot IPOs to restricted persons
+    terms: [stabilization, overallotment option, restricted person]
+  - id: shelf
+    group: Underwriting
+    idea: Shelf registration and emerging growth company rules speed up and ease offerings
+    terms: [shelf registration, emerging growth company]
+  - id: exempt
+    group: Exempt offerings
+    idea: Regulations D, A, Crowdfunding and S let issuers raise money without full registration, within limits on size and buyers
+    terms: [Regulation D, accredited investor, Regulation A]
+    diagram: comparison
+  - id: resale
+    group: Resales
+    idea: Rule 144 sets how restricted and control securities can be resold publicly; Rule 144A allows resale to large institutions
+    terms: [Rule 144, restricted securities]

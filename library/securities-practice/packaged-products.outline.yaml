@@ -1,0 +1,46 @@
+# Reference outline for packaged-products.md: the key ideas a complete treatment needs.
+# Groups follow the packaged product parts of FINRA's SIE and Series 7 outlines, the
+# Investment Company Act of 1940 and SEC Rules 12b-1, 22c-1 and 6c-11, FINRA Rules 2341
+# (investment company securities) and 2330 (deferred variable annuities), and FINRA
+# investor guidance on share classes, breakpoints and complex products.
+sources:
+  - title: FINRA, SIE and Series 7 content outlines (packaged products)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: US SEC, Investor Bulletins on mutual fund fees, share classes and ETFs
+    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-1
+  - title: FINRA Rules 2341 and 2330
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2330
+  - title: FINRA, Breakpoints and mutual fund share classes (investor insights)
+    url: https://www.finra.org/investors/insights/mutual-fund-breakpoints
+ideas:
+  - id: ic
+    group: Investment companies
+    idea: Investment companies pool investors' money; the 1940 Act defines open-end funds, closed-end funds and unit investment trusts
+    terms: [investment company, open-end fund, closed-end fund, unit investment trust]
+    diagram: comparison
+  - id: nav
+    group: Mutual funds
+    idea: Open-end funds sell and redeem shares at the next computed net asset value plus any sales charge
+    terms: [net asset value, forward pricing]
+  - id: classes
+    group: Mutual funds
+    idea: Share classes trade off front-end loads, deferred charges and ongoing 12b-1 fees; breakpoints cut front loads for larger purchases
+    terms: [share class, sales charge, 12b-1 fee, expense ratio]
+    diagram: graph
+  - id: breakpoints
+    group: Mutual funds
+    idea: Letters of intent and rights of accumulation let customers reach breakpoints, and selling just below a breakpoint is a violation
+    terms: [breakpoint, letter of intent, rights of accumulation]
+  - id: etf
+    group: Exchange-traded products
+    idea: ETFs trade all day on exchanges, and authorized participants keep their prices near NAV; leveraged and inverse ETFs reset daily
+    terms: [exchange-traded fund, authorized participant, leveraged ETF]
+  - id: va
+    group: Annuities
+    idea: Variable annuities combine funds with insurance features and tax deferral, at higher cost, with surrender charges and special suitability rules
+    terms: [variable annuity, accumulation unit, surrender charge, 1035 exchange]
+    diagram: process
+  - id: alts
+    group: Other packaged products
+    idea: REITs, direct participation programs and hedge funds offer other exposures, often with less liquidity and more fees
+    terms: [real estate investment trust, direct participation program, hedge fund]

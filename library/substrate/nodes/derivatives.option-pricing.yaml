@@ -7,3 +7,4 @@ prerequisites:
   - derivatives.option-strategies
   - thinking.probability-and-chance
 discipline: derivatives
+primer_path: library/derivatives/option-pricing.md

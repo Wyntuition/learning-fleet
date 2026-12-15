@@ -1,0 +1,79 @@
+# Flash cards for swaps.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: vanilla
+    bite: "Pay fixed, receive floating"
+    front: "In a plain vanilla swap, is the notional amount exchanged?"
+    back: "No. It only sizes the payments; only the net interest difference changes hands."
+  - id: sofr
+    bite: "Pay fixed, receive floating"
+    front: "What replaced US dollar LIBOR as the floating rate in swaps, and when did LIBOR's main panels stop?"
+    back: "SOFR, the Secured Overnight Financing Rate; LIBOR's main panels stopped on June 30, 2023."
+  - id: net
+    bite: "Pay fixed, receive floating"
+    front: "$50M swap, company pays 3.80% fixed, SOFR is 4.30%. Net payment?"
+    back: "The bank pays the company 0.50% × $50M = $250,000."
+  - id: why
+    bite: "Why use an interest rate swap"
+    front: "How does a company with a SOFR + 1% loan fix its cost with a swap at 3.80%?"
+    back: "It pays 3.80% fixed and receives SOFR; the SOFR parts cancel, so its net cost is 4.80%."
+  - id: alm
+    bite: "Why use an interest rate swap"
+    front: "Why does a pension fund often receive fixed in swaps?"
+    back: "Its promises rise in value when rates fall; receiving fixed gains when rates fall, matching assets to liabilities."
+  - id: swaprate
+    bite: "Finding the swap rate"
+    front: "Swap rate formula from discount factors?"
+    back: "(1 − last discount factor) ÷ (sum of all discount factors)."
+  - id: zero-start
+    bite: "Finding the swap rate"
+    front: "Why is a new swap worth zero?"
+    back: "The fixed rate is set to the swap rate, which makes the fixed and floating legs equal in value."
+  - id: value
+    bite: "How a swap's value changes"
+    front: "Approximate value of a pay-fixed swap after rates move?"
+    back: "(Current swap rate − original fixed rate) × sum of remaining discount factors × notional."
+  - id: rise
+    bite: "How a swap's value changes"
+    front: "Rates rise. Who gains: the fixed-rate payer or receiver?"
+    back: "The fixed-rate payer, which is like being short a fixed-rate bond."
+  - id: ccy
+    bite: "Exchanging two currencies"
+    front: "How does a currency swap differ from an interest rate swap?"
+    back: "Principal in two currencies is exchanged at the start and back at the end at the original rate."
+  - id: cds
+    bite: "Buying and selling protection"
+    front: "What does a CDS seller pay after a credit event?"
+    back: "Notional × (1 − recovery rate), with recovery set by an auction."
+  - id: spread
+    bite: "Buying and selling protection"
+    front: "Rule of thumb linking CDS spread to default risk?"
+    back: "Spread ≈ yearly default probability × (1 − recovery rate)."
+  - id: trs
+    bite: "Total return swaps"
+    front: "What does the receiver of a total return swap get and pay?"
+    back: "Gets the asset's price change plus income; pays a financing rate."
+  - id: archegos
+    bite: "Total return swaps"
+    front: "Why were Archegos's positions hard to see?"
+    back: "They were held through total return swaps, so Archegos did not own the shares and positions did not show in ownership filings."
+  - id: dfa
+    bite: "ISDA, clearing and reporting"
+    front: "What did Title VII of Dodd-Frank require for standard swaps?"
+    back: "Central clearing, trading on swap execution facilities, reporting to swap data repositories, and margin for uncleared swaps."
+  - id: isda
+    bite: "ISDA, clearing and reporting"
+    front: "What does a credit support annex set?"
+    back: "The collateral each side must post as swap values change."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Who publishes worldwide OTC derivatives statistics twice a year?"
+    back: "The Bank for International Settlements."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "Is notional amount the money at risk in a swap?"
+    back: "No. The amount at risk is the swap's market value, usually a small part of notional."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What is puzzling about swap spreads in recent years?"
+    back: "Long-term swap rates have been below Treasury yields, which theory says should not happen."

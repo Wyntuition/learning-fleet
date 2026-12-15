@@ -1,0 +1,79 @@
+# Flash cards for yield-curve.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: par-spot
+    bite: "Three ways to draw the curve"
+    front: "Par curve vs spot curve?"
+    back: "Par: coupon at which each maturity sells at par. Spot: yields on zero-coupon bonds, used to discount single cash flows."
+  - id: boot
+    bite: "Three ways to draw the curve"
+    front: "What is bootstrapping?"
+    back: "Finding spot rates one maturity at a time from par yields, using each spot rate already found."
+  - id: fwd
+    bite: "Forward rates"
+    front: "Formula for the one-year rate one year forward?"
+    back: "(1 + s₂)² = (1 + s₁) × (1 + f₁,₁), so f = (1 + s₂)² ÷ (1 + s₁) − 1."
+  - id: fwd-ex
+    bite: "Forward rates"
+    front: "s₁ = 4.0%, s₂ = 4.4%. What is f₁,₁?"
+    back: "1.044² ÷ 1.04 − 1 = 4.80%."
+  - id: shapes
+    bite: "Normal, inverted, flat and humped"
+    front: "Normal vs inverted yield curve?"
+    back: "Normal: longer maturities yield more. Inverted: shorter maturities yield more, usually when cuts are expected."
+  - id: dec26
+    bite: "Normal, inverted, flat and humped"
+    front: "What did the Treasury curve look like in mid-December 2026?"
+    back: "Nearly flat with a slight upward slope: two-year 4.74%, ten-year 4.88%."
+  - id: theories
+    bite: "Three theories"
+    front: "Name the three yield curve theories."
+    back: "Expectations theory, liquidity preference (term premium), and segmented markets / preferred habitat."
+  - id: tp
+    bite: "Three theories"
+    front: "What is the term premium, and can it be observed?"
+    back: "Extra yield for holding longer bonds; it cannot be seen directly and is estimated by models."
+  - id: moves
+    bite: "Policy, inflation and supply"
+    front: "What anchors the short end and what drives the long end of the curve?"
+    back: "Short end: central bank policy. Long end: expected inflation and growth, the term premium, and supply and demand."
+  - id: qe
+    bite: "Policy, inflation and supply"
+    front: "What is quantitative easing meant to do to the curve?"
+    back: "Push long-term rates down by central bank purchases of long bonds."
+  - id: lsc
+    bite: "Level, slope and curvature"
+    front: "Which three factors explain most curve moves, and which is largest?"
+    back: "Level, slope and curvature; level explains most."
+  - id: bear-flat
+    bite: "Level, slope and curvature"
+    front: "What is a bear flattener?"
+    back: "Yields rise, led by short yields, so the curve flattens, often when the central bank is raising rates."
+  - id: fisher
+    bite: "Real yields and breakeven inflation"
+    front: "Fisher effect?"
+    back: "(1 + nominal) = (1 + real) × (1 + expected inflation); roughly nominal ≈ real + expected inflation."
+  - id: be
+    bite: "Real yields and breakeven inflation"
+    front: "How is breakeven inflation found, and why is it not a pure forecast?"
+    back: "Nominal Treasury yield minus TIPS real yield; it also includes an inflation risk premium and TIPS liquidity effects."
+  - id: recession
+    bite: "Inversions and recessions"
+    front: "Which spread has preceded US recessions since the late 1960s?"
+    back: "The ten-year Treasury yield minus the three-month bill yield, when inverted."
+  - id: broke
+    bite: "Inversions and recessions"
+    front: "Why is the recession signal now seen as imperfect?"
+    back: "The curve inverted from late 2022 for about two years without a recession in the usual time."
+  - id: know
+    bite: "VII. How We Know"
+    front: "Who publishes daily par and real yield curves?"
+    back: "The US Treasury."
+  - id: misc
+    bite: "VIII. Common Misconceptions"
+    front: "Does the Fed set long-term interest rates?"
+    back: "No. It sets the short-term policy rate; markets set long rates, though Fed bond buying can push them."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "What is the neutral rate?"
+    back: "The interest rate that neither speeds up nor slows down the economy; economists disagree on its level."

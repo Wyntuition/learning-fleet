@@ -1,0 +1,71 @@
+# Flash cards for bond-markets-and-issuers.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: size
+    bite: "Who borrows"
+    front: "How large was the US bond market in mid-2026, and what was its largest part?"
+    back: "About $51.4 trillion; Treasuries were the largest part at $31.1 trillion (SIFMA)."
+  - id: tsy-types
+    bite: "Treasury securities"
+    front: "Maturities of Treasury bills, notes and bonds?"
+    back: "Bills: a year or less (discount, no coupon). Notes: 2, 3, 5, 7, 10 years. Bonds: 20 or 30 years."
+  - id: tsy-tax
+    bite: "Treasury securities"
+    front: "How is Treasury interest taxed?"
+    back: "Federal tax applies; state and local taxes do not."
+  - id: strips
+    bite: "Treasury securities"
+    front: "What are STRIPS?"
+    back: "Treasury interest and principal payments traded separately as zero-coupon bonds, created by dealers."
+  - id: single-price
+    bite: "Treasury auctions"
+    front: "In a single-price Treasury auction, what yield does every winner get?"
+    back: "The highest yield accepted."
+  - id: noncomp
+    bite: "Treasury auctions"
+    front: "What is a noncompetitive bid, and its limit?"
+    back: "A bid that accepts the auction yield and is always filled, up to $10 million."
+  - id: gse
+    bite: "Agencies and government-sponsored enterprises"
+    front: "Ginnie Mae vs Fannie Mae and Freddie Mac backing?"
+    back: "Ginnie Mae: full faith and credit. Fannie and Freddie: no explicit guarantee, though in conservatorship since 2008."
+  - id: ig-hy
+    bite: "Corporate bonds"
+    front: "Where is the line between investment grade and high yield?"
+    back: "BBB−/Baa3 and above is investment grade; BB+/Ba1 and below is high yield."
+  - id: 144a
+    bite: "Corporate bonds"
+    front: "What does Rule 144A allow?"
+    back: "Resale of unregistered securities to qualified institutional buyers, mostly firms owning at least $100 million of securities."
+  - id: go-rev
+    bite: "Municipal bonds"
+    front: "General obligation vs revenue bond?"
+    back: "GO: backed by the issuer's taxing power. Revenue: backed only by a project's income."
+  - id: yankee
+    bite: "Foreign and international bonds"
+    front: "Yankee bond vs Eurobond?"
+    back: "Yankee: US dollar bond issued in the US by a foreign issuer. Eurobond: issued outside the country of its currency."
+  - id: otc
+    bite: "Dealers, platforms and transparency"
+    front: "Why do most bonds trade over the counter rather than on exchanges?"
+    back: "There are millions of different bonds and most trade rarely, so dealers and quote platforms suit them better."
+  - id: trace
+    bite: "Dealers, platforms and transparency"
+    front: "What do TRACE and EMMA publish?"
+    back: "TRACE (FINRA): corporate, agency and some Treasury trades. EMMA (MSRB): municipal trades and documents."
+  - id: clearing
+    bite: "Central clearing of Treasuries"
+    front: "When must most Treasury cash trades and repos be centrally cleared?"
+    back: "Cash trades by December 31, 2026; repo by June 30, 2027."
+  - id: know
+    bite: "V. How We Know"
+    front: "What happened to corporate bond trading costs after TRACE began publishing trades?"
+    back: "Studies found trading costs fell."
+  - id: misc
+    bite: "VI. Common Misconceptions"
+    front: "Is a Eurobond a bond in euros?"
+    back: "No. It is a bond issued outside the country of its currency, in any currency."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What Treasury market event led to the central clearing rules?"
+    back: "The stress of March 2020, when the market seized up."

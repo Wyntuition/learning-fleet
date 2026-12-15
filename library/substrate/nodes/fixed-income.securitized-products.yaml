@@ -7,3 +7,4 @@ prerequisites:
   - fixed-income.interest-rate-risk
   - fixed-income.credit-analysis
 discipline: fixed-income
+primer_path: library/fixed-income/securitized-products.md
