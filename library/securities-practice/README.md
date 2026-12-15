@@ -41,8 +41,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 7 | Opening Customer Accounts *(planned)* | intro | Know your customer and customer identification, account types and registrations, discretionary authority, powers of attorney, and privacy. |
 | 8 | Suitability and Best Interest *(planned)* | intermediate | The customer's investment profile, Regulation Best Interest and Form CRS, FINRA suitability, and the care obligations. |
-| 9 | Retirement and Education Accounts *(planned)* | intermediate | IRAs and Roth IRAs, 401(k), 403(b) and 457 plans, ERISA, rollovers and distributions, and 529 and ABLE accounts. |
-| 10 | How Investments Are Taxed *(planned)* | intermediate | Dividends, interest and capital gains, cost basis and wash sales, tax-exempt income, and gift and estate tax. |
+| 9 | [Retirement and Education Accounts](retirement-accounts.md) | intermediate | IRAs and Roth IRAs, 401(k), 403(b) and 457 plans, ERISA, rollovers and distributions, and 529 and ABLE accounts. |
+| 10 | [How Investments Are Taxed](investment-taxation.md) | intermediate | Dividends, interest and capital gains, cost basis and wash sales, tax-exempt income, and gift and estate tax. |
 
 ### Tier 4 · Trading and Operations
 
@@ -50,7 +50,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 |---|--------|-------|----------------|
 | 11 | Quotes, Orders and Execution *(planned)* | intermediate | Firm and subject quotes, order types and qualifiers, best execution, principal and agency trades, markups, and trade reporting. |
 | 12 | Margin Accounts *(planned)* | intermediate | Regulation T, initial and maintenance margin, long and short margin calculations, SMA and buying power, and pattern day trading. |
-| 13 | Settlement, Records and Complaints *(planned)* | intermediate | Settlement dates, ex-dividend dates, confirmations and statements, account transfers, records, complaints and arbitration. |
+| 13 | [Settlement, Records and Complaints](operations.md) | intermediate | Settlement dates, ex-dividend dates, confirmations and statements, account transfers, records, complaints and arbitration. |
 
 ---
 

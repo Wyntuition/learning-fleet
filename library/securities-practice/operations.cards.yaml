@@ -1,0 +1,103 @@
+# Flash cards for operations.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: clear
+    bite: "Clearing and settlement"
+    front: "What does a central counterparty such as NSCC do?"
+    back: "It becomes the buyer to every seller and the seller to every buyer, so one firm's failure does not bring down the firms it traded with."
+  - id: street
+    bite: "Clearing and settlement"
+    front: "What does it mean to hold shares in street name?"
+    back: "They are registered to the broker-dealer, which records which customer owns them; the customer is the beneficial owner."
+  - id: t1
+    bite: "Settlement cycles"
+    front: "When does a regular-way US stock trade settle?"
+    back: "T+1: one business day after the trade date (since May 28, 2024)."
+  - id: eu
+    bite: "Settlement cycles"
+    front: "When do the UK, EU and Switzerland move to T+1?"
+    back: "October 11, 2027."
+  - id: freeride
+    bite: "Settlement cycles"
+    front: "What happens to a cash account that sells a security before paying for it?"
+    back: "It is frozen for 90 days (freeriding)."
+  - id: buyin
+    bite: "When settlement fails"
+    front: "What can a buyer's firm do after a fail to deliver?"
+    back: "A buy-in: buy the securities elsewhere and charge the extra cost to the firm that failed."
+  - id: exdate
+    bite: "Dividend dates"
+    front: "Under T+1, how do the ex-dividend date and record date relate?"
+    back: "They are the same day. To get the dividend, buy on the business day before."
+  - id: drop
+    bite: "Dividend dates"
+    front: "What usually happens to the share price on the ex-dividend date?"
+    back: "It opens lower by about the amount of the dividend."
+  - id: split
+    bite: "Corporate actions"
+    front: "What does a stock split change, and what stays the same?"
+    back: "It adds shares and lowers the price per share; the value and the total cost basis stay the same."
+  - id: proxy
+    bite: "Corporate actions"
+    front: "Why must a broker-dealer send proxy materials to customers?"
+    back: "Most shares are held in street name, so the broker must pass on the materials and vote as the beneficial owners instruct."
+  - id: confirm
+    bite: "Confirmations and statements"
+    front: "When must a trade confirmation be sent?"
+    back: "At or before the completion of the transaction (settlement), under SEC Rule 10b-10."
+  - id: statement
+    bite: "Confirmations and statements"
+    front: "How often must a customer get an account statement?"
+    back: "At least every calendar quarter (FINRA Rule 2231)."
+  - id: acats
+    bite: "Moving an account to another firm"
+    front: "Who starts an ACATS transfer?"
+    back: "The customer, by signing a transfer form at the receiving (new) firm."
+  - id: acats-time
+    bite: "Moving an account to another firm"
+    front: "Can the old firm hold up a transfer over unpaid fees?"
+    back: "No. It must validate in one business day and complete in three; it can only take what is owed from the account."
+  - id: 15c33
+    bite: "Protecting customer assets"
+    front: "What does the customer protection rule require?"
+    back: "Possession or control of customers' fully paid and excess margin securities, and a reserve bank account holding the net cash owed to customers."
+  - id: netcap
+    bite: "Protecting customer assets"
+    front: "What is the net capital rule for?"
+    back: "To make each broker-dealer keep enough liquid capital to pay its debts and wind down in an orderly way."
+  - id: retain
+    bite: "Books and records"
+    front: "How long must blotters and ledgers be kept, and most other records?"
+    back: "Six years for blotters and ledgers; three years for most others such as order tickets and communications. The first two years easy to access."
+  - id: offchannel
+    bite: "Books and records"
+    front: "What were the off-channel communications cases about?"
+    back: "Firms let employees use personal messaging apps for business that were not kept, breaking the record-keeping rules."
+  - id: complaint
+    bite: "Handling complaints"
+    front: "How long must a firm keep a record of a written complaint?"
+    back: "At least four years (FINRA Rule 4513)."
+  - id: u4
+    bite: "Handling complaints"
+    front: "When does a complaint go on a representative's Form U4?"
+    back: "When it is written, alleges a sales practice violation, and asks for $5,000 or more."
+  - id: simplified
+    bite: "Arbitration and mediation"
+    front: "How is a FINRA customer claim of $50,000 or less decided?"
+    back: "Simplified arbitration: one arbitrator, on the papers, unless the customer asks for a hearing."
+  - id: final
+    bite: "Arbitration and mediation"
+    front: "How does mediation differ from arbitration?"
+    back: "A mediator helps the sides reach their own settlement, which is not binding until both agree. An arbitration award is final and binding."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Did fails rise after the US moved to T+1?"
+    back: "No. DTCC and SIFMA data showed fail rates stayed close to their levels under T+2."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What would T+0 settlement cost the market?"
+    back: "It would end netting and make every trader pre-fund every trade."
+  - id: myth
+    bite: "VII. Common Misconceptions"
+    front: "Do shares in street name belong to the broker?"
+    back: "No. The broker is the registered holder, but the customer is the beneficial owner, and Rule 15c3-3 keeps those shares apart from the firm's."
