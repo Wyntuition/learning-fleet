@@ -1,0 +1,46 @@
+# Reference outline for market-efficiency.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I readings Market Efficiency and Behavioral Finance
+# (Level III Behavioral Biases of Individuals), the founding research of Fama (1970),
+# Kahneman and Tversky (1979) and Shleifer and Vishny (1997), and S&P Dow Jones Indices'
+# SPIVA scorecards on active fund performance.
+sources:
+  - title: CFA Institute, Market Efficiency (Level I, 2026); Behavioral Biases of Individuals (Level III, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Fama, Efficient Capital Markets, A Review of Theory and Empirical Work (Journal of Finance, 1970)
+    url: https://doi.org/10.2307/2325486
+  - title: Kahneman and Tversky, Prospect Theory (Econometrica, 1979)
+    url: https://doi.org/10.2307/1914185
+  - title: S&P Dow Jones Indices, SPIVA U.S. Mid-Year 2026
+    url: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf
+ideas:
+  - id: emh
+    group: The efficient market hypothesis
+    idea: In an efficient market, prices quickly reflect available information, so it is hard to earn returns above what risk explains
+    terms: [efficient market hypothesis, random walk]
+  - id: forms
+    group: The efficient market hypothesis
+    idea: The weak, semi-strong and strong forms differ in what information prices are assumed to reflect
+    terms: [weak form, semi-strong form, strong form]
+    diagram: comparison
+  - id: tests
+    group: The efficient market hypothesis
+    idea: Event studies show prices react to news within minutes, and the Grossman-Stiglitz paradox shows markets cannot be perfectly efficient
+    terms: [event study, Grossman-Stiglitz paradox]
+    diagram: process
+  - id: anomalies
+    group: Anomalies
+    idea: Anomalies such as momentum, value and post-earnings drift seem to defy efficiency, but many shrink after they are published
+    terms: [anomaly, momentum, post-earnings announcement drift]
+  - id: behavioral
+    group: Behavioral finance
+    idea: Behavioral finance explains how real investors depart from rational models through biases such as loss aversion and overconfidence
+    terms: [behavioral finance, prospect theory, loss aversion, disposition effect, overconfidence, herding]
+  - id: limits
+    group: Behavioral finance
+    idea: Limits to arbitrage let mispricings and bubbles last, because betting against them is risky and costly
+    terms: [limits to arbitrage]
+  - id: active
+    group: Active and passive
+    idea: Before costs active investing is a zero-sum game against the index, so after costs most active funds lag, which drove the growth of index funds
+    terms: [arithmetic of active management, passive investing]
+    diagram: graph

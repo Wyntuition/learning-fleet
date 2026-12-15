@@ -1,0 +1,107 @@
+# Flash cards for credit-analysis.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: el
+    bite: "Default and loss"
+    front: "How is expected credit loss calculated?"
+    back: "Probability of default × loss given default (1 minus the recovery rate)."
+  - id: default
+    bite: "Default and loss"
+    front: "Does default only mean bankruptcy?"
+    back: "No. It includes a missed coupon or principal payment and a distressed exchange where bondholders accept less than promised."
+  - id: downgrade
+    bite: "Losing money without a default"
+    front: "Name two ways a bondholder loses money on credit without a default."
+    back: "Downgrade risk (a rating cut lowers the price) and spread risk (market-wide spreads widen)."
+  - id: ig
+    bite: "The rating scale"
+    front: "What is the lowest investment grade rating?"
+    back: "BBB− at S&P and Fitch; Baa3 at Moody's."
+  - id: outlook
+    bite: "The rating scale"
+    front: "What is a rating outlook?"
+    back: "The likely direction of a rating over one to two years: positive, stable or negative."
+  - id: limits
+    bite: "How good are ratings?"
+    front: "Name three limits of credit ratings."
+    back: "They lag the market, issuers pay for them, and they can fail badly (as with mortgage securities before 2008)."
+  - id: angel
+    bite: "How good are ratings?"
+    front: "What is a fallen angel?"
+    back: "A bond cut from investment grade to high yield."
+  - id: spread
+    bite: "What the spread pays for"
+    front: "What three things does the credit spread pay for?"
+    back: "Expected loss from defaults, a risk premium for uncertainty, and a liquidity premium."
+  - id: puzzle
+    bite: "What the spread pays for"
+    front: "What is the credit spread puzzle?"
+    back: "Expected loss explains only a small part of investment grade spreads; most is risk and liquidity premiums."
+  - id: cycle
+    bite: "Spreads through the cycle"
+    front: "What happens to credit spreads when a recession looks likely?"
+    back: "They widen, and bond prices fall. The high yield spread reached almost 22 points in 2008."
+  - id: fourcs
+    bite: "The four Cs"
+    front: "What are the four Cs of credit?"
+    back: "Capacity, collateral, covenants and character."
+  - id: industry
+    bite: "The four Cs"
+    front: "Why can a utility carry more debt than a chip maker?"
+    back: "Its demand is steady, while a chip maker's sales can fall sharply in a downturn."
+  - id: ratios
+    bite: "Capacity: cash flow, coverage and leverage"
+    front: "How are interest coverage and leverage measured?"
+    back: "Coverage = EBITDA (or EBIT) ÷ interest expense. Leverage = debt ÷ EBITDA."
+  - id: lbo
+    bite: "Capacity: cash flow, coverage and leverage"
+    front: "Why are takeovers and debt-funded buybacks a risk to bondholders?"
+    back: "They add debt, weakening coverage and leverage, and move value from lenders to shareholders."
+  - id: cov-types
+    bite: "Covenants"
+    front: "What is the difference between affirmative and negative covenants?"
+    back: "Affirmative covenants require actions (pay, report, insure); negative covenants limit actions (more debt, pledging assets, large dividends)."
+  - id: covlite
+    bite: "Covenants"
+    front: "What is a covenant-lite loan?"
+    back: "A loan with no maintenance covenants, which gives lenders fewer early warnings."
+  - id: priority
+    bite: "Who is paid first"
+    front: "What does the absolute priority rule say?"
+    back: "Each class of claims must be paid in full before the next, lower class gets anything."
+  - id: recovery
+    bite: "Who is paid first"
+    front: "Roughly what have senior unsecured bondholders recovered on average after defaults?"
+    back: "About 35% to 40%; first-lien loans have recovered much more, subordinated bonds less."
+  - id: structural
+    bite: "Structural subordination"
+    front: "What is structural subordination?"
+    back: "A holding company's bondholders are paid only after its subsidiaries pay their own lenders."
+  - id: guarantee
+    bite: "Structural subordination"
+    front: "What removes structural subordination?"
+    back: "Guarantees from the subsidiaries, which put the parent's bondholders on a level with the subsidiaries' lenders."
+  - id: hy
+    bite: "Analyzing high yield issuers"
+    front: "What comes first in high yield credit analysis?"
+    back: "Liquidity and maturities: can the company pay its interest and refinance its debt?"
+  - id: dr
+    bite: "Defaults through the cycle"
+    front: "What was Moody's US speculative-grade default rate in October 2026, and the long-run global average?"
+    back: "5.2% in the US (4.3% globally); the long-run global average is about 4.2%."
+  - id: diversify
+    bite: "Defaults through the cycle"
+    front: "Why can't diversification remove credit risk?"
+    back: "Defaults cluster in recessions, so many bonds lose value at the same time."
+  - id: know
+    bite: "VII. How We Know"
+    front: "What is the main evidence that ratings rank credit risk?"
+    back: "The agencies' yearly default and transition studies, covering decades of data."
+  - id: myth
+    bite: "VIII. Common Misconceptions"
+    front: "Does a AAA rating mean no risk?"
+    back: "No. It is the agency's opinion of the lowest credit risk; AAA mortgage securities lost heavily in 2008, and all bonds have interest rate risk."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "Why is private credit's risk hard to judge?"
+    back: "Its loans are not traded or publicly rated, and it has not been through a serious recession at its current size."

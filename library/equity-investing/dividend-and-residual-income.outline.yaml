@@ -1,0 +1,47 @@
+# Reference outline for dividend-and-residual-income.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I reading Equity Valuation: Concepts and Basic Tools
+# and the Level II readings Discounted Dividend Valuation and Residual Income Valuation,
+# plus the founding work of Williams (1938), Gordon (1959) and Ohlson (1995).
+sources:
+  - title: CFA Institute, Equity Valuation Concepts and Basic Tools (Level I); Discounted Dividend Valuation and Residual Income Valuation (Level II), 2026
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Gordon, Dividends, Earnings, and Stock Prices (Review of Economics and Statistics, 1959)
+    url: https://doi.org/10.2307/1927792
+  - title: Ohlson, Earnings, Book Values, and Dividends in Equity Valuation (Contemporary Accounting Research, 1995)
+    url: https://doi.org/10.1111/j.1911-3846.1995.tb00461.x
+ideas:
+  - id: ddm
+    group: Dividend discount models
+    idea: A share is worth the present value of its expected dividends
+    terms: [dividend discount model]
+  - id: gordon
+    group: Dividend discount models
+    idea: With constant growth, value equals next year's dividend divided by the required return minus growth, and value is very sensitive to that gap
+    terms: [Gordon growth model, implied required return]
+    diagram: graph
+  - id: multistage
+    group: Dividend discount models
+    idea: Multistage models forecast a high-growth period and then a terminal value at stable growth
+    terms: [multistage dividend discount model, terminal value]
+    diagram: process
+  - id: growth
+    group: Growth and value
+    idea: Sustainable growth equals the retention ratio times ROE; growth adds value only when ROE exceeds the required return
+    terms: [sustainable growth rate, retention ratio, present value of growth opportunities]
+  - id: justified
+    group: Growth and value
+    idea: The Gordon model gives a justified P/E equal to the payout ratio divided by the required return minus growth
+    terms: [justified P/E]
+  - id: ri
+    group: Residual income
+    idea: Residual income is earnings minus a charge for the cost of equity on book value; value is book value plus the present value of residual income
+    terms: [residual income, clean surplus relation, justified P/B]
+    diagram: comparison
+  - id: fade
+    group: Residual income
+    idea: Competition usually erodes residual income, which analysts model with a persistence factor
+    terms: [persistence factor, economic value added]
+  - id: choose
+    group: Choosing a model
+    idea: Dividend models suit stable dividend payers; residual income suits firms with no dividends, negative cash flow, or banks
+    terms: [model selection]

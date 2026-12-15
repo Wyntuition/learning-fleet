@@ -1,0 +1,103 @@
+# Flash cards for interest-rate-risk.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: inverse
+    bite: "Fixed cash flows, changing discount rates"
+    front: "Why does a bond's price fall when market yields rise?"
+    back: "Its fixed cash flows are discounted at the new, higher rate, so they are worth less today."
+  - id: features
+    bite: "Fixed cash flows, changing discount rates"
+    front: "Which bonds move most when rates change?"
+    back: "Long-maturity, low-coupon bonds."
+  - id: mac
+    bite: "Macaulay duration"
+    front: "What is Macaulay duration?"
+    back: "The weighted average time to a bond's cash flows, each weighted by its share of the bond's present value."
+  - id: zero
+    bite: "Macaulay duration"
+    front: "What is the Macaulay duration of a zero-coupon bond?"
+    back: "Its maturity."
+  - id: mod
+    bite: "Modified duration"
+    front: "How is modified duration used to estimate a price change?"
+    back: "% price change ≈ − modified duration × change in yield."
+  - id: mod-calc
+    bite: "Modified duration"
+    front: "How do you get modified duration from Macaulay duration?"
+    back: "Divide by (1 + yield per period)."
+  - id: dv01
+    bite: "Money duration and DV01"
+    front: "What is DV01?"
+    back: "The dollar price change for a one-basis-point change in yield: market value × modified duration × 0.0001."
+  - id: dv01-hedge
+    bite: "Money duration and DV01"
+    front: "How does a trader use DV01 to hedge?"
+    back: "Take a position with the opposite DV01, such as enough Treasury futures to lose what the bonds gain per basis point."
+  - id: drivers
+    bite: "What makes duration longer or shorter"
+    front: "How do coupon and yield affect duration?"
+    back: "Higher coupons and higher yields both shorten duration; longer maturity lengthens it."
+  - id: frn
+    bite: "What makes duration longer or shorter"
+    front: "Why is a floating-rate note's duration close to zero?"
+    back: "Its coupon resets to market rates every few months, so its duration is only the time to the next reset."
+  - id: curve
+    bite: "The curve in the price-yield line"
+    front: "What error does duration alone make?"
+    back: "It underestimates the gain when yields fall and overstates the loss when they rise, because the price-yield line is curved."
+  - id: conv
+    bite: "Correcting with convexity"
+    front: "Why is the convexity term always positive for an ordinary bond?"
+    back: "It uses the squared change in yield, which is positive whichever way yields move."
+  - id: conv-good
+    bite: "Correcting with convexity"
+    front: "Why do investors like convexity?"
+    back: "With equal duration and yield, the bond with more convexity gains more when yields fall and loses less when they rise."
+  - id: negconv
+    bite: "Negative convexity and effective duration"
+    front: "Which securities have negative convexity?"
+    back: "Callable bonds and mortgage-backed securities, whose cash flows change with rates."
+  - id: eff
+    bite: "Negative convexity and effective duration"
+    front: "How is effective duration computed?"
+    back: "Reprice the bond with modelled cash flows at a higher and a lower yield: (price down − price up) ÷ (2 × price × change in yield)."
+  - id: krd
+    bite: "Parallel shifts and key rate durations"
+    front: "What is a key rate duration?"
+    back: "The price change for a 1-point move in the yield at one maturity, with all other yields unchanged."
+  - id: barbell
+    bite: "Parallel shifts and key rate durations"
+    front: "A barbell and a bullet have the same duration. Which loses more if only long yields rise?"
+    back: "The barbell, because it holds very long bonds."
+  - id: reinvest
+    bite: "Price risk against reinvestment risk"
+    front: "At what horizon do price risk and reinvestment risk roughly cancel?"
+    back: "At a horizon equal to the bond's Macaulay duration."
+  - id: immunize
+    bite: "Immunization"
+    front: "What does immunization match?"
+    back: "The portfolio's present value and Macaulay duration to those of a future payment."
+  - id: rebalance
+    bite: "Immunization"
+    front: "Why must an immunized portfolio be rebalanced?"
+    back: "Duration changes as time passes and rates move, so the match drifts."
+  - id: target
+    bite: "Setting and changing duration"
+    front: "What are three ways to change a portfolio's duration?"
+    back: "Buy or sell bonds of different maturities, use Treasury futures, or use interest rate swaps."
+  - id: svb
+    bite: "Setting and changing duration"
+    front: "What is a duration gap, and how did it hurt Silicon Valley Bank?"
+    back: "The difference between asset and liability durations. SVB's long bonds lost value when rates rose while its deposits were short-term; when depositors fled, it sold at a loss and failed."
+  - id: know
+    bite: "VII. How We Know"
+    front: "Why do firms report different effective durations for the same mortgage security?"
+    back: "Effective duration depends on models of borrower behavior, which differ between firms."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "What happened in 2022 to the usual link between bond and stock prices?"
+    back: "Both fell together, so duration did not hedge equity risk as it had for about 20 years."
+  - id: myth
+    bite: "VIII. Common Misconceptions"
+    front: "Is duration the same as maturity?"
+    back: "Only for zero-coupon bonds. Coupon bonds have durations shorter than their maturities."

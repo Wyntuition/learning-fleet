@@ -7,3 +7,4 @@ prerequisites:
   - equity-investing.return-and-risk
   - equity-investing.cost-of-capital
 discipline: portfolio-management
+primer_path: library/portfolio-management/portfolio-theory.md

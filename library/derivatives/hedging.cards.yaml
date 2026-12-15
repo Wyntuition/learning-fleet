@@ -1,0 +1,79 @@
+# Flash cards for hedging.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: purpose
+    bite: "Less risk, not more return"
+    front: "Does a hedge raise expected return?"
+    back: "No. It reduces the spread of outcomes, giving up some gains or paying a premium for certainty."
+  - id: why
+    bite: "Less risk, not more return"
+    front: "Give two reasons firms hedge in real markets."
+    back: "Any two of: avoid financial distress, keep cash to fund good projects, smooth taxable income, plan with confidence."
+  - id: shortlong
+    bite: "Short hedges and long hedges"
+    front: "Short hedge vs long hedge?"
+    back: "Short hedge: sell futures to protect something owned or to be sold. Long hedge: buy futures to protect something to be bought."
+  - id: option-cap
+    bite: "Short hedges and long hedges"
+    front: "How does a call option hedge differ from a futures hedge for an airline?"
+    back: "The futures hedge fixes the cost; the call caps it (strike plus premium) but lets the airline benefit if prices fall."
+  - id: effective
+    bite: "Basis risk"
+    front: "What price does a futures hedge actually lock in?"
+    back: "The futures price when placed plus the basis when lifted."
+  - id: cross
+    bite: "Basis risk"
+    front: "What is a cross hedge? Give an example."
+    back: "Hedging with futures on a related asset, such as jet fuel hedged with heating oil futures."
+  - id: mvhr
+    bite: "The minimum-variance hedge ratio"
+    front: "Minimum-variance hedge ratio formula?"
+    back: "h = correlation × (spot volatility ÷ futures volatility)."
+  - id: nfut
+    bite: "The minimum-variance hedge ratio"
+    front: "Number of futures contracts for a commodity hedge?"
+    back: "h × size of exposure ÷ size of one contract."
+  - id: beta
+    bite: "Changing a stock portfolio's beta"
+    front: "Contracts to change a portfolio's beta?"
+    back: "(Target beta − current beta) × portfolio value ÷ (futures price × multiplier)."
+  - id: beta-ex
+    bite: "Changing a stock portfolio's beta"
+    front: "$20M portfolio, beta 1.2, E-mini at 5,000 ($50 multiplier). Contracts to fully hedge?"
+    back: "Sell 96: 1.2 × $20M ÷ $250,000."
+  - id: dur
+    bite: "Changing a bond portfolio's duration"
+    front: "Contracts to change a bond portfolio's duration?"
+    back: "(Target − current duration) × portfolio value ÷ (futures duration × futures contract value)."
+  - id: fx
+    bite: "Currency hedges"
+    front: "Currency forward vs currency option hedge?"
+    back: "The forward locks the rate at no upfront cost but gives up gains; the option caps the cost and keeps gains, for a premium."
+  - id: collar
+    bite: "Options hedges for investors"
+    front: "What is a zero-cost collar?"
+    back: "Buy a put and sell a call whose premiums offset, holding the result between the two strikes."
+  - id: put
+    bite: "Options hedges for investors"
+    front: "Stock at $100; buy a $95 put for $3. What is the floor?"
+    back: "$92: the $95 strike minus the $3 premium."
+  - id: hedgeacct
+    bite: "Running a hedge program"
+    front: "What does hedge accounting do?"
+    back: "Matches the timing of hedge gains and losses with those on the hedged item, under ASC 815 or IFRS 9."
+  - id: mg
+    bite: "Running a hedge program"
+    front: "What went wrong at Metallgesellschaft in 1993?"
+    back: "A rolling hedge of long-term fixed-price oil sales lost cash on futures when oil fell; the positions were closed with losses over $1 billion."
+  - id: know
+    bite: "VI. How We Know"
+    front: "How are hedge ratios usually estimated?"
+    back: "By regressing spot price changes on futures price changes in historical data."
+  - id: misc
+    bite: "VII. Common Misconceptions"
+    front: "A fuel hedge lost money because fuel prices fell. Did it fail?"
+    back: "No. The fuel cost less; the aim was a known cost, which the hedge delivered."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why can hedges fail in a crisis?"
+    back: "Correlations change, so ratios estimated in calm times can be wrong when needed most."

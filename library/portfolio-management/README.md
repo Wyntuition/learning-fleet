@@ -23,7 +23,7 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 1 | Clients, Objectives and the Investment Policy Statement *(planned)* | intro | Profiling a client: return objectives, risk tolerance, time horizon, liquidity, taxes, legal and unique needs, and writing them into an investment policy statement. |
+| 1 | [Clients, Objectives and the Investment Policy Statement](investment-policy.md) | intro | Profiling a client: return objectives, risk tolerance, time horizon, liquidity, taxes, legal and unique needs, and writing them into an investment policy statement. |
 | 2 | Managing Private Wealth *(planned)* | intermediate | Advising individuals and families: the life cycle, human capital, tax-aware investing, trusts and estate planning, concentrated positions, and behavioral coaching. |
 | 3 | Institutional Investors and Liability-Driven Investing *(planned)* | intermediate | How pension funds, endowments, foundations, insurers and sovereign funds invest, and how liability-driven investing matches assets to what is owed. |
 
@@ -31,15 +31,15 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 4 | Portfolio Theory and Asset Pricing *(planned)* | advanced | Modern portfolio theory, correlation and the efficient frontier, the capital market line, CAPM and beta, and arbitrage pricing theory. |
+| 4 | [Portfolio Theory and Asset Pricing](portfolio-theory.md) | advanced | Modern portfolio theory, correlation and the efficient frontier, the capital market line, CAPM and beta, and arbitrage pricing theory. |
 | 5 | [Factor Investing and Investment Styles](factor-investing.md) | intermediate | Value, size, momentum, quality and low volatility; growth versus value styles; smart beta; and how factor exposures explain returns. |
-| 6 | Capital Market Expectations *(planned)* | intermediate | Forecasting returns, risks and correlations of asset classes from economic growth, inflation, interest rates, valuations and the business cycle. |
+| 6 | [Capital Market Expectations](capital-market-expectations.md) | intermediate | Forecasting returns, risks and correlations of asset classes from economic growth, inflation, interest rates, valuations and the business cycle. |
 
 ### Tier 3 · Building the Portfolio
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Asset Allocation *(planned)* | intermediate | Strategic and tactical asset allocation, mean-variance and its limits, liability-relative and goals-based allocation, and real-world constraints. |
+| 7 | [Asset Allocation](asset-allocation.md) | intermediate | Strategic and tactical asset allocation, mean-variance and its limits, liability-relative and goals-based allocation, and real-world constraints. |
 | 8 | Alternative Investments *(planned)* | intermediate | Real estate, hedge funds, commodities, infrastructure and digital assets: their returns, risks, fees, liquidity and role in a portfolio. |
 | 9 | Private Equity, Private Credit and Private Markets *(planned)* | advanced | Fund structures, general and limited partners, the J-curve, buyouts and venture capital, private debt, valuation and due diligence. |
 | 10 | Global Investing and Currency Management *(planned)* | intermediate | Investing across countries, emerging markets, currency risk and return, and hedging currency exposure with forwards. |
@@ -50,8 +50,8 @@ Topics marked *planned* are on the shelf plan but not written yet.
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 12 | Trading, Rebalancing and Tax Management *(planned)* | intermediate | Implementation costs and trade execution, rebalancing rules, cash management, tax-loss harvesting and asset location. |
-| 13 | Portfolio Risk Management *(planned)* | advanced | Measuring and controlling risk: volatility and tracking error, value at risk and expected shortfall, stress tests, drawdowns, liquidity and leverage, and hedging overlays. |
-| 14 | Performance Measurement, Attribution and GIPS *(planned)* | intermediate | Time-weighted and money-weighted returns, benchmarks, risk-adjusted measures, return attribution, and the Global Investment Performance Standards. |
+| 13 | [Portfolio Risk Management](risk-management.md) | advanced | Measuring and controlling risk: volatility and tracking error, value at risk and expected shortfall, stress tests, drawdowns, liquidity and leverage, and hedging overlays. |
+| 14 | [Performance Measurement, Attribution and GIPS](performance-evaluation.md) | intermediate | Time-weighted and money-weighted returns, benchmarks, risk-adjusted measures, return attribution, and the Global Investment Performance Standards. |
 | 15 | Selecting Investment Managers *(planned)* | intermediate | Investment and operational due diligence, fees and fee structures, separating skill from luck, and monitoring and firing managers. |
 
 ---

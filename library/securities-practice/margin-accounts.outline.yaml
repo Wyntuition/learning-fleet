@@ -1,0 +1,54 @@
+# Reference outline for margin-accounts.md: the key ideas a complete treatment needs.
+# Groups follow the margin parts of FINRA's Series 7 outline, Federal Reserve Regulation T,
+# FINRA Rules 4210 and 2264, and FINRA Regulatory Notice 26-10 (intraday margin standards,
+# which replaced the pattern day trader rules in 2026).
+sources:
+  - title: FINRA, Series 7 content outline (margin accounts)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: FINRA Rule 4210 (Margin Requirements)
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210
+  - title: Federal Reserve, Regulation T (12 CFR 220)
+    url: https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-220
+  - title: FINRA, Regulatory Notice 26-10 (intraday margin standards)
+    url: https://www.finra.org/rules-guidance/notices/26-10
+  - title: FINRA, Investor Insights, "Understanding Margin Accounts"
+    url: https://www.finra.org/investors/insights/margin-accounts
+ideas:
+  - id: why
+    group: How margin works
+    idea: Buying on margin borrows from the broker against securities pledged as collateral, which magnifies gains and losses
+    terms: [margin, debit balance, leverage]
+    diagram: graph
+  - id: regt
+    group: How margin works
+    idea: Regulation T sets initial margin at 50% and the payment period; FINRA requires $2,000 minimum equity
+    terms: [Regulation T, initial margin, minimum equity]
+  - id: eligible
+    group: How margin works
+    idea: Only some securities may be bought on margin or used as collateral
+    terms: [marginable security]
+  - id: long
+    group: Long accounts
+    idea: In a long account, equity is market value minus the debit; maintenance is 25% of market value
+    terms: [long market value, equity, maintenance margin]
+  - id: call
+    group: Long accounts
+    idea: A margin call asks the customer to deposit cash or securities to restore equity, or the firm sells securities
+    terms: [margin call, house requirement]
+    diagram: process
+  - id: sma
+    group: Long accounts
+    idea: Excess equity above Regulation T creates SMA, a line of credit that gives buying power of twice SMA
+    terms: [excess equity, special memorandum account, buying power, restricted account]
+  - id: short
+    group: Short accounts
+    idea: In a short account, the credit balance holds the sale proceeds plus the deposit; equity is credit minus short market value; maintenance is 30%
+    terms: [short market value, credit balance]
+  - id: daytrading
+    group: Day trading
+    idea: In 2026 FINRA replaced the pattern day trader rules with intraday margin standards
+    terms: [pattern day trader, intraday margin deficit]
+  - id: risks
+    group: Risks and disclosure
+    idea: Firms must give a margin disclosure statement; customers can lose more than they deposit
+    terms: [margin disclosure statement, rehypothecation]

@@ -1,0 +1,71 @@
+# Flash cards for investment-policy.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: process
+    bite: "Plan, execute, feedback"
+    front: "What are the three steps of the portfolio management process?"
+    back: "Planning, execution and feedback, repeated as a loop."
+  - id: ips
+    bite: "What an IPS is"
+    front: "Name five things an investment policy statement contains."
+    back: "Any five of: client description, purpose, duties, return and risk objectives, constraints, strategic allocation with ranges, rebalancing policy, benchmarks, review schedule."
+  - id: why
+    bite: "Why it matters"
+    front: "What three jobs does an IPS do?"
+    back: "Discipline in bad markets, continuity when people change, and evidence of prudence."
+  - id: prudent
+    bite: "Why it matters"
+    front: "What does the prudent investor rule require of a trustee?"
+    back: "Judge each investment as part of the whole portfolio and diversify unless there is a good reason not to."
+  - id: required
+    bite: "The return objective"
+    front: "4% spending, 2.5% inflation, 0.5% fees: what is the required return, compounded?"
+    back: "1.040 × 1.025 × 1.005 − 1 = 7.14% a year."
+  - id: realistic
+    bite: "The return objective"
+    front: "What if the required return is higher than the client's risk allows?"
+    back: "The client must choose: more risk, less spending, retiring later, or accepting a smaller real portfolio."
+  - id: ability-willingness
+    bite: "Risk tolerance: ability and willingness"
+    front: "What are the two parts of risk tolerance, and which usually rules when they differ?"
+    back: "Ability (what finances can absorb) and willingness (what the client is comfortable with). The lower one usually rules."
+  - id: horizon
+    bite: "IV. Constraints"
+    front: "How does a longer time horizon affect risk tolerance?"
+    back: "It gives more time to recover from bad markets, so it raises the ability to take risk."
+  - id: liquidity
+    bite: "Liquidity"
+    front: "What counts as a liquidity need?"
+    back: "Cash needed soon, such as a house deposit or school fees, plus an emergency reserve."
+  - id: legal
+    bite: "Legal, regulatory and taxes"
+    front: "What does ERISA require of pension fiduciaries?"
+    back: "Act solely for plan members and diversify."
+  - id: unique
+    bite: "Unique circumstances"
+    front: "Give two examples of unique circumstances."
+    back: "Any two of: ethical preferences, a concentrated holding, family needs, assets outside the portfolio."
+  - id: foundation
+    bite: "Individuals and institutions"
+    front: "How much must a US private foundation pay out each year?"
+    back: "At least 5% of its assets."
+  - id: profile
+    bite: "The customer investment profile"
+    front: "Name five items of a customer investment profile under FINRA Rule 2111."
+    back: "Any five of: age, other investments, financial situation and needs, tax status, objectives, experience, time horizon, liquidity needs, risk tolerance."
+  - id: loss-aversion
+    bite: "Stated and revealed risk tolerance"
+    front: "What did prospect theory find about losses?"
+    back: "People feel a loss about twice as strongly as a gain of the same size (loss aversion)."
+  - id: how-know
+    bite: "VIII. How We Know"
+    front: "How do we know investors often earn less than their funds?"
+    back: "Fund flow studies, such as Morningstar's Mind the Gap, compare what funds earned with what their investors earned."
+  - id: misconception
+    bite: "IX. Common Misconceptions"
+    front: "Is risk tolerance just what the client says?"
+    back: "No. Stated willingness must be checked against ability and against how the client acted in past falls."
+  - id: open-questions
+    bite: "X. Open Questions"
+    front: "Name an open question about client profiling."
+    back: "Measuring risk tolerance, combining goals-based objectives, or whether robo-adviser questionnaires are enough."
