@@ -1,0 +1,75 @@
+# Flash cards for earnings-quality.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: spectrum
+    bite: "A spectrum, from sound to fraud"
+    front: "What are the two parts of earnings quality?"
+    back: "Faithful application of the accounting rules, and earnings that are sustainable and backed by cash."
+  - id: restate
+    bite: "A spectrum, from sound to fraud"
+    front: "Why is a restatement a strong warning sign?"
+    back: "It shows past statements were materially wrong, so reported numbers could not be trusted."
+  - id: conv
+    bite: "Why cash backs good earnings"
+    front: "What is cash conversion, and what level is healthy over several years?"
+    back: "Operating cash flow ÷ net income; usually at or above 1."
+  - id: accr
+    bite: "Why cash backs good earnings"
+    front: "Balance sheet accruals ratio formula?"
+    back: "(Net operating assets at end − at start) ÷ average net operating assets."
+  - id: sloan
+    bite: "Why cash backs good earnings"
+    front: "What did Sloan (1996) find about high accruals?"
+    back: "They predicted lower future earnings and lower stock returns."
+  - id: rev
+    bite: "Pulling sales forward"
+    front: "Name three ways to pull revenue forward."
+    back: "Any three: channel stuffing, bill-and-hold, fast recognition of long-term contracts, round-tripping."
+  - id: dso
+    bite: "Pulling sales forward"
+    front: "What is the main warning sign of aggressive revenue, and how is it measured?"
+    back: "Receivables growing faster than sales; days sales outstanding = receivables ÷ revenue × 365."
+  - id: cap
+    bite: "Shifting costs between periods"
+    front: "Why does capitalizing costs raise operating cash flow?"
+    back: "The spending moves to investing cash flow, while profit rises because the cost is spread over years."
+  - id: bath
+    bite: "Shifting costs between periods"
+    front: "Cookie-jar reserve vs big bath?"
+    back: "Cookie jar: over-reserve in good years, release in bad. Big bath: huge write-offs in one bad year to flatter later years."
+  - id: ng
+    bite: "Non-GAAP measures"
+    front: "What do SEC rules require for non-GAAP measures?"
+    back: "Reconciliation to the nearest GAAP measure, with GAAP given equal or greater prominence."
+  - id: ng-test
+    bite: "Non-GAAP measures"
+    front: "A practical test of a non-GAAP measure?"
+    back: "Compare it with GAAP over five years; a large, growing gap of recurring adjustments is a warning."
+  - id: obs
+    bite: "Hidden debt and flattered cash flow"
+    front: "How does supplier finance flatter operating cash flow?"
+    back: "A bank pays suppliers early and the company pays later, keeping payables high; it works like debt. Disclosure required since 2023."
+  - id: enron
+    bite: "Hidden debt and flattered cash flow"
+    front: "What did Enron use to hide debt?"
+    back: "Off-balance-sheet special purpose entities."
+  - id: mscore
+    bite: "Screens and warning signs"
+    front: "What is the Beneish M-score threshold in Beneish's study?"
+    back: "Above about −1.78 signaled a higher chance of manipulation."
+  - id: cam
+    bite: "Screens and warning signs"
+    front: "What is a critical audit matter?"
+    back: "An area of especially hard audit judgment that the auditor describes in its report (large US companies since 2019)."
+  - id: know
+    bite: "VII. How We Know"
+    front: "Which account is most often manipulated in SEC enforcement cases?"
+    back: "Revenue, then expenses and reserves."
+  - id: misc
+    bite: "VIII. Common Misconceptions"
+    front: "Does an audit guarantee the statements are not misleading?"
+    back: "No. It gives reasonable, not absolute, assurance."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "Why may GAAP earnings understate intangible-heavy companies?"
+    back: "Most spending on software, brands and research is expensed rather than capitalized."

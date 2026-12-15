@@ -1,0 +1,50 @@
+# Reference outline for yield-curve.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II readings on the term structure of interest
+# rates (spot, par and forward curves; term structure theories; yield curve factors),
+# Federal Reserve and Treasury material on yield curves, TIPS and breakeven inflation, and
+# research on the yield curve as a predictor of recessions.
+sources:
+  - title: CFA Institute, Yield and Yield Spread Measures; The Term Structure and Interest Rate Dynamics (Levels I and II, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: US Treasury, Daily Treasury Par Yield Curve Rates
+    url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates
+  - title: Federal Reserve Bank of New York, The Yield Curve as a Leading Indicator
+    url: https://www.newyorkfed.org/research/capital_markets/ycfaq
+  - title: Litterman and Scheinkman, Common Factors Affecting Bond Returns (Journal of Fixed Income, 1991)
+    url: https://doi.org/10.3905/jfi.1991.692347
+ideas:
+  - id: spot
+    group: Spot, par and forward rates
+    idea: The yield curve can be drawn as par yields or as spot rates, which are the yields on zero-coupon bonds and are found by bootstrapping
+    terms: [yield curve, spot rate, par curve, bootstrapping]
+  - id: forward
+    group: Spot, par and forward rates
+    idea: Forward rates are the future borrowing rates implied by today's spot rates
+    terms: [forward rate]
+    diagram: process
+  - id: shapes
+    group: Shapes
+    idea: Curves can be normal, inverted, flat or humped
+    terms: [normal yield curve, inverted yield curve]
+    diagram: graph
+  - id: theories
+    group: Why the curve has its shape
+    idea: Expectations, a term premium for risk, and the preferences of different investors together explain the curve's shape
+    terms: [expectations theory, term premium, preferred habitat]
+    diagram: comparison
+  - id: moves
+    group: What moves the curve
+    idea: Central bank policy anchors the short end; expectations of inflation and policy, the term premium and Treasury supply move the long end
+    terms: [monetary policy, quantitative easing]
+  - id: factors
+    group: What moves the curve
+    idea: Most curve moves are shifts in level, slope and curvature; steepeners and flatteners name the slope moves
+    terms: [parallel shift, steepener, flattener]
+  - id: real
+    group: Inflation and real yields
+    idea: Nominal yields are about real yields plus expected inflation; TIPS give real yields and the breakeven inflation rate
+    terms: [real yield, Fisher effect, breakeven inflation rate]
+  - id: recession
+    group: The curve as a signal
+    idea: An inverted curve has preceded US recessions since the 1960s, but the signal is imperfect
+    terms: [recession signal]

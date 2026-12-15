@@ -1,0 +1,54 @@
+# Reference outline for investment-advisers.md: the key ideas a complete treatment needs.
+# Groups follow the laws and rules part of NASAA's Series 65 and 66 content outlines, the
+# Investment Advisers Act of 1940 and SEC rules under it (Form ADV, custody, marketing,
+# the 2019 fiduciary interpretation), the Uniform Securities Act, and the Investment
+# Adviser Association's 2026 industry snapshot.
+sources:
+  - title: NASAA, Series 65 and Series 66 content outlines
+    url: https://www.nasaa.org/exams/
+  - title: US SEC, Commission Interpretation Regarding Standard of Conduct for Investment Advisers (2019)
+    url: https://www.sec.gov/rules-regulations/2019/06/commission-interpretation-regarding-standard-conduct-investment-advisers
+  - title: US SEC, Form ADV and General Instructions
+    url: https://www.sec.gov/about/forms/formadv.pdf
+  - title: Investment Adviser Association, 2026 Investment Adviser Industry Snapshot
+    url: https://www.investmentadviser.org/industry-snapshots/
+ideas:
+  - id: who
+    group: Who is an investment adviser
+    idea: An investment adviser is paid to advise others about securities as a business; some professionals are excluded
+    terms: [investment adviser, investment adviser representative, exclusion]
+  - id: where
+    group: Registration
+    idea: Larger advisers register with the SEC, smaller ones with their states; their representatives register with states
+    terms: [SEC-registered adviser, state-registered adviser, regulatory assets under management]
+    diagram: comparison
+  - id: exams
+    group: Registration
+    idea: Representatives usually pass the Series 65, or the Series 66 with the Series 7
+    terms: [Series 65, Series 66]
+  - id: form-adv
+    group: Disclosure
+    idea: Form ADV Part 1 registers the adviser; Part 2 is the brochure given to clients; Form CRS summarizes the relationship
+    terms: [Form ADV, brochure, Form CRS]
+  - id: fiduciary
+    group: Fiduciary duty
+    idea: Advisers owe a fiduciary duty of care and loyalty for the whole relationship, and must eliminate or disclose conflicts
+    terms: [fiduciary duty, duty of care, duty of loyalty, conflict of interest]
+    diagram: hierarchy
+  - id: fees
+    group: Fees and practices
+    idea: Advisers charge asset-based, hourly, fixed or performance fees; performance fees only for qualified clients; wrap fees bundle costs
+    terms: [assets under management fee, performance fee, qualified client, wrap fee]
+  - id: custody
+    group: Fees and practices
+    idea: Advisers with custody must use a qualified custodian and face surprise exams
+    terms: [custody, qualified custodian]
+  - id: soft
+    group: Fees and practices
+    idea: Soft dollars let advisers use client commissions for research under a safe harbor, if disclosed
+    terms: [soft dollars, best execution]
+    level: intermediate
+  - id: prohibited
+    group: Fees and practices
+    idea: Advisers may not assign contracts without consent, mislead in marketing, or trade against clients without disclosure and consent
+    terms: [principal transaction, Marketing Rule]

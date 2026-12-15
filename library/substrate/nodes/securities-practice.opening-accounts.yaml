@@ -6,3 +6,4 @@ level: intro
 prerequisites:
   - securities-practice.securities-regulation
 discipline: securities-practice
+primer_path: library/securities-practice/opening-accounts.md

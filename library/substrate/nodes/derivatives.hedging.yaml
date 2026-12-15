@@ -7,3 +7,4 @@ prerequisites:
   - derivatives.forwards-and-futures
   - derivatives.option-strategies
 discipline: derivatives
+primer_path: library/derivatives/hedging.md

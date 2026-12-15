@@ -1,0 +1,57 @@
+# Reference outline for bond-portfolios.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III fixed income readings (overview of fixed-income
+# portfolio management, liability-driven and index-based strategies, yield curve strategies,
+# credit strategies), Fabozzi's Bond Markets, Analysis, and Strategies, and Bloomberg's
+# index methodology for the US Aggregate Index.
+sources:
+  - title: CFA Institute, CFA Program curriculum, Level III Fixed Income Portfolio Management
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Fabozzi, F. J. Bond Markets, Analysis, and Strategies, 10th ed. (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: Bloomberg, US Aggregate Index factsheet and methodology
+    url: https://www.bloomberg.com/professional/products/indices/
+  - title: Leibowitz, M. L. Inside the Yield Book (Prentice Hall, 1972; 2nd ed. Bloomberg Press, 2004)
+    url: https://www.wiley.com/
+ideas:
+  - id: roles
+    group: Why hold bonds
+    idea: Bonds give income, diversification against equities, liability matching and liquidity; the role decides the strategy
+    terms: [liability matching]
+  - id: returns
+    group: Where bond returns come from
+    idea: Bond returns come from yield, roll-down, rate changes, spread changes and credit losses
+    terms: [roll-down]
+    diagram: process
+  - id: start
+    group: Where bond returns come from
+    idea: Starting yield predicts long-run returns of high-quality bonds well, because reinvestment offsets price changes
+    terms: [starting yield]
+  - id: benchmarks
+    group: Benchmarks and indexing
+    idea: Benchmarks such as the US Aggregate define the market and weight bonds by market value
+    terms: [bond benchmark]
+  - id: indexing
+    group: Benchmarks and indexing
+    idea: Index funds match benchmarks by stratified sampling because there are too many bonds to buy all, and are judged by tracking error
+    terms: [stratified sampling, tracking error]
+  - id: structures
+    group: Building a portfolio
+    idea: Ladders, bullets and barbells spread maturities in different ways for different needs
+    terms: [bond ladder, bullet, barbell]
+    diagram: comparison
+  - id: funds
+    group: Building a portfolio
+    idea: Bond funds and ETFs give diversification and liquidity but never mature; target-maturity ETFs and SMAs sit between funds and single bonds
+    terms: [bond fund, target-maturity ETF]
+  - id: ldi
+    group: Liability-driven investing
+    idea: Pension funds and insurers manage assets against liabilities through immunization, cash-flow matching and hedging funded status
+    terms: [liability-driven investing, cash-flow matching, funded status]
+  - id: active
+    group: Active strategies
+    idea: Active managers take duration, curve, sector and security bets and measure them against the benchmark
+    terms: [active management, carry]
+  - id: tools
+    group: Active strategies
+    idea: Futures, swaps and credit default swaps let managers change risk quickly and cheaply
+    terms: [overlay]

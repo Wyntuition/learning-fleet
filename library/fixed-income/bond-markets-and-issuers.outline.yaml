@@ -1,0 +1,55 @@
+# Reference outline for bond-markets-and-issuers.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I fixed income readings on issuers, issuance and
+# trading, the debt securities parts of FINRA's SIE and Series 7 outlines, TreasuryDirect
+# and Treasury auction rules, SIFMA market statistics, and FINRA and MSRB transparency rules.
+sources:
+  - title: CFA Institute, Fixed-Income Issuance and Trading; Fixed-Income Markets for Corporate and Government Issuers (Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: SIFMA, Research Quarterly Fixed Income Outstanding (2Q26)
+    url: https://www.sifma.org/resources/research/statistics/research-quarterly-fixed-income-outstanding
+  - title: TreasuryDirect, Treasury marketable securities and auctions
+    url: https://www.treasurydirect.gov/marketable-securities/
+  - title: FINRA, Series 7 and SIE content outlines (debt securities)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: US SEC, Treasury clearing implementation
+    url: https://www.sec.gov/securities-topics/treasury-clearing-implementation
+ideas:
+  - id: size
+    group: The market
+    idea: The US bond market holds tens of trillions of dollars of debt, and Treasuries are its largest part
+    terms: [fixed income]
+    diagram: hierarchy
+  - id: treasuries
+    group: Government issuers
+    idea: The Treasury issues bills, notes, bonds, TIPS and floating-rate notes, backed by the full faith and credit of the US
+    terms: [Treasury bill, Treasury note, Treasury bond, STRIPS, full faith and credit]
+  - id: auctions
+    group: Government issuers
+    idea: Treasuries are sold at single-price auctions through competitive and noncompetitive bids, with primary dealers
+    terms: [auction, noncompetitive bid, primary dealer]
+    diagram: process
+  - id: agencies
+    group: Government issuers
+    idea: Agency and GSE debt has implied or explicit government backing; Ginnie Mae carries full faith and credit, Fannie Mae and Freddie Mac do not
+    terms: [government-sponsored enterprise]
+  - id: corporates
+    group: Corporate and other issuers
+    idea: Corporate bonds range from investment grade to high yield, are sold by underwriters, and often privately under Rule 144A
+    terms: [investment grade, high yield, Rule 144A]
+    diagram: comparison
+  - id: munis
+    group: Corporate and other issuers
+    idea: States and cities issue general obligation and revenue bonds whose interest is usually free of federal tax
+    terms: [general obligation bond, revenue bond]
+  - id: foreign
+    group: Corporate and other issuers
+    idea: Foreign issuers sell Yankee bonds in the US; Eurobonds are issued outside the country of their currency
+    terms: [Yankee bond, Eurobond]
+  - id: trading
+    group: How bonds trade
+    idea: Most bonds trade over the counter through dealers and electronic platforms, with trades reported to TRACE or EMMA
+    terms: [over the counter, TRACE, EMMA]
+  - id: clearing
+    group: How bonds trade
+    idea: SEC rules require central clearing of most Treasury cash trades from the end of 2026 and repo from mid-2027
+    terms: [central clearing]

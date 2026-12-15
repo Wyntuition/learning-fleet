@@ -1,0 +1,63 @@
+# Reference outline for operations.md: the key ideas a complete treatment needs.
+# Groups follow the customer account maintenance and settlement parts of FINRA's Series 7
+# content outline (function 4) and the SIE outline, the SEC's T+1 rule (Release 34-96930),
+# SEC Rules 10b-10, 15c3-3, 17a-3 and 17a-4, FINRA Rules 2231, 4513, 4530, 11870 and the
+# Customer Code of Arbitration Procedure (12000 series), and DTCC's description of clearing.
+sources:
+  - title: US SEC, Shortening the Securities Transaction Settlement Cycle, Release 34-96930 (2023)
+    url: https://www.sec.gov/rules-regulations/2023/02/34-96930
+  - title: FINRA, Series 7 content outline
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: FINRA Rule 12401, Number of Arbitrators, and Rule 12800, Simplified Arbitration
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/12401
+  - title: FCA, About T+1 settlement
+    url: https://www.fca.org.uk/markets/about-t1-settlement
+  - title: DTCC, Clearing and settlement services
+    url: https://www.dtcc.com/clearing-and-settlement-services
+ideas:
+  - id: lifecycle
+    group: From trade to settlement
+    idea: After a trade, clearing compares and nets it, and settlement swaps cash and securities; in the US, NSCC clears and DTC holds securities in book-entry form
+    terms: [clearing, settlement, DTC, street name]
+    diagram: process
+  - id: cycles
+    group: From trade to settlement
+    idea: Regular-way US trades in stocks, bonds and options settle T+1 since May 2024; cash trades settle the same day; Europe moves to T+1 in October 2027
+    terms: [regular way, T+1, cash settlement]
+  - id: fails
+    group: From trade to settlement
+    idea: A fail to deliver can lead to a buy-in, and Regulation SHO requires short sale fails to be closed out
+    terms: [fail to deliver, buy-in]
+  - id: dividend-dates
+    group: Dividends and corporate actions
+    idea: Declaration, ex-dividend, record and payable dates decide who gets a dividend; under T+1 the ex-date is the record date
+    terms: [ex-dividend date, record date]
+    diagram: process
+  - id: corporate-actions
+    group: Dividends and corporate actions
+    idea: Splits, mergers, tenders and proxies reach street-name holders through the broker
+    terms: [proxy]
+  - id: confirms
+    group: Telling the customer
+    idea: A confirmation goes out at or before settlement and statements at least quarterly
+    terms: [confirmation, account statement]
+  - id: transfers
+    group: Telling the customer
+    idea: ACATS moves accounts between firms on a fixed timetable
+    terms: [ACATS]
+  - id: protect
+    group: Records and safeguards
+    idea: The customer protection rule keeps customer assets apart from the firm's; the net capital rule keeps firms solvent
+    terms: [customer protection rule, net capital rule]
+  - id: records
+    group: Records and safeguards
+    idea: SEC Rules 17a-3 and 17a-4 say what records to make and how long to keep them; Regulation S-P protects customer information
+    terms: [books and records]
+  - id: complaints
+    group: Complaints and disputes
+    idea: Written complaints must be recorded, reported to FINRA quarterly and kept for four years
+    terms: [written complaint]
+  - id: arbitration
+    group: Complaints and disputes
+    idea: FINRA arbitration and mediation settle most disputes; claims of $50,000 or less use simplified arbitration, and awards are final
+    terms: [arbitration, mediation, simplified arbitration]

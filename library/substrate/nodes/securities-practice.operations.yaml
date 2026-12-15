@@ -6,3 +6,4 @@ level: intermediate
 prerequisites:
   - securities-practice.orders-and-execution
 discipline: securities-practice
+primer_path: library/securities-practice/operations.md

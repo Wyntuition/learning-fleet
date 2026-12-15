@@ -1,0 +1,71 @@
+# Reference outline for retirement-accounts.md: the key ideas a complete treatment needs.
+# Groups follow the retirement and education account parts of FINRA's Series 7 content
+# outline (function 3, opening accounts) and the Series 65/66 outlines, the IRS pages on
+# IRAs and workplace plans, the US Department of Labor's ERISA pages, and the MSRB's
+# description of 529 plans.
+sources:
+  - title: FINRA, Series 7 content outline
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+  - title: IRS, 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500 (November 2026)
+    url: https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500
+  - title: IRS, Retirement plan and IRA required minimum distributions FAQs
+    url: https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs
+  - title: US Department of Labor, ERISA
+    url: https://www.dol.gov/general/topic/retirement/erisa
+  - title: MSRB, 529 savings plans and ABLE programs (EMMA education center)
+    url: https://www.msrb.org/
+ideas:
+  - id: why
+    group: Why tax-advantaged accounts exist
+    idea: Congress gives tax breaks to make people save for retirement and education, and attaches limits and penalties to keep the money for that use
+    terms: [tax-deferred]
+  - id: traditional
+    group: Individual retirement accounts
+    idea: A traditional IRA takes contributions that may be deductible, grows tax-deferred, and taxes withdrawals as ordinary income
+    terms: [traditional IRA, deductible]
+  - id: roth
+    group: Individual retirement accounts
+    idea: A Roth IRA takes after-tax money and pays qualified withdrawals tax-free, with income limits on who can contribute
+    terms: [Roth IRA, qualified distribution]
+  - id: compare
+    group: Individual retirement accounts
+    idea: With the same tax rate now and later, traditional and Roth give the same result; the choice depends on expected tax rates
+    terms: [tax rate]
+    diagram: comparison
+  - id: limits
+    group: Individual retirement accounts
+    idea: Annual limits, earned income, a 10% early-withdrawal penalty before 59 and a half, and its exceptions
+    terms: [early withdrawal penalty]
+  - id: workplace
+    group: Workplace plans
+    idea: Defined benefit plans promise a pension; defined contribution plans such as 401(k), 403(b) and 457 build an account from deferrals and employer matches
+    terms: [defined benefit plan, defined contribution plan, 401(k) plan, 403(b) plan, 457 plan]
+  - id: small
+    group: Workplace plans
+    idea: SEP and SIMPLE IRAs give small employers simpler plans
+    terms: [SEP IRA, SIMPLE IRA]
+  - id: erisa
+    group: Workplace plans
+    idea: ERISA makes plan fiduciaries act prudently and solely for participants; it covers private employer plans, not IRAs or government plans
+    terms: [ERISA]
+  - id: rollovers
+    group: Moving and taking money out
+    idea: Direct rollovers avoid withholding; indirect rollovers must be finished in 60 days and lose 20% to withholding from employer plans
+    terms: [rollover]
+    diagram: process
+  - id: rmd
+    group: Moving and taking money out
+    idea: Required minimum distributions start at 73 (75 for people born in 1960 or later) and are the balance divided by a life expectancy factor
+    terms: [required minimum distribution]
+  - id: inherited
+    group: Moving and taking money out
+    idea: Most non-spouse beneficiaries must empty an inherited account within 10 years
+    terms: [beneficiary]
+  - id: education
+    group: Education and other accounts
+    idea: 529 plans grow tax-free for qualified education costs, are municipal fund securities, and can roll a limited amount to a Roth IRA
+    terms: [529 plan, Coverdell ESA]
+  - id: able-trump
+    group: Education and other accounts
+    idea: ABLE accounts help people with disabilities save without losing benefits; Trump accounts are new tax-deferred accounts for children from July 2026
+    terms: [ABLE account, Trump account]

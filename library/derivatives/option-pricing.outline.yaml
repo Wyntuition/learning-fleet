@@ -1,0 +1,60 @@
+# Reference outline for option-pricing.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II derivatives readings (pricing and valuation of
+# options), Hull's Options, Futures, and Other Derivatives, the original papers of Black and
+# Scholes (1973), Merton (1973) and Cox, Ross and Rubinstein (1979), and Cboe's VIX
+# methodology.
+sources:
+  - title: Hull, J. C. Options, Futures, and Other Derivatives, 11th ed. (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: Black, F., and M. Scholes. The Pricing of Options and Corporate Liabilities (Journal of Political Economy, 1973)
+    url: https://doi.org/10.1086/260062
+  - title: Cox, J. C., S. A. Ross and M. Rubinstein. Option Pricing, A Simplified Approach (Journal of Financial Economics, 1979)
+    url: https://doi.org/10.1016/0304-405X(79)90015-1
+  - title: CFA Institute, CFA Program curriculum, Derivatives (Levels I and II)
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Cboe, VIX Index methodology
+    url: https://www.cboe.com/tradable_products/vix/
+ideas:
+  - id: value-parts
+    group: What an option is worth
+    idea: An option's premium is intrinsic value plus time value; time value comes from the chance of a better outcome before expiry
+    terms: [intrinsic value, time value]
+  - id: inputs
+    group: What an option is worth
+    idea: Six inputs set the price, the stock price, strike, time, volatility, interest rate and dividends, each with a known direction
+    terms: [volatility]
+    diagram: comparison
+  - id: parity
+    group: No-arbitrage
+    idea: Put-call parity links a call, a put, the stock and a bond with the same strike and expiry, so one price fixes the other
+    terms: [put-call parity, arbitrage]
+  - id: binomial
+    group: The binomial model
+    idea: In a one-step binomial model, a share and borrowing can replicate an option, which gives its price without knowing investors' views
+    terms: [replicating portfolio, hedge ratio]
+    diagram: process
+  - id: risk-neutral
+    group: The binomial model
+    idea: The same price comes from risk-neutral probabilities, discounting expected payoffs at the risk-free rate
+    terms: [risk-neutral probability, binomial model]
+  - id: bsm
+    group: Black-Scholes-Merton
+    idea: The Black-Scholes-Merton formula prices European options from five inputs under assumptions of lognormal prices and continuous hedging
+    terms: [Black-Scholes-Merton model]
+    diagram: graph
+  - id: implied
+    group: Implied volatility
+    idea: Implied volatility is the volatility that makes the model price equal the market price; the smile and the VIX come from it
+    terms: [implied volatility, volatility skew, VIX]
+  - id: greeks
+    group: The Greeks
+    idea: Delta, gamma, theta, vega and rho measure how the price changes with each input
+    terms: [delta, gamma, theta, vega]
+  - id: hedging
+    group: The Greeks
+    idea: Market makers delta-hedge their positions and rebalance, and gamma decides how often
+    terms: [delta hedging]
+  - id: american
+    group: Beyond the model
+    idea: American options can be exercised early; early exercise of calls makes sense only before a dividend, and binomial trees price them
+    terms: [early exercise]

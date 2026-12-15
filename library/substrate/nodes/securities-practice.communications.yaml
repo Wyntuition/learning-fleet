@@ -6,3 +6,4 @@ level: intro
 prerequisites:
   - securities-practice.professional-conduct
 discipline: securities-practice
+primer_path: library/securities-practice/communications.md

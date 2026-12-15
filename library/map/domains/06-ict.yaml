@@ -73,5 +73,6 @@ disciplines:
       - { id: ai-engineering.computer-use-and-browser-agents, title: Computer use and browser agents, level: intermediate, node: ai-engineering.computer-use-and-browser-agents }
       - { id: ai-engineering.fine-tuning-and-training, title: Fine-tuning and training, level: intermediate, node: ai-engineering.fine-tuning-and-training }
       - { id: ai-engineering.agent-swarms-and-fleets, title: Agent swarms and fleets, level: intermediate, node: ai-engineering.agent-swarms-and-fleets }
+      - { id: ai-engineering.multi-agent-ux, title: "Multi-agent UX (critics, reviewers, patterns)", level: intermediate, node: ai-engineering.multi-agent-ux }
       - { id: ai-engineering.serving-at-scale, title: Serving models at scale, level: advanced }
       - { id: ai-engineering.multi-agent-system-design, title: Multi-agent system design, level: advanced }

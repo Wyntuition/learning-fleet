@@ -1,0 +1,67 @@
+# Flash cards for market-efficiency.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: emh
+    bite: "Prices that reflect information"
+    front: "What does the efficient market hypothesis say?"
+    back: "Prices fully reflect available information, so no one can earn returns above what risk explains by using it."
+  - id: rw
+    bite: "Prices that reflect information"
+    front: "Does efficiency mean prices are always right?"
+    back: "No. It means errors are not predictable, so they cannot be exploited on average."
+  - id: forms
+    bite: "Weak, semi-strong and strong forms"
+    front: "What does each EMH form say prices reflect?"
+    back: "Weak: past prices and volume. Semi-strong: all public information. Strong: all public and private information."
+  - id: strong
+    bite: "Weak, semi-strong and strong forms"
+    front: "Which EMH form does not hold, and how do we know?"
+    back: "The strong form: insiders earn excess returns, which is why insider trading is illegal."
+  - id: event
+    bite: "How efficiency is tested"
+    front: "What does an event study measure?"
+    back: "Abnormal returns (actual minus normal) around a type of news, averaged across many events."
+  - id: gs
+    bite: "How efficiency is tested"
+    front: "What is the Grossman-Stiglitz paradox?"
+    back: "If prices reflected all information, no one would pay to gather it; markets must be inefficient enough to reward that work."
+  - id: anomalies
+    bite: "Patterns that challenge efficiency"
+    front: "Name four well-known anomalies."
+    back: "Any four: value, size, momentum, post-earnings announcement drift, low volatility."
+  - id: mp
+    bite: "Patterns that challenge efficiency"
+    front: "How much did anomaly returns fall after publication (McLean and Pontiff 2016)?"
+    back: "About 58% (and about 26% out of sample)."
+  - id: prospect
+    bite: "How real investors behave"
+    front: "What does prospect theory say?"
+    back: "People judge outcomes as gains or losses from a reference point and weigh losses more than gains."
+  - id: overconf
+    bite: "How real investors behave"
+    front: "What did Barber and Odean (2000) find about frequent traders?"
+    back: "The most active US households earned 11.4% a year (1991–1996) vs 17.9% for the market, mostly from trading costs."
+  - id: limits
+    bite: "Why mispricings can last"
+    front: "Three limits to arbitrage?"
+    back: "Fundamental risk, noise trader risk (mispricing worsens, clients leave), and costs such as expensive shorting."
+  - id: sharpe
+    bite: "The arithmetic and the evidence"
+    front: "What is the arithmetic of active management?"
+    back: "Before costs the average active dollar earns the market return; after higher costs it must earn less."
+  - id: spiva
+    bite: "The arithmetic and the evidence"
+    front: "Share of US large-cap funds lagging the S&P 500 over 20 years to June 2026 (SPIVA)?"
+    back: "92.6% (90.5% over 15 years)."
+  - id: know
+    bite: "V. How We Know"
+    front: "Why do SPIVA and Morningstar correct for closed and merged funds?"
+    back: "To avoid survivorship bias, which would make active funds look better."
+  - id: misc
+    bite: "VI. Common Misconceptions"
+    front: "Do index funds keep prices efficient on their own?"
+    back: "No. They rely on active investors to set prices."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Why does it matter whether value and momentum are risk or mistakes?"
+    back: "It decides whether their returns are likely to persist."

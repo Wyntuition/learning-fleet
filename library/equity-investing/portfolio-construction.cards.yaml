@@ -1,0 +1,79 @@
+# Flash cards for portfolio-construction.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: mandate
+    bite: "Turning ideas into weights"
+    front: "What does a mandate set?"
+    back: "The portfolio's objective, investment universe, risk limits and restrictions."
+  - id: bench
+    bite: "Turning ideas into weights"
+    front: "What makes a good benchmark?"
+    back: "Investable, matched to the manager's universe and style, specified in advance, and widely known."
+  - id: as
+    bite: "Passive and active"
+    front: "What is a closet indexer?"
+    back: "A fund marketed as active whose low active share makes it behave much like its index, while charging active fees."
+  - id: ir
+    bite: "Passive and active"
+    front: "How is the information ratio calculated?"
+    back: "Average active return ÷ tracking error."
+  - id: methods
+    bite: "How much of each holding"
+    front: "Name four position sizing methods."
+    back: "Equal weight, conviction weight, risk-based weight, benchmark-relative."
+  - id: liq
+    bite: "How much of each holding"
+    front: "How long to exit a $50 million position in a share trading $20 million a day, at 20% of volume?"
+    back: "$50M ÷ ($20M × 20%) = 12.5 days."
+  - id: n
+    bite: "How many holdings"
+    front: "About how many randomly chosen shares remove most diversifiable risk?"
+    back: "About 20 to 30 (more by later studies)."
+  - id: factor
+    bite: "How many holdings"
+    front: "Why check factor exposures as well as the number of holdings?"
+    back: "Many holdings can share one sector or factor, making the portfolio a single large bet."
+  - id: law
+    bite: "Skill and breadth"
+    front: "State the fundamental law of active management."
+    back: "Information ratio ≈ information coefficient × √breadth."
+  - id: law-ex
+    bite: "Skill and breadth"
+    front: "With an IC of 0.05 and 100 independent bets, what information ratio does the law suggest?"
+    back: "0.05 × 10 = 0.5."
+  - id: rb
+    bite: "Limits and the construction process"
+    front: "What is a risk budget?"
+    back: "The total tracking error allowed, spread across the manager's bets."
+  - id: opt
+    bite: "Limits and the construction process"
+    front: "What is the weakness of portfolio optimizers?"
+    back: "They are very sensitive to errors in expected returns and can give extreme weights."
+  - id: rebal
+    bite: "Rebalancing and turnover"
+    front: "Why do range rules often beat calendar rebalancing?"
+    back: "They trade only when weights move outside a band, saving costs and taxes."
+  - id: turnover
+    bite: "Rebalancing and turnover"
+    front: "What does 100% turnover mean?"
+    back: "The portfolio was, in effect, replaced once in the year."
+  - id: alloc
+    bite: "Measuring results"
+    front: "How is the Brinson allocation effect calculated for a sector?"
+    back: "(Portfolio weight − benchmark weight) × (sector benchmark return − total benchmark return)."
+  - id: select
+    bite: "Measuring results"
+    front: "What does the selection effect measure?"
+    back: "Whether the manager picked better shares within each sector than the sector's benchmark."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What did Cremers and Petajisto (2009) find about many active funds?"
+    back: "Many had active shares below 60%, behaving much like their index."
+  - id: myth
+    bite: "VII. Common Misconceptions"
+    front: "Does beating the benchmark in one year prove skill?"
+    back: "No. It can be luck; the information ratio and attribution over many years tell more."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What happened to the active share and performance link in later research?"
+    back: "It largely disappeared after controlling for funds' styles and benchmarks."

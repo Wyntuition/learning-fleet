@@ -1,0 +1,71 @@
+# Flash cards for professional-conduct.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: who
+    bite: "Who must register"
+    front: "Who must register with FINRA?"
+    back: "Associated persons who take part in a firm's securities business; purely clerical staff need not."
+  - id: exams
+    bite: "The exams"
+    front: "What does a general securities representative need?"
+    back: "The SIE, the Series 7 with firm sponsorship, usually the Series 63, and registration."
+  - id: sie
+    bite: "The exams"
+    front: "Who can take the SIE, and how long is it valid?"
+    back: "Anyone 18 or older, without a sponsor; valid four years."
+  - id: u4
+    bite: "Form U4, Form U5 and statutory disqualification"
+    front: "How quickly must U4 amendments and U5 filings generally be made?"
+    back: "Within 30 days."
+  - id: sd
+    bite: "Form U4, Form U5 and statutory disqualification"
+    front: "Give two causes of statutory disqualification."
+    back: "Any felony within 10 years; a misdemeanor involving securities, money or dishonesty within 10 years; a securities injunction; a regulatory bar or expulsion."
+  - id: ce
+    bite: "Continuing education"
+    front: "What are the two parts of continuing education?"
+    back: "The yearly regulatory element set by FINRA, and the firm element."
+  - id: supervision
+    bite: "Supervision"
+    front: "What must every firm keep for supervision?"
+    back: "Written supervisory procedures, with principals who approve accounts, trades and communications."
+  - id: oba
+    bite: "What needs notice or approval"
+    front: "What does selling away mean, and what is required?"
+    back: "Securities transactions outside the firm. Prior written notice; if paid, the firm's written approval and supervision."
+  - id: gifts
+    bite: "What needs notice or approval"
+    front: "What is the FINRA gift limit?"
+    back: "$100 per person per year (FINRA has proposed raising it)."
+  - id: banned
+    bite: "What is banned"
+    front: "Name five prohibited practices."
+    back: "Any five of: churning, unauthorized trading, front-running, insider trading, manipulation, guarantees, improper sharing, misrepresentation, commingling, selling dividends, breakpoint selling."
+  - id: sharing
+    bite: "What is banned"
+    front: "When may a representative share in a customer's account?"
+    back: "With the firm's written approval and in proportion to their own investment (family accounts excepted)."
+  - id: churn
+    bite: "Measuring excessive trading"
+    front: "$100,000 account, $600,000 purchases, $25,000 costs: turnover and cost-to-equity?"
+    back: "Turnover 6; cost-to-equity 25%."
+  - id: sanctions
+    bite: "Sanctions and arbitration"
+    front: "What sanctions can FINRA impose?"
+    back: "Censure, fines, return of profits, suspension, a bar, and expulsion of a firm."
+  - id: arb
+    bite: "Sanctions and arbitration"
+    front: "Within how long must a FINRA arbitration claim generally be filed?"
+    back: "Six years from the event."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "What did Egan, Matvos and Seru (2019) find?"
+    back: "Advisers with past misconduct are several times more likely to repeat it, and many find new jobs at other firms."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Does passing the SIE let you sell securities?"
+    back: "No. You also need a top-off exam, firm sponsorship and registration."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about conduct rules."
+    back: "Repeat offenders, expungement of complaints, or raising the gift limit."

@@ -1,0 +1,79 @@
+# Flash cards for investment-thesis.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: parts
+    bite: "Why the market might be wrong"
+    front: "What is a variant perception?"
+    back: "A well-founded view that differs from what the market believes."
+  - id: why-wrong
+    bite: "Why the market might be wrong"
+    front: "Give two common reasons the market may misprice a share."
+    back: "Investors focus on short-term problems; few analysts cover a small or complex company; forced selling after a spin-off or index removal; extrapolating a trend too far."
+  - id: implied
+    bite: "Reading what the price implies"
+    front: "How are market-implied expectations found?"
+    back: "Run the valuation model backward: solve for the growth or margin that gives today's price."
+  - id: implied-use
+    bite: "Reading what the price implies"
+    front: "Why compare implied expectations with history and the industry?"
+    back: "To see whether the market's view is reasonable, and to focus research on the one or two assumptions that matter."
+  - id: catalyst
+    bite: "Catalysts"
+    front: "What is a value trap?"
+    back: "A share that looks cheap and stays cheap because no catalyst changes the market's view."
+  - id: catalyst-good
+    bite: "Catalysts"
+    front: "What makes a good catalyst?"
+    back: "It is specific and has a time frame."
+  - id: ev
+    bite: "Valuation, target price and skew"
+    front: "How is a scenario-weighted expected value calculated?"
+    back: "Multiply each scenario's value by its probability and add them up."
+  - id: skew
+    bite: "Valuation, target price and skew"
+    front: "Why do portfolio managers care about the risk-reward skew?"
+    back: "The size of a possible loss decides how large a position can be; modest upside with large downside is rarely worth taking."
+  - id: premortem
+    bite: "Risks and kill criteria"
+    front: "What is a pre-mortem?"
+    back: "Imagining the investment has failed and writing the most likely reasons, to bring out hidden risks."
+  - id: kill
+    bite: "Risks and kill criteria"
+    front: "Why set kill criteria in advance?"
+    back: "To decide what facts would break the thesis before optimism and commitment make excuses easy."
+  - id: path
+    bite: "The path of an idea"
+    front: "Why is dropping most ideas at the first look a good sign?"
+    back: "It shows the process filters out ideas without a variant view worth testing."
+  - id: rating
+    bite: "The path of an idea"
+    front: "When should a thesis that has played out be sold?"
+    back: "Once the variant view is priced in, unless there is a new one; holding only because it did well is an error."
+  - id: report
+    bite: "The research report"
+    front: "What goes on the first page of a research report?"
+    back: "Rating, target price, current price, upside, key numbers and a short thesis summary."
+  - id: vb
+    bite: "The research report"
+    front: "What does CFA Standard V(B) require in communicating recommendations?"
+    back: "Explain the basic logic and main risks, and separate fact from opinion."
+  - id: conf
+    bite: "Thinking traps"
+    front: "How can an analyst guard against confirmation bias?"
+    back: "Seek the strongest opposing argument and write down what would disprove the thesis before looking."
+  - id: anchor
+    bite: "Thinking traps"
+    front: "What is anchoring?"
+    back: "Sticking to a first estimate or past price after facts have changed."
+  - id: know
+    bite: "V. How We Know"
+    front: "What is the disposition effect?"
+    back: "The tendency to sell winners too early and hold losers too long (Shefrin and Statman 1985)."
+  - id: myth
+    bite: "VI. Common Misconceptions"
+    front: "Is a great company always a great investment?"
+    back: "No. Only if the price does not already reflect how great it is."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Where do some argue the remaining edge in investing lies?"
+    back: "In time horizon and behavior rather than information."

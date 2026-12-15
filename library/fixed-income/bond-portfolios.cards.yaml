@@ -1,0 +1,95 @@
+# Flash cards for bond-portfolios.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: roles
+    bite: "The roles of a bond portfolio"
+    front: "Which bonds suit the role of diversifier, and why?"
+    back: "High-quality, fairly long bonds, because they rise most when shares fall in a recession."
+  - id: 2022
+    bite: "The roles of a bond portfolio"
+    front: "Why did bonds fail to diversify in 2022?"
+    back: "Inflation drove rates up, so bonds and shares fell together."
+  - id: parts
+    bite: "The building blocks of return"
+    front: "Name the five building blocks of a bond portfolio's return."
+    back: "Yield, roll-down, rate changes, spread changes and credit losses."
+  - id: breakeven
+    bite: "The building blocks of return"
+    front: "A portfolio yields 5% with duration 6. What yield rise wipes out a year's income?"
+    back: "5 ÷ 6 = about 0.83 point."
+  - id: start
+    bite: "Starting yield predicts long-run returns"
+    front: "What is the most useful single number for expected long-run returns of high-quality bonds?"
+    back: "The starting yield."
+  - id: agg
+    bite: "Bond benchmarks"
+    front: "What is odd about market-value weighting in bond indexes?"
+    back: "The borrowers with the most debt get the biggest weights."
+  - id: agg-what
+    bite: "Bond benchmarks"
+    front: "What does the Bloomberg US Aggregate Index hold?"
+    back: "More than 13,000 fixed-rate, taxable, investment-grade US bonds (Treasuries, agencies, agency MBS, corporates), weighted by market value."
+  - id: sampling
+    bite: "Index funds and tracking error"
+    front: "What is tracking error?"
+    back: "The standard deviation of the difference between a portfolio's return and its benchmark's return."
+  - id: strat
+    bite: "Index funds and tracking error"
+    front: "How do bond index funds match an index without buying every bond?"
+    back: "Stratified sampling: match each cell's weight, duration and other features with fewer bonds."
+  - id: ladder
+    bite: "Ladders, bullets and barbells"
+    front: "How does a bond ladder work?"
+    back: "Equal amounts mature each year; each maturing rung is spent or reinvested at the long end."
+  - id: barbell
+    bite: "Ladders, bullets and barbells"
+    front: "Which does better if the curve flattens: a barbell or a bullet of the same duration?"
+    back: "The barbell."
+  - id: fund
+    bite: "Single bonds or funds"
+    front: "What is the key difference between a bond and a bond fund?"
+    back: "A bond matures on a set date for a set amount; a fund never matures and keeps its duration constant."
+  - id: target
+    bite: "Single bonds or funds"
+    front: "What is a target-maturity ETF?"
+    back: "An ETF whose bonds all mature in one year, after which it pays out its value and closes."
+  - id: funded
+    bite: "Investing against what is owed"
+    front: "What is a pension plan's funded status?"
+    back: "Its assets divided by the present value of its promised pensions."
+  - id: ldi-tools
+    bite: "Investing against what is owed"
+    front: "Name three LDI tools."
+    back: "Immunization, cash-flow matching, and hedging funded status with long bonds, swaps or futures."
+  - id: uk
+    bite: "Investing against what is owed"
+    front: "What happened to UK LDI funds in September 2022?"
+    back: "Leveraged LDI funds were forced to sell gilts when yields jumped, pushing yields higher until the Bank of England stepped in."
+  - id: bets
+    bite: "The bets active managers make"
+    front: "Name four bets active bond managers make."
+    back: "Duration, yield curve, sector and security selection (and carry)."
+  - id: skill
+    bite: "The bets active managers make"
+    front: "Where does much of the extra return of winning active bond funds come from?"
+    back: "Holding more credit risk than the index."
+  - id: overlay
+    bite: "Overlays with derivatives"
+    front: "What is an overlay?"
+    back: "A derivatives position on top of a bond portfolio, such as Treasury futures or CDS, that changes its overall risk."
+  - id: overlay-risk
+    bite: "Overlays with derivatives"
+    front: "What risks do overlays add?"
+    back: "Leverage, counterparty risk and margin calls."
+  - id: know
+    bite: "VII. How We Know"
+    front: "For which bonds is the starting-yield link to later returns weaker?"
+    back: "High yield, where credit losses vary more."
+  - id: myth
+    bite: "VIII. Common Misconceptions"
+    front: "Does a bond ladder protect against all rate risk?"
+    back: "No. It spreads reinvestment over time, but the bonds still lose market value if rates rise before they mature."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "Why are investors less sure that bonds will diversify shares?"
+    back: "In 2022 both fell together; it depends on whether inflation or growth drives markets."

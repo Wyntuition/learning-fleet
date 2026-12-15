@@ -7,3 +7,4 @@ prerequisites:
   - derivatives.forwards-and-futures
   - fixed-income.yield-curve
 discipline: derivatives
+primer_path: library/derivatives/swaps.md
