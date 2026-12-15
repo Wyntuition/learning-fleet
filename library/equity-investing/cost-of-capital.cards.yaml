@@ -1,0 +1,67 @@
+# Flash cards for cost-of-capital.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: what
+    bite: "An opportunity cost"
+    front: "What is the cost of capital, and what are its two uses?"
+    back: "The return investors require for the risk of a business. It is the analyst's discount rate and the company's hurdle rate."
+  - id: capm
+    bite: "The CAPM"
+    front: "What is the CAPM formula?"
+    back: "Cost of equity = risk-free rate + beta × equity risk premium."
+  - id: harbor-ke
+    bite: "The CAPM"
+    front: "Risk-free 4.2%, beta 1.1, ERP 5.0%: what is the cost of equity?"
+    back: "4.2% + 1.1 × 5.0% = 9.7%."
+  - id: adjusted
+    bite: "Estimating beta"
+    front: "What is the Blume adjusted beta formula?"
+    back: "0.67 × raw beta + 0.33 × 1.0."
+  - id: unlever
+    bite: "Estimating beta"
+    front: "How do you unlever a beta?"
+    back: "Levered beta ÷ [1 + (1 − tax rate) × debt/equity]."
+  - id: erp
+    bite: "The equity risk premium"
+    front: "What are the two ways to estimate the equity risk premium?"
+    back: "Historical (past excess returns of shares over bonds) and implied (from today's prices and expected cash flows)."
+  - id: models
+    bite: "Other models"
+    front: "Name two alternatives to the CAPM for the cost of equity."
+    back: "Any two of: the Fama-French factor model, a build-up method, the dividend growth model."
+  - id: kd
+    bite: "Pre-tax and after-tax"
+    front: "How is the after-tax cost of debt calculated, and why after tax?"
+    back: "Pre-tax cost × (1 − tax rate), because interest is tax-deductible."
+  - id: wacc
+    bite: "Putting the costs together"
+    front: "What is the WACC formula?"
+    back: "(E ÷ V) × cost of equity + (D ÷ V) × after-tax cost of debt, using market values."
+  - id: harbor-wacc
+    bite: "Putting the costs together"
+    front: "88.9% equity at 9.7%, 11.1% debt at 5.25%: what is the WACC?"
+    back: "About 9.2%."
+  - id: mm
+    bite: "Does more debt lower the WACC?"
+    front: "What did Modigliani and Miller show?"
+    back: "In a perfect market without taxes, financing does not change WACC or value: the cost of equity rises to offset cheaper debt."
+  - id: u-shape
+    bite: "Does more debt lower the WACC?"
+    front: "Why does WACC fall then rise as debt grows?"
+    back: "The tax deduction lowers it at first; distress costs and a rising cost of equity push it up at high debt."
+  - id: project
+    bite: "Matching rate to risk"
+    front: "Should a company use one WACC for all its projects?"
+    back: "No. Each project or division should use a rate that matches its own risk."
+  - id: how-know
+    bite: "VI. How We Know"
+    front: "What do tests find about the CAPM?"
+    back: "The beta-return relation is flatter than predicted, and other factors such as size and value also explain returns."
+  - id: misconception
+    bite: "VII. Common Misconceptions"
+    front: "Is equity free because it pays no interest?"
+    back: "No. Shareholders require the highest return, because they bear the most risk."
+  - id: open-questions
+    bite: "VIII. Open Questions"
+    front: "Name an open question about the cost of capital."
+    back: "Whether the CAPM is good enough, the right equity risk premium, or which risk-free rate to use."

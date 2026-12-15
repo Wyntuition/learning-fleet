@@ -8,3 +8,4 @@ prerequisites:
   - derivatives.hedging
   - thinking.probability-and-chance
 discipline: portfolio-management
+primer_path: library/portfolio-management/risk-management.md

@@ -29,22 +29,22 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 2 | Forwards and Futures *(planned)* | intermediate | Forward and futures contracts, margin and marking to market, pricing by cost of carry, basis, and contango and backwardation. |
-| 3 | Swaps *(planned)* | intermediate | Interest rate, currency and credit default swaps: how they work, how they are valued, and why companies use them. |
+| 2 | [Forwards and Futures](forwards-and-futures.md) | intermediate | Forward and futures contracts, margin and marking to market, pricing by cost of carry, basis, and contango and backwardation. |
+| 3 | [Swaps](swaps.md) | intermediate | Interest rate, currency and credit default swaps: how they work, how they are valued, and why companies use them. |
 
 ### Tier 3 · Options
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 4 | How Options Work *(planned)* | intro | Calls and puts, strike, premium and expiration, in, at and out of the money, intrinsic and time value, exercise and assignment, and the OCC. |
-| 5 | Option Strategies *(planned)* | intermediate | Covered calls, protective puts, spreads, straddles and uncovered writing: payoff, break-even, maximum gain and loss. |
+| 4 | [How Options Work](options-basics.md) | intro | Calls and puts, strike, premium and expiration, in, at and out of the money, intrinsic and time value, exercise and assignment, and the OCC. |
+| 5 | [Option Strategies](option-strategies.md) | intermediate | Covered calls, protective puts, spreads, straddles and uncovered writing: payoff, break-even, maximum gain and loss. |
 | 6 | Option Pricing and the Greeks *(planned)* | advanced | Put-call parity, the binomial model, Black-Scholes-Merton, implied volatility, and delta, gamma, theta and vega. |
 
 ### Tier 4 · Using Derivatives Safely
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Hedging with Derivatives *(planned)* | intermediate | Hedging stock, bond, currency and commodity risk with futures, options and swaps; hedge ratios and basis risk. |
+| 7 | [Hedging with Derivatives](hedging.md) | intermediate | Hedging stock, bond, currency and commodity risk with futures, options and swaps; hedge ratios and basis risk. |
 | 8 | Derivative Risks, Margin and Rules *(planned)* | intermediate | Leverage, counterparty and liquidity risk, options account approval and the ODD, futures and options margin, and famous losses. |
 
 ---

@@ -16,7 +16,7 @@ This primer covers when multiple agents are actually worth it, the architecture 
 
 Hands-on lab: [Agent Swarms Lab](labs/agent-swarms-lab.md)
 
-Sister primers: [Agentic Harness Engineering](agentic-harness-engineering.md) covers single-agent architecture. [Agentic Memory Systems](agentic-memory-systems.md) covers memory and context management.
+Sister primers: [Agentic Harness Engineering](agentic-harness-engineering.md) covers single-agent architecture. [Agentic Memory Systems](agentic-memory-systems.md) covers memory and context management. [Multi-Agent UX: Roles, Review and Patterns](multi-agent-ux.md) covers the critic role, isolated reviewers and patterns per kind of work.
 
 ---
 

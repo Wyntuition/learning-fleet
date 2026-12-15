@@ -24,7 +24,7 @@ A share is a claim on a company's future profits and cash. To judge that claim, 
 
 This primer teaches. It is not investment advice. Examples use US GAAP and US filings, with notes where IFRS differs.
 
-Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Personal Finance](../society/personal-finance.md), [How Organisations Work](../society/how-organisations-work.md), [Financial Ratios and Analysis](ratio-analysis.md), [The Analyst's Workflow](analyst-workflow.md), [Earnings Quality and Accounting Red Flags](earnings-quality.md), [Dividend and Residual Income Models](dividend-and-residual-income.md)
+Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Personal Finance](../society/personal-finance.md), [How Organisations Work](../society/how-organisations-work.md), [Financial Ratios and Analysis](ratio-analysis.md), [The Analyst's Workflow](analyst-workflow.md), [Earnings Quality and Accounting Red Flags](earnings-quality.md), [Dividend and Residual Income Models](dividend-and-residual-income.md), [Business and Industry Analysis](business-and-industry-analysis.md), [Valuation with Multiples](multiples-valuation.md)
 
 ---
 

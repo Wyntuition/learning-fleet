@@ -1,0 +1,50 @@
+# Reference outline for swaps.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II readings on swaps (pricing and valuation of
+# interest rate and currency swaps, credit default swaps), Hull's Options, Futures, and Other
+# Derivatives chapters on swaps and credit derivatives, ISDA documentation, and the swap
+# rules of Title VII of the Dodd-Frank Act.
+sources:
+  - title: CFA Institute, Pricing and Valuation of Interest Rate and Other Swaps (Level I, 2026) and Credit Default Swaps (Level II, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Hull, Options, Futures, and Other Derivatives, 11th ed. (2021), chapters 7 and 25
+    url: https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938
+  - title: ISDA, Master Agreement and IBOR fallbacks
+    url: https://www.isda.org/
+  - title: CFTC, Dodd-Frank Act swap regulation
+    url: https://www.cftc.gov/LawRegulation/DoddFrankAct/index.htm
+ideas:
+  - id: irs
+    group: Interest rate swaps
+    idea: In a plain vanilla interest rate swap, one side pays fixed and the other floating on a notional amount, and only the net payment changes hands
+    terms: [plain vanilla swap, fixed-rate payer, notional amount, SOFR]
+    diagram: process
+  - id: uses
+    group: Interest rate swaps
+    idea: Companies, banks and pension funds use swaps to change the rate profile of debts or assets without refinancing
+    terms: [asset-liability management]
+  - id: pricing
+    group: Pricing and valuation
+    idea: The swap rate is the fixed rate that makes the swap worth zero at the start, found from discount factors
+    terms: [swap rate, discount factor]
+  - id: valuation
+    group: Pricing and valuation
+    idea: After the start, a swap gains or loses value as rates move; the change is about the rate change times the annuity factor times notional
+    terms: [mark-to-market value, DV01]
+    diagram: comparison
+  - id: currency
+    group: Currency swaps
+    idea: A currency swap exchanges principal at the start and end and interest in two currencies
+    terms: [currency swap]
+  - id: cds
+    group: Credit default swaps
+    idea: In a credit default swap, the protection buyer pays a spread and the seller pays the loss after a credit event
+    terms: [credit default swap, CDS spread, credit event, recovery rate]
+    diagram: process
+  - id: trs
+    group: Other swaps
+    idea: Total return swaps pass the return of an asset to a party that does not own it, creating hidden leverage
+    terms: [total return swap]
+  - id: rules
+    group: Documentation and rules
+    idea: Swaps use ISDA documentation; since Dodd-Frank, standard swaps are cleared, reported and traded on swap execution facilities
+    terms: [ISDA Master Agreement, credit support annex, swap execution facility, central clearing]
