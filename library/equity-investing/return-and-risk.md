@@ -18,7 +18,7 @@ Every investment decision trades three things against each other: how much you e
 
 This primer teaches. It is not investment advice. The historical figures are US figures and describe the past, not the future.
 
-Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Personal Finance](../society/personal-finance.md), [Probability and Chance](../thinking/probability-and-chance.md), [Financial Ratios and Analysis](ratio-analysis.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [What Derivatives Are](../derivatives/what-derivatives-are.md)
+Sister primers: [How Stock Markets Work](how-stock-markets-work.md), [Personal Finance](../society/personal-finance.md), [Probability and Chance](../thinking/probability-and-chance.md), [Financial Ratios and Analysis](ratio-analysis.md), [How Bonds Work](../fixed-income/how-bonds-work.md), [What Derivatives Are](../derivatives/what-derivatives-are.md), [Institutional Investors and Liability-Driven Investing](../portfolio-management/institutional-investors.md), [Managing Private Wealth](../portfolio-management/private-wealth.md), [Selecting Investment Managers](../portfolio-management/manager-selection.md)
 
 ---
 

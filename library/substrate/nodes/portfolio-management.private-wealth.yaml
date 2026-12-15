@@ -8,3 +8,4 @@ prerequisites:
   - securities-practice.investment-taxation
   - securities-practice.retirement-accounts
 discipline: portfolio-management
+primer_path: library/portfolio-management/private-wealth.md
