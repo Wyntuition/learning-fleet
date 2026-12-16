@@ -1,0 +1,68 @@
+# Beats for weekly industry briefings. A beat is one industry area to watch.
+# Each beat links to knowledge map disciplines (library/map/domains) or single
+# map topics, so a briefing item can point to the topics it touches.
+# Seed sources are hints for the search, not limits.
+# See openspec/changes/add-industry-briefings/design.md.
+beats:
+  - id: ai-engineering
+    title: AI engineering
+    scope: >-
+      Building products and systems with AI models: agents and agent harnesses,
+      coding agents, tool use and MCP, context and prompt engineering, RAG and
+      memory, evals, observability, guardrails, cost and serving. New tools,
+      frameworks, practices and lessons from teams that ship.
+    map:
+      disciplines: [ai-engineering]
+    sources:
+      - Anthropic, OpenAI, Google DeepMind and GitHub engineering blogs and changelogs
+      - Simon Willison's weblog (simonwillison.net)
+      - Latent Space (latent.space)
+      - Hacker News front page
+      - Model Context Protocol releases and spec changes
+      - LangChain, LlamaIndex, Vercel AI SDK and similar framework release notes
+
+  - id: ai-models-and-research
+    title: AI models and research
+    scope: >-
+      New frontier and open-weight models and what they can do, results that change
+      what is possible, important papers, benchmarks and their limits, safety and
+      interpretability research, and AI policy or regulation that affects builders.
+    map:
+      disciplines: [artificial-intelligence]
+    sources:
+      - Model announcements and system cards from AI labs
+      - arXiv cs.CL, cs.AI and cs.LG
+      - Epoch AI, LMArena, and other benchmark trackers
+      - Import AI newsletter
+      - Government AI policy pages (EU AI Act, US federal agencies)
+
+  - id: software-engineering
+    title: Software engineering
+    scope: >-
+      How software is built and run: programming languages and runtimes, developer
+      tools, architecture, testing, delivery, and how engineering teams work,
+      including how AI changes the daily work of engineers.
+    map:
+      disciplines: [software-development]
+    sources:
+      - The Pragmatic Engineer
+      - InfoQ
+      - ThoughtWorks Technology Radar
+      - Language and runtime release notes (TypeScript, Node, Bun, Python, Rust, Go, Java)
+      - GitHub blog and changelog
+      - LWN.net
+
+  - id: cloud-and-security
+    title: Cloud, infrastructure and security
+    scope: >-
+      Cloud platforms, infrastructure and operations, databases, networks, and
+      security: major outages and incidents, serious vulnerabilities and supply
+      chain attacks, new services and pricing changes that matter to builders.
+    map:
+      disciplines: [databases-and-networks]
+    sources:
+      - AWS, Google Cloud, Azure and Cloudflare blogs and release notes
+      - CISA advisories and the Known Exploited Vulnerabilities catalog
+      - Krebs on Security
+      - The Register
+      - Postmortems published by companies after outages

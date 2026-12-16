@@ -261,6 +261,8 @@ export const LearnerStateSchema = z.object({
   hidden_topics: z.array(z.string()).default([]),
   /** Review schedule for this learner's topics and cards. Missing = growing gaps. */
   review_plan: ReviewPlanSchema.optional(),
+  /** Industry briefings: beat id -> the last week (2026-W51) the learner opened that beat's briefing. */
+  briefings_seen: z.record(z.string()).optional(),
   topics: z.record(TopicStateSchema).default({}),
   notes: z.array(ConfusionNoteSchema).default([]),
 });

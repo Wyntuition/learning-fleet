@@ -186,6 +186,24 @@
   ul.rules { padding-left:1.2rem; font-size:.92em; }
   .seg button.sel { background:var(--soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
 
+  /* ---------- Briefing ---------- */
+  .card.bbeat { padding:0; }
+  .bbeat > summary .pill { white-space:nowrap; }
+  .bbeat > summary { list-style:none; cursor:pointer; padding:.8rem 1.2rem; display:flex; align-items:center; gap:.6rem; min-height:44px; }
+  .bbeat > summary::-webkit-details-marker { display:none; }
+  .bbeat[open] > summary { border-bottom:1px solid var(--line); }
+  .bbeat .body { padding:.4rem 1.2rem 1rem; }
+  .bitem { padding:.8rem 0; border-bottom:1px solid var(--line); }
+  .bitem:last-of-type { border-bottom:0; }
+  .bitem h3 { margin:0 0 .3rem; font-size:1.02rem; line-height:1.35; }
+  .bitem p { margin:.3rem 0; }
+  .bitem .why { color:var(--muted); }
+  .bsrc { margin:.35rem 0 0; padding-left:1.1rem; font-size:.9rem; }
+  .bsrc li { margin:.2rem 0; }
+  .bsrc a, .bbeat .body p { overflow-wrap:anywhere; }
+  .bitem .chips { margin-top:.45rem; }
+  .badmin { margin-top:.8rem; padding-top:.6rem; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+
   /* ---------- Knowledge ---------- */
   .kdom { padding:0; }
   .kdom > summary { list-style:none; cursor:pointer; padding:.8rem 1.2rem; display:grid; grid-template-columns:auto minmax(0,1fr); gap:.1rem .8rem; align-items:center; }
@@ -356,7 +374,7 @@ const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", 
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["manage", "Manage topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["help", "Help"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["manage", "Manage topics"], ["knowledge", "Knowledge"], ["briefing", "Briefing"], ["schedule", "Review schedule"], ["search", "Search"], ["help", "Help"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
@@ -459,6 +477,12 @@ function viewToday() {
     <div class="muted">${O.path_off_left} topic${O.path_off_left > 1 ? "s" : ""} on this path ${O.path_off_left > 1 ? "are" : "is"} off. Turn ${O.path_off_left > 1 ? "them" : "it"} on again, or pick a new goal above.</div>
     <a class="btn" href="#manage" style="margin-top:.5rem">Manage topics</a></div>`;
   else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
+  if (O.briefings_new?.length) {
+    const b = O.briefings_new;
+    h += `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">New this week</div>
+      <div class="muted">${b.map((x) => `${x.count} thing${x.count > 1 ? "s" : ""} in ${esc(x.title)}`).join(" · ")}</div></div>
+      <a class="btn" href="#briefing">Briefing</a></div></div>`;
+  }
   if (O.foundations) {
     // A nudge to keep building the foundations alongside the goal (not a second goal).
     const f = O.foundations;
@@ -718,6 +742,67 @@ function renderKnowledge() {
       <div class="body">${discs.map((x) => `<div class="kdisc"><div class="muted">${esc(x.title)}</div><div class="chips">${x.topics.map(kChip).join("")}</div></div>`).join("")}</div></details>`;
   }
   $("#main").innerHTML = h;
+}
+
+/* ---------- Briefing ---------- */
+let BR = null, brWeek = "", brTimer = null;
+const ACTION = { read: ["Read it", "blue"], skim: ["Skim it", ""], know: ["Know it exists", ""] };
+async function viewBriefing(week) {
+  if (week !== undefined) brWeek = week;
+  BR = await api(`/api/briefings${brWeek ? `?week=${encodeURIComponent(brWeek)}` : ""}`);
+  renderBriefing();
+  // Opening the screen counts as seeing this week's briefings (Today stops showing them).
+  const unseen = BR.beats.filter((b) => b.on && b.briefing?.week === BR.current_week && b.seen !== BR.current_week);
+  for (const b of unseen) await api("/api/briefings/seen", { beat: b.id, week: BR.current_week }).catch(() => null);
+  if (unseen.length) O = null;
+  clearTimeout(brTimer);
+  if (BR.beats.some((b) => b.running)) brTimer = setTimeout(() => { if (location.hash.startsWith("#briefing")) viewBriefing().catch(() => null); }, 15000);
+}
+function briefItem(i) {
+  const [label, cls] = ACTION[i.action] ?? ACTION.know;
+  const topics = i.map_topics.map((t) => t.primer_path ? `<a class="kc" href="${readHref(t.primer_path)}">${esc(t.title)}</a>` : `<span class="kc planned" title="Planned: no primer yet">${esc(t.title)}</span>`).join("");
+  return `<div class="bitem"><h3>${esc(i.title)}</h3>
+    <div class="row" style="gap:.4rem"><span class="pill ${cls}">${label}</span>${i.confidence === "early" ? `<span class="pill warn">Early, not confirmed</span>` : ""}</div>
+    <p>${esc(i.what_happened)}</p><p class="why"><b>Why it matters:</b> ${esc(i.why_it_matters)}</p>
+    <ul class="bsrc">${i.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.url)}</a>${s.published ? ` <span class="muted">${esc(s.published)}</span>` : ""}</li>`).join("")}</ul>
+    ${topics ? `<div class="chips">${topics}</div>` : ""}</div>`;
+}
+function briefBeat(b, first) {
+  const br = b.briefing;
+  const isNew = br && br.week === BR.current_week && b.seen !== BR.current_week;
+  let h = `<details class="card bbeat" ${first || isNew ? "open" : ""}><summary><b class="grow">${esc(b.title)}</b>
+    ${!b.on ? `<span class="pill">Off</span>` : b.running ? `<span class="pill blue">Running…</span>` : br ? `<span class="pill ${isNew ? "good" : ""}">${br.items.length} item${br.items.length === 1 ? "" : "s"}</span>` : ""}</summary><div class="body">`;
+  if (br) {
+    if (br.week !== BR.current_week) h += `<p class="muted">From ${esc(br.week)}.</p>`;
+    h += `<p>${esc(br.summary)}</p>`;
+    h += br.items.length ? br.items.map(briefItem).join("") : `<p class="muted">No items with a checked source this week.</p>`;
+    if (br.keep_up_on.length) h += `<h3 style="margin:.9rem 0 .3rem;font-size:1rem">Keep up on</h3><ul class="bsrc">${br.keep_up_on.map((k) => `<li><b>${esc(k.title)}</b>: ${esc(k.why)}</li>`).join("")}</ul>`;
+    h += `<p class="muted" style="font-size:.8rem;margin-top:.8rem">Made ${esc(br.generated_at.slice(0, 10))} by ${esc(br.model)} after ${br.usage.web_searches} web searches.</p>`;
+  } else h += `<p class="muted">${b.on ? "No briefing yet. The first one comes on Monday morning." : "This beat is off."}</p><p class="muted">${esc(b.scope)}</p>`;
+  if (b.status.last_error && !b.running) h += `<div class="card err" style="margin:.6rem 0 0">Last run failed: ${esc(b.status.last_error)}</div>`;
+  if (BR.admin) h += `<div class="badmin"><label class="row" style="gap:.4rem"><input type="checkbox" ${b.on ? "checked" : ""} onchange="briefOn('${esc(b.id)}', this.checked)"> Run every week</label>
+    <button class="small" ${b.running || BR.off_reason ? "disabled" : ""} onclick="briefRun('${esc(b.id)}')">${b.running ? "Running…" : "Run now"}</button></div>`;
+  return h + `</div></details>`;
+}
+function renderBriefing() {
+  const weeks = [...new Set(BR.beats.flatMap((b) => b.weeks))].sort().reverse();
+  let h = `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Weekly briefing</div>
+    <div class="muted">What changed this week in the industries you follow, and what to read. New every Monday morning.</div></div>
+    ${weeks.length > 1 ? `<select aria-label="Week" onchange="viewBriefing(this.value)"><option value="">Latest</option>${weeks.map((w) => `<option ${w === brWeek ? "selected" : ""}>${esc(w)}</option>`).join("")}</select>` : ""}</div>
+    ${BR.off_reason ? `<p class="muted" style="margin-bottom:0">${esc(BR.off_reason)}</p>` : ""}</div>`;
+  const beats = BR.admin ? BR.beats : BR.beats.filter((b) => b.on);
+  h += beats.map((b, n) => briefBeat(b, n === 0)).join("");
+  $("#main").innerHTML = h;
+}
+async function briefOn(id, on) { await act(async () => { BR = await api("/api/briefings/beat", { beat: id, on }); renderBriefing(); }); }
+async function briefRun(id) {
+  await act(async () => {
+    BR = await api("/api/briefings/run", { beat: id });
+    renderBriefing();
+    toast("Running. It takes a few minutes; this page updates.");
+    clearTimeout(brTimer);
+    brTimer = setTimeout(() => viewBriefing().catch(() => null), 15000);
+  });
 }
 
 /* ---------- Quiz / review runner ---------- */
@@ -1886,6 +1971,7 @@ async function route() {
     else if (name === "topics") main.innerHTML = viewTopics(decodeURIComponent(arg));
     else if (name === "manage") main.innerHTML = viewManage();
     else if (name === "knowledge") await viewKnowledge();
+    else if (name === "briefing") await viewBriefing(arg ? decodeURIComponent(arg) : undefined);
     else if (name === "search") await viewSearch(decodeURIComponent(arg));
     else if (name.startsWith("library")) await viewLibrary();
     else if (name === "build") main.innerHTML = viewBuild();

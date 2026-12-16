@@ -20,6 +20,7 @@ export * from "./cards";
 export * from "./teachback";
 export * from "./teachback-grade";
 export * from "./visibility";
+export * from "./briefings";
 
 export function learnerDir(learnerId: string, root = repoRoot()): string {
   return join(root, "learners", learnerId);

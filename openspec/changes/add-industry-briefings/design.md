@@ -6,8 +6,9 @@ We do not build a search agent. We send one Messages API request per beat:
 
 - Model `claude-opus-5-5` (env `LEARNING_FLEET_BRIEF_MODEL` to change it), effort `medium`.
 - Tools: `web_search_20260318` (max_uses 12) and `web_fetch_20260318` (max_uses 8). Both run on Anthropic's side. The model chooses its own searches.
-- Structured output (`output_config.format`, JSON schema) for the briefing, so the app never parses free text.
+- Both tools have `allowed_callers: ["direct"]`, so every search and fetch result comes back in the response and we can check each link. (This turns off the tools' dynamic filtering.)
 - Streaming with `finalMessage()`, because a run with many searches can take minutes.
+- The research request writes notes. A second, small request (effort `low`, no tools) turns the notes into JSON with structured output (`output_config.format`). Two requests, because web search answers carry citations, and the API does not allow citations with structured output in one request. The second request gets only the notes and the list of checked pages.
 - On `pause_turn`, send the response back and continue (at most 3 times).
 - Fallbacks on (`fallbacks: "default"`) so a refused request runs on another model.
 
@@ -43,7 +44,7 @@ No cron service. The web server checks once an hour. If a beat is on and has no 
 ## Where data is stored
 
 - `library/briefings/beats.yaml`: in git. A deploy updates it.
-- `learners/_briefings/<beat>/<YYYY-Www>.json`: on the volume. Briefings are shared by all learners (one run per beat, not per learner). They stay over deploys.
+- `learners/_briefings/<beat>/<YYYY-Www>.json` and `<beat>/status.json` (tries and last error this week): on the volume, not in git (`.gitignore`). Briefings are shared by all learners (one run per beat, not per learner). They stay over deploys.
 - `learners/_briefings/settings.yaml`: which beats are on (admin sets this).
 - `learners/<id>/state.yaml`: `briefings_seen` (last week each beat was opened), for the Today line. No other learner data.
 
