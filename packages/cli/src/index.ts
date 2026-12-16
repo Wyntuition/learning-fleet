@@ -72,6 +72,8 @@ import { writeMap } from "@learning-fleet/viz";
 import { MAP_PAGE, renderMapPage } from "./map-page";
 import { interleave, questionsFor, recordSession, runSession } from "./quiz";
 import { teachbackCommand } from "./teachback";
+import { briefCommand } from "./brief";
+import { checkBeats, loadBeats } from "@learning-fleet/learner";
 
 const LEARNER = process.env.LEARNER_ID ?? "default";
 
@@ -102,6 +104,7 @@ Knowledge docs:
   bun run learn -- check [path...] [--errors] [--strict] [--online] [--citations] [--json]
   bun run learn -- coverage [primer...] [--all] [--json]   is each topic complete? (shape + reference outline)
   bun run learn -- map [--profile ID] [--json] [--html [PATH]]   map of all knowledge; --html writes the review page
+  bun run learn -- brief [--beat ID] [--show] [--list]   run this week's industry briefing (needs ANTHROPIC_API_KEY); --show prints the latest
   bun run learn -- verify <path> --scope <facts|sources|full> [--by NAME] [--notes TEXT] [--status STATUS]
 
 Library Builder (v1.1+):
@@ -637,7 +640,9 @@ async function main() {
         for (const f of feedback) console.log(`  warn   ${f.rule.padEnd(28)} ${f.path}\n         ${f.message}`);
       }
     }
-    const failed = report.totals.errors > 0 || (args.includes("--strict") && report.totals.warnings > 0);
+    const beatProblems = paths.length === 0 ? checkBeats(loadBeats(repoRoot()), loadMap(repoRoot())) : [];
+    for (const p of beatProblems) console.log(`  error  beats                        library/briefings/beats.yaml\n         ${p}`);
+    const failed = report.totals.errors > 0 || beatProblems.length > 0 || (args.includes("--strict") && report.totals.warnings > 0);
     process.exit(failed ? 1 : 0);
   }
 
@@ -649,6 +654,8 @@ async function main() {
     else printCoverage(rows, paths.length > 0 || args.includes("--all"));
     process.exit(0);
   }
+
+  if (cmd === "brief") process.exit(await briefCommand(args.slice(1)));
 
   if (cmd === "map") {
     const root = repoRoot();

@@ -103,9 +103,22 @@ import {
   hiddenTopicIds,
   isTopicOn,
   setTopicOn,
+  beatsDue,
+  beatTopics,
+  briefingsOffReason,
+  briefingWeeks,
+  briefTimeZone,
+  loadBeats,
+  localTime,
+  readBriefing,
+  readSettings,
+  readStatus,
+  runAndStore,
+  writeSettings,
+  type Beat,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
-import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, repoRoot } from "@learning-fleet/substrate";
+import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, mapEntries, repoRoot } from "@learning-fleet/substrate";
 import { renderMapHtml, writeMap } from "@learning-fleet/viz";
 import { AsyncLocalStorage } from "node:async_hooks";
 import {
@@ -350,8 +363,101 @@ function overview() {
     foundations: goal?.id === FOUNDATIONS_GOAL ? null : foundationsNudge(state, nodes, new Set(path.map((n) => n.id))),
     cards_by_shelf: cardsByShelf(dueCards(loadCards(learner(), root), today, Infinity, hiddenTopicIds(state, nodes)).keys, nodes, disciplines),
     review_plan: state.review_plan ?? DEFAULT_PLAN,
+    briefings_new: newBriefings(state),
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
+}
+
+// ---------- Industry briefings ----------
+
+/** Beats running now (one process, so memory is enough). */
+const runningBeats = new Set<string>();
+let briefingQueue: Promise<void> = Promise.resolve();
+
+/** Run beats one at a time, in the background. */
+function queueBeats(beats: Beat[]) {
+  for (const beat of beats) {
+    if (runningBeats.has(beat.id)) continue;
+    runningBeats.add(beat.id);
+    briefingQueue = briefingQueue.then(async () => {
+      try {
+        const r = await runAndStore({ root, beat, map: loadMap(root) });
+        console.log(r.ok ? `Briefing ${beat.id} ${r.briefing.week}: ${r.briefing.items.length} items (${r.briefing.usage.web_searches} searches)` : `Briefing ${beat.id} failed: ${r.error}`);
+      } catch (e) {
+        console.error(`Briefing ${beat.id} failed:`, e);
+      } finally {
+        runningBeats.delete(beat.id);
+      }
+    });
+  }
+}
+
+/** Hourly: start the beats that are due this week. */
+function briefingTick() {
+  if (briefingsOffReason()) return;
+  try {
+    queueBeats(beatsDue(root, loadBeats(root), new Date()));
+  } catch (e) {
+    console.error("Briefing check failed:", e);
+  }
+}
+
+function beatOrThrow(id: unknown): Beat {
+  const beat = loadBeats(root).find((b) => b.id === id);
+  if (!beat) throw new HttpError(404, `Unknown beat: ${String(id)}`);
+  return beat;
+}
+
+/** Briefing screen data. With `week`, that week's briefings; else this week's, or the latest. */
+function briefingsView(week: string | null) {
+  const state = loadOrCreateState(learner(), root);
+  const map = loadMap(root);
+  const nodes = new Map(loadNodes(root).map((n) => [n.id, n]));
+  const topicInfo = new Map(
+    mapEntries(map).map((e) => {
+      const node = e.topic.node ? nodes.get(e.topic.node) : undefined;
+      return [e.topic.id, { id: e.topic.id, title: e.topic.title, node: node?.id ?? null, primer_path: node?.primer_path ?? null }];
+    }),
+  );
+  const off = new Set(readSettings(root).off);
+  const now = localTime(new Date());
+  return {
+    off_reason: briefingsOffReason(),
+    admin: isAdmin(),
+    tz: briefTimeZone(),
+    current_week: now.week,
+    beats: loadBeats(root).map((beat) => {
+      const weeks = briefingWeeks(root, beat.id);
+      const shown = week && weeks.includes(week) ? week : weeks[0] ?? null;
+      const b = shown ? readBriefing(root, beat.id, shown) : null;
+      const status = readStatus(root, beat.id, now.week);
+      return {
+        id: beat.id,
+        title: beat.title,
+        scope: beat.scope.trim(),
+        on: !off.has(beat.id),
+        running: runningBeats.has(beat.id),
+        weeks,
+        status: { tries: status.tries, last_try: status.last_try, last_error: status.last_error },
+        seen: state.briefings_seen?.[beat.id] ?? null,
+        topics: beatTopics(beat, map).length,
+        briefing: b && {
+          ...b,
+          items: b.items.map((i) => ({ ...i, map_topics: i.map_topics.map((t) => topicInfo.get(t)).filter((t) => !!t) })),
+        },
+      };
+    }),
+  };
+}
+
+/** Beats with a briefing this week that the learner has not opened. */
+function newBriefings(state: State) {
+  const week = localTime(new Date()).week;
+  const off = new Set(readSettings(root).off);
+  return loadBeats(root)
+    .filter((b) => !off.has(b.id) && state.briefings_seen?.[b.id] !== week)
+    .map((b) => ({ beat: b.id, title: b.title, week, count: readBriefing(root, b.id, week)?.items.length ?? 0 }))
+    .filter((x) => x.count > 0);
 }
 
 function toItems(node: Node, questions: SelfCheckQuestion[]) {
@@ -729,6 +835,34 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     );
   }
   if (p === "/api/overview") return Response.json(overview());
+  if (p === "/api/briefings" && req.method === "GET") return Response.json(briefingsView(url.searchParams.get("week")));
+  if (p === "/api/briefings/seen" && req.method === "POST") {
+    const b = await body<{ beat: string; week: string }>();
+    beatOrThrow(b.beat);
+    if (!/^\d{4}-W\d{2}$/.test(String(b.week))) throw new HttpError(400, "bad week");
+    const state = loadOrCreateState(learner(), root);
+    state.briefings_seen = { ...(state.briefings_seen ?? {}), [b.beat]: b.week };
+    saveState(state, root);
+    return Response.json({ ok: true });
+  }
+  if (p === "/api/briefings/beat" && req.method === "POST") {
+    requireAdmin();
+    const b = await body<{ beat: string; on: boolean }>();
+    beatOrThrow(b.beat);
+    const off = new Set(readSettings(root).off);
+    if (b.on) off.delete(b.beat);
+    else off.add(b.beat);
+    writeSettings(root, { off: [...off] });
+    return Response.json(briefingsView(null));
+  }
+  if (p === "/api/briefings/run" && req.method === "POST") {
+    requireAdmin();
+    const reason = briefingsOffReason();
+    if (reason) throw new HttpError(400, reason);
+    const b = await body<{ beat: string }>();
+    queueBeats([beatOrThrow(b.beat)]);
+    return Response.json(briefingsView(null));
+  }
 
   if (p === "/api/goal" && req.method === "POST") {
     const { id } = await body<{ id: string }>();
@@ -1153,6 +1287,12 @@ const server = Bun.serve({
     }
   },
 });
+
+// Weekly briefings: check each hour, and once a minute after start (a deploy can land after Monday 6 AM).
+if (!briefingsOffReason()) {
+  setTimeout(briefingTick, 60_000);
+  setInterval(briefingTick, 60 * 60_000);
+}
 
 const shown = HOST === "0.0.0.0" || HOST === "::" ? "localhost" : HOST;
 console.log(
