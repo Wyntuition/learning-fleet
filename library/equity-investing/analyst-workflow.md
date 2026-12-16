@@ -1,7 +1,7 @@
 ---
 type: concept-primer
 title: The Analyst's Workflow
-status: review
+status: stable
 node: equity-investing.analyst-workflow
 written: 2026-12-14
 reviews:
@@ -10,6 +10,13 @@ reviews:
     scope: facts
     notes: Written and checked 2026-12-14; arithmetic recomputed. 0 fixed, items
       left for a person; see reports/fact-check/analyst-workflow.md.
+  - date: 2026-12-16
+    by: wyn
+    scope: facts
+    notes: "Bulk sign-off: wyn approved all 64 investing primers (project chat
+      \"go\", then chose \"Claude records it for me\") on 2026-12-16; recorded
+      by Claude for wyn. The per-item checklist and the flagged 'Not verified'
+      items in reports/fact-check were not ticked one by one in the app."
 ---
 
 # The Analyst's Workflow

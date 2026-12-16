@@ -1,7 +1,7 @@
 ---
 type: concept-primer
 title: How Stock Markets Work
-status: review
+status: stable
 node: equity-investing.how-stock-markets-work
 written: 2026-12-14
 reviews:
@@ -15,6 +15,13 @@ reviews:
       years); SEC press release 2023-29 (T+1 from 28 May 2024). Other facts
       (NYSE 1792, Nasdaq 1971, Reg T 50%, circuit breaker levels, direct
       listings) from standard texts, not re-fetched."
+  - date: 2026-12-16
+    by: wyn
+    scope: facts
+    notes: "Bulk sign-off: wyn approved all 64 investing primers (project chat
+      \"go\", then chose \"Claude records it for me\") on 2026-12-16; recorded
+      by Claude for wyn. The per-item checklist and the flagged 'Not verified'
+      items in reports/fact-check were not ticked one by one in the app."
 ---
 
 # How Stock Markets Work
