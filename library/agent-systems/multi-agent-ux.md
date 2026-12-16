@@ -4,7 +4,13 @@ title: "Multi-Agent UX: Roles, Review and Patterns"
 status: review
 node: ai-engineering.multi-agent-ux
 written: 2026-12-15
-reviews: []
+reviews:
+  - date: 2026-12-16
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked papers, Claude Code docs, Anthropic research post, tools and
+      cards against sources. 2 fixed, 2 left for a person; see
+      reports/fact-check/multi-agent-ux.md.
 ---
 # Multi-Agent UX: Roles, Review and Patterns
 
@@ -42,7 +48,7 @@ LLM systems borrow the name, not the maths. In an LLM workflow, the "actor" or *
 
 ### Generate, critique, revise
 
-Constitutional AI (Bai et al., Anthropic, 2022) made the **generate–critique–revise** loop well known for language models. A model writes a response, a second prompt critiques it against a written list of principles (the "constitution"), and the model revises it. The revised outputs then train the model, a method called RL from AI feedback (**RLAIF**). Lee et al. (Google, 2023) compared RLAIF with RL from human feedback and found similar quality on summarisation and dialogue.
+Constitutional AI (Bai et al., Anthropic, 2022) made the **generate–critique–revise** loop well known for language models. A model writes a response, a second prompt critiques it against a written list of principles (the "constitution"), and the model revises it. The revised outputs then fine-tune the model. In a second phase, an AI model judges which of two answers is better, and those AI preference labels train a reward model for reinforcement learning. This second phase is called RL from AI feedback (**RLAIF**). Lee et al. (Google, 2023) compared RLAIF with RL from human feedback and found similar quality on summarisation and dialogue.
 
 Self-Refine (Madaan et al., 2023) used the same loop at run time, with no training: the same model drafts, gives itself feedback, and refines. It improved many tasks, but the critic was the same model in the same context. Section III shows why that is a weak point.
 
@@ -85,7 +91,7 @@ In Claude Code you set this with a subagent's `tools` list (allow only read and 
 
 **Cross-model verification** uses a model from a different family as the critic: for example, Claude builds and a GPT or Gemini model reviews, or the reverse. Models from one family share training data and habits, so they tend to share blind spots. A second family is less likely to make the same mistake and less likely to favour the first model's style. Verga et al. (2024) showed a related result for judging: a "jury" of several smaller models from different families agreed with human judgments better than one large judge, and with less bias toward its own family.
 
-Multi-model tools make this easy to try. Vibe Kanban, for example, runs Claude Code, Codex, Gemini and other coding agents on one task board, each in its own git worktree (Vibe Kanban, 2026). Cross-model review is not always better: a weaker model as critic raises noise. Use it where shared blind spots are the main risk.
+Multi-model tools make this easy to try. Vibe Kanban, for example, runs Claude Code, Codex, Gemini CLI and other coding agents, each in its own workspace backed by a git worktree. Its company, Bloop, stopped work on it in April 2026; the open-source app continues as a community project (Vibe Kanban, 2026). Cross-model review is not always better: a weaker model as critic raises noise. Use it where shared blind spots are the main risk.
 
 ### Standard terms for the pattern
 
@@ -370,7 +376,7 @@ Answer each question before opening its answer. Run `bun run learn -- quiz ai-en
 - **Yan (Cognition).** "Don't Build Multi-Agents." June 2025. [cognition.ai/blog/dont-build-multi-agents](https://cognition.ai/blog/dont-build-multi-agents). The case for shared context and against splitting coupled work.
 - **Wang et al.** "Self-Consistency Improves Chain of Thought Reasoning in Language Models." 2022. [arxiv.org/abs/2203.11171](https://arxiv.org/abs/2203.11171).
 - **Karpathy.** *LLM Council*. 2025. [github.com/karpathy/llm-council](https://github.com/karpathy/llm-council). First opinions, anonymised peer ranking, chairman synthesis.
-- **Vibe Kanban.** 2026. [vibekanban.com](https://www.vibekanban.com/). Task board for many coding agents, each in its own git worktree, with diff review.
+- **Vibe Kanban.** 2026. [vibekanban.com](https://www.vibekanban.com/). Runs many coding agents, each in its own workspace with its own git worktree and branch, with diff review. Bloop announced its shutdown on 10 April 2026; the app is now open source and community maintained ([announcement](https://vibekanban.com/blog/shutdown)).
 - **Conductor.** 2026. [conductor.build](https://www.conductor.build/). Runs parallel coding agents in separate workspaces on a Mac.
 
 ### The human side
@@ -390,7 +396,7 @@ Answer each question before opening its answer. Run `bun run learn -- quiz ai-en
 | **Generator** | The agent or call that makes the artifact |
 | **Critic** | The agent or call that judges the artifact and reports what is wrong |
 | **Generate–critique–revise** | A loop where a model drafts, a critique is written, and the draft is revised |
-| **RLAIF** | Reinforcement learning from AI feedback: an AI critic's labels train the model |
+| **RLAIF** | Reinforcement learning from AI feedback: an AI model's preference labels train a reward model for RL |
 | **Reflexion** | An agent writes a verbal reflection after a failure and uses it on the next try |
 | **Multi-agent debate** | Several instances answer, read each other, and revise over rounds |
 | **Degeneration of thought** | A confident model seldom changes its answer when asked to reflect alone |

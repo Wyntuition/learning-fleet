@@ -16,7 +16,7 @@ cards:
   - id: constitutional-loop
     bite: "Generate, critique, revise"
     front: What loop did Constitutional AI make well known?
-    back: Generate, critique against written principles, revise. The revised outputs then train the model (RLAIF).
+    back: Generate, critique against written principles, revise. The revised outputs fine-tune the model; a later RL phase uses AI preference labels (RLAIF).
   - id: self-refine-weakness
     bite: "Generate, critique, revise"
     front: What is the weak point of Self-Refine's critic?
