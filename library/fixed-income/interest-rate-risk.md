@@ -1,7 +1,7 @@
 ---
 type: concept-primer
 title: Duration, Convexity and Interest Rate Risk
-status: review
+status: stable
 node: fixed-income.interest-rate-risk
 written: 2026-12-15
 reviews:
@@ -10,6 +10,13 @@ reviews:
     scope: facts
     notes: Written and checked 2026-12-15; arithmetic recomputed. See
       reports/fact-check/interest-rate-risk.md.
+  - date: 2026-12-16
+    by: wyn
+    scope: facts
+    notes: "Bulk sign-off: wyn approved all 64 investing primers (project chat
+      \"go\", then chose \"Claude records it for me\") on 2026-12-16; recorded
+      by Claude for wyn. The per-item checklist and the flagged 'Not verified'
+      items in reports/fact-check were not ticked one by one in the app."
 ---
 
 # Duration, Convexity and Interest Rate Risk
