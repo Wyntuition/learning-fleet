@@ -1,0 +1,167 @@
+# Flash cards for the-whole-story.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: names
+    bite: "Britain, the UK and the Isles"
+    front: "What is the difference between Great Britain and the United Kingdom?"
+    back: "Great Britain is the island with England, Scotland and Wales; the United Kingdom is the state, Great Britain plus Northern Ireland."
+  - id: british-isles
+    bite: "Britain, the UK and the Isles"
+    front: "Why do many people in Ireland not like the name 'British Isles'?"
+    back: "Because Ireland is not British."
+  - id: big-turns
+    bite: "Five thousand years in one view"
+    front: "Put in order: Norman Conquest, Roman conquest, Act of Union, Stonehenge built."
+    back: "Stonehenge (3000-2500 BCE), Roman conquest (43 CE), Norman Conquest (1066), union of England and Scotland (1707)."
+  - id: first-farmers
+    bite: "The first farmers and Stonehenge"
+    front: "When did farming come to Britain, and how?"
+    back: "About 4000 BCE, with farmers who came across the sea from the continent and mostly replaced the hunter-gatherers."
+  - id: stonehenge
+    bite: "The first farmers and Stonehenge"
+    front: "When was Stonehenge built, and where did its stones come from?"
+    back: "About 3000 to 2500 BCE; bluestones from Wales and the Altar Stone from north-east Scotland."
+  - id: beaker
+    bite: "Metal, migrants and ancient DNA"
+    front: "What does ancient DNA show about the Beaker people?"
+    back: "Within a few hundred years of about 2450 BCE, about 90 percent of the island's ancestry came from them."
+  - id: bronze-migration
+    bite: "Metal, migrants and ancient DNA"
+    front: "What did the migration of about 1000 to 875 BCE bring?"
+    back: "About half of the ancestry of Iron Age people in southern Britain, and maybe the early Celtic languages (debated)."
+  - id: hillforts
+    bite: "The Iron Age"
+    front: "What is a hillfort?"
+    back: "An Iron Age village on a hilltop with large earth banks, such as Maiden Castle."
+  - id: celtic
+    bite: "The Iron Age"
+    front: "Why do many historians use 'Celtic' only for languages?"
+    back: "The Iron Age people did not call themselves Celts; Greek, Roman and modern writers gave them that name."
+  - id: roman-dates
+    bite: "Rome comes and goes"
+    front: "When did Roman rule in Britain begin and end?"
+    back: "The conquest began in 43 CE under Claudius; Rome stopped defending Britain around 410."
+  - id: boudica-wall
+    bite: "Rome comes and goes"
+    front: "Who was Boudica, and what is Hadrian's Wall?"
+    back: "Queen of the Iceni, who revolted in 60 or 61 CE and burned London; a Roman wall across northern England, begun in 122 CE."
+  - id: anglo-saxons
+    bite: "The Anglo-Saxons"
+    front: "Who were the Anglo-Saxons, and what did they leave?"
+    back: "Angles, Saxons and Jutes from north Germany and Denmark; their language became English and their land became England."
+  - id: conversion
+    bite: "The Anglo-Saxons"
+    front: "How did the Anglo-Saxons become Christian?"
+    back: "From 597, through monks sent by the pope and Irish monks from the west."
+  - id: alfred
+    bite: "Vikings and the first king of England"
+    front: "What did Alfred of Wessex do?"
+    back: "He stopped the Viking army; a treaty left the north and east under Danish law, the Danelaw."
+  - id: athelstan
+    bite: "Vikings and the first king of England"
+    front: "Who was the first king of all England, and when?"
+    back: "Athelstan, Alfred's grandson, in 927."
+  - id: alba
+    bite: "Scotland and Wales"
+    front: "How did Scotland start?"
+    back: "Picts and Gaelic-speaking Scots joined into the kingdom of Alba by about 900."
+  - id: conquest
+    bite: "The Norman Conquest"
+    front: "What did the Norman Conquest change?"
+    back: "French-speaking Normans replaced almost all English nobles, built castles, and made the Domesday survey in 1086."
+  - id: magna-carta
+    bite: "Magna Carta and Parliament"
+    front: "What did Magna Carta (1215) say?"
+    back: "The king must follow the law, and no free man could be punished without lawful judgment."
+  - id: parliament
+    bite: "Magna Carta and Parliament"
+    front: "Why did Parliament grow?"
+    back: "Kings needed money for wars and called lords, knights and town leaders to agree taxes."
+  - id: bannockburn
+    bite: "Wars of the island"
+    front: "What happened to Wales and Scotland under and after Edward I?"
+    back: "Edward I conquered Wales in 1282-83; the Scots won at Bannockburn in 1314 and stayed independent."
+  - id: black-death
+    bite: "Plague, revolt and the Wars of the Roses"
+    front: "What did the Black Death lead to in England?"
+    back: "One-third to one-half of people died; workers wanted higher wages, and the Peasants' Revolt came in 1381."
+  - id: roses
+    bite: "Plague, revolt and the Wars of the Roses"
+    front: "What were the Wars of the Roses, and how did they end?"
+    back: "Wars between York and Lancaster for the crown (1455-1487); Henry Tudor won at Bosworth in 1485."
+  - id: reformation
+    bite: "The Reformation"
+    front: "Why did Henry VIII break with Rome?"
+    back: "He wanted to end his marriage and the pope did not agree; from 1534 he was head of the Church of England."
+  - id: three-kingdoms
+    bite: "Civil wars in three kingdoms"
+    front: "What happened in 1603?"
+    back: "James VI of Scotland also became king of England and Ireland: one king ruled three kingdoms."
+  - id: civil-wars
+    bite: "Civil wars in three kingdoms"
+    front: "What was the result of the civil wars?"
+    back: "Parliament won, Charles I was executed in 1649, and England became a republic until 1660, ruled from 1653 by Cromwell."
+  - id: union
+    bite: "The Glorious Revolution and the Union"
+    front: "What did the Bill of Rights of 1689 and the Act of Union of 1707 do?"
+    back: "The monarch could not tax or keep an army without Parliament; England and Scotland became one kingdom, Great Britain."
+  - id: slave-trade
+    bite: "Empire and the slave trade"
+    front: "How many Africans did British ships carry across the Atlantic, and when did Britain end the trade?"
+    back: "More than 3 million; the trade ended in 1807 and slavery in most of the empire in 1833."
+  - id: compensation
+    bite: "Empire and the slave trade"
+    front: "Who got money when slavery was abolished?"
+    back: "The slave owners, not the enslaved."
+  - id: industry
+    bite: "The Industrial Revolution"
+    front: "What was the Industrial Revolution, and why did it start in Britain (Allen)?"
+    back: "The change to factories and coal-burning steam engines from about 1760; high wages and cheap coal made machines worth building."
+  - id: vote
+    bite: "Toward democracy"
+    front: "When did women get the vote in the UK?"
+    back: "Women over 30 in 1918; on the same terms as men in 1928."
+  - id: famine
+    bite: "Ireland"
+    front: "What was the Great Famine?"
+    back: "The potato crop failure of 1845-1852 in Ireland: about one million died and one million left."
+  - id: partition
+    bite: "Ireland"
+    front: "What happened in 1922?"
+    back: "Most of Ireland left the UK; six north-eastern counties stayed as Northern Ireland."
+  - id: wars
+    bite: "The world wars"
+    front: "About how many people from the UK died in each world war?"
+    back: "About three-quarters of a million soldiers in the first; about 450,000 people in the second."
+  - id: nhs
+    bite: "The welfare state and the end of empire"
+    front: "What did the government build after 1945?"
+    back: "The welfare state, and in 1948 the NHS, free to use for all."
+  - id: decolonization
+    bite: "The welfare state and the end of empire"
+    front: "When did India become independent, and was the end of empire peaceful?"
+    back: "1947; mostly peaceful, but with violent wars, for example in Kenya and Malaya."
+  - id: brexit
+    bite: "Europe, devolution and Brexit"
+    front: "What was the Brexit vote, and when did the UK leave?"
+    back: "52 to 48 percent to leave the EU in 2016; the UK left on 31 January 2020."
+  - id: devolution
+    bite: "Europe, devolution and Brexit"
+    front: "What did devolution in 1999 do?"
+    back: "It gave Scotland a Parliament and Wales an Assembly (now the Senedd) with their own powers."
+  - id: now
+    bite: "The United Kingdom in 2026"
+    front: "Who is king and who is prime minister in late 2026?"
+    back: "Charles III is king; Andy Burnham became prime minister in July 2026."
+  - id: how-we-know
+    bite: "X. How We Know"
+    front: "Why does early British history depend on archaeology and ancient DNA?"
+    back: "For the first 3,000 years there is no writing from Britain."
+  - id: misconception
+    bite: "XI. Common Misconceptions"
+    front: "Did Magna Carta make England a democracy?"
+    back: "No. It limited the king and protected barons and free men; most adults could not vote until 1918 to 1928."
+  - id: open-question
+    bite: "XII. Open Questions"
+    front: "Name one open question about the history of Britain."
+    back: "For example: when did Celtic languages reach Britain, or will the United Kingdom stay together?"

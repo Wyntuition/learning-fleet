@@ -2,12 +2,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { marked } from "marked";
+import { TtsError, TtsRegistry, ttsProvidersFromEnv } from "./tts";
 import {
   DocStatusSchema,
   DocTypeSchema,
   ReviewScopeSchema,
   TopicStatusSchema,
   CardGradeSchema,
+  ReviewPlanSchema,
   type CardState,
   type CheckAnswer,
   type LearnerCards,
@@ -38,6 +40,8 @@ import {
 } from "@learning-fleet/doc-check";
 import {
   addNote,
+  DEFAULT_PLAN,
+  FIXED_PRESET_DAYS,
   CALIBRATION_TOLERANCE,
   calibration,
   changedTopics,
@@ -72,6 +76,7 @@ import {
   troubleQuestions,
   addBiteCards,
   addOwnCard,
+  changeReviewPlan,
   backfill,
   deckKey,
   dueCards,
@@ -87,6 +92,17 @@ import {
   SECONDS_PER_CARD,
   splitKey,
   knowledgeView,
+  GraderError,
+  gradeTeachback,
+  graderAvailable,
+  partIdeas,
+  partStatus,
+  recordTeachback,
+  suggestPart,
+  teachPlan,
+  hiddenTopicIds,
+  isTopicOn,
+  setTopicOn,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import { loadDisciplines, loadGoals, loadMap, loadNodes, loadProfiles, repoRoot } from "@learning-fleet/substrate";
@@ -106,6 +122,7 @@ import {
   sessionValue,
   startupProblem,
 } from "./auth";
+import { loadGuide, screenPages } from "./guide";
 import { clearFlowCookie, FLOW_COOKIE, finishFlow, GoogleError, googleConfig, startFlow } from "./google";
 import { toPublic, UserError, UserStore, type Role, type User } from "./users";
 
@@ -135,6 +152,8 @@ const bootstrapped = await users.bootstrap(process.env.LEARNING_FLEET_ADMIN ?? "
 if (bootstrapped) console.log(`Created the first admin "${bootstrapped.name}" (progress: learners/default). Sign in with LEARNING_FLEET_PASSWORD.`);
 // Accounts are on whenever users exist, or when the app is reachable from outside this machine.
 const ACCOUNTS = users.exists() || !isLoopback(HOST);
+/** Online ("cloud") Listen voices. Empty unless a provider is configured, see tts.ts. */
+const tts = new TtsRegistry(ttsProvidersFromEnv(process.env));
 const SECRET = ACCOUNTS ? loadSecret(LEARNERS_DIR) : "";
 // Google sign-in is on when accounts are on and GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set.
 const GOOGLE = ACCOUNTS ? googleConfig() : null;
@@ -197,12 +216,14 @@ function nodeView(node: Node, state: State, nodes: Node[]) {
     one_liner: node.one_liner ?? null,
     tier: node.tier,
     discipline: node.discipline,
+    on: isTopicOn(state, node),
     primer_path: node.primer_path ?? null,
     lab_path: node.lab_path ?? null,
     planned: !node.primer_path,
     status: topicStatus(state, node.id),
     mastery: mastery(ts),
     due: ts?.due ?? null,
+    done: ts?.done ?? null,
     stability_days: ts?.stability_days ?? null,
     last_score: q?.score ?? null,
     last_confidence: q?.confidence ?? null,
@@ -228,17 +249,62 @@ function knowledge(profileId?: string) {
   return knowledgeView(state, loadMap(root), loadProfiles(root), loadNodes(root), profileId ?? state.map_profile);
 }
 
+function teachPlanFor(nodeId: string) {
+  const node = loadNodes(root).find((n) => n.id === nodeId);
+  if (!node) throw new HttpError(404, `Unknown topic: ${nodeId}`);
+  const plan = teachPlan(node, root);
+  if (!plan || plan.parts.length === 0) throw new HttpError(400, `${node.title} has no primer to teach back yet.`);
+  return plan;
+}
+
+/** Teach-back screen data: parts with where each stands, the suggested part, and recent attempts. */
+function teachbackView(nodeId: string) {
+  const plan = teachPlanFor(nodeId);
+  const attempts = loadOrCreateState(learner(), root).topics[nodeId]?.teachbacks ?? [];
+  const status = new Map(partStatus(plan, attempts).map((s) => [s.id, s]));
+  return {
+    nodeId: plan.nodeId,
+    title: plan.title,
+    primer_path: plan.primer_path,
+    source: plan.source,
+    parts: plan.parts.map((p) => ({ ...p, score: status.get(p.id)?.score ?? null, last: status.get(p.id)?.last ?? null })),
+    suggested: suggestPart([...status.values()]),
+    grader: graderAvailable(),
+    history: attempts.slice(-5).reverse().map((a) => ({
+      date: a.date,
+      part: a.part,
+      part_title: a.part ? plan.parts.find((p) => p.id === a.part)?.title ?? a.part : "Whole topic",
+      score: a.score,
+      graded_by: a.graded_by,
+    })),
+  };
+}
+
+/**
+ * A goal's path starts with the topics it builds on, which can sit on other
+ * shelves (the electrician goal starts with How Science Works). Say so, so the
+ * next topic does not look like the wrong goal.
+ */
+function groundwork(next: Node, goal: { target_node_ids: string[] }, path: Node[], state: State, disciplines: { id: string; title: string }[]) {
+  const shelves = new Set(goal.target_node_ids.map((id) => path.find((n) => n.id === id)?.discipline));
+  if (shelves.has(next.discipline)) return null;
+  const left = path.filter((n) => !shelves.has(n.discipline) && !isComplete(topicStatus(state, n.id))).length;
+  const goalShelf = disciplines.find((d) => shelves.has(d.id))?.title ?? null;
+  return { shelf: disciplines.find((d) => d.id === next.discipline)?.title ?? next.discipline, left, goal_shelf: goalShelf };
+}
+
 function overview() {
   const state = loadOrCreateState(learner(), root);
   const nodes = loadNodes(root);
-  const kv = knowledgeView(state, loadMap(root), loadProfiles(root), nodes);
   const goals = loadGoals(root);
   const disciplines = loadDisciplines(root);
   const goal = goals.find((g) => g.id === state.current_goal_id) ?? null;
   const path = goal ? pathForGoal(goal, nodes) : [];
   const next = goal ? nextNode(state, nodes, goals) : null;
   const today = localToday();
-  const views = path.map((n) => nodeView(n, state, nodes));
+  const allViews = path.map((n) => nodeView(n, state, nodes));
+  // Topics the learner turned off stay on the Path screen but leave the counts.
+  const views = allViews.filter((v) => v.on);
   return {
     learner: state.id,
     auth: ACCOUNTS,
@@ -249,8 +315,10 @@ function overview() {
     today,
     goals: goals.map((g) => ({ id: g.id, title: g.title, description: g.description })),
     goal: goal && { id: goal.id, title: goal.title },
-    path: views,
+    path: allViews,
+    path_off_left: allViews.filter((v) => !v.on && !isComplete(v.status)).length,
     next: next ? nodeView(next, state, nodes) : null,
+    groundwork: next && goal ? groundwork(next, goal, path, state, disciplines) : null,
     due: dueTopics(state, nodes, today).map((d) => ({
       id: d.node.id,
       title: d.node.title,
@@ -259,7 +327,8 @@ function overview() {
       mastery: mastery(d.topic),
     })),
     all: nodes.map((n) => nodeView(n, state, nodes)),
-    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, tiers: d.tiers })),
+    disciplines: disciplines.map((d) => ({ id: d.id, title: d.title, description: d.description ?? "", tiers: d.tiers, on: !state.hidden_disciplines.includes(d.id) })),
+    off_topics: hiddenTopicIds(state, nodes).size,
     summary: {
       total: path.length,
       read: views.filter((v) => isComplete(v.status)).length,
@@ -275,9 +344,12 @@ function overview() {
       const q = node && questionsFor(node).questions.find((x) => x.id === t.qid);
       return { ...t, title: node?.title ?? t.nodeId, prompt: q?.prompt ?? t.qid, section: node && q ? sectionRef(node, q) : null };
     }),
-    knowledge: { profile: kv.profile.title, ...kv.summary },
     notes_open: state.notes.filter((n) => !n.resolved).length,
-    cards_due: dueCards(loadCards(learner(), root), today).total,
+    cards_due: dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes)).total,
+    goal_cards_due: goal ? dueCards(loadCards(learner(), root), today, undefined, hiddenTopicIds(state, nodes), new Set(path.map((n) => n.id))).total : 0,
+    foundations: goal?.id === FOUNDATIONS_GOAL ? null : foundationsNudge(state, nodes, new Set(path.map((n) => n.id))),
+    cards_by_shelf: cardsByShelf(dueCards(loadCards(learner(), root), today, Infinity, hiddenTopicIds(state, nodes)).keys, nodes, disciplines),
+    review_plan: state.review_plan ?? DEFAULT_PLAN,
     placement: goal ? placementCandidates(state, path).filter((n) => questionsFor(n).questions.length > 0 && !questionsFor(n).fallback).length : 0,
   };
 }
@@ -333,10 +405,11 @@ function quizItems(nodeId: string, mode: string, max?: number) {
   return { mode, fallback, items: toItems(node, picked) };
 }
 
-function reviewItems(perTopic: number, maxTopics: number) {
+/** Questions for the due topics, mixed. With `topic`, only that topic (one tap from Today's list). */
+function reviewItems(perTopic: number, maxTopics: number, topic: string | null = null) {
   const nodes = loadNodes(root);
   const state = loadOrCreateState(learner(), root);
-  const chosen = dueTopics(state, nodes).slice(0, maxTopics);
+  const chosen = dueTopics(state, nodes).filter((d) => !topic || d.node.id === topic).slice(0, maxTopics);
   const groups = chosen.map((d) => toItems(d.node, selectQuestions(questionsFor(d.node).questions, d.topic, perTopic)));
   const items: ReturnType<typeof toItems> = [];
   const longest = Math.max(0, ...groups.map((g) => g.length));
@@ -384,6 +457,8 @@ function submit(mode: "pretest" | "quiz" | "placement", submissions: Submission[
       mastery: mastery(topic),
       due: topic.due,
       due_in_days: topic.due ? daysBetween(today, topic.due) : null,
+      done: !!topic.done,
+      plan: state.review_plan?.mode === "fixed" ? { step: topic.review_step, reviews: state.review_plan.gaps_days.length } : null,
     });
   }
   saveState(state, root);
@@ -463,13 +538,36 @@ function biteRead(nodeId: string, biteId: string) {
   const state = loadOrCreateState(learner(), root);
   const cards = loadCards(learner(), root);
   const section = markBiteRead(state, nodeId, deck.bites, biteId);
-  const added = addBiteCards(cards, nodeId, deck, [biteId]);
+  const added = addBiteCards(cards, nodeId, deck, [biteId], localToday(), state.review_plan);
   saveState(state, root);
   saveCards(learner(), cards, root);
   return { added, section_done: section, bites_read: state.topics[nodeId].bites_read.length, bites_total: deck.bites.length };
 }
 
-function cardsDue() {
+const FOUNDATIONS_GOAL = "learn-the-foundations";
+/** A small reminder on Today to keep building the foundations: progress and the next unread foundation topic off the goal's path. */
+function foundationsNudge(state: State, nodes: Node[], onGoal: Set<string>) {
+  const kv = knowledgeView(state, loadMap(root), loadProfiles(root), nodes, "foundations", Infinity);
+  const open = kv.next.filter((t) => t.foundation && t.primer_path && !onGoal.has(t.node_id!));
+  // A foundation topic already started comes first, so the reminder continues it.
+  const next = open.find((t) => t.status === "reading") ?? open[0];
+  if (!next) return null;
+  const f = kv.summary.foundations;
+  return { read: f.read, topics: f.topics, next: { id: next.node_id, title: next.title, primer_path: next.primer_path, reading: next.status === "reading" } };
+}
+
+/** Due cards counted per shelf, most first, so Today can open one shelf's cards. */
+function cardsByShelf(keys: string[], nodes: Node[], disciplines: { id: string; title: string }[]) {
+  const counts = new Map<string, number>();
+  for (const k of keys) {
+    const shelf = nodes.find((n) => n.id === splitKey(k).nodeId)?.discipline;
+    if (shelf) counts.set(shelf, (counts.get(shelf) ?? 0) + 1);
+  }
+  return [...counts].map(([id, due]) => ({ id, title: disciplines.find((d) => d.id === id)?.title ?? id, due })).sort((a, b) => b.due - a.due);
+}
+
+/** Cards due now. scope "goal" keeps only the cards of topics on the learner's goal path; "shelf:<id>" only one shelf's cards. */
+function cardsDue(scope: string | null = null) {
   const nodes = loadNodes(root);
   const cards = loadCards(learner(), root);
   const lookup = (nodeId: string) => {
@@ -478,13 +576,21 @@ function cardsDue() {
     return deck ? { deck, own: ownCards(cards, nodeId) } : null;
   };
   if (refreshDeck(cards, lookup)) saveCards(learner(), cards, root);
-  const due = dueCards(cards);
+  const state = loadOrCreateState(learner(), root);
+  const goal = scope === "goal" ? loadGoals(root).find((g) => g.id === state.current_goal_id) : undefined;
+  const shelfId = scope?.startsWith("shelf:") ? scope.slice(6) : null;
+  const shelf = shelfId ? loadDisciplines(root).find((d) => d.id === shelfId) : undefined;
+  const only = goal ? new Set(pathForGoal(goal, nodes).map((n) => n.id)) : shelfId ? new Set(nodes.filter((n) => n.discipline === shelfId).map((n) => n.id)) : undefined;
+  const due = dueCards(cards, undefined, undefined, hiddenTopicIds(state, nodes), only);
   const items = due.keys.map((k) => cardView(k, cards.deck[k], cards, nodes)).filter((x) => x !== null);
   return {
     items,
     total: due.total,
+    goal: goal ? { id: goal.id, title: goal.title } : null,
+    shelf: shelfId ? { id: shelfId, title: shelf?.title ?? shelfId } : null,
     minutes: Math.max(1, Math.round((items.length * SECONDS_PER_CARD) / 60)),
     deck: Object.values(cards.deck).filter((c) => !c.suspended).length,
+    done: Object.values(cards.deck).filter((c) => !c.suspended && c.done).length,
     can_backfill: canBackfill(cards),
   };
 }
@@ -494,6 +600,11 @@ function canBackfill(cards: LearnerCards): boolean {
   const state = loadOrCreateState(learner(), root);
   const inDeck = new Set(Object.keys(cards.deck).map((k) => splitKey(k).nodeId));
   return Object.entries(state.topics).some(([id, ts]) => ts.sections_read.length > 0 && !inDeck.has(id));
+}
+
+/** The learner's review schedule (growing gaps unless they chose a fixed plan). */
+function reviewPlan() {
+  return loadOrCreateState(learner(), root).review_plan ?? DEFAULT_PLAN;
 }
 
 function withCard<T>(key: string, fn: (cs: CardState, cards: LearnerCards) => T): T {
@@ -566,6 +677,17 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     // Keep this device signed in with the new session version; other devices are signed out.
     return Response.json({ ok: true }, { headers: { "set-cookie": sessionCookie(req, sessionValue(SECRET, u)) } });
   }
+  if (p === "/api/tts/voices") return Response.json({ voices: await tts.voices() });
+  if (p === "/api/tts" && req.method === "POST") {
+    const b = await body<{ text?: string; voice?: string }>();
+    try {
+      const out = await tts.synthesize(String(b.text ?? ""), String(b.voice ?? ""));
+      return new Response(out.audio, { headers: { "content-type": out.mime, "cache-control": "private, max-age=86400" } });
+    } catch (e) {
+      if (e instanceof TtsError) throw new HttpError(e.status, e.message);
+      throw new HttpError(502, `The voice service failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
   if (p.startsWith("/api/users")) {
     requireAdmin();
     if (!ACCOUNTS) throw new HttpError(400, "Accounts are off. Set LEARNING_FLEET_PASSWORD or add a user with scripts/users.sh.");
@@ -624,6 +746,32 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     saveState(state, root);
     return Response.json(knowledge());
   }
+  if (p === "/api/topics/on" && req.method === "POST") {
+    const b = await body<{ kind: string; id: string; on: boolean }>();
+    if ((b.kind !== "discipline" && b.kind !== "topic") || typeof b.id !== "string" || typeof b.on !== "boolean") {
+      throw new HttpError(400, "kind (discipline or topic), id and on are required");
+    }
+    const state = loadOrCreateState(learner(), root);
+    try {
+      setTopicOn(state, loadNodes(root), loadDisciplines(root).map((d) => d.id), { kind: b.kind, id: b.id, on: b.on });
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    saveState(state, root);
+    return Response.json(overview());
+  }
+  if (p === "/api/review-plan" && req.method === "POST") {
+    const b = await body<{ mode?: string; gaps_days?: unknown }>();
+    if (b.mode !== "growing" && b.mode !== "fixed") throw new HttpError(400, "mode must be growing or fixed");
+    const plan = ReviewPlanSchema.safeParse({ mode: b.mode, gaps_days: b.gaps_days ?? FIXED_PRESET_DAYS });
+    if (!plan.success) throw new HttpError(400, "Each gap must be a whole number of days from 1 to 365, with 1 to 10 gaps.");
+    const state = loadOrCreateState(learner(), root);
+    const cards = loadCards(learner(), root);
+    const resumed = changeReviewPlan(state, cards, plan.data);
+    saveState(state, root);
+    saveCards(learner(), cards, root);
+    return Response.json({ ...overview(), resumed });
+  }
   if (p === "/api/mark" && req.method === "POST") {
     const { nodeId, status } = await body<{ nodeId: string; status: string }>();
     const state = markTopic(loadOrCreateState(learner(), root), nodeId, TopicStatusSchema.parse(status), loadNodes(root));
@@ -638,7 +786,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
   }
   if (p === "/api/review") {
     return Response.json(
-      reviewItems(Number(url.searchParams.get("perTopic") ?? 4), Number(url.searchParams.get("maxTopics") ?? 5)),
+      reviewItems(Number(url.searchParams.get("perTopic") ?? 4), Number(url.searchParams.get("maxTopics") ?? 5), url.searchParams.get("topic")),
     );
   }
   if (p === "/api/placement") {
@@ -656,6 +804,53 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const mode = b.mode === "pretest" || b.mode === "placement" ? b.mode : "quiz";
     return Response.json(submit(mode, b.answers));
   }
+  if (p === "/api/teachback" && req.method === "GET") {
+    const node = url.searchParams.get("node");
+    if (!node) throw new HttpError(400, "node required");
+    return Response.json(teachbackView(node));
+  }
+  if (p === "/api/teachback/grade" && req.method === "POST") {
+    const b = await body<{ nodeId: string; part: string | null; text: string }>();
+    if (!graderAvailable()) throw new HttpError(400, "Model grading is not set up on this server. Grade yourself.");
+    const plan = teachPlanFor(b.nodeId);
+    let ideas;
+    try {
+      ideas = partIdeas(plan, b.part ?? null);
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    if (typeof b.text !== "string" || !b.text.trim()) throw new HttpError(400, "Write your explanation first.");
+    if (b.text.length > 20000) throw new HttpError(400, "That explanation is too long to grade (over 20,000 characters).");
+    try {
+      const part = b.part ? plan.parts.find((x) => x.id === b.part)?.title ?? null : null;
+      return Response.json(await gradeTeachback({ topic: plan.title, part, ideas, text: b.text }));
+    } catch (e) {
+      if (e instanceof GraderError) throw new HttpError(502, e.message);
+      throw e;
+    }
+  }
+  if (p === "/api/teachback" && req.method === "POST") {
+    const b = await body<{ nodeId: string; part: string | null; text: string; ratings: Record<string, number>; graded_by?: string; feedback?: string; model?: string }>();
+    if (typeof b.text !== "string" || !b.text.trim()) throw new HttpError(400, "Write your explanation first.");
+    if (!b.ratings || typeof b.ratings !== "object") throw new HttpError(400, "ratings required");
+    const plan = teachPlanFor(b.nodeId);
+    const state = loadOrCreateState(learner(), root);
+    let r;
+    try {
+      r = recordTeachback(state, plan, {
+        part: b.part ?? null,
+        text: b.text.slice(0, 20000),
+        ratings: b.ratings,
+        graded_by: b.graded_by === "model" ? "model" : "self",
+        feedback: b.graded_by === "model" ? b.feedback?.slice(0, 4000) : undefined,
+        model: b.graded_by === "model" ? b.model?.slice(0, 100) : undefined,
+      });
+    } catch (e) {
+      throw new HttpError(400, (e as Error).message);
+    }
+    saveState(state, root);
+    return Response.json({ score: r.attempt.score, part: r.attempt.part, missed: r.missed, view: teachbackView(b.nodeId) });
+  }
   if (p === "/api/section" && req.method === "POST") {
     const b = await body<{ nodeId: string; slug: string; read: boolean }>();
     if (!loadNodes(root).some((n) => n.id === b.nodeId)) throw new HttpError(404, `Unknown node ${b.nodeId}`);
@@ -669,7 +864,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
       const ts = state.topics[b.nodeId];
       ts.bites_read = [...new Set([...ts.bites_read, ...ids])];
       const cards = loadCards(learner(), root);
-      if (addBiteCards(cards, b.nodeId, deck, ids)) saveCards(learner(), cards, root);
+      if (addBiteCards(cards, b.nodeId, deck, ids, localToday(), state.review_plan)) saveCards(learner(), cards, root);
     }
     saveState(state, root);
     return Response.json({ sections_read: state.topics[b.nodeId].sections_read });
@@ -679,7 +874,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const b = await body<{ nodeId: string; bite: string }>();
     return Response.json(biteRead(String(b.nodeId), String(b.bite)));
   }
-  if (p === "/api/cards/due") return Response.json(cardsDue());
+  if (p === "/api/cards/due") return Response.json(cardsDue(url.searchParams.get("scope")));
   if ((p === "/api/cards/grade" || p === "/api/cards/recall") && req.method === "POST") {
     const b = await body<{ key: string; grade: string }>();
     const grade = CardGradeSchema.safeParse(b.grade);
@@ -687,8 +882,8 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     return Response.json(
       withCard(String(b.key), (cs) => {
         if (p === "/api/cards/recall") recallInReader(cs, grade.data);
-        else gradeCard(cs, grade.data);
-        return { due: cs.due, stability_days: cs.stability_days, due_in_days: daysBetween(localToday(), cs.due) };
+        else gradeCard(cs, grade.data, localToday(), reviewPlan());
+        return { due: cs.done ? null : cs.due, done: !!cs.done, stability_days: cs.stability_days, due_in_days: cs.done ? null : daysBetween(localToday(), cs.due) };
       }),
     );
   }
@@ -715,7 +910,7 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const cards = loadCards(learner(), root);
     let card;
     try {
-      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash);
+      card = addOwnCard(cards, { node: String(b.nodeId), bite: bite.id, front: String(b.front ?? "").slice(0, 1000), back: String(b.back ?? "").slice(0, 2000) }, bite.hash, localToday(), reviewPlan());
     } catch (e) {
       throw new HttpError(400, (e as Error).message);
     }
@@ -796,6 +991,19 @@ async function app(req: Request, url: URL, user: User | null): Promise<Response>
     const nodes = loadNodes(root);
     const findings = learnerFindings(loadOrCreateState(learner(), root), nodes, (id, qid) => questionPrompt(nodes, id, qid));
     return Response.json({ ...report, learner: findings });
+  }
+  if (p === "/api/guide") {
+    const { pages } = loadGuide(root);
+    const slug = url.searchParams.get("page");
+    if (!slug) {
+      return Response.json({
+        pages: pages.map(({ slug, title, summary }) => ({ slug, title, summary })),
+        screens: screenPages(pages),
+      });
+    }
+    const page = pages.find((x) => x.slug === slug);
+    if (!page) throw new HttpError(404, "No such help page");
+    return Response.json({ slug: page.slug, title: page.title, html: await renderGuide(page.body) });
   }
   if (p === "/api/schema") {
     const t = url.searchParams.get("type");
@@ -901,6 +1109,11 @@ async function renderDoc(markdown: string, abs: string): Promise<string> {
       return `href="#doc=${encodeURIComponent(rel)}${hash ? `&at=${hash.slice(1)}` : ""}" data-doc="${rel}"`;
     },
   );
+}
+
+/** Guide page markdown to HTML: links to other guide pages open in Help (the guide check allows no other relative links). */
+async function renderGuide(markdown: string): Promise<string> {
+  return anchorHeadings(await marked.parse(markdown)).replace(/href="([^"#:/]+)\.md(#[^"]*)?"/g, (_m, slug: string) => `href="#help=${encodeURIComponent(slug)}"`);
 }
 
 async function docView(abs: string) {

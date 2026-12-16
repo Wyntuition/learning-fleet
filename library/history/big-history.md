@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "Big History"
+title: Big History
 status: review
 node: history.big-history
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, every cosmic-calendar row, 8 quiz answers, cards. 1
+      fixed, 1 left for a person; see reports/fact-check/big-history.md."
 ---
 
 # Big History
@@ -134,7 +140,7 @@ The astronomer Carl Sagan made the scale of time easier to grasp with a **cosmic
 |---|---|---|
 | Big Bang | 13.8 billion | 1 January, midnight |
 | First stars and galaxies | About 13.6 billion | Early January |
-| Sun and Earth form | 4.5 billion | About 2 September |
+| Sun and Earth form | 4.5 billion | About 3 September |
 | First life | About 3.8 billion | About 22 September |
 | Oxygen builds up in the air | 2.4 billion | About 29 October |
 | Cambrian explosion | 538 million | 17 December |

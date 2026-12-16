@@ -4,7 +4,14 @@ title: "Earth Systems: Rock, Water, and Air"
 status: review
 node: science.earth-systems
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, Earth-year analogy arithmetic, 8 quiz answers,
+      cards. No errors found. 0 fixed, 0 left for a person; see
+      reports/fact-check/earth-systems.md."
 ---
 # Earth Systems: Rock, Water, and Air
 
@@ -306,6 +313,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 
    About 3%. Most fresh water is in ice caps and glaciers, and much of the rest is groundwater.
    </details>
+
+9. [apply] Iceland sits on the Mid-Atlantic Ridge, which spreads about 2.5 cm a year. How far apart do the two sides move in one million years, and what kind of plate boundary is this?
+   <details><summary>Answer</summary>
+
+   About 25 kilometers (2.5 cm × 1,000,000 = 2,500,000 cm). It is a divergent boundary: the plates move apart, and melted rock comes up to fill the gap. The new rock makes new crust, which is why Iceland has so many volcanoes. A few centimeters a year seems small, but over tens of millions of years it opened the whole Atlantic Ocean.
+   </details>
+
+10. [apply] A geologist finds a layer of sandstone with fish fossils, under a layer of basalt that formed from lava. Which layer is older, and how could you find an age in years?
+    <details><summary>Answer</summary>
+
+    The sandstone is older. Layers of rock are put down one on top of another, so the lower layers are older, unless later movements turned them over. The basalt formed from cooled lava, so radiometric dating can measure its age. That age is the youngest the sandstone and its fossils can be, because they were there before the lava covered them.
+    </details>
 
 ---
 

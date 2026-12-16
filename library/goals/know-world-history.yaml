@@ -1,0 +1,10 @@
+id: know-world-history
+title: Know world history
+description: "The World History shelf: from deep time and the first humans to the modern world, across all regions."
+target_node_ids:
+  - history.big-history
+  - history.writing-law-and-belief
+  - history.ancient-world
+  - history.medieval-world
+  - history.early-modern-world
+  - history.modern-world

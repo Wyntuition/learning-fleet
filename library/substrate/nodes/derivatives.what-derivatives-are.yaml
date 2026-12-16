@@ -1,0 +1,9 @@
+id: derivatives.what-derivatives-are
+title: "What Derivatives Are"
+one_liner: "Contracts whose value comes from something else: forwards, futures, options and swaps, exchange-traded versus over-the-counter, and clearing."
+tier: 1
+level: intro
+prerequisites:
+  - equity-investing.how-stock-markets-work
+discipline: derivatives
+primer_path: library/derivatives/what-derivatives-are.md

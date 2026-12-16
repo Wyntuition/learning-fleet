@@ -4,7 +4,13 @@ title: The Human Body and Health
 status: review
 node: science.human-body
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. No errors found. 0 fixed, 0
+      left for a person; see reports/fact-check/human-body.md."
 ---
 # The Human Body and Health
 
@@ -280,6 +286,18 @@ Answer each question before you open its answer. Run `bun run learn -- quiz scie
 
    Red blood cells carry oxygen. White blood cells fight infection. Platelets start clots. (Plasma carries salts, sugar, proteins and hormones.)
    </details>
+
+9. [apply] A person loses a lot of blood in an accident. Their heart beats faster, and their skin goes pale and cold. Why?
+   <details><summary>Answer</summary>
+
+   Less blood means lower blood pressure. The nervous system and the hormone adrenaline respond: the heart beats faster to keep blood moving, and blood vessels in the skin and gut become narrower. This sends the remaining blood to the brain and the heart, which need it most. It is negative feedback that tries to keep blood pressure and the supply of oxygen steady.
+   </details>
+
+10. [apply] A climber goes to high altitude. At once she breathes faster, and after some weeks her blood has more red blood cells. Why are there two different responses?
+    <details><summary>Answer</summary>
+
+    The air at altitude has lower pressure, so each breath gives less oxygen. Breathing faster is a fast response controlled by the nervous system. Making more red blood cells is a slow response controlled by a hormone: the kidneys release erythropoietin (EPO), which tells the bone marrow to make more red blood cells. More red blood cells can carry more oxygen. This shows the body's two ways to send a message: fast nerves and slower hormones.
+    </details>
 
 ---
 

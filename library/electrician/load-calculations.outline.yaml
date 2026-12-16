@@ -1,0 +1,55 @@
+# Reference outline for load-calculations.md: the key ideas a complete treatment needs.
+# Groups follow NEC (NFPA 70, 2026) Article 120 (moved from Article 220 in the 2026
+# edition), Annex D examples, and Holt, Understanding the National Electrical Code (2026).
+sources:
+  - title: NFPA 70, National Electrical Code, 2026 edition, Article 120 and Annex D
+    url: https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70
+  - title: Holt, M. Understanding the National Electrical Code, Volume 1, 2026 edition (Mike Holt Enterprises)
+    url: https://www.mikeholt.com/
+  - title: NCCER, Electrical Level 2 Trainee Guide, 11th ed. (Pearson, 2023), load calculations
+    url: https://www.nccer.org/craft-catalog/electrical/
+ideas:
+  - id: why
+    group: Why calculate
+    idea: Load calculations size services and feeders; not everything runs at once, so demand factors apply
+    terms: [load calculation, demand factor]
+  - id: va
+    group: Why calculate
+    idea: Loads are added in volt-amperes and converted to amps by dividing by the voltage
+    terms: [volt-amperes]
+  - id: lighting
+    group: Standard method
+    idea: General lighting at 2 VA per square foot (3 VA before 2026), plus small-appliance and laundry circuits at 1,500 VA each
+    terms: [2 VA per square foot, 1,500 VA]
+  - id: lighting-demand
+    group: Standard method
+    idea: Dwelling lighting demand - first 3,000 VA at 100 percent, next 117,000 at 35 percent
+    terms: [35 percent]
+  - id: appliances
+    group: Standard method
+    idea: Fixed appliances at 75 percent when there are four or more; dryer 5,000 W minimum; range 8 kW for one range up to 12 kW
+    terms: [fixed appliances, dryer, range]
+  - id: noncoincident
+    group: Standard method
+    idea: Heating and air conditioning are noncoincident - count only the larger
+    terms: [noncoincident]
+  - id: worked-standard
+    group: Standard method
+    idea: A full worked standard calculation for a house
+    terms: [worked example, service size]
+    diagram: process
+  - id: optional
+    group: Optional method
+    idea: The optional method for dwellings - first 8 kVA at 100 percent, rest at 40 percent
+    terms: [optional method, 40 percent]
+    diagram: comparison
+  - id: ev-ems
+    group: Modern loads
+    idea: EV chargers, heat pumps and energy management systems
+    terms: [EV, energy management]
+    level: intermediate
+  - id: conductors
+    group: From load to wire
+    idea: From service size to conductors - the dwelling 83 percent rule
+    terms: [83 percent]
+    level: intermediate

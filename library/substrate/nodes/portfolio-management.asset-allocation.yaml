@@ -1,0 +1,10 @@
+id: portfolio-management.asset-allocation
+title: "Asset Allocation"
+one_liner: "Strategic and tactical asset allocation, mean-variance and its limits, liability-relative and goals-based allocation, and real-world constraints."
+tier: 3
+level: intermediate
+prerequisites:
+  - portfolio-management.investment-policy
+  - portfolio-management.capital-market-expectations
+discipline: portfolio-management
+primer_path: library/portfolio-management/asset-allocation.md

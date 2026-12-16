@@ -1,0 +1,10 @@
+id: portfolio-management.global-investing
+title: "Global Investing and Currency Management"
+one_liner: "Investing across countries, emerging markets, currency risk and return, and hedging currency exposure with forwards."
+tier: 3
+level: intermediate
+prerequisites:
+  - portfolio-management.asset-allocation
+  - derivatives.forwards-and-futures
+discipline: portfolio-management
+primer_path: library/portfolio-management/global-investing.md

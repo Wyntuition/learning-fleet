@@ -4,7 +4,13 @@ title: How Law Works
 status: review
 node: society.how-law-works
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, cases, 8 quiz answers, cards. No errors found. 0 fixed, 0
+      left for a person; see reports/fact-check/how-law-works.md."
 ---
 
 # How Law Works

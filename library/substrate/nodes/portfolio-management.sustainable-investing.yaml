@@ -1,0 +1,10 @@
+id: portfolio-management.sustainable-investing
+title: "Sustainable and ESG Investing"
+one_liner: "ESG integration, screening, thematic and impact investing, stewardship and proxy voting, ratings and their limits, and greenwashing rules."
+tier: 3
+level: intermediate
+prerequisites:
+  - portfolio-management.investment-policy
+  - equity-investing.business-and-industry-analysis
+discipline: portfolio-management
+primer_path: library/portfolio-management/sustainable-investing.md

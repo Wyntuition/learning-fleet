@@ -1,0 +1,10 @@
+id: derivatives.swaps
+title: "Swaps"
+one_liner: "Interest rate, currency and credit default swaps: how they work, how they are valued, and why companies use them."
+tier: 2
+level: intermediate
+prerequisites:
+  - derivatives.forwards-and-futures
+  - fixed-income.yield-curve
+discipline: derivatives
+primer_path: library/derivatives/swaps.md

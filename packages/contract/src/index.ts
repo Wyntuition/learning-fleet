@@ -126,6 +126,33 @@ export const TopicCheckSchema = z.object({
 });
 export type TopicCheck = z.infer<typeof TopicCheckSchema>;
 
+/** 0 missed · 1 partly · 2 got it: how well a teach-back covered one outline idea. */
+export const IdeaRatingSchema = z.number().int().min(0).max(2);
+
+/**
+ * One "teach it back" attempt: the learner explains a topic (or one part of it)
+ * from memory, then the explanation is rated idea by idea against the topic's
+ * reference outline, by the learner or by a model. It does not move the review
+ * schedule.
+ */
+export const TeachbackSchema = z.object({
+  date: z.string(),
+  /** Outline group slug the attempt covered, or null for the whole topic. */
+  part: z.string().nullable().default(null),
+  /** What the learner wrote. */
+  text: z.string(),
+  /** Outline idea id → rating. Ideas left out were not rated. */
+  ratings: z.record(IdeaRatingSchema).default({}),
+  /** Share of available points earned, 0-1. */
+  score: z.number().min(0).max(1),
+  graded_by: z.enum(["self", "model"]).default("self"),
+  /** Model only: what was wrong or unclear in the explanation. */
+  feedback: z.string().optional(),
+  /** Model only: the model id that graded. */
+  model: z.string().optional(),
+});
+export type Teachback = z.infer<typeof TeachbackSchema>;
+
 export const TopicStateSchema = z.object({
   status: TopicStatusSchema.default("unread"),
   last_read: z.string().nullable().default(null),
@@ -133,14 +160,20 @@ export const TopicStateSchema = z.object({
   checks: z.array(TopicCheckSchema).default([]),
   /** Days the topic is expected to stay recallable; grows with each successful review. */
   stability_days: z.number().positive().nullable().default(null),
-  /** Next spaced review date (YYYY-MM-DD). */
+  /** Next spaced review date (YYYY-MM-DD). Null when none is planned, also once the topic is done. */
   due: z.string().nullable().default(null),
+  /** Fixed plan only: reviews of the plan passed in a row. */
+  review_step: z.number().int().min(0).default(0),
+  /** Fixed plan only: date the last review of the plan was passed; no more reviews come. */
+  done: z.string().nullable().default(null),
   /** Section slug → content hash of the primer when last recalled well; used to spot later edits. */
   fingerprint: z.record(z.string()).nullable().default(null),
   /** Section slugs finished in the reader, for resuming long primers. */
   sections_read: z.array(z.string()).default([]),
   /** Bite ids (`<section-slug>/<n>`) read in the bite reader. */
   bites_read: z.array(z.string()).default([]),
+  /** "Teach it back" attempts, oldest first. */
+  teachbacks: z.array(TeachbackSchema).default([]),
 });
 
 /** "I don't get this" note left on a library doc; open notes surface as doc findings. */
@@ -179,6 +212,10 @@ export const CardStateSchema = z.object({
   updated: z.boolean().default(false),
   /** Set aside with "Not useful": never shown again. */
   suspended: z.boolean().default(false),
+  /** Fixed plan only: reviews of the plan passed in a row. */
+  review_step: z.number().int().min(0).default(0),
+  /** Fixed plan only: date the last review of the plan was passed; the card is not shown again. */
+  done: z.string().nullable().default(null),
   log: z.array(z.object({ date: z.string(), grade: CardGradeSchema, in_reader: z.boolean().optional() })).default([]),
 });
 export type CardState = z.infer<typeof CardStateSchema>;
@@ -201,12 +238,29 @@ export const LearnerCardsSchema = z.object({
 });
 export type LearnerCards = z.infer<typeof LearnerCardsSchema>;
 
+/**
+ * How reviews of topics and cards are spaced.
+ * - growing (default): Anki/SuperMemo style; each success makes the next gap longer, with no end.
+ * - fixed: review after each gap in `gaps_days` in turn (default 5 days, then 14); pass the last one and it is done.
+ */
+export const ReviewPlanSchema = z.object({
+  mode: z.enum(["growing", "fixed"]).default("growing"),
+  gaps_days: z.array(z.number().int().min(1).max(365)).min(1).max(10).default([5, 14]),
+});
+export type ReviewPlan = z.infer<typeof ReviewPlanSchema>;
+
 export const LearnerStateSchema = z.object({
   id: z.string().min(1),
   updated_at: z.string(),
   current_goal_id: z.string().nullable().default(null),
   /** Knowledge-map profile the learner chose (library/map/profiles). Missing = foundations. */
   map_profile: z.string().optional(),
+  /** Shelves (discipline ids) the learner turned off. Their topics leave Today, Path, Topics, reviews and cards. */
+  hidden_disciplines: z.array(z.string()).default([]),
+  /** Single topics (node ids) the learner turned off. */
+  hidden_topics: z.array(z.string()).default([]),
+  /** Review schedule for this learner's topics and cards. Missing = growing gaps. */
+  review_plan: ReviewPlanSchema.optional(),
   topics: z.record(TopicStateSchema).default({}),
   notes: z.array(ConfusionNoteSchema).default([]),
 });

@@ -4,14 +4,21 @@ title: How Markets Work
 status: review
 node: society.how-markets-work
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, comparative-advantage and surplus arithmetic, 8 quiz
+      answers, cards. 1 fixed, 0 left for a person; see
+      reports/fact-check/how-markets-work.md."
 ---
 
 # How Markets Work
 
 Every day, millions of people make and buy things without anyone in charge. Bread appears in shops, coffee beans travel from Ethiopia to your cup, and phones are built from parts made in a dozen countries. No central planner decides how much bread to bake. Markets coordinate this through prices: signals that tell buyers what things cost and tell sellers what people want. Economics explains how this works, why it often works well, and where it fails. This primer covers choice and cost, supply and demand, what prices do, trade, competition, and the main kinds of market failure.
 
-Sister primers: [Personal Finance](personal-finance.md), [The Whole Economy](macroeconomics-basics.md), [Reading Charts and Data](../thinking/reading-charts-and-data.md), [How Organisations Work](how-organisations-work.md)
+Sister primers: [Personal Finance](personal-finance.md), [The Whole Economy](macroeconomics-basics.md), [Reading Charts and Data](../thinking/reading-charts-and-data.md), [How Organisations Work](how-organisations-work.md), [How Stock Markets Work](../equity-investing/how-stock-markets-work.md), [Business and Industry Analysis](../equity-investing/business-and-industry-analysis.md)
 
 ---
 
@@ -118,7 +125,7 @@ A **price floor** is a minimum price, such as a minimum wage or a guaranteed pri
 
 ### Division of labour
 
-In 1776 Adam Smith described a pin factory. One worker alone could make perhaps 20 pins a day. In a factory where ten workers each did one step, such as drawing the wire, cutting it or making the head, they made about 48,000 pins a day (Smith 1776). This is the **division of labour**: splitting work into specialised tasks.
+In 1776 Adam Smith described a pin factory. One worker alone could perhaps not make even one pin a day, and certainly not 20. In a factory where ten workers each did one step, such as drawing the wire, cutting it or making the head, they made about 48,000 pins a day (Smith 1776). This is the **division of labour**: splitting work into specialised tasks.
 
 **Specialisation** raises output because people get better at what they do repeatedly, waste less time switching tasks, and can use specialised tools. Modern economies take this very far. Almost nobody makes their own food, clothes and tools. Instead, each person does one kind of work and trades for the rest.
 

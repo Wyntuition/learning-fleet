@@ -1,0 +1,92 @@
+# Reference outline for return-and-risk.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I readings "Rates and Returns", "The Time Value of
+# Money in Finance", "Statistical Measures of Asset Returns" and "Portfolio Risk and Return:
+# Part I", Bodie, Kane and Marcus, Investments (ch. 5-7), and Brealey, Myers and Allen (ch. 2).
+sources:
+  - title: CFA Institute, Rates and Returns; The Time Value of Money in Finance (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: CFA Institute, Portfolio Risk and Return, Part I (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Bodie, Z., Kane, A. and Marcus, A. Investments, 13th ed. (McGraw Hill, 2024), ch. 5-7
+    url: https://www.mheducation.com/
+  - title: Damodaran, A. Historical Returns on Stocks, Bonds and Bills, 1928-2025 (NYU Stern, January 2026)
+    url: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html
+  - title: Statman, M. How Many Stocks Make a Diversified Portfolio? Journal of Financial and Quantitative Analysis 22(3), 1987
+    url: https://doi.org/10.2307/2330969
+ideas:
+  - id: hpr
+    group: Measuring return
+    idea: Holding period return counts price change and income over the time an asset is held
+    terms: [holding period return]
+  - id: compounding
+    group: Measuring return
+    idea: Returns compound, so growth speeds up over time; annualized returns let periods of different length be compared
+    terms: [compounding, annualized return]
+    diagram: graph
+  - id: rule-of-72
+    group: Measuring return
+    idea: The rule of 72 estimates how long money takes to double
+    terms: [rule of 72]
+  - id: means
+    group: Measuring return
+    idea: The arithmetic mean overstates what a buy-and-hold investor earns; the geometric mean gives the compound rate
+    terms: [arithmetic mean, geometric mean]
+    diagram: comparison
+  - id: real
+    group: Measuring return
+    idea: Nominal returns include inflation; real returns measure the gain in buying power
+    terms: [nominal return, real return, inflation]
+  - id: weighted-returns
+    group: Measuring return
+    idea: Time-weighted return measures the manager; money-weighted return measures the investor's own experience
+    terms: [time-weighted return, money-weighted return]
+    level: intermediate
+  - id: pv-fv
+    group: The time value of money
+    idea: Money today is worth more than money later; future value compounds and present value discounts at a discount rate
+    terms: [future value, present value, discount rate]
+  - id: annuity
+    group: The time value of money
+    idea: Annuities and perpetuities value a stream of equal payments
+    terms: [annuity, perpetuity]
+  - id: npv
+    group: The time value of money
+    idea: Net present value compares the present value of what you get with what you pay
+    terms: [net present value]
+    diagram: process
+  - id: volatility
+    group: Measuring risk
+    idea: Risk is the spread of possible outcomes; standard deviation (volatility) measures it
+    terms: [volatility, standard deviation]
+  - id: tails
+    group: Measuring risk
+    idea: Real returns have fat tails; drawdown and downside measures add to standard deviation
+    terms: [fat tails, downside risk]
+    level: intermediate
+  - id: history
+    group: Measuring risk
+    idea: History shows the trade-off - shares returned most and varied most, bills least
+    terms: [historical returns]
+    diagram: comparison
+  - id: risk-aversion
+    group: Risk and return
+    idea: Investors are risk averse, so riskier assets must offer a risk premium
+    terms: [risk aversion, risk premium]
+  - id: diversification
+    group: Risk and return
+    idea: Combining assets that are not perfectly correlated lowers risk without lowering expected return
+    terms: [correlation, diversification]
+    diagram: graph
+  - id: systematic
+    group: Risk and return
+    idea: Diversification removes unsystematic (company) risk but not systematic (market) risk, so only market risk earns a premium
+    terms: [systematic risk, unsystematic risk]
+  - id: sharpe
+    group: Risk and return
+    idea: The Sharpe ratio measures excess return per unit of risk
+    terms: [Sharpe ratio, risk-free rate]
+    level: intermediate
+  - id: horizon
+    group: Risk and return
+    idea: A longer time horizon narrows the range of average yearly returns but not the risk of a large shortfall
+    terms: [time horizon]

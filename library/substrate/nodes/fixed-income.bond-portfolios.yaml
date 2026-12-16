@@ -1,0 +1,12 @@
+id: fixed-income.bond-portfolios
+title: "Managing Bond Portfolios"
+one_liner: "Bond benchmarks, laddering, immunization and liability matching, bond funds and ETFs, and active bond strategies."
+tier: 4
+level: advanced
+prerequisites:
+  - fixed-income.interest-rate-risk
+  - fixed-income.credit-analysis
+related:
+  - equity-investing.portfolio-construction
+discipline: fixed-income
+primer_path: library/fixed-income/bond-portfolios.md

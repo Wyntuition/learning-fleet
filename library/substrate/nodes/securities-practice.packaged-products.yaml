@@ -1,0 +1,10 @@
+id: securities-practice.packaged-products
+title: "Funds, Annuities and Other Packaged Products"
+one_liner: "Mutual funds, ETFs, unit investment trusts, variable annuities, REITs, direct participation programs and hedge funds: share classes, sales charges, breakpoints and fees."
+tier: 2
+level: intermediate
+prerequisites:
+  - equity-investing.how-stock-markets-work
+  - fixed-income.how-bonds-work
+discipline: securities-practice
+primer_path: library/securities-practice/packaged-products.md

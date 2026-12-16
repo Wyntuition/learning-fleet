@@ -1,0 +1,11 @@
+id: portfolio-management.capital-market-expectations
+title: "Capital Market Expectations"
+one_liner: "Forecasting returns, risks and correlations of asset classes from economic growth, inflation, interest rates, valuations and the business cycle."
+tier: 2
+level: intermediate
+prerequisites:
+  - equity-investing.return-and-risk
+  - fixed-income.yield-curve
+  - society.macroeconomics-basics
+discipline: portfolio-management
+primer_path: library/portfolio-management/capital-market-expectations.md

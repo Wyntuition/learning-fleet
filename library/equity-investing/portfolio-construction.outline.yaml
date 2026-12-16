@@ -1,0 +1,48 @@
+# Reference outline for portfolio-construction.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level III readings on active equity investing and portfolio
+# construction, Grinold and Kahn's Active Portfolio Management, Cremers and Petajisto's work on
+# active share, and common practice at long-only equity managers.
+sources:
+  - title: CFA Institute, CFA Program curriculum, Level III Equity Portfolio Management and Active Equity Portfolio Construction
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Grinold, R. C., and R. N. Kahn. Active Portfolio Management, 2nd ed. (McGraw-Hill, 2000)
+    url: https://www.mheducation.com/
+  - title: Cremers, K. J. M., and A. Petajisto. How Active Is Your Fund Manager? (Review of Financial Studies, 2009)
+    url: https://doi.org/10.1093/rfs/hhp057
+  - title: S&P Dow Jones Indices, SPIVA U.S. Scorecard
+    url: https://www.spglobal.com/spdji/en/research-insights/spiva/
+ideas:
+  - id: goal
+    group: What portfolio construction is
+    idea: Portfolio construction turns ideas into weights that meet the mandate, balancing return, risk, cost and constraints
+    terms: [mandate, benchmark]
+  - id: active-passive
+    group: What portfolio construction is
+    idea: Passive portfolios copy a benchmark at low cost; active ones differ from it on purpose, measured by active share and tracking error
+    terms: [active share, tracking error, information ratio]
+  - id: sizing
+    group: Position sizing
+    idea: Positions can be sized equally, by conviction, or by risk; the size of a possible loss and liquidity set limits
+    terms: [position sizing, liquidity]
+    diagram: comparison
+  - id: diversification
+    group: Diversification and concentration
+    idea: About 20 to 30 shares remove most specific risk; sector, country and factor exposures still matter
+    terms: [concentration, factor exposure]
+  - id: law
+    group: Diversification and concentration
+    idea: The fundamental law links skill and breadth to the information ratio
+    terms: [fundamental law of active management]
+  - id: constraints
+    group: Constraints and process
+    idea: Mandates set limits on positions, sectors, tracking error and turnover; the process runs from ideas to risk check to trades
+    terms: [risk budget]
+    diagram: process
+  - id: rebalancing
+    group: Keeping it on track
+    idea: Rebalancing by calendar or range brings weights back, trading off drift against costs and taxes
+    terms: [rebalancing, turnover]
+  - id: measure
+    group: Keeping it on track
+    idea: Returns are measured against the benchmark and attributed to allocation and selection
+    terms: [performance attribution]

@@ -1,0 +1,10 @@
+id: fixed-income.bond-pricing-and-yield
+title: "Bond Prices and Yields"
+one_liner: "Pricing a bond by discounting its cash flows, current yield, yield to maturity and to call, accrued interest, and clean and dirty prices."
+tier: 2
+level: intermediate
+prerequisites:
+  - fixed-income.how-bonds-work
+  - equity-investing.return-and-risk
+discipline: fixed-income
+primer_path: library/fixed-income/bond-pricing-and-yield.md

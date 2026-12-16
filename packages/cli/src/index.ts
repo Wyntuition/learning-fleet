@@ -5,6 +5,7 @@ import { join, relative, resolve } from "node:path";
 import {
   DocStatusSchema,
   DocTypeSchema,
+  ReviewPlanSchema,
   ReviewScopeSchema,
   type TopicStatus,
 } from "@learning-fleet/contract";
@@ -47,6 +48,11 @@ import {
   setGoal,
   topicStatus,
   troubleQuestions,
+  changeReviewPlan,
+  DEFAULT_PLAN,
+  FIXED_PRESET_DAYS,
+  loadCards,
+  saveCards,
 } from "@learning-fleet/learner";
 import { authorTopic, runMaintainScan } from "@learning-fleet/library-builder";
 import {
@@ -65,6 +71,7 @@ import {
 import { writeMap } from "@learning-fleet/viz";
 import { MAP_PAGE, renderMapPage } from "./map-page";
 import { interleave, questionsFor, recordSession, runSession } from "./quiz";
+import { teachbackCommand } from "./teachback";
 
 const LEARNER = process.env.LEARNER_ID ?? "default";
 
@@ -78,6 +85,8 @@ Usage:
   bun run learn -- mark <unread|reading|read|practiced> [node-id]
   bun run learn -- quiz [node-id] [--pretest] [--max N]
   bun run learn -- review [--start] [--per-topic N] [--max-topics N]
+  bun run learn -- teachback [node-id] [--list] [--part ID | --all] [--file PATH] [--ai]   explain from memory, then rate idea by idea
+  bun run learn -- review-plan [growing | fixed [5,14]]   show or set how reviews are spaced
   bun run learn -- placement [--per-topic N]     test out of topics on your goal path
   bun run learn -- session [--minutes N]         plan a session that fits your time
   bun run learn -- read [node-id] ["<section>"] [--undo]   list or tick off sections
@@ -228,6 +237,32 @@ async function main() {
       return;
     }
     usage();
+  }
+
+  if (cmd === "review-plan") {
+    const state = loadOrCreateState(LEARNER);
+    const mode = args[1];
+    if (mode) {
+      if (mode !== "growing" && mode !== "fixed") usage();
+      const gaps = args[2] ? args[2].split(/[,\s]+/).filter(Boolean).map(Number) : FIXED_PRESET_DAYS;
+      const plan = ReviewPlanSchema.safeParse({ mode, gaps_days: gaps });
+      if (!plan.success) {
+        console.error("Each gap must be a whole number of days from 1 to 365, with 1 to 10 gaps. Example: fixed 5,14");
+        process.exit(1);
+      }
+      const cards = loadCards(LEARNER);
+      const resumed = changeReviewPlan(state, cards, plan.data);
+      saveState(state);
+      saveCards(LEARNER, cards);
+      if (resumed) console.log(`${resumed} done topic(s) and card(s) came back on growing gaps.`);
+    }
+    const rp = state.review_plan ?? DEFAULT_PLAN;
+    console.log(
+      rp.mode === "fixed"
+        ? `Review schedule: fixed plan. Reviews after ${rp.gaps_days.join(", then ")} days, then done.`
+        : "Review schedule: growing gaps (each pass makes the next gap longer, with no end).",
+    );
+    return;
   }
 
   if (cmd === "next") {
@@ -435,6 +470,26 @@ async function main() {
     );
     if (entries.length === 0) console.log(`No glossary terms matching "${q}".`);
     for (const e of entries) console.log(`${e.term}  (${e.docTitle})\n    ${e.definition}`);
+    return;
+  }
+
+  if (cmd === "teachback") {
+    const state = loadOrCreateState(LEARNER);
+    const nodes = loadNodes();
+    const id = args[1] && !args[1].startsWith("--") ? args[1] : nextNode(state, nodes)?.id;
+    if (!id) {
+      console.log("No topic given and no next topic. Usage: bun run learn -- teachback <node-id>");
+      return;
+    }
+    const node = nodes.find((n) => n.id === id);
+    if (!node) throw new Error(`Unknown node ${id}`);
+    await teachbackCommand(LEARNER, node, {
+      part: flag(args, "--part"),
+      all: args.includes("--all"),
+      file: flag(args, "--file"),
+      ai: args.includes("--ai"),
+      list: args.includes("--list"),
+    });
     return;
   }
 

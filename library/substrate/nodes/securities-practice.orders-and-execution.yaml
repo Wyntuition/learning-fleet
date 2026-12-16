@@ -1,0 +1,10 @@
+id: securities-practice.orders-and-execution
+title: "Quotes, Orders and Execution"
+one_liner: "Firm and subject quotes, order types and qualifiers, best execution, principal and agency trades, markups, and trade reporting."
+tier: 4
+level: intermediate
+prerequisites:
+  - equity-investing.how-stock-markets-work
+  - securities-practice.securities-regulation
+discipline: securities-practice
+primer_path: library/securities-practice/orders-and-execution.md

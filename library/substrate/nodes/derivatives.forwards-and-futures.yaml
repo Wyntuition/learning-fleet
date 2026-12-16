@@ -1,0 +1,10 @@
+id: derivatives.forwards-and-futures
+title: "Forwards and Futures"
+one_liner: "Forward and futures contracts, margin and marking to market, pricing by cost of carry, basis, and contango and backwardation."
+tier: 2
+level: intermediate
+prerequisites:
+  - derivatives.what-derivatives-are
+  - equity-investing.return-and-risk
+discipline: derivatives
+primer_path: library/derivatives/forwards-and-futures.md

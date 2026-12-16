@@ -4,7 +4,13 @@ title: Clear Writing
 status: review
 node: thinking.clear-writing
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, quotes, 8 quiz answers, cards. 1 fixed, 1 left for a person;
+      see reports/fact-check/clear-writing.md."
 ---
 # Clear Writing
 
@@ -147,7 +153,7 @@ Many sentences carry words that add nothing. **Cut** them. Common examples:
 - Empty openings: "It is important to note that", "It should be pointed out that". Just say the thing.
 - Hedges stacked on hedges: "It may possibly be the case that it could" → "It may".
 
-Mark Twain gave the advice in one line, in a letter of 1880: "As to the adjective: when in doubt, strike it out."
+Mark Twain gave the advice in one line, in *Pudd'nhead Wilson* (1894): "As to the adjective: when in doubt, strike it out."
 
 ### Same thing, same word
 

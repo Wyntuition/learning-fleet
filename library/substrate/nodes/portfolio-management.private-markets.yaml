@@ -1,0 +1,10 @@
+id: portfolio-management.private-markets
+title: "Private Equity, Private Credit and Private Markets"
+one_liner: "Fund structures, general and limited partners, the J-curve, buyouts and venture capital, private debt, valuation and due diligence."
+tier: 3
+level: advanced
+prerequisites:
+  - portfolio-management.alternative-investments
+  - equity-investing.discounted-cash-flow
+discipline: portfolio-management
+primer_path: library/portfolio-management/private-markets.md

@@ -1,0 +1,12 @@
+id: equity-investing.return-and-risk
+title: Return, Risk and the Time Value of Money
+one_liner: "Measuring return, compounding and discounting, volatility, the trade-off between risk and return, and diversification."
+tier: 1
+level: intro
+prerequisites:
+  - equity-investing.how-stock-markets-work
+  - thinking.probability-and-chance
+related:
+  - society.personal-finance
+discipline: equity-investing
+primer_path: library/equity-investing/return-and-risk.md

@@ -1,0 +1,10 @@
+id: fixed-income.securitized-products
+title: "Mortgage-Backed and Asset-Backed Securities"
+one_liner: "Pooling loans into securities: agency MBS, prepayment risk, CMO tranches, asset-backed securities, and what went wrong in 2008."
+tier: 4
+level: advanced
+prerequisites:
+  - fixed-income.interest-rate-risk
+  - fixed-income.credit-analysis
+discipline: fixed-income
+primer_path: library/fixed-income/securitized-products.md

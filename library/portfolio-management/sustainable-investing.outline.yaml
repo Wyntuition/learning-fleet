@@ -1,0 +1,53 @@
+# Reference outline for sustainable-investing.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Institute Certificate in ESG Investing, the CFA Program readings on ESG
+# integration, the PRI and Global Sustainable Investment Alliance definitions, the IFRS/ISSB
+# standards, the SEC Names Rule, the EU SFDR 2.0 proposal, and research on ESG ratings and returns.
+sources:
+  - title: CFA Institute, Certificate in ESG Investing curriculum
+    url: https://www.cfainstitute.org/programs/esg-investing
+  - title: Holland and Knight, SEC Initiates Review of ESG Fund Names Rule (March 2026)
+    url: https://www.hklaw.com/en/insights/publications/2026/03/sec-initiates-review-of-esg-fund-names-rule
+  - title: A and O Shearman, SFDR 2.0, the overhaul takes shape (2026)
+    url: https://www.aoshearman.com/en/insights/sfdr-2-0-the-overhaul-takes-shape
+  - title: Morningstar, Global Sustainable Fund Flows, Q3 2026 in Review
+    url: https://www.morningstar.com/lp/global-esg-flows
+  - title: Berg, F., J. F. Koelbel and R. Rigobon. Aggregate Confusion, The Divergence of ESG Ratings (Review of Finance, 2022)
+ideas:
+  - id: approaches
+    group: What sustainable investing is
+    idea: Sustainable investing ranges from exclusions through ESG integration and best-in-class selection to thematic and impact investing
+    terms: [ESG, exclusionary screening, ESG integration]
+    diagram: comparison
+  - id: materiality
+    group: What sustainable investing is
+    idea: Financially material ESG issues differ by industry; double materiality also counts a firm's impact on the world
+    terms: [materiality, double materiality]
+  - id: impact
+    group: What sustainable investing is
+    idea: Thematic funds buy companies tied to a theme, while impact investing seeks measurable outcomes the investor helped cause
+    terms: [thematic investing, impact investing, additionality]
+  - id: stewardship
+    group: Ownership
+    idea: Stewardship uses engagement and proxy voting, with escalation, to influence companies as an owner
+    terms: [stewardship, engagement, proxy voting]
+    diagram: process
+  - id: ratings
+    group: Measurement
+    idea: ESG ratings from different providers often disagree because they measure, weight and scope differently
+    terms: [ESG rating]
+  - id: climate
+    group: Measurement
+    idea: Climate analysis measures emissions in scopes 1, 2 and 3, carbon footprints and transition and physical risk, with ISSB standards for disclosure
+    terms: [carbon footprint, scope 3 emissions]
+  - id: returns
+    group: Measurement
+    idea: Evidence on returns is mixed; if many investors prefer green assets, their expected returns can be lower even when past returns were high
+    terms: [sin stocks]
+  - id: rules
+    group: Rules and debate
+    idea: Greenwashing rules include the SEC Names Rule, the EU SFDR and UK labels, backed by enforcement
+    terms: [greenwashing, Names Rule, SFDR]
+  - id: politics
+    group: Rules and debate
+    idea: Fiduciary duty limits ERISA fiduciaries to financial factors, and US politics has turned ESG into a contested issue
+    terms: [pecuniary factor]

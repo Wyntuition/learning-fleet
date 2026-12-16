@@ -1,0 +1,72 @@
+# Reference outline for securities-regulation.md: the key ideas a complete treatment needs.
+# Groups follow the "Understanding Trading, Customer Accounts and Prohibited Activities" and
+# "Overview of the Regulatory Framework" parts of FINRA's SIE content outline, the
+# regulatory parts of the Series 7 and Series 65 outlines, the SEC's own description of the
+# laws that govern the securities industry, and Seligman's history of the SEC.
+sources:
+  - title: FINRA, Securities Industry Essentials (SIE) content outline
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam
+  - title: US SEC, The Laws That Govern the Securities Industry (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/role-sec/laws-govern-securities-industry
+  - title: Seligman, J. The Transformation of Wall Street, 3rd ed. (Aspen, 2003)
+    url: https://www.aspenpublishing.com/
+  - title: FINRA, 2026 Industry Snapshot
+    url: https://www.finra.org/media-center/reports-studies/industry-snapshot
+  - title: SIPC, What SIPC Protects
+    url: https://www.sipc.org/for-investors/what-sipc-protects
+ideas:
+  - id: why
+    group: Why securities are regulated
+    idea: Investors cannot check what issuers and brokers tell them; after the 1929 crash Congress chose disclosure and anti-fraud rules
+    terms: [disclosure, anti-fraud]
+  - id: security
+    group: Why securities are regulated
+    idea: The Howey test decides what counts as a security, and so which rules apply
+    terms: [security, Howey test]
+  - id: act-1933
+    group: The main federal laws
+    idea: The Securities Act of 1933 makes new issues register and give a prospectus, with exemptions
+    terms: [Securities Act of 1933, registration statement, prospectus, exempt]
+  - id: act-1934
+    group: The main federal laws
+    idea: The Securities Exchange Act of 1934 created the SEC and regulates trading, exchanges, broker-dealers, reports and insider trading
+    terms: [Securities Exchange Act of 1934, SEC, broker-dealer, insider trading]
+  - id: acts-1939-1940
+    group: The main federal laws
+    idea: The Trust Indenture Act and the 1940 Acts cover corporate bonds, funds and advisers
+    terms: [Trust Indenture Act, Investment Company Act, Investment Advisers Act]
+  - id: later-laws
+    group: The main federal laws
+    idea: SIPA, insider trading acts, Sarbanes-Oxley and Dodd-Frank added protections after failures and scandals
+    terms: [Sarbanes-Oxley, Dodd-Frank]
+    diagram: process
+  - id: sros
+    group: Who regulates whom
+    idea: The SEC oversees self-regulatory organizations, mainly FINRA, the MSRB and the exchanges, which write and enforce rules for their members
+    terms: [self-regulatory organization, FINRA, MSRB]
+    diagram: hierarchy
+  - id: states
+    group: Who regulates whom
+    idea: States register agents and smaller advisers and enforce blue-sky laws, coordinated by NASAA
+    terms: [blue-sky laws, NASAA, Uniform Securities Act]
+  - id: others
+    group: Who regulates whom
+    idea: The CFTC, the Federal Reserve, banking regulators and FinCEN cover futures, credit, banks and money laundering
+    terms: [Regulation T, anti-money laundering]
+  - id: registration
+    group: Rules for people and firms
+    idea: Firms register as broker-dealers and join FINRA; representatives pass exams and register through Form U4
+    terms: [registered representative, Form U4, BrokerCheck]
+  - id: best-interest
+    group: Rules for people and firms
+    idea: Broker-dealers must act in a retail customer's best interest under Regulation Best Interest; advisers owe a fiduciary duty
+    terms: [Regulation Best Interest, fiduciary duty]
+    diagram: comparison
+  - id: sipc
+    group: Protecting customers
+    idea: SIPC protects customers of a failed broker-dealer up to $500,000, but not against market losses
+    terms: [SIPC]
+  - id: enforcement
+    group: Protecting customers
+    idea: Rules are enforced by SRO discipline, SEC civil actions and criminal cases, and disputes go to FINRA arbitration
+    terms: [enforcement, arbitration]

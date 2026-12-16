@@ -1,0 +1,131 @@
+# Flash cards for how-stock-markets-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: residual-claim
+    bite: "Part ownership and a residual claim"
+    front: "What does a shareholder own a claim to?"
+    back: "A residual claim: what is left after suppliers, employees, lenders and taxes are paid."
+  - id: closes
+    bite: "Part ownership and a residual claim"
+    front: "If a company closes, who is paid first: lenders or shareholders?"
+    back: "Lenders. Shareholders get only what remains, which is often nothing."
+  - id: limited-liability
+    bite: "Limited liability"
+    front: "What is the most a shareholder can lose?"
+    back: "What they paid for the shares (limited liability). The possible gain has no fixed limit."
+  - id: preferred
+    bite: "Common shares, preferred shares and voting"
+    front: "How does a preferred share differ from a common share?"
+    back: "Usually a fixed dividend paid before common dividends, a claim before common shareholders, and no vote."
+  - id: dual-class
+    bite: "Common shares, preferred shares and voting"
+    front: "What is a dual-class share structure?"
+    back: "Two classes of common share with different votes, so founders keep control with fewer shares."
+  - id: ipo-primary
+    bite: "The initial public offering"
+    front: "In which market does a company sell new shares and receive the cash?"
+    back: "The primary market, for example in an initial public offering (IPO)."
+  - id: underwriter
+    bite: "The initial public offering"
+    front: "What does the underwriter do in an IPO?"
+    back: "It manages the sale: helps write the prospectus, markets the shares, collects orders, sets the price and sells the shares."
+  - id: direct-listing
+    bite: "Other ways to sell or list shares"
+    front: "How does a direct listing differ from an IPO?"
+    back: "The company lists existing shares without selling new ones and without underwriters setting a price."
+  - id: secondary
+    bite: "The secondary market, exchanges and brokers"
+    front: "Does a company get cash when its shares trade on an exchange?"
+    back: "No. In the secondary market investors trade with each other; the seller gets the cash."
+  - id: spread
+    bite: "The order book, bids, asks and the spread"
+    front: "What is the bid-ask spread?"
+    back: "The difference between the best ask and the best bid. It is a cost of trading."
+  - id: market-vs-limit
+    bite: "Order types"
+    front: "Market order versus limit order: what does each make certain?"
+    back: "A market order makes the trade certain but not the price. A limit order makes the price certain but not the trade."
+  - id: stop
+    bite: "Order types"
+    front: "What does a stop order do?"
+    back: "It waits until the price reaches the stop price, then becomes a market order."
+  - id: liquidity
+    bite: "Liquidity and market makers"
+    front: "What is liquidity?"
+    back: "How quickly and cheaply you can trade a large amount without moving the price."
+  - id: t1
+    bite: "Clearing and settlement"
+    front: "When do most US share trades settle, and since when?"
+    back: "One business day after the trade (T+1), since 28 May 2024."
+  - id: market-cap
+    bite: "Market capitalization and float"
+    front: "How do you calculate market capitalization?"
+    back: "Share price × shares outstanding."
+  - id: float
+    bite: "Market capitalization and float"
+    front: "What is the float?"
+    back: "The shares that trade freely, without those held by insiders who do not sell."
+  - id: total-return
+    bite: "Dividends and total return"
+    front: "What is the formula for total return?"
+    back: "(End price − start price + dividends) ÷ start price."
+  - id: split
+    bite: "Stock splits and buybacks"
+    front: "What happens to the value of a holding in a 4-for-1 split?"
+    back: "Nothing. There are 4 times as many shares at a quarter of the price."
+  - id: buyback
+    bite: "Stock splits and buybacks"
+    front: "When does a buyback add value for the remaining shareholders?"
+    back: "Only if the company pays less than the shares are worth."
+  - id: weighting
+    bite: "Price-weighted and market-cap-weighted indexes"
+    front: "In a market-cap-weighted index such as the S&P 500, what sets each company's weight?"
+    back: "Its market value (float-adjusted). In a price-weighted index like the Dow, its share price sets the weight."
+  - id: spiva
+    bite: "Index funds and ETFs"
+    front: "In the mid-2026 SPIVA report, about what share of US large-cap funds trailed the S&P 500 over 15 years?"
+    back: "About 90%."
+  - id: buy-sell-side
+    bite: "Retail and institutional investors, buy side and sell side"
+    front: "What does a sell-side equity analyst publish?"
+    back: "Reports on a group of companies, with a rating (such as buy, hold or sell) and a target price."
+  - id: filings
+    bite: "The SEC and disclosure"
+    front: "What are the 10-K, 10-Q and 8-K?"
+    back: "The annual report (audited), the quarterly report, and a report of a major event."
+  - id: insider
+    bite: "Insider trading"
+    front: "What makes insider trading illegal?"
+    back: "Trading while you have material non-public information about the company."
+  - id: short
+    bite: "Margin and short selling"
+    front: "Why is a short seller's possible loss unlimited?"
+    back: "A price can rise without limit, so the cost to buy the shares back has no limit."
+  - id: circuit
+    bite: "Circuit breakers"
+    front: "At what S&P 500 falls do US market-wide circuit breakers stop trading?"
+    back: "7% and 13% (15-minute stops), and 20% (stop for the rest of the day)."
+  - id: erp
+    bite: "Long-run returns and drawdowns"
+    front: "What was the US real return on shares per year, 1900–2025?"
+    back: "6.6%, against 1.6% for bonds and 0.5% for bills (UBS Yearbook 2026)."
+  - id: drawdown
+    bite: "Long-run returns and drawdowns"
+    front: "What is a drawdown?"
+    back: "The fall from a peak to a low. US shares fell about 80% in 1929–1932."
+  - id: home-bias
+    bite: "A world market and home bias"
+    front: "What is home bias?"
+    back: "Investors holding mostly their own country's shares, more than its weight in the world market."
+  - id: how-know
+    bite: "IX. How We Know"
+    front: "Why do long-run return histories include many countries, not only the US?"
+    back: "To reduce the bias of looking only at the US, one of the best markets of the 20th century."
+  - id: misconception
+    bite: "X. Common Misconceptions"
+    front: "When you buy a share on an exchange, where does your money go?"
+    back: "To the seller, not to the company. Only in the primary market does the company get the cash."
+  - id: open-questions
+    bite: "XI. Open Questions"
+    front: "Name an open question about how stock markets work today."
+    back: "Whether index concentration, passive ownership, or payment for order flow helps or harms investors."

@@ -1,0 +1,60 @@
+# Reference outline for interest-rate-risk.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I and II fixed income readings on interest rate risk and
+# return (duration, convexity, yield curve risk), Fabozzi's Bond Markets, Analysis, and
+# Strategies, and the Series 7 outline items on interest rate and reinvestment risk.
+sources:
+  - title: CFA Institute, CFA Program curriculum, Fixed Income (Level I and II)
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: Fabozzi, F. J. Bond Markets, Analysis, and Strategies, 10th ed. (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: Macaulay, F. R. Some Theoretical Problems Suggested by the Movements of Interest Rates (NBER, 1938)
+    url: https://www.nber.org/books-and-chapters/some-theoretical-problems-suggested-movements-interest-rates-bond-yields-and-stock-prices-united-states-1856
+  - title: FINRA, Series 7 content outline
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+ideas:
+  - id: why
+    group: Why prices move with rates
+    idea: When market yields change, a bond's fixed cash flows are discounted at a new rate, so its price moves the opposite way; long, low-coupon bonds move most
+    terms: [interest rate risk]
+  - id: macaulay
+    group: Duration
+    idea: Macaulay duration is the weighted average time to receive a bond's cash flows, weighted by present value
+    terms: [Macaulay duration]
+    diagram: comparison
+  - id: modified
+    group: Duration
+    idea: Modified duration estimates the percentage price change for a 1-point change in yield
+    terms: [modified duration]
+  - id: dollar
+    group: Duration
+    idea: Money duration and DV01 turn duration into dollars, which is how traders size and hedge positions
+    terms: [DV01, money duration]
+  - id: drivers
+    group: Duration
+    idea: Duration rises with maturity and falls with higher coupons and higher yields; a zero's Macaulay duration equals its maturity
+    terms: [zero-coupon bond]
+  - id: convexity
+    group: Convexity
+    idea: The price-yield curve is curved, so duration alone underestimates gains and overstates losses; convexity corrects the estimate
+    terms: [convexity]
+    diagram: graph
+  - id: negative
+    group: Convexity
+    idea: Callable bonds and mortgage securities have negative convexity; effective duration measures them with cash flows that change with rates
+    terms: [effective duration, negative convexity]
+  - id: curve-risk
+    group: Yield curve risk
+    idea: Real yield curves do not move in parallel; key rate durations show exposure to each part of the curve
+    terms: [key rate duration, parallel shift]
+  - id: reinvest
+    group: Reinvestment and horizon
+    idea: Reinvestment risk works against price risk; at a horizon equal to Macaulay duration they roughly cancel
+    terms: [reinvestment risk, price risk]
+  - id: immunize
+    group: Reinvestment and horizon
+    idea: Immunization matches a portfolio's duration and present value to a future payment, and must be rebalanced
+    terms: [immunization]
+  - id: manage
+    group: Using duration
+    idea: Investors set portfolio duration against a benchmark or liabilities and change it with bond choices or futures and swaps
+    terms: [duration target]

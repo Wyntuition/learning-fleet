@@ -1,0 +1,59 @@
+# Reference outline for professional-ethics.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Institute Code of Ethics and Standards of Professional Conduct and its
+# Standards of Practice Handbook, the CFA Program Level I ethics readings, FINRA Rule 2241 on
+# research analysts, SEC Regulation FD, and the US Supreme Court's insider trading cases.
+sources:
+  - title: CFA Institute, Code of Ethics and Standards of Professional Conduct
+    url: https://www.cfainstitute.org/standards/professionals/code-ethics-standards
+  - title: CFA Institute, Standards of Practice Handbook (latest edition)
+    url: https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-guidance
+  - title: FINRA Rule 2241, Research Analysts and Research Reports
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241
+  - title: US SEC, Regulation FD (2000)
+    url: https://www.sec.gov/rules/final/33-7881.htm
+  - title: Dirks v. SEC, 463 U.S. 646 (1983), and United States v. O'Hagan, 521 U.S. 642 (1997)
+    url: https://supreme.justia.com/cases/federal/us/463/646/
+ideas:
+  - id: why
+    group: Why ethics matters in investing
+    idea: Clients cannot see or check most of what professionals do, so markets depend on trust; breaches harm clients and the profession
+    terms: [fiduciary]
+  - id: code
+    group: The CFA Code and Standards
+    idea: The Code sets six principles and the seven Standards set rules on professionalism, markets, clients, employers, analysis, conflicts and the CFA designation
+    terms: [Code of Ethics, Standards of Professional Conduct]
+  - id: framework
+    group: The CFA Code and Standards
+    idea: An ethical decision framework helps when rules do not give a clear answer
+    terms: [ethical decision framework]
+    diagram: process
+  - id: independence
+    group: Independence and honesty
+    idea: Analysts must keep independence and objectivity against pressure from issuers, bankers and clients, and must not misrepresent
+    terms: [independence and objectivity, misrepresentation]
+  - id: mnpi
+    group: Material nonpublic information
+    idea: Trading or tipping on material nonpublic information is banned; the mosaic theory allows conclusions from public and non-material facts
+    terms: [material nonpublic information, mosaic theory]
+  - id: insider-law
+    group: Material nonpublic information
+    idea: US insider trading law rests on breach of duty, from classical insiders to tippees and misappropriation; Regulation FD bans selective disclosure
+    terms: [insider trading, Regulation FD]
+  - id: clients
+    group: Duties to clients
+    idea: Professionals owe loyalty, prudence and care, fair dealing, suitability, fair performance presentation and confidentiality
+    terms: [fair dealing, suitability]
+  - id: conflicts
+    group: Conflicts of interest
+    idea: Conflicts must be disclosed, and client trades come before employer and personal trades
+    terms: [conflict of interest, priority of transactions]
+    diagram: hierarchy
+  - id: research
+    group: Research rules
+    idea: Research must have a reasonable basis, and FINRA Rule 2241 separates research from investment banking
+    terms: [reasonable basis]
+  - id: cases
+    group: When it goes wrong
+    idea: The 2003 research settlement, Madoff and insider trading cases show what failures cost
+    terms: [Global Research Analyst Settlement]
+    diagram: comparison

@@ -18,7 +18,7 @@ import { repoRoot } from "@learning-fleet/substrate";
 
 export class QuizAborted extends Error {}
 
-function readLine(message: string): string | null {
+export function readLine(message: string): string | null {
   process.stdout.write(message);
   const buf = Buffer.alloc(1);
   const out: number[] = [];
@@ -37,7 +37,7 @@ function readLine(message: string): string | null {
   return Buffer.from(out).toString("utf8").replace(/\r$/, "");
 }
 
-function ask(message: string, valid?: (s: string) => boolean): string {
+export function ask(message: string, valid?: (s: string) => boolean): string {
   for (;;) {
     const raw = readLine(message);
     if (raw === null) throw new QuizAborted("Input ended; nothing was saved.");
@@ -147,10 +147,14 @@ export function recordSession(
       continue;
     }
     const m = mastery(topic);
+    if (topic.done) {
+      console.log("  Done: you passed every review of your plan. This topic will not come back for review.");
+      continue;
+    }
     const inDays = topic.due ? daysBetween(today, topic.due) : null;
     const advice =
       m === "gap"
-        ? "Reread the sections behind the missed questions; review again tomorrow."
+        ? "Reread the sections behind the missed questions, then review again."
         : m === "shaky"
           ? "Partly there. Skim what you missed; the next review comes soon."
           : "Recalled. The gap before the next review grows.";

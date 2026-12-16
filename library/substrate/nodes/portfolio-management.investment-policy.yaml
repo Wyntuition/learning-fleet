@@ -1,0 +1,10 @@
+id: portfolio-management.investment-policy
+title: "Clients, Objectives and the Investment Policy Statement"
+one_liner: "Profiling a client: return objectives, risk tolerance, time horizon, liquidity, taxes, legal and unique needs, and writing them into an investment policy statement."
+tier: 1
+level: intro
+prerequisites:
+  - equity-investing.return-and-risk
+  - society.personal-finance
+discipline: portfolio-management
+primer_path: library/portfolio-management/investment-policy.md

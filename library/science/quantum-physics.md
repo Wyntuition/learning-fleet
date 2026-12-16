@@ -4,7 +4,13 @@ title: The Quantum World
 status: review
 node: science.quantum-physics
 written: 2026-11-25
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, Nobel years, numbers, 8 quiz answers. 1 fixed, 0 left for a
+      person; see reports/fact-check/quantum-physics.md."
 ---
 # The Quantum World
 
@@ -237,7 +243,7 @@ A large share of modern technology was designed with quantum mechanics:
 | Electrons orbit the nucleus like tiny planets. | That was Bohr's 1913 stepping stone. In quantum mechanics an electron has no path; it occupies an orbital, a pattern of probability for where it would be found. |
 | An electron is secretly a tiny ball, or is "a wave until you look." | It is neither ball nor classical wave. It is a quantum object that spreads and interferes like a wave and is detected in single, particle-like events. |
 | Quantum effects only matter for the very small, so they are irrelevant to daily life. | Quantum rules make atoms stable, give chemistry its structure, make solids solid, make the Sun shine, and run every computer chip. |
-| A "quantum leap" is a huge, dramatic change. | A quantum jump is the smallest possible change in a system's energy, an electron dropping between neighboring levels. |
+| A "quantum leap" is a huge, dramatic change. | A quantum jump is a sudden change between two allowed energy levels. For an atom it is tiny by everyday standards, not dramatic. |
 | Quantum mechanics is a speculative theory that might be overturned. | It is among the most precisely tested theories in science. Its interpretation is debated, but its predictions have passed every experimental test so far. |
 | Schrödinger's cat shows that cats really are alive and dead at once. | Schrödinger proposed it in 1935 as an absurdity to criticize the theory. Decoherence explains why large objects are never observed in such superpositions. |
 
@@ -310,6 +316,18 @@ Answer each question before opening its answer. Run `bun run learn -- quiz scien
 
    A sharp tip is held about two atoms' width above a surface, and electrons tunnel across the gap even though they classically lack the energy to cross it. The tunneling current depends very steeply on the width of the gap, so tiny changes in height produce large changes in current. Scanning the tip and recording those changes traces the bumps of individual atoms. Binnig and Rohrer built the first one at IBM Zurich in 1981.
    </details>
+
+9. [apply] In hydrogen, an electron that drops from level 3 to level 2 gives out red light (656 nm). Would a drop from level 4 to level 2 give light that is bluer or redder, and why?
+   <details><summary>Answer</summary>
+
+   Bluer (it is blue-green light at 486 nm). The energy of the photon equals the difference in energy between the two levels. The gap from level 4 to level 2 is larger than the gap from level 3 to level 2, so the photon has more energy. More energy means a higher frequency and a shorter wavelength, which is toward the blue end of the spectrum.
+   </details>
+
+10. [apply] Imagine an electron trapped in a box the size of an atom, and another electron trapped in a box the size of a nucleus. Which one must have more energy, and what does this tell us about atoms?
+    <details><summary>Answer</summary>
+
+    The electron in the smaller box. The uncertainty principle says that the smaller the region an electron is confined to, the larger the spread in its momentum, so its lowest possible kinetic energy goes up. This is why atoms have the size they have: pulling the electron closer to the nucleus would lower its electric energy but raise its kinetic energy, and the balance between the two sets the atom's size.
+    </details>
 
 ---
 

@@ -1,10 +1,16 @@
 ---
 type: concept-primer
-title: "The Early Modern World"
+title: The Early Modern World
 status: review
 node: history.early-modern-world
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, slave-trade totals, 8 quiz answers, cards. 1 fixed,
+      1 left for a person; see reports/fact-check/early-modern-world.md."
 ---
 
 # The Early Modern World

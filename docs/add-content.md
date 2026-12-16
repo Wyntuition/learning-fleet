@@ -1,10 +1,11 @@
 # Playbook: add content to the library
 
-This is the step list for an agent (or a person) who adds learning content. Use it for three jobs:
+This is the step list for an agent (or a person) who adds learning content. Use it for four jobs:
 
 - **A. New discipline**: a new shelf, such as Science or AI Engineering.
 - **B. New topic**: a new primer in a discipline that exists.
 - **C. New content in a topic**: add to or fix a primer that exists, or make it complete.
+- **D. Fact check**: check the facts of primers that exist, fix the errors, and leave a record for the person who signs off.
 
 Each job ends with the [final checklist](#final-checklist). Do not say that the work is done before every item on it is true.
 
@@ -32,7 +33,7 @@ Run these commands from the repo root. Each one tells you what is wrong. Fix it 
 | `bun run learn -- check <path> --citations` | The cited papers exist, with these titles and years (Crossref, DataCite). | No errors for your file |
 | `bun run learn -- coverage <primer>` | The topic is complete: every bite has a card, every glossary term is taught, every required outline idea is covered, every diagram is there. | `complete` |
 | `bun run learn -- verify <path> --scope facts --by agent:<name> --notes "..."` | Records a fact check that you did. | – |
-| `bun run typecheck && bun test` | Code and tests. Some tests read the library. | All pass |
+| `scripts/check.sh` | Typecheck, tests (some read the library) and the user guide check. | All pass |
 
 Rules for `verify`:
 
@@ -44,7 +45,7 @@ Rules for `verify`:
 
 ## A. New discipline
 
-A new discipline is a bigger change. First propose it as an OpenSpec change in `openspec/changes/` (see [`openspec.md`](openspec.md)), and get approval for the topic list. Then do these steps.
+A new discipline is a bigger piece of work, but it is content only, so it does **not** use OpenSpec (OpenSpec is for changes to how the app behaves, see [`openspec.md`](openspec.md)). Do steps 1 to 4 first and get the owner's approval for the boundary and the topic list. The discipline file, the shelf index and the planned nodes are the plan: the topics with no primer yet are the work that is left. Then do these steps.
 
 1. **Set the boundary and the topics.** Follow [LEARNING-STRATEGY.md §II Steps 1–3](../LEARNING-STRATEGY.md#ii-the-process): what is in and out, 8–15 topics, and four tiers. A tier is a subject area, not a difficulty.
 2. **Add the discipline file.** `library/substrate/disciplines/<id>.yaml`:
@@ -139,6 +140,41 @@ Use this to add a section, fix a fact, or fill the gaps that `coverage` reports.
 
 A bigger fill (many ideas, or a level change from `intro` to `intermediate`) is a separate change. Ask the person to approve it before you start.
 
+## D. Fact check
+
+Use this to check the facts of one primer or a whole shelf. A fact check has four parts. An agent does parts 1–3. Only a person does part 4. A check is not done until parts 1–3 are done for every primer in scope.
+
+1. **Check and fix.** Read the whole primer: the body, every worked example, the Check Your Understanding answers, the Key References, and the primer's `.cards.yaml`.
+   - Check dates, names, numbers, quotes and attributions. Do the arithmetic again. Look for statements that have become out of date, and search the web for anything that can change.
+   - Fix each error you are sure of with the smallest edit, in the primer's style. If a card or a quiz answer repeats the error, fix it too.
+   - Do not change what you could not confirm. Write it down for part 3.
+2. **Record the check** on each primer that you checked, also when you found no errors:
+
+   ```bash
+   bun run learn -- verify library/<dir>/<primer>.md --scope facts --by agent:fact-checker \
+     --notes "What you checked. N fixed, M left for a person; see reports/fact-check/<primer>.md."
+   ```
+
+   Never set `--status stable`, and never use a person's name.
+3. **Write a report** for each primer at `reports/fact-check/<primer>.md`. If the file exists, update it. The web app's **Sign off** view shows it next to the primer. Use this form:
+
+   ```markdown
+   # Fact check: <primer title>
+   Checked: <date> by agent:fact-checker · File: library/<dir>/<primer>.md
+   Summary: N fixed · M left for a person
+
+   ## Fixes to check by hand
+   - <what was wrong, what it says now, and the source>
+
+   ## Not verified
+   - <a claim you could not confirm, and why>
+   ```
+
+   The `File:` line ties the report to one primer. Items under the headings "check by hand" and "Not verified" become items that the person must tick in Sign off. If you found no errors, write `## Result` and "No factual errors found." instead of the fixes list.
+4. **Sign-off (a person).** After the PR merges, the person opens each primer in the **Sign off** view, checks the flagged items, and marks it `stable` when satisfied.
+
+The PR lists the fixes by primer and says which claims are left for a person. Then do the [final checklist](#final-checklist).
+
 ---
 
 ## Final checklist
@@ -167,8 +203,8 @@ Copy this list into your PR description and tick each item. Leave out the items 
 - [ ] `bun run learn -- check` shows 0 errors, and no new warnings for your files (except `node.planned`).
 - [ ] `bun run learn -- check <primer> --citations` shows no errors.
 - [ ] `bun run learn -- coverage <primer>` says `complete`, or the PR says which gaps are left and why.
-- [ ] `bun run typecheck && bun test` pass.
-- [ ] If you checked facts, you recorded it with `learn verify --by agent:<name>`. The status is still `review`.
+- [ ] `scripts/check.sh` passes. Content alone (`library/`) needs no user guide change. If you also changed a screen or a CLI command, update its page in `docs/guide/`.
+- [ ] If you checked facts, you recorded it with `learn verify --by agent:<name>` and wrote `reports/fact-check/<primer>.md` ([D](#d-fact-check)). The status is still `review`.
 
 **PR**
 

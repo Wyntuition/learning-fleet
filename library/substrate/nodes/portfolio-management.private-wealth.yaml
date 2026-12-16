@@ -1,0 +1,11 @@
+id: portfolio-management.private-wealth
+title: "Managing Private Wealth"
+one_liner: "Advising individuals and families: the life cycle, human capital, tax-aware investing, trusts and estate planning, concentrated positions, and behavioral coaching."
+tier: 1
+level: intermediate
+prerequisites:
+  - portfolio-management.investment-policy
+  - securities-practice.investment-taxation
+  - securities-practice.retirement-accounts
+discipline: portfolio-management
+primer_path: library/portfolio-management/private-wealth.md

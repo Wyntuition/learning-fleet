@@ -1,0 +1,11 @@
+id: equity-investing.investment-thesis
+title: Building an Investment Thesis
+one_liner: "Why a share is mispriced and what will correct it: the thesis, catalysts, target price, risks, and the structure of a research report."
+tier: 4
+level: intermediate
+prerequisites:
+  - equity-investing.discounted-cash-flow
+  - equity-investing.multiples-valuation
+  - equity-investing.business-and-industry-analysis
+discipline: equity-investing
+primer_path: library/equity-investing/investment-thesis.md

@@ -4,7 +4,13 @@ title: How Government Works
 status: review
 node: society.how-government-works
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, quotes, 8 quiz answers, cards. 1 fixed, 0 left for a person;
+      see reports/fact-check/how-government-works.md."
 ---
 
 # How Government Works
@@ -25,7 +31,7 @@ A state also has **sovereignty**: the final authority over its own territory, re
 
 ### Why government exists
 
-Why do people accept being governed at all? The English philosopher Thomas **Hobbes**, writing after a civil war, argued that without government, life would be a "war of all against all", and "solitary, poor, nasty, brutish, and short" (Hobbes 1651). People therefore agree to give up some freedom to a ruler in return for order and security. This idea is called the **social contract**.
+Why do people accept being governed at all? The English philosopher Thomas **Hobbes**, writing after a civil war, argued that without government, there would be a war "of every man against every man", and life would be "solitary, poor, nasty, brutish, and short" (Hobbes 1651). People therefore agree to give up some freedom to a ruler in return for order and security. This idea is called the **social contract**.
 
 John Locke gave a different version: people form governments to protect their natural rights to life, liberty and property, and if a government violates those rights, the people may replace it (Locke 1689). His ideas shaped the American and French revolutions. Today, most accounts of government include several purposes: keeping order and security, protecting rights, providing public goods that markets underprovide, and settling disputes peacefully.
 
@@ -207,7 +213,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz soci
 2. [explain] What is the social contract, according to Hobbes?
    <details><summary>Answer</summary>
 
-   People give up some freedom to a ruler in return for order and security, to escape the "war of all against all".
+   People give up some freedom to a ruler in return for order and security, to escape a war "of every man against every man".
    </details>
 
 3. [recall] What do the three branches of government do?

@@ -1,0 +1,10 @@
+id: portfolio-management.alternative-investments
+title: "Alternative Investments"
+one_liner: "Real estate, hedge funds, commodities, infrastructure and digital assets: their returns, risks, fees, liquidity and role in a portfolio."
+tier: 3
+level: intermediate
+prerequisites:
+  - portfolio-management.investment-policy
+  - equity-investing.return-and-risk
+discipline: portfolio-management
+primer_path: library/portfolio-management/alternative-investments.md

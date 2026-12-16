@@ -1,0 +1,9 @@
+id: portfolio-management.manager-selection
+title: "Selecting Investment Managers"
+one_liner: "Investment and operational due diligence, fees and fee structures, separating skill from luck, and monitoring and firing managers."
+tier: 4
+level: intermediate
+prerequisites:
+  - portfolio-management.performance-evaluation
+discipline: portfolio-management
+primer_path: library/portfolio-management/manager-selection.md

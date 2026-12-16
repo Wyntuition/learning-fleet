@@ -4,7 +4,13 @@ title: How Food Is Grown
 status: review
 node: technology.how-food-is-grown
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 8 quiz answers, cards. 3 fixed, 3 left for a
+      person; see reports/fact-check/how-food-is-grown.md."
 ---
 
 # How Food Is Grown
@@ -43,7 +49,7 @@ Cereals are grasses whose seeds can be stored for months without spoiling, which
 
 Plants need **nitrogen** to make proteins and grow. Air is 78% nitrogen, but plants cannot use it in that form. Traditionally, farmers added nitrogen with manure, or by growing legumes such as clover and beans, whose root bacteria capture nitrogen from the air.
 
-In 1909, the German chemists Fritz Haber and Carl Bosch developed a way to make ammonia from nitrogen in the air, using high pressure, heat and natural gas. The **Haber-Bosch** process made cheap synthetic **fertiliser** possible. It transformed farming: about half of the world's population today is fed by crops grown with synthetic nitrogen fertiliser (Erisman et al. 2008). The downside is that excess nitrogen washes into rivers and seas, causing algae blooms and "dead zones", and making fertiliser uses about 1–2% of the world's energy.
+In 1909, the German chemist Fritz Haber found a way to make ammonia from nitrogen in the air, using high pressure and heat. By 1913, Carl Bosch had turned it into a large industrial process, which today uses natural gas. The **Haber-Bosch** process made cheap synthetic **fertiliser** possible. It transformed farming: about half of the world's population today is fed by crops grown with synthetic nitrogen fertiliser (Erisman et al. 2008). The downside is that excess nitrogen washes into rivers and seas, causing algae blooms and "dead zones", and making fertiliser uses about 1–2% of the world's energy.
 
 ### Rising yields
 
@@ -115,7 +121,7 @@ Animals use most of the energy in their feed to live and move, so only a part en
 | Tofu | 2 | 2 |
 | Peas | 3 | 0.4 |
 
-Figures are global medians from Poore and Nemecek (2018). There is wide variation between farms: the lowest-impact beef still has higher emissions than the highest-impact peas.
+Figures are global averages (means) from Poore and Nemecek (2018). There is wide variation between farms: the lowest-impact beef still has higher emissions than the highest-impact peas.
 
 ---
 
@@ -174,7 +180,7 @@ Wasted food also wastes the land, water, energy and emissions that went into pro
 
 The world grows enough food to feed everyone: global food supply is about 2,900 kcal per person per day, well above average needs (FAO 2024). Yet about 733 million people faced **hunger** in 2023 (FAO et al. 2024).
 
-Hunger today is mostly a problem of **access**: people are too poor to buy enough food, or conflict, disasters and broken markets stop food reaching them. Most of today's worst hunger is in places affected by war, such as Sudan, Gaza, Yemen and parts of the Sahel. The economist Amartya Sen showed that famines rarely happen in functioning democracies with a free press, because governments there face pressure to respond (Sen 1981).
+Hunger today is mostly a problem of **access**: people are too poor to buy enough food, or conflict, disasters and broken markets stop food reaching them. Most of today's worst hunger is in places affected by war, such as Sudan, Gaza, Yemen and parts of the Sahel. The economist Amartya Sen showed that famines rarely happen in functioning democracies with a free press, because governments there face pressure to respond (Sen 1999).
 
 ---
 
@@ -282,6 +288,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz tech
 - **Lowder, S. K., Skoet, J., & Raney, T.** "The Number, Size, and Distribution of Farms, Smallholder Farms, and Family Farms Worldwide." *World Development* 87, 2016. https://doi.org/10.1016/j.worlddev.2015.10.041
 - **United Nations Environment Programme.** *Food Waste Index Report 2024.* UNEP, 2024. https://www.unep.org/resources/publication/food-waste-index-report-2024
 - **Sen, A.** *Poverty and Famines: An Essay on Entitlement and Deprivation.* Oxford University Press, 1981.
+- **Sen, A.** *Development as Freedom.* Oxford University Press, 1999.
 - **Diamond, J.** *Guns, Germs, and Steel.* W. W. Norton, 1997.
 
 ---

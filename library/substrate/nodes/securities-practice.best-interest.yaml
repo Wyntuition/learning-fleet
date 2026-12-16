@@ -1,0 +1,10 @@
+id: securities-practice.best-interest
+title: "Suitability and Best Interest"
+one_liner: "The customer's investment profile, Regulation Best Interest and Form CRS, FINRA suitability, and the care obligations."
+tier: 3
+level: intermediate
+prerequisites:
+  - securities-practice.opening-accounts
+  - securities-practice.packaged-products
+discipline: securities-practice
+primer_path: library/securities-practice/best-interest.md

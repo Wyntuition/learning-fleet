@@ -1,0 +1,10 @@
+id: fixed-income.municipal-bonds
+title: "Municipal Bonds"
+one_liner: "General obligation and revenue bonds, tax exemption and taxable-equivalent yield, official statements, and MSRB rules."
+tier: 3
+level: intermediate
+prerequisites:
+  - fixed-income.bond-markets-and-issuers
+  - fixed-income.bond-pricing-and-yield
+discipline: fixed-income
+primer_path: library/fixed-income/municipal-bonds.md

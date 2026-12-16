@@ -1,0 +1,9 @@
+id: equity-investing.earnings-quality
+title: Earnings Quality and Accounting Red Flags
+one_liner: "How reported earnings can mislead: accruals, revenue recognition, one-off items, non-GAAP measures, and warning signs in the notes."
+tier: 2
+level: advanced
+prerequisites:
+  - equity-investing.ratio-analysis
+discipline: equity-investing
+primer_path: library/equity-investing/earnings-quality.md

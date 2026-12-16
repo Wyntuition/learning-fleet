@@ -113,3 +113,11 @@ cards:
     bite: "X. Open Questions"
     front: "Name two open questions in electrical safety."
     back: "Better arc flash prediction, and how to train workers for battery, solar and EV charger hazards."
+  - id: site-hazards
+    bite: "Other job-site hazards"
+    front: "At what heights and depths do OSHA construction rules require fall protection and trench protection?"
+    back: "Fall protection at 6 ft or more (1926.501); a protective system for trenches 5 ft deep or more (1926.652)."
+  - id: focus-four
+    bite: "Other job-site hazards"
+    front: "What are OSHA's Focus Four construction hazards?"
+    back: "Falls, struck-by, electrocution, and caught-in or caught-between."

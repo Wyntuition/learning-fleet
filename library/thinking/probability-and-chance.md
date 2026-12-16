@@ -4,13 +4,20 @@ title: Probability and Chance
 status: review
 node: thinking.probability-and-chance
 written: 2026-12-12
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Base-rate trees, micromort and roulette expected values, 8 quiz answers,
+      cards. 0 fixed, 2 left for a person; see
+      reports/fact-check/probability-and-chance.md."
 ---
 # Probability and Chance
 
 Life is full of uncertainty: will it rain, will the treatment work, is this test result right, is this investment worth the risk? Probability is the mathematics of uncertainty. It cannot tell you what will happen next time. It can tell you what to expect over many times, and how to weigh choices when you cannot know the outcome. Our gut feelings about chance are often wrong in regular, predictable ways. This primer gives the basic rules, the most useful tools, and the traps that catch nearly everyone.
 
-Sister primers: [Everyday Numbers, Percentages and Estimates](everyday-numbers.md), [Reading Charts and Data](reading-charts-and-data.md), [How We Think: Heuristics and Biases](thinking-biases.md), [Numbers and Algebra](numbers-and-algebra.md)
+Sister primers: [Everyday Numbers, Percentages and Estimates](everyday-numbers.md), [Reading Charts and Data](reading-charts-and-data.md), [How We Think: Heuristics and Biases](thinking-biases.md), [Numbers and Algebra](numbers-and-algebra.md), [Return, Risk and the Time Value of Money](../equity-investing/return-and-risk.md), [Option Pricing and the Greeks](../derivatives/option-pricing.md), [Portfolio Theory and Asset Pricing](../portfolio-management/portfolio-theory.md), [Portfolio Risk Management](../portfolio-management/risk-management.md)
 
 ---
 

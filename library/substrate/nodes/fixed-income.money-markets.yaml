@@ -1,0 +1,9 @@
+id: fixed-income.money-markets
+title: "Money Markets and Short-Term Debt"
+one_liner: "Treasury bills, commercial paper, certificates of deposit, repurchase agreements, and money market funds."
+tier: 1
+level: intro
+prerequisites:
+  - fixed-income.how-bonds-work
+discipline: fixed-income
+primer_path: library/fixed-income/money-markets.md

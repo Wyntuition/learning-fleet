@@ -1,0 +1,71 @@
+# Flash cards for microcontrollers.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: mcu
+    bite: "A computer on one chip"
+    front: "What is a microcontroller, and what is an embedded system?"
+    back: "A microcontroller is a small computer on one chip. An embedded system is a device with a computer inside that does one job."
+  - id: parts
+    bite: "What is inside"
+    front: "What are the main parts inside a microcontroller?"
+    back: "A processor core, flash for the program, RAM for variables, and peripherals such as GPIO, ADC, timers and serial ports."
+  - id: pull-up
+    bite: "GPIO: switches and LEDs"
+    front: "Why does a switch input need a pull-up resistor?"
+    back: "Without it the pin floats and reads random values; the pull-up holds it at 1 until the switch pulls it to 0."
+  - id: debounce
+    bite: "GPIO: switches and LEDs"
+    front: "What is switch bounce, and how do you debounce it?"
+    back: "Contacts bounce for a few ms, giving many changes. Accept a change only after the input is steady for 10 to 20 ms, or use an RC filter."
+  - id: adc
+    bite: "The ADC: reading voltages"
+    front: "What voltage step does a 12-bit ADC with a 3.3 V reference have?"
+    back: "3.3 ÷ 4096 ≈ 0.8 mV per step."
+  - id: pwm
+    bite: "PWM: making an average voltage"
+    front: "What is the average of a 3.3 V PWM signal at 25% duty cycle?"
+    back: "About 0.8 V (duty cycle times supply)."
+  - id: timer
+    bite: "Timers"
+    front: "A 16 MHz clock has a prescaler of 64. How long is each timer tick?"
+    back: "16,000,000 ÷ 64 = 250,000 ticks per second, so 4 µs per tick."
+  - id: interrupt
+    bite: "Interrupts"
+    front: "What is the difference between polling and an interrupt?"
+    back: "Polling checks an input again and again; an interrupt makes hardware pause the program and run an ISR when the event happens."
+  - id: isr
+    bite: "Interrupts"
+    front: "What is a good pattern for an interrupt service routine?"
+    back: "Do the minimum, such as saving a reading and setting a flag, and let the main program do the slow work."
+  - id: buses
+    bite: "UART, I2C and SPI"
+    front: "How do UART, I2C and SPI differ?"
+    back: "UART: 2 wires, no clock, two devices. I2C: 2 wires, clock, addressed devices. SPI: 4 wires, fast, a select line per device."
+  - id: firmware
+    bite: "Firmware structure"
+    front: "Why use an RTOS instead of a main loop?"
+    back: "It splits the program into tasks with priorities, so urgent tasks always run on time as a device grows."
+  - id: toolchain
+    bite: "Writing and loading code"
+    front: "What does a debugger let you do on a microcontroller?"
+    back: "Pause the program, step line by line and inspect variables and registers on the real hardware."
+  - id: sleep
+    bite: "Sleep modes and batteries"
+    front: "How do battery sensors last for years?"
+    back: "They sleep at microamps most of the time and wake briefly to measure and send."
+  - id: watchdog
+    bite: "Watchdogs and real-time deadlines"
+    front: "What does a watchdog timer do, and what is a real-time system?"
+    back: "It resets the chip if the program stops feeding it. A real-time system must answer by a deadline; a late answer is wrong."
+  - id: how-we-know
+    bite: "VII. How We Know"
+    front: "Which tools show the real signals on a microcontroller's pins?"
+    back: "Oscilloscopes and logic analyzers."
+  - id: misconceptions
+    bite: "VIII. Common Misconceptions"
+    front: "Can a microcontroller pin drive a motor directly?"
+    back: "No. Pins supply only milliamps; a motor needs a transistor driver."
+  - id: open
+    bite: "IX. Open Questions"
+    front: "Name one open question about embedded systems."
+    back: "Securing billions of unpatched devices, how far TinyML can go, or how fast memory-safe languages like Rust spread."

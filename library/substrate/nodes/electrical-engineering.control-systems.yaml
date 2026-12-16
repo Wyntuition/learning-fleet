@@ -8,3 +8,4 @@ prerequisites:
 related:
   - technology.how-machines-work
 discipline: electrical-engineering
+primer_path: library/electrical-engineering/control-systems.md

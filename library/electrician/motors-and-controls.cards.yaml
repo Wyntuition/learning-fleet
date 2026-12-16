@@ -1,0 +1,71 @@
+# Flash cards for motors-and-controls.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: sync-speed
+    bite: "The induction motor"
+    front: "What is the synchronous speed formula, and what is it for a 4-pole motor at 60 Hz?"
+    back: "Ns = 120 × f ÷ P. A 4-pole motor at 60 Hz: 1800 rpm."
+  - id: slip
+    bite: "The induction motor"
+    front: "Why does an induction motor's rotor turn slower than the field?"
+    back: "If it turned at the same speed, the field would not cut the rotor bars and induce current. The difference is slip, about 2 to 5%."
+  - id: service-factor
+    bite: "Reading the nameplate"
+    front: "What does a service factor of 1.15 mean?"
+    back: "The motor can carry 115% of its rated load for a time without damage."
+  - id: locked-rotor
+    bite: "Starting current"
+    front: "How large is a motor's locked-rotor (starting) current?"
+    back: "Often 6 to 8 times its full-load current, until it reaches speed."
+  - id: table-current
+    bite: "Article 430 and the table current"
+    front: "Which current sizes motor conductors and short-circuit protection, and which sizes overloads?"
+    back: "The NEC table full-load current (Table 430.250) for conductors and short-circuit protection; the nameplate current for overloads."
+  - id: sizing
+    bite: "Sizing a motor branch circuit"
+    front: "Size the conductors and inverse time breaker for a motor with a table current of 14 A."
+    back: "Conductors: 14 × 125% = 17.5 A. Breaker: 14 × 250% = 35 A."
+  - id: breaker-larger
+    bite: "Sizing a motor branch circuit"
+    front: "Why may a motor breaker be larger than the conductor ampacity?"
+    back: "The overload relay protects against overload; the breaker only clears short circuits and ground faults and must pass the starting current."
+  - id: overload
+    bite: "Overload protection"
+    front: "At what percent of nameplate current are overloads set?"
+    back: "125% for a service factor of 1.15 or more or a 40 °C rise; 115% for other motors."
+  - id: disconnect
+    bite: "The disconnect"
+    front: "What does in sight mean for a motor disconnect?"
+    back: "Visible and not more than 50 ft away."
+  - id: starter
+    bite: "Contactors and starters"
+    front: "What is a magnetic starter?"
+    back: "A contactor (a switch closed by a coil) plus an overload relay."
+  - id: seal-in
+    bite: "Ladder diagrams and the start-stop circuit"
+    front: "What does the seal-in contact do?"
+    back: "It is in parallel with Start and keeps the coil on after Start is released."
+  - id: three-wire
+    bite: "Ladder diagrams and the start-stop circuit"
+    front: "Why does a three-wire control not restart a motor after a power failure?"
+    back: "The seal-in contact opens when power is lost, so someone must press Start again."
+  - id: reversing
+    bite: "Reversing"
+    front: "How do you reverse a three-phase motor, and why does the starter need an interlock?"
+    back: "Swap any two phases. The interlock stops both contactors from closing and shorting two phases."
+  - id: affinity
+    bite: "Variable frequency drives"
+    front: "What are the affinity laws?"
+    back: "Flow ∝ speed, pressure ∝ speed², power ∝ speed³. At 80% speed a fan needs about 51% power."
+  - id: how-we-know
+    bite: "V. How We Know"
+    front: "Which standard defines US motor nameplate data and service factors?"
+    back: "NEMA MG 1."
+  - id: misconceptions
+    bite: "VI. Common Misconceptions"
+    front: "Does the breaker protect a motor from overload?"
+    back: "No. The overload relay does; the breaker clears short circuits and ground faults."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Name one open question about motors."
+    back: "How fast efficient motors replace induction motors, how to manage drive harmonics, or how well predictive maintenance works."

@@ -1,0 +1,9 @@
+id: equity-investing.cost-of-capital
+title: Cost of Capital
+one_liner: "What investors require: the cost of equity (CAPM and factor models), the cost of debt, and the weighted average cost of capital."
+tier: 3
+level: intermediate
+prerequisites:
+  - equity-investing.return-and-risk
+discipline: equity-investing
+primer_path: library/equity-investing/cost-of-capital.md

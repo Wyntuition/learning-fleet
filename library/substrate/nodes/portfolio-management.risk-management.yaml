@@ -1,0 +1,11 @@
+id: portfolio-management.risk-management
+title: "Portfolio Risk Management"
+one_liner: "Measuring and controlling risk: volatility and tracking error, value at risk and expected shortfall, stress tests, drawdowns, liquidity and leverage, and hedging overlays."
+tier: 4
+level: advanced
+prerequisites:
+  - portfolio-management.asset-allocation
+  - derivatives.hedging
+  - thinking.probability-and-chance
+discipline: portfolio-management
+primer_path: library/portfolio-management/risk-management.md

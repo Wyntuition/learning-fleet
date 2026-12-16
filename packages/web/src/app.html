@@ -29,6 +29,13 @@
   nav a { padding:.3rem .7rem; border-radius:6px; color:var(--muted); text-decoration:none; }
   nav a.on, nav a:hover { background:var(--soft); color:var(--accent); }
   .who { margin-left:auto; color:var(--muted); font-size:.85rem; }
+  .helpbtn { display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%;
+             border:1px solid var(--line); color:var(--accent); text-decoration:none; font-weight:600; flex:none; }
+  .helpbtn:hover { background:var(--soft); } .helpbtn[hidden] { display:inline-flex; visibility:hidden; }
+  .helplist { list-style:none; margin:0; padding:0; }
+  .helplist li { border-bottom:1px solid var(--line); } .helplist li:last-child { border:0; }
+  .helplist a { display:block; padding:.7rem .2rem; text-decoration:none; color:var(--ink); }
+  .helplist a b { color:var(--accent); }
   main { max-width:62rem; margin:1.2rem auto; padding:0 1rem 4rem; }
   h2 { margin:1.4rem 0 .6rem; font-size:1.15rem; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; margin:.7rem 0; }
@@ -58,6 +65,9 @@
   .err { color:var(--bad); } .ok { color:var(--good); }
   .choices { display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0; }
   .choices button.sel { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .tpart { display:flex; align-items:center; gap:.6rem; padding:.5rem 0; border-top:1px solid var(--line); }
+  .idea { border-top:1px solid var(--line); padding:.6rem 0; } .idea:first-child { border-top:0; }
+  .idea .choices { margin:.3rem 0 0; }
   .answer { background:var(--soft); border-radius:8px; padding:.7rem 1rem; margin:.8rem 0; white-space:pre-wrap; }
   .doc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.6rem; }
   .doc table { font-size:.9rem; } .doc pre { overflow:auto; background:var(--bg); padding:.7rem; border-radius:6px; }
@@ -68,7 +78,8 @@
   .finding { font-size:.88rem; padding:.15rem 0; } .finding code { color:var(--muted); }
   pre.schema { white-space:pre-wrap; font-size:.85rem; }
   details.f > summary { cursor:pointer; padding:.3rem 0; }
-  .toast { position:fixed; bottom:1rem; right:1rem; background:var(--ink); color:var(--bg); padding:.6rem 1rem; border-radius:8px; z-index:9; }
+  .toast { position:fixed; bottom:1rem; right:1rem; background:var(--card); color:var(--ink); padding:.6rem 1rem .6rem .8rem; border-radius:8px; z-index:9;
+           border:1px solid var(--line); border-left:4px solid var(--good); box-shadow:0 4px 16px rgba(0,0,0,.25); pointer-events:none; font-size:.92rem; }
   .doc h1, .doc h2, .doc h3, .doc h4 { scroll-margin-top:4.5rem; }
   .doc h2 .sec { font-size:.75rem; font-weight:normal; margin-left:.6rem; vertical-align:middle; padding:.1rem .5rem; }
   .doc h2 .sec.done { background:var(--good); border-color:var(--good); color:var(--on-good); }
@@ -86,7 +97,17 @@
   .bitebar > button { flex:1; min-height:48px; font-size:1rem; }
   .player { flex-basis:100%; display:flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.35rem .5rem; }
   .player .grow { min-width:0; flex:1 1 auto !important; font-size:.82rem; }
-  .player button { flex:none; min-height:40px !important; min-width:4.2rem; }
+  .player { gap:.35rem; }
+  .player button { flex:none; min-height:44px !important; min-width:44px; padding:0 .55rem; }
+  .player .ctl { font-size:1.05rem; line-height:1; }
+  .player .btn { flex:none; min-height:40px; display:inline-flex; align-items:center; }
+  @media (max-width: 480px) { .player .wide { display:none; } }
+  .voicelist { margin-top:.5rem; display:grid; gap:.4rem; }
+  .voicerow { display:flex; align-items:center; gap:.6rem; padding:.5rem; border:1px solid var(--line); border-radius:10px; cursor:pointer; min-height:48px; }
+  .voicerow.on { border-color:var(--accent, currentColor); }
+  .voicerow .grow { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+  .voicerow input { flex:none; width:auto; margin:0; }
+  .voicerow button { flex:none; }
   .doc .speaking { background:var(--soft); box-shadow:0 0 0 .3rem var(--soft); border-radius:4px; }
   .fcard { max-width:40rem; margin-left:auto; margin-right:auto; }
   .fcard .face { font-size:1.15rem; line-height:1.5; margin:.6rem 0 1rem; }
@@ -154,6 +175,15 @@
   ul.alt a { font-weight:600; }
   .seg { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-top:.6rem; }
   .seg button { white-space:nowrap; padding-left:.2rem; padding-right:.2rem; }
+  .seg.two { grid-template-columns:repeat(2,1fr); }
+  ol.gaps { list-style:none; padding:0; margin:.6rem 0; }
+  .gaprow { display:grid; grid-template-columns:5.6rem 4.2rem 1fr 44px; align-items:center; gap:.5rem; padding:.35rem 0; border-bottom:1px solid var(--line); }
+  .gaprow label { font-weight:600; white-space:nowrap; }
+  .gaprow input { width:100%; min-height:44px; text-align:center; padding-left:.2rem; padding-right:.2rem; }
+  .gaprow .muted { line-height:1.25; font-size:.92em; }
+  .gaprow button { width:44px; min-height:44px; padding:0; }
+  ul.when { margin:.3rem 0 .6rem; padding-left:1.2rem; }
+  ul.rules { padding-left:1.2rem; font-size:.92em; }
   .seg button.sel { background:var(--soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
 
   /* ---------- Knowledge ---------- */
@@ -174,9 +204,33 @@
   .kc.out { opacity:.4; }
   .kc .g { font-size:.95rem; }
   .kc .lv { font-size:.72rem; color:var(--muted); }
+  .duelist { margin-top:.6rem; border-top:1px solid var(--line); }
+  .duelist a { display:flex; justify-content:space-between; align-items:center; min-height:44px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit; }
+  .duelist a:last-child { border-bottom:0; }
   .kbar { display:flex; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
   .kbar i { display:block; height:100%; } .kbar .r { background:var(--good); } .kbar .w { background:var(--accent); opacity:.35; }
   .knext li { margin:.4rem 0; }
+  a.card.shelf { display:block; color:var(--ink); text-decoration:none; }
+  a.card.shelf:hover { border-color:var(--accent); }
+  a.card.shelf .bar { margin-top:.5rem; }
+  a.card.shelf .row { flex-wrap:nowrap; } a.card.shelf .grow { min-width:0; }
+  .chev { font-size:1.6rem; color:var(--muted); line-height:1; }
+  .kc.off { opacity:.4; text-decoration:line-through; }
+  /* Manage topics: on/off switches, rows big enough to tap. */
+  .mrow { display:flex; align-items:center; gap:.8rem; min-height:44px; padding:.35rem 0; cursor:pointer; }
+  .mrow .grow { min-width:0; }
+  .mtopics { border-top:1px solid var(--line); margin-top:.5rem; }
+  .mtopics .mrow { border-bottom:1px solid var(--line); }
+  .mtopics .mrow:last-child { border-bottom:0; }
+  .mtopics summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--accent); }
+  .mrow.dim { opacity:.5; cursor:default; }
+  input.switch { appearance:none; -webkit-appearance:none; flex:none; width:48px; height:28px; padding:0; margin:0; border-radius:99px;
+                 background:var(--line); border:0; position:relative; cursor:pointer; transition:background .15s; }
+  input.switch::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff;
+                        box-shadow:0 1px 2px rgba(0,0,0,.3); transition:left .15s; }
+  input.switch:checked { background:var(--accent); }
+  input.switch:checked::after { left:23px; }
+  input.switch:disabled { cursor:default; }
   .klegend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.82rem; color:var(--muted); margin-top:.5rem; }
 
   /* ---------- Phone ---------- */
@@ -187,6 +241,7 @@
     body { font-size:16px; -webkit-text-size-adjust:100%; }
     header { padding:calc(.5rem + env(safe-area-inset-top)) 1rem .5rem; gap:.5rem; }
     header nav, .who { display:none; }
+    .helpbtn { margin-left:auto; width:2.75rem; height:2.75rem; font-size:1.1rem; }
     main, main.wide { margin:.6rem auto; padding:0 .6rem calc(var(--tabs-h) + 2rem + env(safe-area-inset-bottom)); }
     h2 { font-size:1.1rem; }
     .card { padding:.85rem .9rem; border-radius:12px; }
@@ -234,7 +289,7 @@
     .bitehead .btn { padding:.25rem .7rem; font-size:.85rem; min-height:36px; }
     .split { gap:.6rem; }
     .panel { top:auto; }
-    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:center; } /* clear of Back / Next and the player */
+    .toast { left:1rem; right:1rem; bottom:auto; top:calc(3.4rem + env(safe-area-inset-top)); text-align:left; } /* clear of Back / Next and the player */
     .notepanel { left:0; right:0; width:auto; margin:0; border-radius:14px 14px 0 0;
                  bottom:0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); }
     .bitebar { bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding:.5rem 0; }
@@ -263,6 +318,7 @@
     input, select, textarea { font-size:16px; } /* stops iOS zooming into fields */
     .choices button { min-width:3rem; }
     .kc { min-height:44px; }
+    input.switch { min-height:0; }
     .kdom > summary { min-height:56px; }
   }
   @media (display-mode: standalone) { header h1 { font-size:1.05rem; } }
@@ -273,6 +329,7 @@
   <h1>Learning Fleet</h1>
   <nav id="nav"></nav>
   <span class="who" id="who"></span>
+  <a class="helpbtn" id="helpBtn" href="#help" hidden aria-label="How this works" title="How this works">?</a>
 </header>
 <main id="main">Loading…</main>
 <nav id="tabs" aria-label="Main"></nav>
@@ -291,15 +348,15 @@ async function api(path, body) {
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
 }
-function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 async function act(fn) { try { return await fn(); } catch (e) { toast(e.message); } }
 async function refresh() { O = await api("/api/overview"); $("#who").textContent = O.user ? O.user : `learner: ${O.learner}`; }
 
-const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable", "good"] };
+const MASTERY = { unread: ["unread", ""], unchecked: ["read, not self-checked", "warn"], gap: ["gap", "bad"], shaky: ["shaky", "warn"], solid: ["solid", "good"], durable: ["durable / done", "good"] };
 const mastPill = (m) => `<span class="pill ${MASTERY[m][1]}">${MASTERY[m][0]}</span>`;
 const bar = (v, t) => `<div class="bar"><i style="width:${t ? Math.round(100 * v / t) : 0}%"></i></div>`;
 
-const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["knowledge", "Knowledge"], ["search", "Search"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
+const NAV = [["today", "Today"], ["cards", "Cards"], ["path", "Path"], ["topics", "All topics"], ["manage", "Manage topics"], ["knowledge", "Knowledge"], ["schedule", "Review schedule"], ["search", "Search"], ["help", "Help"], ["library", "Library health"], ["signoff", "Sign off"], ["build", "Build"], ["schema", "Doc schema"]];
 const docHref = (path, at) => `#doc=${encodeURIComponent(path)}${at ? `&at=${encodeURIComponent(at)}` : ""}`;
 const rereadLink = (s) => (s ? ` <a href="${docHref(s.path, s.slug)}">→ reread “${esc(s.title)}”</a>` : "");
 // Phone: the first four views are tabs; the rest are under "More".
@@ -322,6 +379,7 @@ const ADMIN_ONLY = new Set(["signoff", "build", "users"]);
 function navItems() {
   const items = NAV.filter(([id]) => O?.admin !== false || !ADMIN_ONLY.has(id));
   if (O?.auth && O?.admin) items.push(["users", "Users"]);
+  if (canListen()) items.push(["voice", "Listen voice"]);
   if (O?.auth) items.push(["account", "Account"]);
   return items;
 }
@@ -338,7 +396,7 @@ function renderNav(active) {
     `<a class="muted" style="border:0">${O?.user ? `Signed in as ${esc(O.user)}` : `learner: ${esc(O?.learner ?? "")}`}</a>`;
   toggleMore(false);
 }
-const TITLES = { doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
+const TITLES = { voice: "Listen voice", teach: "Teach it back", doc: "Reader", bites: "Reading", quiz: "Self-check", review: "Review", placement: "Placement test", verify: "Sign off", library: "Library health" };
 function setTitle(name) {
   const label = TITLES[name] ?? NAV.concat([["users", "Users"], ["account", "Account"]]).find(([id]) => id === name)?.[1] ?? "Learning Fleet";
   $("header h1").textContent = isPhone() ? label : "Learning Fleet";
@@ -351,7 +409,7 @@ function goalPicker() {
 }
 async function setGoal() {
   const id = $("#goalSel").value; if (!id || id === O.goal?.id) return;
-  await act(async () => { O = await api("/api/goal", { id }); toast("Goal set"); route(); });
+  await act(async () => { O = await api("/api/goal", { id }); toast(`Goal set: ${O.goal?.title ?? ""}`); route(); });
 }
 /** One main action for a topic (the step that fits where the learner is), and the rest in a "⋯" menu. */
 function topicActions(t) {
@@ -361,6 +419,7 @@ function topicActions(t) {
     : `<a class="btn primary" href="${readHref(t.primer_path)}">${t.status === "reading" ? "Continue" : "Read"}</a>`;
   const items = [];
   if (read) items.push(`<a href="${readHref(t.primer_path)}">Read again</a>`);
+  items.push(`<a href="#teach=${t.id}">Teach it back</a>`);
   if (!read && t.status === "unread" && !t.pretested && t.has_questions) items.push(`<a href="#quiz=${t.id}&mode=pretest">Guess first (pretest)</a>`);
   if (!read) items.push(`<a href="#quiz=${t.id}&mode=quiz">Self-check now</a>`);
   items.push(`<a href="${docHref(t.primer_path)}">Full page</a>`);
@@ -381,16 +440,32 @@ function viewToday() {
     <div id="goalChange" hidden style="margin-top:.6rem"><div class="muted">Pick a new goal. Your progress on each topic is kept.</div>${goalPicker()}</div></div>`;
   if (O.due.length) {
     h += `<div class="card"><div class="row"><div class="grow"><b>${O.due.length} review${O.due.length > 1 ? "s" : ""} due</b>
-      <div class="muted">${O.due.map((d) => esc(d.title) + (d.overdue_days ? ` (${d.overdue_days}d late)` : "")).join(" · ")}</div></div>
-      <a class="btn primary" href="#review">Start review</a></div></div>`;
+      <div class="muted">${O.due.length > 1 ? "Start review mixes them all, or tap one topic." : esc(O.due[0].title)}</div></div>
+      <a class="btn primary" href="#review">Start review</a></div>
+      ${O.due.length > 1 ? `<div class="duelist">${O.due.map((d) => `<a href="#review=${encodeURIComponent(d.id)}"><span>${esc(d.title)}</span>${d.overdue_days ? `<span class="pill warn">${d.overdue_days}d late</span>` : ""}</a>`).join("")}</div>` : ""}</div>`;
   }
   if (O.cards_due) {
-    h += `<div class="card"><div class="row"><div class="grow"><b>${O.cards_due} card${O.cards_due > 1 ? "s" : ""} due</b>
-      <div class="muted">Flash cards from what you read. About ${Math.max(1, Math.round(O.cards_due * 8 / 60))} min.</div></div>
-      <a class="btn primary" href="#cards">Start cards</a></div></div>`;
+    // Goal cards first (Start cards); every shelf with cards due is one tap away.
+    const g = O.goal_cards_due ?? 0, all = O.cards_due;
+    const mins = (n) => Math.max(1, Math.round(n * 8 / 60));
+    const shelves = O.cards_by_shelf ?? [];
+    h += `<div class="card"><div class="row"><div class="grow"><b>${all} card${all > 1 ? "s" : ""} due</b>
+      <div class="muted">${g ? `${g} for your goal. About ${mins(g)} min.` : `None from your goal today. About ${mins(all)} min.`}</div></div>
+      <a class="btn primary" href="${g ? "#cards=goal" : "#cards"}">Start cards</a></div>
+      ${shelves.length > 1 || (g && g < all) ? `<div class="duelist">${shelves.map((x) => `<a href="#cards=shelf:${encodeURIComponent(x.id)}"><span>${esc(x.title)}</span><span class="pill">${x.due}</span></a>`).join("")}<a href="#cards"><span>All cards</span><span class="pill">${all}</span></a></div>` : ""}</div>`;
   }
   if (n) h += nextUpCard(n);
+  else if (O.path_off_left) h += `<div class="card"><b>The rest of this goal is turned off.</b>
+    <div class="muted">${O.path_off_left} topic${O.path_off_left > 1 ? "s" : ""} on this path ${O.path_off_left > 1 ? "are" : "is"} off. Turn ${O.path_off_left > 1 ? "them" : "it"} on again, or pick a new goal above.</div>
+    <a class="btn" href="#manage" style="margin-top:.5rem">Manage topics</a></div>`;
   else h += `<div class="card"><b>Goal complete.</b> <span class="muted">Pick a new goal above, or keep up your reviews.</span>${O.due.length ? shortOnTime() : ""}</div>`;
+  if (O.foundations) {
+    // A nudge to keep building the foundations alongside the goal (not a second goal).
+    const f = O.foundations;
+    h += `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Build your foundations</div>
+      <div class="muted">${f.read} of ${f.topics} foundation topics read. Next: <b>${esc(f.next.title)}</b></div></div>
+      <a class="btn" href="${readHref(f.next.primer_path)}">${f.next.reading ? "Continue" : "Read"}</a></div></div>`;
+  }
   if (O.placement > 0) {
     h += `<div class="card"><div class="row"><div class="grow"><b>Already know some of this?</b>
       <div class="muted">Test out of topics you know: 2 questions on each of the ${O.placement} topic${O.placement > 1 ? "s" : ""} you have not checked. Score 85% or more and that topic counts as read.</div></div>
@@ -403,12 +478,6 @@ function viewToday() {
   if (O.trouble.length) {
     h += `<div class="card"><b>Questions that keep tripping you</b><div class="muted">Missed at least 3 times. Often the doc is unclear, not you; leave a note if so.</div><ul>
       ${O.trouble.map((t) => `<li>${esc(t.prompt)} <span class="muted">(${esc(t.title)}, missed ${t.misses}/${t.attempts})</span>${rereadLink(t.section)}</li>`).join("")}</ul></div>`;
-  }
-  if (O.knowledge) {
-    const k = O.knowledge;
-    h += `<div class="card"><div class="row"><div class="grow"><div class="eyebrow">Your map of knowledge</div><b>${esc(k.profile)}</b>
-      <div class="muted">${k.read} read · ${k.written} ready to read · ${k.topics} in all</div>${kbar(k)}</div>
-      <a class="btn small" href="#knowledge">Open</a></div></div>`;
   }
   if (O.notes_open) h += `<div class="card"><a href="#library">${O.notes_open} open confusion note(s)</a> <span class="muted">are listed under Library health.</span></div>`;
   h += `<h2>Progress</h2><div class="stats">
@@ -423,13 +492,87 @@ function viewToday() {
   return h;
 }
 
+/* ---------- Review schedule (setting) ---------- */
+const PRESET_GAPS = [5, 14];
+const MAX_GAPS = 10;
+const daysText = (d) => d % 7 === 0 && d >= 14 ? `${d / 7} weeks` : d === 7 ? "1 week" : `${d} day${d === 1 ? "" : "s"}`;
+const planText = (g) => g.map((d, i) => `${i ? "then " : ""}${daysText(d)}`).join(", ") + ", then done";
+const reviewPlan = () => O?.review_plan ?? { mode: "growing", gaps_days: PRESET_GAPS };
+/** When the first review of something learned today comes: "tomorrow" or "in 5 days". */
+const firstReviewText = () => { const rp = reviewPlan(); return rp.mode === "fixed" && rp.gaps_days[0] !== 1 ? `in ${daysText(rp.gaps_days[0])}` : "tomorrow"; };
+const shortDate = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+let RP = null; // draft of the review schedule screen: { mode, gaps }
+function viewSchedule() {
+  const rp = reviewPlan();
+  RP = { mode: rp.mode, gaps: [...rp.gaps_days] };
+  return `<div id="sched"></div>`;
+}
+function gapsValid(g) { return g.length >= 1 && g.length <= MAX_GAPS && g.every((d) => Number.isInteger(d) && d >= 1 && d <= 365); }
+function renderSchedule() {
+  const el = $("#sched");
+  if (!el) return;
+  const saved = reviewPlan();
+  const fixed = RP.mode === "fixed";
+  const dirty = RP.mode !== saved.mode || (fixed && RP.gaps.join() !== saved.gaps_days.join());
+  const ok = !fixed || gapsValid(RP.gaps);
+  // Example dates for something learned today.
+  let when = "";
+  if (fixed && ok) {
+    let d = new Date();
+    when = RP.gaps.map((g, i) => { d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + g); return `<li>Review ${i + 1}: <b>${shortDate(d)}</b></li>`; }).join("") + `<li>Then done</li>`;
+  }
+  el.innerHTML = `<div class="card"><h2 style="margin-top:0">Review schedule</h2>
+    <p class="muted" style="margin-top:0">How topic reviews and flash cards are spaced after you learn something.</p>
+    <div class="seg two" role="group" aria-label="Review schedule">
+      <button class="${fixed ? "" : "sel"}" aria-pressed="${!fixed}" onclick="RP.mode='growing';renderSchedule()">Growing gaps</button>
+      <button class="${fixed ? "sel" : ""}" aria-pressed="${fixed}" onclick="RP.mode='fixed';renderSchedule()">Fixed plan</button></div>
+    ${fixed ? `
+      <p>Review after each gap in turn. Pass the last review and it is <b>done</b>: it does not come back.</p>
+      <ol class="gaps">${RP.gaps.map((g, i) => `<li class="gaprow">
+        <label for="gap${i}">Review ${i + 1}</label>
+        <input id="gap${i}" type="number" inputmode="numeric" min="1" max="365" step="1" value="${g}" aria-label="Review ${i + 1}: days" oninput="RP.gaps[${i}]=Number(this.value);renderScheduleSoon(${i})">
+        <span class="muted">days after ${i ? `review ${i}` : "you learn it"}</span>
+        ${RP.gaps.length > 1 ? `<button class="small" aria-label="Remove review ${i + 1}" onclick="RP.gaps.splice(${i},1);renderSchedule()">✕</button>` : ""}</li>`).join("")}</ol>
+      <div class="row">
+        ${RP.gaps.length < MAX_GAPS ? `<button class="small" onclick="RP.gaps.push(Math.min(365, (RP.gaps.at(-1) || 7) * 2));renderSchedule()">+ Add a review</button>` : ""}
+        <button class="small" onclick="RP.gaps=[...PRESET_GAPS];renderSchedule()">Use 5 days, 2 weeks</button></div>
+      ${ok ? `<div class="muted" style="margin-top:.6rem">Learn something today and it comes back:</div><ul class="when">${when}</ul>`
+        : `<p class="err">Each gap must be a whole number of days from 1 to 365.</p>`}
+      <ul class="muted rules">
+        <li>Pass a review (85% or more on a topic, Good or Easy on a card): on to the next gap.</li>
+        <li>Partly right (60–84% on a topic): the same review again after the first gap.</li>
+        <li>Missed (below 60%, or Again on a card): the plan starts again.</li></ul>`
+    : `<p>Like Anki and SuperMemo. Each review you pass makes the next gap longer (about 1, 3, 8, 20, 50 days), up to a year. A miss brings it back the next day. Nothing is ever done, so you keep what you learn for years.</p>`}
+    <div class="row" style="margin-top:.8rem">
+      <button class="primary" ${dirty && ok ? "" : "disabled"} onclick="saveSchedule()">${dirty ? "Save" : "Saved"}</button>
+      <a class="btn" href="#today">Back</a></div>
+    <p class="muted">A change applies from each item's next review.${saved.mode === "fixed" && !fixed ? " Topics and cards that are done come back on growing gaps." : ""}</p></div>`;
+}
+let rsTimer = 0;
+/** Re-render after typing stops, then put the cursor back in the same field. */
+function renderScheduleSoon(i) {
+  clearTimeout(rsTimer);
+  rsTimer = setTimeout(() => { const pos = $(`#gap${i}`) === document.activeElement; renderSchedule(); if (pos) { const f = $(`#gap${i}`); f.focus(); const v = f.value; f.value = ""; f.value = v; } }, 400);
+}
+async function saveSchedule() {
+  const body = { mode: RP.mode, gaps_days: RP.mode === "fixed" ? RP.gaps : reviewPlan().gaps_days };
+  const r = await act(() => api("/api/review-plan", body));
+  if (!r) return;
+  O = r;
+  toast(r.resumed ? `Saved. ${r.resumed} done item${r.resumed > 1 ? "s" : ""} came back on growing gaps.` : "Review schedule saved.");
+  RP = { mode: O.review_plan.mode, gaps: [...O.review_plan.gaps_days] };
+  renderSchedule();
+}
+
 /** Time-boxed plan: due reviews first, then the sections that fit, then a self-check. */
 const shortOnTime = () => `<div class="shorttime"><div class="muted">Short on time? Get a plan that fits:</div>
   <div class="seg" role="group" aria-label="Session length">${[15, 30, 45, 60].map((m) => `<button onclick="planSession(${m}, this)">${m} min</button>`).join("")}</div><div id="plan"></div></div>`;
 /** The next topic on the path, with one main action that fits where the learner is. */
 function nextUpCard(n) {
   const total = n.sections_total, done = n.sections_read;
-  let h = `<div class="card nextup"><div class="eyebrow">Next topic</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+  const gw = O.groundwork;
+  let h = `<div class="card nextup"><div class="eyebrow">Next topic${gw ? ` · groundwork from ${esc(gw.shelf)}` : ""}</div><h2 style="margin:.15rem 0 .2rem">${esc(n.title)}</h2>
+    ${gw ? `<p class="muted" style="margin:.2rem 0">Your goal builds on this. ${gw.left} groundwork topic${gw.left > 1 ? "s come" : " comes"} first${gw.goal_shelf ? `, then ${esc(gw.goal_shelf)}` : ""}. See the order on <a href="#path">Path</a>.</p>` : ""}
     ${n.one_liner ? `<p class="muted" style="margin:.2rem 0 .7rem">${esc(n.one_liner)}</p>` : ""}
     ${n.weak_prereqs.map((w) => `<p class="err">Prerequisite "${esc(w)}" scored low last time; review it before building on it.</p>`).join("")}`;
   if (n.planned) return h + `<p class="warn">Planned: its primer isn't written yet. Use the Build tab to author it.</p></div>`;
@@ -464,8 +607,8 @@ async function planSession(minutes, btn) {
 
 /* ---------- Path / topics ---------- */
 function topicRow(t) {
-  const when = t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
-  return `<tr><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}</td>
+  const when = t.done ? `<span class="pill good">review plan done</span>` : t.due ? (t.due <= O.today ? `<span class="pill bad">due now</span>` : `<span class="pill">${esc(t.due)}</span>`) : "";
+  return `<tr${t.on ? "" : ` class="muted"`}><td data-label="Topic">${esc(t.title)} ${t.planned ? `<span class="pill">planned</span>` : ""}${t.on ? "" : ` <span class="pill">off</span>`}</td>
     <td data-label="Progress">${t.status === "reading" ? `<span class="pill blue">reading</span> ` : ""}${mastPill(t.mastery)} ${t.overconfident ? `<span class="pill warn">overconfident</span>` : ""}</td>
     <td data-label="Last score">${t.last_score === null ? "" : pct(t.last_score)}</td><td data-label="Review">${when}</td>
     <td class="row acts">${t.planned ? "" : topicActions(t)}</td></tr>`;
@@ -476,18 +619,65 @@ function viewPath() {
   if (!O.goal) return `<div class="card">No goal yet. ${goalPicker()}</div>`;
   return `<h2 style="margin-top:0">${esc(O.goal.title)}</h2><div class="card"><table>${tableHead}${O.path.map(topicRow).join("")}</table></div>`;
 }
-function viewTopics() {
-  let h = "";
+/** Topics tab: a list of shelves; tap one to see its topics by tier. */
+function viewTopics(shelfId) {
+  const d = shelfId && O.disciplines.find((x) => x.id === shelfId);
+  if (d) return viewShelf(d);
+  const offNote = O.off_topics ? `${O.off_topics} topic${O.off_topics > 1 ? "s are" : " is"} turned off and not shown.` : "Turn off shelves or topics you do not want to see now.";
+  let h = `<div class="card"><div class="row"><div class="grow muted">${offNote}</div><a class="btn small" href="#manage">Manage topics</a></div></div>`;
+  for (const x of O.disciplines) {
+    const ts = O.all.filter((t) => t.discipline === x.id && t.on);
+    if (!ts.length) continue;
+    const written = ts.filter((t) => !t.planned).length;
+    const read = ts.filter((t) => ["read", "practiced"].includes(t.status)).length;
+    const due = ts.filter((t) => t.due && t.due <= O.today).length;
+    h += `<a class="card shelf" href="#topics=${encodeURIComponent(x.id)}"><div class="row"><div class="grow"><b>${esc(x.title)}</b>
+      <div class="muted">${read} of ${ts.length} read${written < ts.length ? ` · ${ts.length - written} planned` : ""}${due ? ` · <span class="pill bad">${due} due</span>` : ""}</div></div>
+      <span class="chev" aria-hidden="true">›</span></div>${bar(read, ts.length)}</a>`;
+  }
+  return h;
+}
+function viewShelf(d) {
+  const ts = O.all.filter((t) => t.discipline === d.id && t.on);
+  let h = `<p style="margin:0 0 .4rem"><a href="#topics">← All shelves</a></p><h2 style="margin-top:0">${esc(d.title)}</h2>
+    ${d.description ? `<p class="muted" style="margin-top:-.2rem">${esc(d.description)}</p>` : ""}`;
+  if (!d.on || !ts.length) return h + `<div class="card">This shelf is turned off. <a href="#manage">Manage topics</a></div>`;
+  for (const tier of [1, 2, 3, 4]) {
+    const row = ts.filter((t) => t.tier === tier);
+    if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
+  }
+  const off = O.all.filter((t) => t.discipline === d.id && !t.on).length;
+  if (off) h += `<p class="muted">${off} topic${off > 1 ? "s" : ""} on this shelf ${off > 1 ? "are" : "is"} off. <a href="#manage">Manage topics</a></p>`;
+  return h;
+}
+
+/* ---------- Manage topics (turn shelves and topics on or off) ---------- */
+const mOpen = new Set();
+function viewManage() {
+  let h = `<div class="card"><h2 style="margin-top:0">Manage topics</h2>
+    <p class="muted" style="margin:.2rem 0 0">Turn off a shelf or a topic that you do not want to see now. A topic that is off is not shown in Today, All topics, reviews, cards or "Learn a little next". Your progress stays. You can turn it on again at any time, and you can still find it with Search.</p></div>`;
   for (const d of O.disciplines) {
     const ts = O.all.filter((t) => t.discipline === d.id);
     if (!ts.length) continue;
-    h += `<h2>${esc(d.title)}</h2>`;
-    for (const tier of [1, 2, 3, 4]) {
-      const row = ts.filter((t) => t.tier === tier);
-      if (row.length) h += `<div class="card"><div class="muted">Tier ${tier} · ${esc(d.tiers[tier])}</div><table>${tableHead}${row.map(topicRow).join("")}</table></div>`;
-    }
+    const on = ts.filter((t) => t.on).length;
+    h += `<div class="card"><label class="mrow"><div class="grow"><b>${esc(d.title)}</b>
+        <div class="muted">${d.on ? `${on} of ${ts.length} topics on` : "Shelf off"}</div></div>
+        <input type="checkbox" class="switch" role="switch" aria-label="${esc(d.title)}" ${d.on ? "checked" : ""} onchange="setOn('discipline', '${esc(d.id)}', this.checked)"></label>
+      <details class="mtopics" data-id="${esc(d.id)}" ${mOpen.has(d.id) ? "open" : ""} ontoggle="this.open ? mOpen.add(this.dataset.id) : mOpen.delete(this.dataset.id)">
+        <summary>Choose topics</summary>
+        ${ts.map((t) => `<label class="mrow ${d.on ? "" : "dim"}"><span class="grow">${esc(t.title)}${t.planned ? ` <span class="pill">planned</span>` : ""}</span>
+          <input type="checkbox" class="switch" role="switch" aria-label="${esc(t.title)}" ${t.on ? "checked" : ""} ${d.on ? "" : "disabled"} onchange="setOn('topic', '${esc(t.id)}', this.checked)"></label>`).join("")}
+      </details></div>`;
   }
   return h;
+}
+async function setOn(kind, id, on) {
+  await act(async () => {
+    O = await api("/api/topics/on", { kind, id, on });
+    const y = scrollY;
+    $("#main").innerHTML = viewManage();
+    scrollTo(0, y);
+  });
 }
 
 /* ---------- Knowledge map ---------- */
@@ -498,7 +688,7 @@ const LEVELS = { intro: "intro", intermediate: "intermediate", advanced: "advanc
 const kbar = (c) => `<div class="kbar" title="${c.read} read, ${c.written} written, ${c.topics} in all">
   <i class="r" style="width:${c.topics ? 100 * c.read / c.topics : 0}%"></i><i class="w" style="width:${c.topics ? 100 * (c.written - c.read) / c.topics : 0}%"></i></div>`;
 function kChip(t) {
-  const cls = ["kc", t.foundation ? "found" : "", t.selected ? "" : "out", t.primer_path ? "" : "planned"].join(" ");
+  const cls = ["kc", t.foundation ? "found" : "", t.selected ? "" : "out", t.primer_path ? "" : "planned", t.off ? "off" : ""].join(" ");
   if (!t.primer_path) return `<span class="${cls}" title="Planned: no primer yet">${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></span>`;
   const [g, c] = KGLYPH[t.mastery] ?? KGLYPH.unread;
   return `<a class="${cls}" href="${readHref(t.primer_path)}"><span class="g" style="color:${c}" aria-label="${esc(t.mastery)}">${g}</span>${esc(t.title)} <span class="lv">${LEVELS[t.level]}</span></a>`;
@@ -543,10 +733,11 @@ async function startPlacement() {
   Q = { ...d, mode: "placement", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Placement: ${d.topics} topic(s), mixed` };
   renderQuiz();
 }
-async function startReview() {
-  const d = await api("/api/review");
+async function startReview(topic = "") {
+  const d = await api(`/api/review${topic ? `?topic=${encodeURIComponent(topic)}` : ""}`);
   if (!d.items.length) { $("#main").innerHTML = `<div class="card">Nothing due.</div>`; return; }
-  Q = { ...d, mode: "quiz", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: `Review: ${d.topics} topic(s), mixed` };
+  const one = topic && O.due.find((x) => x.id === topic);
+  Q = { ...d, mode: "quiz", idx: 0, phase: "ask", answers: [], cur: { response: "", confidence: 0 }, title: one ? `Review: ${one.title}` : `Review: ${d.topics} topic(s), mixed` };
   renderQuiz();
 }
 function renderQuiz() {
@@ -596,10 +787,115 @@ async function renderResults(m) {
       : Q.mode === "placement" ? `<p>${x.placement === "pass" ? `<span class="pill good">Tested out</span> Marked read; first review ${esc(x.due)}.`
         : x.placement === "skim" ? `<span class="pill warn">Partly known</span> Skim the primer, focusing on the sections above, then self-check.`
         : `<span class="pill">Read it</span> Read this one in full.`}</p>`
+      : x.done ? `<p><span class="pill good">Done</span> You passed every review of your plan. This topic will not come back for review.</p>`
       : `<p>${mastPill(x.mastery)} Next review ${esc(x.due)} (in ${x.due_in_days} day${x.due_in_days === 1 ? "" : "s"}).
-        ${x.mastery === "gap" ? "Reread the sections behind the missed questions." : x.mastery === "shaky" ? "Partly there; skim what you missed." : "Recalled; the gap before the next review grows."}</p>`}
+        ${x.mastery === "gap" ? `Reread the sections behind the missed questions.${x.plan ? " The review plan starts again." : ""}`
+          : x.mastery === "shaky" ? `Partly there; skim what you missed.${x.plan ? " This review comes back soon." : ""}`
+          : x.plan ? `Review ${x.plan.step + 1} of ${x.plan.reviews} is next.` : "Recalled; the gap before the next review grows."}</p>
+        <p><a class="btn" href="#teach=${x.nodeId}">Teach it back</a> <span class="muted">explain it from memory; it shows what you can say in your own words</span></p>`}
     </div>`).join("") + `<a class="btn primary" href="#today">Done</a>`;
   Q = null;
+}
+
+/* ---------- Teach it back: explain from memory, then rate idea by idea ---------- */
+let T = null;
+const tKey = () => `teach:${T.nodeId}:${T.part ?? "all"}`;
+const tPart = () => (T.part ? T.parts.find((p) => p.id === T.part) : null);
+const tIdeas = () => (T.part ? tPart().ideas : T.parts.flatMap((p) => p.ideas));
+const scorePill = (s) => (s === null ? `<span class="pill blue">new</span>` : `<span class="pill ${s >= .85 ? "good" : s >= .6 ? "warn" : "bad"}">${pct(s)}</span>`);
+async function viewTeach(nodeId, part) {
+  const d = await api(`/api/teachback?node=${encodeURIComponent(nodeId)}`);
+  T = { ...d, phase: part === undefined ? "pick" : "write", part: part === undefined ? null : part || null, text: "", ratings: {}, grade: null, busy: false };
+  if (T.phase === "write") T.text = localStorage.getItem(tKey()) || "";
+  renderTeach();
+}
+function teachStart(part) {
+  T.part = part; T.phase = "write"; T.ratings = {}; T.grade = null;
+  T.text = localStorage.getItem(tKey()) || "";
+  renderTeach(); scrollTo(0, 0);
+}
+function renderTeach() {
+  const m = $("#main");
+  const head = `<div class="muted">${esc(T.title)}${T.part ? ` · ${esc(tPart().title)}` : T.phase === "pick" ? "" : " · whole topic"}</div>`;
+  if (T.phase === "pick") {
+    const total = T.parts.reduce((a, p) => a + p.ideas.length, 0);
+    const row = (id, title, n, score, hint) => `<div class="tpart">
+      <div style="flex:1;min-width:0"><b>${esc(title)}</b><div class="muted">${n} idea${n === 1 ? "" : "s"}${hint ? ` · ${hint}` : ""}</div></div>
+      ${score}<button class="${id === T.suggested ? "primary" : ""}" onclick='teachStart(${JSON.stringify(id)})'>Start</button></div>`;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Teach it back</h2>
+      <p>Explain it from memory, as if to a friend who has not read it. No notes. Then check what you covered, idea by idea.
+      Putting it in your own words shows what you really know, and the effort helps it stick.</p>
+      <p class="muted">Pick one part for a short session (about 5 minutes), or the whole topic.${T.grader ? " You can check your explanation with AI, or grade it yourself." : ""}</p>
+      ${T.parts.map((p) => row(p.id, p.title, p.ideas.length, scorePill(p.score), p.id === T.suggested ? "suggested" : "")).join("")}
+      ${row(null, "Whole topic", total, "", "about 15 to 20 minutes")}
+      </div>
+      ${T.history.length ? `<div class="card"><b>Recent</b><ul>${T.history.map((h) => `<li>${esc(h.date)} · ${esc(h.part_title)} · ${pct(h.score)}${h.graded_by === "model" ? " · AI checked" : ""}</li>`).join("")}</ul></div>` : ""}
+      <a href="#today">Back</a>`;
+    return;
+  }
+  if (T.phase === "write") {
+    const what = T.part ? `“${esc(tPart().title)}” in ${esc(T.title)}` : esc(T.title);
+    const words = T.text.trim() ? T.text.trim().split(/\s+/).length : 0;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Explain ${what}</h2>
+      <p class="muted">Say what the main ideas are, why they are true, and how they connect. Use an example if you can. Do not look back at the primer.</p>
+      <textarea id="tText" rows="12" placeholder="Start with the big idea, then the details…">${esc(T.text)}</textarea>
+      <div class="muted" id="tCount">${words} word${words === 1 ? "" : "s"}</div>
+      <div class="row" style="margin-top:.6rem">
+        ${T.grader ? `<button class="primary" id="tAI" onclick="teachGradeAI()" ${words ? "" : "disabled"}>${T.busy ? "Checking…" : "Check with AI"}</button>` : ""}
+        <button class="${T.grader ? "" : "primary"}" id="tSelf" onclick="teachSelf()" ${words ? "" : "disabled"}>Grade myself</button>
+      </div></div><a href="#" onclick="teachPick();return false">Back to parts</a>`;
+    $("#tText").oninput = (e) => {
+      T.text = e.target.value; localStorage.setItem(tKey(), T.text);
+      const n = T.text.trim() ? T.text.trim().split(/\s+/).length : 0;
+      $("#tCount").textContent = `${n} word${n === 1 ? "" : "s"}`;
+      for (const b of [$("#tAI"), $("#tSelf")]) if (b && !T.busy) b.disabled = !n;
+    };
+    return;
+  }
+  if (T.phase === "rate") {
+    const ideas = tIdeas();
+    const g = T.grade;
+    const left = ideas.filter((i) => T.ratings[i.id] === undefined).length;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">${g ? "AI check" : "Check what you covered"}</h2>
+      ${g ? `<p>${esc(g.feedback)}</p>${g.errors.length ? `<p><b>To fix</b></p><ul>${g.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        <p class="muted">The AI set each rating below. Change any you disagree with, then save.</p>`
+      : `<p class="muted">For each idea, did your explanation say it, in any words? Be honest: a rating is for you, not a grade.</p>`}
+      <details><summary>Your explanation</summary><div class="answer">${esc(T.text)}</div></details>
+      ${ideas.map((i) => `<div class="idea"><div>${esc(i.idea)}</div>${g?.notes?.[i.id] ? `<div class="muted">${esc(g.notes[i.id])}</div>` : ""}
+        <div class="choices">${[[0, "Missed"], [1, "Partly"], [2, "Got it"]].map(([v, l]) => `<button class="${T.ratings[i.id] === v ? "sel" : ""}" onclick='teachRate(${JSON.stringify(i.id)}, ${v})'>${l}</button>`).join("")}</div></div>`).join("")}
+      <button class="primary fullphone" onclick="teachSave()" ${left ? "disabled" : ""}>${left ? `Rate ${left} more` : "Save"}</button></div>
+      <a href="#" onclick="T.phase='write';renderTeach();return false">Back to my explanation</a>`;
+    return;
+  }
+  if (T.phase === "done") {
+    const r = T.result;
+    const next = r.view.suggested && r.view.suggested !== T.part ? r.view.parts.find((p) => p.id === r.view.suggested) : null;
+    m.innerHTML = `${head}<div class="card"><h2 style="margin-top:0">Saved</h2>
+      <div class="row">${scorePill(r.score)} <span class="muted">${r.missed.length ? `${r.missed.length} idea${r.missed.length === 1 ? "" : "s"} to review` : "you covered every idea"}</span></div>
+      ${r.missed.length ? `<ul>${r.missed.map((i) => `<li>${i.rating === 1 ? "Partly: " : ""}${esc(i.idea)}${i.bite ? ` <a href="${bitesHref(T.primer_path, i.bite.id)}">→ reread “${esc(i.bite.title)}”</a>` : ""}</li>`).join("")}</ul>` : ""}
+      <p class="muted">Teach-backs do not change your review dates. They show which ideas you can explain, part by part.</p>
+      <div class="row">${next ? `<button class="primary" onclick='T.view=null;teachStart(${JSON.stringify(next.id)})'>Next: ${esc(next.title)}</button>` : ""}
+      <button onclick="teachPick()">All parts</button><a class="btn" href="#today">Done</a></div></div>`;
+  }
+}
+function teachPick() { act(() => viewTeach(T.nodeId)).then(() => scrollTo(0, 0)); }
+function teachSelf() { T.grade = null; T.ratings = {}; T.phase = "rate"; renderTeach(); scrollTo(0, 0); }
+function teachRate(id, v) { T.ratings[id] = v; const y = scrollY; renderTeach(); scrollTo(0, y); }
+async function teachGradeAI() {
+  if (T.busy) return;
+  T.busy = true; renderTeach();
+  const g = await act(() => api("/api/teachback/grade", { nodeId: T.nodeId, part: T.part, text: T.text }));
+  T.busy = false;
+  if (!g) { renderTeach(); return; }
+  T.grade = g; T.ratings = { ...g.ratings }; T.phase = "rate"; renderTeach(); scrollTo(0, 0);
+}
+async function teachSave() {
+  const g = T.grade;
+  const r = await act(() => api("/api/teachback", { nodeId: T.nodeId, part: T.part, text: T.text, ratings: T.ratings,
+    graded_by: g ? "model" : "self", feedback: g ? [g.feedback, ...g.errors].join("\n") : undefined, model: g?.model }));
+  if (!r) return;
+  localStorage.removeItem(tKey());
+  T.result = r; T.parts = r.view.parts; T.suggested = r.view.suggested; T.phase = "done"; renderTeach(); scrollTo(0, 0);
 }
 
 /* ---------- Reader ---------- */
@@ -725,7 +1021,7 @@ function cardForm(p) {
     if (!c) return;
     el.remove();
     if (B) B.bites.find((b) => b.id === c.bite)?.cards.push({ key: `${D.nodeId}:${c.id}`, front, back, source: "mine", in_deck: true });
-    toast("Card saved. It comes up for review tomorrow.");
+    toast(`Card saved. It comes up for review ${firstReviewText()}.`);
   };
 }
 function noteForm(p) {
@@ -790,7 +1086,8 @@ async function drawDiagrams(el) {
 let B = null; // primer being read in bites
 async function viewBites(path, at) {
   const d = await api(`/api/bites?path=${encodeURIComponent(path)}`);
-  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : d.start;
+  const saved = listenPlace(d.path), si = saved ? d.bites.findIndex((b) => b.id === saved.bite) : -1;
+  const i = at ? Math.max(0, d.bites.findIndex((b) => b.id === at)) : si >= 0 ? si : d.start;
   B = { ...d, i, phase: "read", ci: 0, show: false, added: 0 };
   D = { path: d.path, nodeId: d.nodeId, notes: [], sections: [] };
   renderBite();
@@ -800,7 +1097,7 @@ function renderBite() {
   if (B.phase === "done") return renderBitesDone(m);
   const read = B.bites.filter((x) => x.read).length;
   const top = `<div class="bitehead"><div style="flex:1;min-width:0"><b>${esc(B.title)}</b><div class="muted">${B.i + 1} of ${n} · ${esc(b.section.title)}</div></div>
-    ${canListen ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${L.on ? "Stop" : `${SPEAKER} Listen`}</button>` : ""}
+    ${canListen() ? `<button class="small" onclick="listen(!L.on)" aria-pressed="${L.on}">${listenLabel()}</button>` : ""}
     <a class="btn" href="${docHref(B.path, b.section.slug)}">Full page</a></div>${bar(read, n)}`;
   if (B.phase === "cards") {
     const c = b.cards[B.ci];
@@ -808,7 +1105,7 @@ function renderBite() {
       <span class="muted">${esc(b.title)}</span></div>
       <div class="face">${mdLite(c.front)}</div>
       ${B.show ? `<div class="back">${mdLite(c.back)}</div>${gradeButtons("recallBite")}` : `<button class="primary" style="width:100%;min-height:48px" onclick="B.show=true;renderBite()">Show answer</button>`}
-      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back tomorrow either way.</div></div>`;
+      <div class="muted" style="margin-top:.6rem">Think of the answer first. It comes back ${firstReviewText()} either way.</div></div>`;
     return;
   }
   m.innerHTML = `${top}<div class="doc bite" style="margin-top:.6rem">${b.html}</div>
@@ -825,7 +1122,7 @@ function renderBite() {
   drawDiagrams($(".doc.bite"));
   history.replaceState(null, "", bitesHref(B.path, b.id));
   scrollTo(0, 0);
-  if (L.on) speakBite(0);
+  if (L.on) speakBite(resumeIdx());
 }
 const gradeButtons = (fn) => `<div class="grades">
   <button class="again" onclick="${fn}('again')">Again<small>missed it</small></button>
@@ -858,7 +1155,7 @@ async function biteNext() {
 }
 function nextBite() {
   B.phase = "read";
-  if (B.i + 1 >= B.bites.length) B.phase = "done"; else B.i++;
+  if (B.i + 1 >= B.bites.length) { B.phase = "done"; localStorage.removeItem(`listen:place:${B.path}`); } else B.i++;
   renderBite();
 }
 async function recallBite(grade) {
@@ -872,25 +1169,91 @@ function renderBitesDone(m) {
   const left = B.bites.filter((b) => !b.read);
   history.replaceState(null, "", bitesHref(B.path));
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">${left.length ? "End of the primer" : "All bites read"}</h2>
-    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is tomorrow.` : ""}</p>
+    <p>${esc(B.title)}: ${B.bites.length - left.length} of ${B.bites.length} bites read.${B.added ? ` ${B.added} new card${B.added > 1 ? "s" : ""} joined your deck; the first review is ${firstReviewText()}.` : ""}</p>
     <div class="row">${left.length ? `<a class="btn" href="${bitesHref(B.path, left[0].id)}">Go to the first unread bite</a>` : ""}
-    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
+    <a class="btn primary" href="#quiz=${B.nodeId}&mode=quiz">Self-check the topic</a><a class="btn" href="#teach=${B.nodeId}">Teach it back</a><a class="btn" href="#cards">Cards</a><a class="btn" href="#today">Today</a></div></div>`;
 }
 
-/* ---------- Listen: read bites aloud with the device's own voice ---------- */
-const canListen = "speechSynthesis" in window;
+/* ---------- Listen: read bites aloud ----------
+ * Voice engines are plug-ins with one shape:
+ *   id, label, available(), voices() -> [{ id, name, lang, natural, engine }], speak(text, opts), stop()
+ *   opts = { voice, rate, current() (false once this paragraph is stale), onend(), onerror(msg) }
+ * "device" uses the phone's own voices (free, offline). "cloud" uses voices from the server
+ * (a paid service, see packages/web/src/tts.ts) and only appears when one is configured. */
 const SPEAKER = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
 const RATES = [1, 1.25, 1.5, 1.75, 2, 0.8];
 const L = { on: false, paused: false, idx: 0, blocks: [], token: 0, rate: Number(localStorage.getItem("listen:rate")) || 1, lock: null };
-function pickVoice() {
-  const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
-  return vs.find((v) => /natural|neural|premium|enhanced/i.test(v.name)) ?? vs.find((v) => /google/i.test(v.name) && /en-US/i.test(v.lang))
-    ?? vs.find((v) => v.default) ?? vs[0] ?? null;
+const normLang = (l) => (l || "").replace("_", "-").replace(/-(\w+)$/, (_, r) => "-" + r.toUpperCase());
+const NATURAL = /natural|neural|premium|enhanced|wavenet|journey|studio|online/i;
+const deviceEngine = {
+  id: "device", label: "Voices on this device",
+  available: () => "speechSynthesis" in window,
+  voices() {
+    if (!this.available()) return [];
+    return speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)).map((v) => ({
+      id: `device:${v.name}|${v.lang}`, name: v.name, lang: normLang(v.lang), engine: "device", native: v,
+      // Online voices (Chrome's "Google …", Edge's "… Online (Natural)") sound far better than offline ones.
+      natural: NATURAL.test(v.name) || v.localService === false,
+    }));
+  },
+  speak(text, o) {
+    const u = new SpeechSynthesisUtterance(text);
+    if (o.voice?.native) { u.voice = o.voice.native; u.lang = o.voice.native.lang; }
+    u.rate = o.rate;
+    u.onend = o.onend;
+    u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") o.onerror(e.error); };
+    speechSynthesis.speak(u);
+  },
+  stop() { if (this.available()) speechSynthesis.cancel(); },
+};
+const cloudEngine = {
+  id: "cloud", label: "Online voices", list: [], audio: null, loading: null,
+  available() { return this.list.length > 0; },
+  load() { return (this.loading ??= api("/api/tts/voices").then((r) => { this.list = r.voices.map((v) => ({ id: `cloud:${v.id}`, name: v.name, lang: normLang(v.lang), note: v.provider, natural: true, engine: "cloud", remote: v.id })); }).catch(() => {})); },
+  voices() { return this.list; },
+  async speak(text, o) {
+    try {
+      const res = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice: o.voice.remote }) });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+      const url = URL.createObjectURL(await res.blob());
+      if (!o.current()) return URL.revokeObjectURL(url);
+      const a = new Audio(url);
+      this.audio = a;
+      a.playbackRate = o.rate;
+      a.onended = () => { URL.revokeObjectURL(url); o.onend(); };
+      a.onerror = () => o.onerror("the audio did not play");
+      await a.play();
+    } catch (e) { if (o.current()) o.onerror(e.message); }
+  },
+  stop() { this.audio?.pause(); this.audio = null; },
+};
+const ENGINES = [deviceEngine, cloudEngine];
+const canListen = () => ENGINES.some((e) => e.available());
+cloudEngine.load().then(() => { if (cloudEngine.available() && location.hash === "#voice") route(); });
+/** Best first: natural voices, then the learner's own English (en-GB, en-US …), then by name. */
+function allVoices() {
+  const mine = normLang(navigator.language);
+  const score = (v) => (v.natural ? 0 : 4) + (v.lang === mine ? 0 : v.lang === "en-US" ? 1 : 2) + (v.engine === "cloud" ? 0.5 : 0);
+  return ENGINES.flatMap((e) => (e.available() ? e.voices() : [])).sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name));
 }
-if (canListen) speechSynthesis.getVoices(); // starts loading the voice list early
+/** The learner's chosen voice on this device, or the best one there is. */
+function chosenVoice() {
+  const vs = allVoices();
+  return vs.find((v) => v.id === localStorage.getItem("listen:voice")) ?? vs.find((v) => v.engine === "device") ?? vs[0] ?? null;
+}
+const engineOf = (v) => ENGINES.find((e) => e.id === v?.engine) ?? deviceEngine;
+function stopSpeech() { for (const e of ENGINES) e.stop(); }
+if (deviceEngine.available()) {
+  speechSynthesis.getVoices(); // starts loading the voice list early
+  speechSynthesis.addEventListener?.("voiceschanged", () => { if (location.hash === "#voice" && !V.trying) route(); });
+}
 const playerBar = () => `<div class="player" role="group" aria-label="Listening">
-  <button onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶ Play" : "❚❚ Pause"}</button>
-  <span class="muted grow">${L.paused ? "Paused" : "Reading aloud"} · next bite plays by itself</span>
+  <button class="ctl" onclick="listenJump(0)" aria-label="Start this bite again" title="Start this bite again">↺</button>
+  <button class="ctl" onclick="listenJump(L.idx - 1)" aria-label="Previous paragraph" title="Previous paragraph" ${L.idx <= 0 ? "disabled" : ""}>⏮</button>
+  <button class="ctl" onclick="listenToggle()" aria-label="${L.paused ? "Play" : "Pause"}" title="${L.paused ? "Play" : "Pause"}">${L.paused ? "▶" : "❚❚"}</button>
+  <button class="ctl" onclick="listenJump(L.idx + 1)" aria-label="Next paragraph" title="Next paragraph">⏭</button>
+  <span class="muted grow">${L.blocks.length ? `<span class="wide">${L.paused ? "Paused · " : ""}paragraph </span>${Math.min(L.idx + 1, L.blocks.length)}/${L.blocks.length}` : ""}</span>
+  <a class="btn" href="#voice" aria-label="Choose a voice">Voice</a>
   <button onclick="listenRate()" aria-label="Speed">${L.rate}×</button></div>`;
 function renderPlayer() { const p = $(".player"); if (p) p.outerHTML = playerBar(); }
 /** What to say for one block of a bite. Tables are read row by row with their column names. */
@@ -898,38 +1261,54 @@ function speechText(el) {
   if (el.tagName === "TR") return [...el.children].map((td) => (td.dataset.label && td !== el.firstElementChild ? `${td.dataset.label}: ` : "") + td.textContent.trim()).join(". ");
   return el.textContent.replace(/(✓ read|mark read)$/, "").trim();
 }
+/** Where Listen stopped in a topic: { bite, idx }. Kept on this device until the topic is finished. */
+function listenPlace(path) { try { return JSON.parse(localStorage.getItem(`listen:place:${path}`) ?? "null"); } catch { return null; } }
+function saveListenPlace(idx) { if (B?.bites?.[B.i]) localStorage.setItem(`listen:place:${B.path}`, JSON.stringify({ bite: B.bites[B.i].id, idx })); }
+/** The paragraph to start from in this bite: the saved place if it is in this bite, else the top. */
+function resumeIdx() { const p = B && listenPlace(B.path); return p && p.bite === B.bites[B.i]?.id ? p.idx : 0; }
+const listenLabel = () => (L.on ? "Stop" : resumeIdx() > 0 ? "▶ Resume" : `${SPEAKER} Listen`);
 function speakBite(from) {
   const doc = $(".doc.bite"); if (!doc) return;
   const all = [...doc.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,tbody tr,dt,dd")]
     .filter((el) => !el.closest(".diagram,pre") && !el.querySelector("p,li,blockquote"));
   L.blocks = all.filter((el) => speechText(el));
-  speakFrom(from);
+  // While listening, tap a paragraph to read from there.
+  L.blocks.forEach((el, i) => { el.onclick = (e) => { if (L.on && !e.target.closest("a,button") && !getSelection()?.toString().trim()) listenJump(i); }; });
+  speakFrom(Math.min(from, Math.max(0, L.blocks.length - 1)));
+}
+/** Go to paragraph i of this bite and read from there (past the last one goes on to the next bite). */
+function listenJump(i) {
+  if (!L.on) return;
+  L.paused = false;
+  speakFrom(Math.max(0, i));
 }
 function speakFrom(i) {
   const token = ++L.token;
-  speechSynthesis.cancel();
+  stopSpeech();
   for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
   L.idx = i;
+  renderPlayer();
   if (L.paused) return;
   const el = L.blocks[i];
   if (!el) { // end of this bite: go on to the next one
     setTimeout(() => { if (token === L.token && L.on && B && B.phase === "read") biteNext(); }, 600);
     return;
   }
+  saveListenPlace(i);
   el.classList.add("speaking");
   el.scrollIntoView({ block: "center", behavior: "smooth" });
-  const u = new SpeechSynthesisUtterance(speechText(el));
-  const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
-  u.rate = L.rate;
-  u.onend = () => { if (token === L.token) speakFrom(i + 1); };
-  u.onerror = (e) => { if (token === L.token && e.error !== "interrupted" && e.error !== "canceled") { toast("Could not read aloud: " + e.error); listen(false); } };
-  speechSynthesis.speak(u);
+  const voice = chosenVoice();
+  engineOf(voice).speak(speechText(el), {
+    voice, rate: L.rate, current: () => token === L.token,
+    onend: () => { if (token === L.token) speakFrom(i + 1); },
+    onerror: (msg) => { if (token === L.token) { toast("Could not read aloud: " + msg); listen(false); } },
+  });
 }
 async function listen(on) {
-  if (!canListen) return;
+  if (!canListen()) return;
   if (on === L.on) return;
   L.on = on; L.paused = false; L.token++;
-  speechSynthesis.cancel();
+  stopSpeech();
   for (const el of document.querySelectorAll(".speaking")) el.classList.remove("speaking");
   if (on) {
     try { L.lock = await navigator.wakeLock?.request("screen"); } catch {} // the phone stops speech when the screen locks
@@ -941,12 +1320,12 @@ async function listen(on) {
 }
 /** Update the head and the bottom bar without re-rendering (and re-scrolling) the bite. */
 function renderBiteChrome() {
-  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = L.on ? "Stop" : `${SPEAKER} Listen`; btn.setAttribute("aria-pressed", L.on); }
+  const btn = $(".bitehead button"); if (btn) { btn.innerHTML = listenLabel(); btn.setAttribute("aria-pressed", L.on); }
   const p = $(".player"); if (p && !L.on) p.remove();
 }
 function listenToggle() {
   L.paused = !L.paused;
-  if (L.paused) { L.token++; speechSynthesis.cancel(); } else speakFrom(L.idx);
+  if (L.paused) { L.token++; stopSpeech(); } else speakFrom(L.idx);
   renderPlayer();
 }
 function listenRate() {
@@ -956,18 +1335,77 @@ function listenRate() {
   if (L.on && !L.paused) speakFrom(L.idx); // restart the current paragraph at the new speed
 }
 
+/* ---------- Listen voice: choose the voice on this device ---------- */
+const V = { trying: null };
+const SAMPLE = "Here is how I sound. Pick the voice that is easiest to listen to for a long time.";
+function voiceHelp() {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return `<details class="card"><summary><b>Android: get a more natural voice</b></summary>
+    <p class="muted">Chrome on Android shows one voice per language. The voice you hear for each one is set in Android:</p>
+    <ol><li>Open <b>Settings</b> and search for <b>Text-to-speech output</b>.</li>
+    <li>Set <b>Preferred engine</b> to <b>Speech Services by Google</b>, or to another voice app you installed (some have neural voices).</li>
+    <li>Tap the gear next to the engine. For Google: <b>Install voice data</b>, then <b>English (United States)</b> or your English.</li>
+    <li>Try the voices there and pick the one you like. Download it if it shows a download icon.</li>
+    <li>Come back here and choose that language.</li></ol></details>`;
+  if (/iPhone|iPad|Macintosh/i.test(ua)) return `<details class="card"><summary><b>iPhone and Mac: get a more natural voice</b></summary>
+    <p class="muted">Apple's Enhanced and Premium voices sound much better, but you must download them first:</p>
+    <ol><li>Open <b>Settings</b>, then <b>Accessibility</b>, then <b>Spoken Content</b>, then <b>Voices</b>, then <b>English</b>.</li>
+    <li>Download a voice marked <b>Enhanced</b> or <b>Premium</b>.</li>
+    <li>Close and open this app again, then choose that voice here.</li></ol></details>`;
+  return "";
+}
+function viewVoice() {
+  if (!canListen()) return `<h2 style="margin-top:0">Listen voice</h2><div class="card">This browser cannot read aloud.</div>`;
+  const vs = allVoices(), cur = chosenVoice();
+  const groups = ENGINES.filter((e) => e.available()).map((e) => [e, vs.filter((v) => v.engine === e.id)]).filter(([, l]) => l.length);
+  const row = (v) => `<label class="voicerow ${v.id === cur?.id ? "on" : ""}">
+    <input type="radio" name="voice" value="${esc(v.id)}" ${v.id === cur?.id ? "checked" : ""} onchange="setVoice(this.value)">
+    <span class="grow"><b>${esc(v.name)}</b><br><span class="muted">${esc(v.lang)}${v.note ? ` · ${esc(v.note)}` : ""}</span>
+      ${v.natural ? ` <span class="pill good">natural</span>` : ""}</span>
+    <button type="button" class="small" onclick="event.preventDefault(); tryVoice(this.parentElement.querySelector('input').value)" aria-label="Try ${esc(v.name)}">${V.trying === v.id ? "Stop" : "Try"}</button></label>`;
+  return `<h2 style="margin-top:0">Listen voice</h2>
+    <p class="muted">The voice that reads bites aloud. Your choice is kept on this device. Natural voices are listed first.</p>
+    ${history.length > 1 ? `<div class="row"><button onclick="history.back()">← Back</button></div>` : ""}
+    ${voiceHelp()}
+    ${groups.length ? groups.map(([e, l]) => `<div class="card"><b>${esc(e.label)}</b><div class="voicelist">${l.map(row).join("")}</div></div>`).join("")
+      : `<div class="card muted">No voices found yet. If this stays empty, this browser has no English voices installed.</div>`}`;
+}
+function setVoice(id) {
+  localStorage.setItem("listen:voice", id);
+  for (const r of document.querySelectorAll(".voicerow")) r.classList.toggle("on", r.querySelector("input").value === id);
+  toast("Voice saved");
+}
+function tryVoice(id) {
+  const was = V.trying;
+  V.trying = null; L.token++; stopSpeech();
+  const v = allVoices().find((x) => x.id === id);
+  if (v && was !== id) {
+    V.trying = id;
+    const token = L.token, done = () => { if (token === L.token) { V.trying = null; $("#main").innerHTML = viewVoice(); } };
+    engineOf(v).speak(SAMPLE, { voice: v, rate: L.rate, current: () => token === L.token, onend: done, onerror: (m) => { toast("Could not play: " + m); done(); } });
+  }
+  $("#main").innerHTML = viewVoice();
+}
+
 /* ---------- Flash card review ---------- */
 let C = null;
-async function viewCards() {
-  const d = await api("/api/cards/due");
+async function viewCards(scope = C?.scope ?? "") {
+  const d = await api(`/api/cards/due${scope ? `?scope=${encodeURIComponent(scope)}` : ""}`);
+  d.scope = scope;
   C = { ...d, i: 0, show: false, tally: { again: 0, good: 0, easy: 0 }, missed: [] };
   renderCards();
 }
 function renderCards() {
   const m = $("#main");
+  if (!C.items.length && C.scope) {
+    m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due ${C.shelf ? `in ${esc(C.shelf.title)}` : "for your goal"}</h2>
+      <p class="muted">Cards from other topics you read may still be due.</p>
+      <a class="btn primary" href="#cards">All cards</a> <a class="btn" href="#today">Today</a></div>`;
+    return;
+  }
   if (!C.items.length) {
     m.innerHTML = `<div class="card"><h2 style="margin-top:0">No cards due</h2>
-      <p class="muted">${C.deck ? `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck. They come back when they are due.` : "Your deck is empty. Cards join it as you read primers in bites."}</p>
+      <p class="muted">${C.deck ? (C.done === C.deck ? `All ${C.deck} card${C.deck > 1 ? "s" : ""} in your deck are done with your review plan.` : `${C.deck} card${C.deck > 1 ? "s" : ""} in your deck${C.done ? `, ${C.done} done` : ""}. They come back when they are due.`) : "Your deck is empty. Cards join it as you read primers in bites."}</p>
       ${C.can_backfill ? `<p>You read some topics before cards existed. <button onclick="backfillCards()">Add cards for topics I've read</button></p>` : ""}
       <a class="btn" href="#today">Today</a></div>`;
     return;
@@ -975,7 +1413,7 @@ function renderCards() {
   if (C.i >= C.items.length) return renderCardsDone(m);
   const c = C.items[C.i];
   const from = c.bite ? `<a href="${bitesHref(c.bite.path, c.bite.id)}">${esc(c.bite.title)}</a>` : "";
-  m.innerHTML = `<div class="muted">Cards · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
+  m.innerHTML = `<div class="muted">${C.goal ? `Cards for ${esc(C.goal.title)}` : C.shelf ? `Cards: ${esc(C.shelf.title)}` : "Cards"} · ${C.i + 1} of ${C.items.length}${C.total > C.items.length ? ` (${C.total} due)` : ""}</div>
     <div class="bar" style="margin:.4rem 0"><i style="width:${100 * C.i / C.items.length}%"></i></div>
     <div class="card fcard"><div class="row"><span class="pill blue">${esc(c.topic)}</span>${c.updated ? `<span class="pill warn">Updated</span>` : ""}
       <span class="pill">${{ glossary: "term", check: "question", authored: "card", mine: "your card" }[c.source] ?? c.source}</span></div>
@@ -1013,8 +1451,9 @@ function renderCardsDone(m) {
   m.innerHTML = `<div class="card"><h2 style="margin-top:0">Done</h2>
     <p><span class="pill bad">Again ${t.again}</span> <span class="pill good">Good ${t.good}</span> <span class="pill blue">Easy ${t.easy}</span></p>
     ${C.missed.length ? `<p><b>Missed: relearn these</b></p><ul>${C.missed.map((c) => `<li>${mdLite(c.front)}${c.bite ? ` <a href="${bitesHref(c.bite.path, c.bite.id)}">→ reread “${esc(c.bite.title)}”</a>` : ""}</li>`).join("")}</ul>
-      <p class="muted">They come back tomorrow.</p>` : `<p class="muted">Each card you recalled now waits longer before it comes back.</p>`}
-    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}<a class="btn" href="#today">Today</a></div>`;
+      <p class="muted">${reviewPlan().mode === "fixed" ? `Your plan starts again for these: they come back ${firstReviewText()}.` : "They come back tomorrow."}</p>`
+      : `<p class="muted">${reviewPlan().mode === "fixed" ? "Each card you recalled moves on to its next review, or is done after the last one." : "Each card you recalled now waits longer before it comes back."}</p>`}
+    ${C.total > C.items.length ? `<button class="primary" onclick="viewCards()">More cards</button> ` : ""}${C.scope && C.total <= C.items.length ? `<a class="btn" href="#cards">All cards due</a> ` : ""}<a class="btn" href="#today">Today</a></div>`;
   refresh();
 }
 
@@ -1406,6 +1845,25 @@ async function viewSchema(type) {
     <div class="card"><pre class="schema">${esc(r.text)}</pre></div>`;
 }
 
+/* ---------- Help: the user guide (docs/guide/*.md) ---------- */
+let GUIDE = null; // { pages: [{ slug, title, summary }], screens: { screenId: slug } }
+async function guideIndex() { return (GUIDE ??= await api("/api/guide")); }
+/** The "?" button in the header opens the guide page for this screen. */
+function setHelp(screen) {
+  const slug = GUIDE?.screens?.[screen], b = $("#helpBtn");
+  b.hidden = !slug || screen === "help";
+  if (slug) b.href = `#help=${encodeURIComponent(slug)}`;
+}
+async function viewHelp(slug) {
+  const g = await guideIndex();
+  if (!slug) {
+    return `<h2 style="margin-top:0">Help</h2><div class="card"><ul class="helplist">${g.pages.map((p) =>
+      `<li><a href="#help=${encodeURIComponent(p.slug)}"><b>${esc(p.title)}</b><div class="muted">${esc(p.summary)}</div></a></li>`).join("")}</ul></div>`;
+  }
+  const p = await api(`/api/guide?page=${encodeURIComponent(slug)}`);
+  return `<p><a href="#help">← All help</a></p><article class="doc"><h1>${esc(p.title)}</h1>${p.html}</article>`;
+}
+
 /* ---------- Router ---------- */
 async function route() {
   const hash = location.hash.slice(1) || "today";
@@ -1414,22 +1872,28 @@ async function route() {
   const main = $("#main");
   try {
     if (!O) await refresh();
-    renderNav(name === "doc" ? "library" : name === "bites" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
+    renderNav(name === "doc" ? "library" : name === "bites" || name === "teach" ? "topics" : name === "verify" ? "signoff" : ["review", "quiz", "placement"].includes(name) ? "today" : name.split("-")[0]);
     setTitle(name.split("-")[0]);
+    if (!GUIDE) await guideIndex().catch(() => null);
+    setHelp(name.split("-")[0]);
     if (name !== "bites") listen(false);
+    if (name !== "voice") { V.trying = null; stopSpeech(); }
     document.onmouseup = null;
     document.onselectionchange = null;
     main.className = "";
     if (name === "today") main.innerHTML = viewToday();
     else if (name === "path") main.innerHTML = viewPath();
-    else if (name === "topics") main.innerHTML = viewTopics();
+    else if (name === "topics") main.innerHTML = viewTopics(decodeURIComponent(arg));
+    else if (name === "manage") main.innerHTML = viewManage();
     else if (name === "knowledge") await viewKnowledge();
     else if (name === "search") await viewSearch(decodeURIComponent(arg));
     else if (name.startsWith("library")) await viewLibrary();
     else if (name === "build") main.innerHTML = viewBuild();
     else if (name === "schema") main.innerHTML = await viewSchema(arg || null);
     else if (name === "account") main.innerHTML = viewAccount();
+    else if (name === "voice") { V.trying = null; main.innerHTML = viewVoice(); }
     else if (name === "users") main.innerHTML = await viewUsers();
+    else if (name === "help") { main.innerHTML = await viewHelp(decodeURIComponent(arg)); scrollTo(0, 0); }
     else if (name === "doc") {
       const [p, ...q] = arg.split("&");
       const at = new URLSearchParams(q.join("&")).get("at");
@@ -1439,9 +1903,11 @@ async function route() {
       const [p, ...q] = arg.split("&");
       await viewBites(decodeURIComponent(p), new URLSearchParams(q.join("&")).get("at"));
     }
-    else if (name === "cards") await viewCards();
+    else if (name === "cards") await viewCards(decodeURIComponent(arg));
+    else if (name === "teach") { const [id, ...q] = arg.split("&"); const part = new URLSearchParams(q.join("&")).get("part"); await viewTeach(id, part ?? undefined); }
+    else if (name === "schedule") { main.innerHTML = viewSchedule(); renderSchedule(); }
     else if (name === "signoff" || name === "verify") await (arg ? viewSignoff(decodeURIComponent(arg)) : viewSignoffQueue());
-    else if (name === "review") { await refresh(); await startReview(); }
+    else if (name === "review") { await refresh(); await startReview(decodeURIComponent(arg)); }
     else if (name === "placement") { await refresh(); await startPlacement(); }
     else if (name === "quiz") { const p = new URLSearchParams(arg.replace("&", "&")); const id = arg.split("&")[0]; await startQuiz(id, p.get("mode") || "quiz"); }
     else main.innerHTML = viewToday();
@@ -1449,7 +1915,7 @@ async function route() {
     main.innerHTML = `<div class="card err">${esc(e.message)}</div><a href="#today">Back</a>`;
   }
 }
-addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; refresh().then(route); });
+addEventListener("hashchange", () => { if (!location.hash.startsWith("#quiz") && !location.hash.startsWith("#review")) Q = null; B = null; T = null; refresh().then(route); });
 addEventListener("keydown", (e) => {
   if (!B || B.phase !== "read" || /input|textarea|select/i.test(document.activeElement?.tagName ?? "")) return;
   if (e.key === "ArrowRight") biteNext(); else if (e.key === "ArrowLeft") biteBack();

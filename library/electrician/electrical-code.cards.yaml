@@ -35,8 +35,8 @@ cards:
     back: "The office or person that enforces the code in a place, such as the local building department or a state inspector."
   - id: chapters
     bite: "Chapters"
-    front: "How do NEC Chapters 1–4 and 5–7 relate?"
-    back: "Chapters 1–4 apply to all installations. Chapters 5–7 add to or change them for special occupancies, equipment and conditions."
+    front: "How do NEC Chapters 1–4 and 5–8 relate?"
+    back: "Chapters 1–4 apply to all installations. Chapters 5–8 add to or change them for specific occupancies, equipment, conditions and systems."
   - id: ch9
     bite: "Chapters"
     front: "What is in Chapter 9 and in the informative annexes?"

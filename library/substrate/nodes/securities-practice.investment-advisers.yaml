@@ -1,0 +1,11 @@
+id: securities-practice.investment-advisers
+title: "Investment Advisers and Fiduciary Duty"
+one_liner: "The Investment Advisers Act and state rules, SEC versus state registration, Form ADV, the Series 65 and 66, fiduciary duty, fees, custody and soft dollars."
+tier: 1
+level: intermediate
+prerequisites:
+  - securities-practice.securities-regulation
+related:
+  - portfolio-management.investment-policy
+discipline: securities-practice
+primer_path: library/securities-practice/investment-advisers.md

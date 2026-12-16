@@ -1,0 +1,10 @@
+id: derivatives.hedging
+title: "Hedging with Derivatives"
+one_liner: "Hedging stock, bond, currency and commodity risk with futures, options and swaps; hedge ratios and basis risk."
+tier: 4
+level: intermediate
+prerequisites:
+  - derivatives.forwards-and-futures
+  - derivatives.option-strategies
+discipline: derivatives
+primer_path: library/derivatives/hedging.md

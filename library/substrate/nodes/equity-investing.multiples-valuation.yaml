@@ -1,0 +1,9 @@
+id: equity-investing.multiples-valuation
+title: Valuation with Multiples
+one_liner: "Valuing a share against its peers with P/E, EV/EBITDA, price-to-book and other multiples, and when multiples mislead."
+tier: 3
+level: intermediate
+prerequisites:
+  - equity-investing.ratio-analysis
+discipline: equity-investing
+primer_path: library/equity-investing/multiples-valuation.md

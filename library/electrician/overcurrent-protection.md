@@ -4,7 +4,12 @@ title: Breakers, Fuses, GFCI and AFCI
 status: review
 node: electrician.overcurrent-protection
 written: 2026-12-14
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:claude-electrical-factcheck
+    scope: facts
+    notes: Checked standard sizes, 240.4(B), 210.12 AFCI history, GFCI trip level
+      and NCCER Level 2 module. No errors.
 ---
 
 # Breakers, Fuses, GFCI and AFCI
@@ -13,7 +18,7 @@ Every circuit in a building starts at a protective device: a breaker or a fuse. 
 
 This primer teaches. It does not train or qualify you to do electrical work. It follows the 2026 NEC (NFPA 70). Check the edition and local amendments your inspector enforces.
 
-Sister primers: [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Electrical Safety](electrical-safety.md)
+Sister primers: [Wires, Cables and Conduit](conductors-and-raceways.md), [Grounding and Bonding](grounding-and-bonding.md), [Electrical Safety](electrical-safety.md), [Wiring a House](residential-wiring.md), [Load Calculations](load-calculations.md), [Motors and Motor Controls](motors-and-controls.md), [Troubleshooting](troubleshooting.md), [Commercial and Industrial Wiring](commercial-wiring.md), [Solar, Batteries, EV Chargers and Pools](special-equipment.md)
 
 ---
 

@@ -1,0 +1,83 @@
+# Flash cards for power-systems.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: parts
+    bite: "From power plant to customer"
+    front: "What are the four parts of a grid, and the US transmission voltage range?"
+    back: "Generation, transmission (115 to 765 kV), substations and distribution."
+  - id: interconnections
+    bite: "From power plant to customer"
+    front: "What are the three main AC grids of the US and Canada?"
+    back: "The Eastern, Western and Texas (ERCOT) interconnections."
+  - id: three-phase
+    bite: "Why three-phase"
+    front: "Why do grids use three-phase AC?"
+    back: "Steady total power, fewer conductors for the same power, and rotating fields for motors."
+  - id: high-voltage
+    bite: "Why high voltage"
+    front: "Raising a line from 138 kV to 345 kV for the same power cuts losses to what fraction?"
+    back: "Current falls to 40%, so I²R losses fall to about 16%."
+  - id: frequency
+    bite: "Frequency shows the balance"
+    front: "What happens to grid frequency when demand exceeds supply, and why?"
+    back: "It falls, because the missing energy comes from the generators' spinning rotors, which slow down."
+  - id: ufls
+    bite: "Frequency shows the balance"
+    front: "What is under-frequency load shedding?"
+    back: "Relays disconnect blocks of customers if frequency falls too far, to save the rest of the grid."
+  - id: control
+    bite: "Reserves and control"
+    front: "What are the three layers of frequency control?"
+    back: "Primary response by governors (seconds), automatic generation control (minutes), tertiary control by operators (tens of minutes)."
+  - id: merit
+    bite: "Dispatch and the merit order"
+    front: "What is the merit order?"
+    back: "Dispatching plants from the lowest running cost up: wind, solar, nuclear, hydro, then gas, then peakers."
+  - id: power-flow
+    bite: "How power flows"
+    front: "What sets real power flow on a transmission line?"
+    back: "P = (V₁ × V₂ ÷ X) × sin δ: the phase angle between the two ends across the line reactance."
+  - id: reactive
+    bite: "Reactive power and voltage"
+    front: "How does reactive power affect voltage?"
+    back: "Where reactive power is short, voltage sags; where there is too much, it rises."
+  - id: protection
+    bite: "Clearing faults"
+    front: "How is a fault on a line cleared?"
+    back: "A relay detects it through instrument transformers and opens a breaker in a few cycles; the breaker often recloses."
+  - id: n-1
+    bite: "The N-1 rule"
+    front: "What is the N-1 criterion?"
+    back: "The grid must keep working after the loss of any single element, without overloads or lost customers."
+  - id: blackouts
+    bite: "Blackouts"
+    front: "What is a cascading failure?"
+    back: "One trip moves power onto parallel lines, which overload and trip in turn, spreading across a region."
+  - id: inverters
+    bite: "Inverters, storage and the future grid"
+    front: "Why does more wind and solar lower grid inertia?"
+    back: "They connect through inverters, not spinning synchronous generators, so they add no stored rotating energy unless their controls provide it."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "What do phasor measurement units (PMUs) measure?"
+    back: "Voltage angles across the grid, synchronized by GPS, many times per second."
+  - id: misconceptions
+    bite: "VII. Common Misconceptions"
+    front: "Does a power plant send power along a chosen path?"
+    back: "No. Power flows through every parallel path, split by impedance."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Name one open question about power grids."
+    back: "Keeping low-inertia grids stable, building transmission faster, or how much to spend on resilience to extreme weather."
+  - id: per-unit
+    bite: "Per-unit values and engineering studies"
+    front: "What is the fault current at a 1,000 kVA, 480 V, 5.75% transformer?"
+    back: "Full-load current ≈ 1,203 A; fault ≈ 1,203 ÷ 0.0575 ≈ 20,900 A (infinite source)."
+  - id: studies
+    bite: "Per-unit values and engineering studies"
+    front: "Name the four engineering studies a facility keeps for its power system."
+    back: "Load flow, short circuit, protective-device coordination, and arc flash (IEEE 1584)."
+  - id: symmetrical
+    bite: "Per-unit values and engineering studies"
+    front: "What are symmetrical components used for?"
+    back: "Splitting unbalanced three-phase quantities into positive, negative and zero sequence sets, to calculate unbalanced faults (Fortescue 1918)."

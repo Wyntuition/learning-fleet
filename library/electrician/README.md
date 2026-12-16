@@ -13,8 +13,6 @@ What an electrician knows and does: working safely, testing, the electrical code
 
 Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Each primer ends with **Check Your Understanding** questions. Take them with `bun run learn -- quiz` after reading. Then `bun run learn -- review` brings each topic back at growing intervals until it sticks.
 
-Topics marked *planned* are on the shelf plan but not written yet.
-
 ---
 
 ## Topics
@@ -39,20 +37,21 @@ Topics marked *planned* are on the shelf plan but not written yet.
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 7 | Wiring a House *(planned)* | intermediate | The service and panel, branch circuits, receptacles, switches and lighting, kitchens and bathrooms, and rough-in to trim-out. |
-| 8 | Load Calculations *(planned)* | intermediate | How to size a service, a feeder and a branch circuit from the loads in a building. |
-| 9 | Commercial and Industrial Wiring *(planned)* | advanced | Three-phase services, transformers, panelboards, conduit systems and special locations in larger buildings. |
+| 7 | [Wiring a House](residential-wiring.md) | intermediate | The service and panel, branch circuits, receptacles, switches and lighting, kitchens and bathrooms, and rough-in to trim-out. |
+| 8 | [Load Calculations](load-calculations.md) | intermediate | How to size a service, a feeder and a branch circuit from the loads in a building. |
+| 9 | [Solar, Batteries, EV Chargers and Pools](special-equipment.md) | intermediate | Wiring solar PV, battery storage, standby generators, EV chargers, and swimming pools and spas. |
+| 10 | [Commercial and Industrial Wiring](commercial-wiring.md) | advanced | Three-phase services, transformers, panelboards, conduit systems and special locations in larger buildings. |
 
 ### Tier 4 · Motors, Faults and Career
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 10 | Motors and Motor Controls *(planned)* | intermediate | Three-phase motors, starters, overload protection, ladder diagrams, relays and variable-frequency drives. |
-| 11 | Troubleshooting *(planned)* | intermediate | A method for finding faults: open circuits, shorts, ground faults and loose connections, step by step and safely. |
-| 12 | Becoming an Electrician *(planned)* | intro | Apprenticeship, classroom and on-the-job hours, journeyman and master licenses, specialties, and the day-to-day work. |
+| 11 | [Motors and Motor Controls](motors-and-controls.md) | intermediate | Three-phase motors, starters, overload protection, ladder diagrams, relays and variable-frequency drives. |
+| 12 | [Troubleshooting](troubleshooting.md) | intermediate | A method for finding faults: open circuits, shorts, ground faults and loose connections, step by step and safely. |
+| 13 | [Becoming an Electrician](becoming-an-electrician.md) | intro | Apprenticeship, classroom and on-the-job hours, journeyman and master licenses, specialties, and the day-to-day work. |
 
 ---
 
 ## Reading Order
 
-Read **DC Circuits** first, then **Electrical Safety**. Then: Tools, Meters and Testing → How the Electrical Code Works → Wires, Cables and Conduit → Grounding and Bonding → Breakers, Fuses, GFCI and AFCI → Wiring a House → Load Calculations → Commercial and Industrial Wiring → Motors and Motor Controls → Troubleshooting. **Becoming an Electrician** can be read at any time.
+Read **DC Circuits** first, then **Electrical Safety**. Then: Tools, Meters and Testing → How the Electrical Code Works → Wires, Cables and Conduit → Grounding and Bonding → Breakers, Fuses, GFCI and AFCI → Wiring a House → Load Calculations → Solar, Batteries, EV Chargers and Pools → Commercial and Industrial Wiring → Motors and Motor Controls → Troubleshooting. **Becoming an Electrician** can be read at any time.

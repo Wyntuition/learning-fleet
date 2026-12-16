@@ -1,0 +1,9 @@
+id: securities-practice.securities-regulation
+title: "How Securities Are Regulated"
+one_liner: "The Securities Acts of 1933 and 1934, the Investment Company and Advisers Acts, the SEC, FINRA, MSRB and states, and SIPC."
+tier: 1
+level: intro
+prerequisites:
+  - equity-investing.how-stock-markets-work
+discipline: securities-practice
+primer_path: library/securities-practice/securities-regulation.md

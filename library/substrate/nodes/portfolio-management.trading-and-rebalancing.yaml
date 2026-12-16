@@ -1,0 +1,10 @@
+id: portfolio-management.trading-and-rebalancing
+title: "Trading, Rebalancing and Tax Management"
+one_liner: "Implementation costs and trade execution, rebalancing rules, cash management, tax-loss harvesting and asset location."
+tier: 4
+level: intermediate
+prerequisites:
+  - portfolio-management.asset-allocation
+  - securities-practice.orders-and-execution
+discipline: portfolio-management
+primer_path: library/portfolio-management/trading-and-rebalancing.md

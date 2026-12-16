@@ -1,0 +1,52 @@
+# Reference outline for global-investing.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program readings on currency management and international portfolios,
+# the CAIA and CIPM treatment of global investing, MSCI market classification, and classic
+# research on international diversification and currency hedging.
+sources:
+  - title: CFA Institute, CFA Program curriculum, Currency Management and Currency Exchange Rates
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: MSCI, Market Classification framework
+    url: https://www.msci.com/indexes/index-resources/market-classification
+  - title: French, K. R., and J. M. Poterba. Investor Diversification and International Equity Markets (American Economic Review, 1991)
+  - title: Perold, A. F., and E. C. Schulman. The Free Lunch in Currency Hedging (Financial Analysts Journal, 1988)
+  - title: IRS, Publication 514, Foreign Tax Credit for Individuals
+    url: https://www.irs.gov/publications/p514
+ideas:
+  - id: homebias
+    group: Why invest globally
+    idea: Investors hold far more of their home market than its share of world markets, which is called home bias
+    terms: [home bias]
+  - id: diversify
+    group: Why invest globally
+    idea: Country returns are not perfectly correlated, so a global portfolio can lower risk, although correlations rise in crises
+    terms: [global diversification, correlation]
+  - id: currency
+    group: Currency return
+    idea: A foreign asset's return in home currency combines its local return and the currency return
+    terms: [local return, currency return]
+    diagram: process
+  - id: parity
+    group: Currency return
+    idea: Forward exchange rates are set by the interest rate difference between two currencies, covered interest parity
+    terms: [forward rate, covered interest parity]
+  - id: hedging
+    group: Currency return
+    idea: Investors choose a hedge ratio; foreign bonds are usually hedged and foreign equities are often partly hedged
+    terms: [hedge ratio, currency overlay]
+    diagram: comparison
+  - id: emerging
+    group: Emerging markets
+    idea: Emerging and frontier markets offer growth and diversification but more political, liquidity, governance and currency risk
+    terms: [emerging market, frontier market]
+  - id: countryrisk
+    group: Emerging markets
+    idea: Country risk includes capital controls, sanctions, expropriation and sovereign default, which can trap investors
+    terms: [country risk, capital controls]
+  - id: access
+    group: In practice
+    idea: Investors reach foreign markets through depositary receipts, global funds and foreign exchanges
+    terms: [American depositary receipt]
+  - id: tax
+    group: In practice
+    idea: Foreign dividends lose withholding tax, which treaties reduce and the foreign tax credit can offset in a taxable account
+    terms: [withholding tax, foreign tax credit]

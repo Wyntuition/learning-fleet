@@ -1,0 +1,96 @@
+# Reference outline for how-bonds-work.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Program Level I Fixed Income readings ("Fixed-Income Instrument
+# Features", "Fixed-Income Cash Flows and Types", "Fixed-Income Bond Valuation: Prices and
+# Yields"), Fabozzi, Bond Markets, Analysis, and Strategies, the SEC's investor bulletin on
+# bonds, and the debt parts of FINRA's SIE and Series 7 outlines.
+sources:
+  - title: CFA Institute, Fixed-Income Instrument Features; Fixed-Income Cash Flows and Types (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+  - title: Fabozzi, F. Bond Markets, Analysis, and Strategies, 10th ed. (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: US SEC, Investor Bulletin - What Are Corporate Bonds? (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
+  - title: SIFMA, 2026 Capital Markets Fact Book (2026)
+    url: https://www.sifma.org/research/reports/fact-book
+  - title: FINRA, Series 7 and SIE content outlines (debt securities)
+    url: https://www.finra.org/registration-exams-ce/qualification-exams/series7
+ideas:
+  - id: what
+    group: What a bond is
+    idea: A bond is a loan in the form of a security - the issuer borrows the par value and pays a coupon until maturity
+    terms: [bond, issuer, par value, coupon, maturity]
+  - id: cash-flows
+    group: What a bond is
+    idea: A plain bond's cash flows are known in advance - coupons, then the principal at maturity
+    terms: [principal, semiannual]
+    diagram: process
+  - id: debt-vs-equity
+    group: What a bond is
+    idea: Bonds are a fixed claim with priority; shares are a residual claim with open upside
+    terms: [fixed claim, creditor]
+    diagram: comparison
+  - id: indenture
+    group: The contract
+    idea: The indenture sets the terms, covenants protect lenders, and a trustee acts for bondholders
+    terms: [indenture, covenant, trustee]
+  - id: seniority
+    group: The contract
+    idea: Secured, senior and subordinated debt are repaid in order of priority if the issuer defaults
+    terms: [secured bond, senior unsecured, subordinated]
+    diagram: hierarchy
+  - id: coupon-types
+    group: Kinds of bonds
+    idea: Coupons can be fixed, floating with a reference rate such as SOFR, or zero
+    terms: [zero-coupon bond, floating-rate note, SOFR]
+  - id: options
+    group: Kinds of bonds
+    idea: Embedded options change a bond - callable, putable, convertible, and sinking funds
+    terms: [callable bond, putable bond, convertible bond, sinking fund]
+  - id: tips
+    group: Kinds of bonds
+    idea: Inflation-linked bonds such as TIPS adjust principal for inflation
+    terms: [TIPS]
+    level: intermediate
+  - id: price-quote
+    group: Price and yield
+    idea: Bond prices are quoted as a percentage of par; a bond trades at a premium or a discount
+    terms: [premium, discount]
+  - id: inverse
+    group: Price and yield
+    idea: When market yields rise, bond prices fall, and the other way round
+    terms: [yield, interest rate risk]
+    diagram: graph
+  - id: yields
+    group: Price and yield
+    idea: Current yield and yield to maturity measure return in different ways
+    terms: [current yield, yield to maturity]
+  - id: maturity-sensitivity
+    group: Price and yield
+    idea: Longer bonds and lower coupons move more when rates change; duration measures this
+    terms: [duration]
+    diagram: comparison
+  - id: ratings
+    group: Credit
+    idea: Credit ratings grade default risk; BBB- and above is investment grade, below is high yield
+    terms: [credit rating, investment grade, high yield, default]
+    diagram: comparison
+  - id: spread
+    group: Credit
+    idea: Riskier issuers pay a credit spread over government bonds
+    terms: [credit spread]
+  - id: other-risks
+    group: Other risks
+    idea: Inflation, reinvestment, call and liquidity risk also affect bondholders
+    terms: [inflation risk, reinvestment risk, liquidity risk]
+  - id: market
+    group: The bond market
+    idea: The bond market is larger than the stock market by count of issues and trades mostly over the counter, with prices reported to TRACE
+    terms: [over-the-counter, TRACE]
+  - id: issuers
+    group: The bond market
+    idea: Governments, agencies, companies and municipalities issue bonds
+    terms: [Treasury, municipal bond, corporate bond]
+  - id: role
+    group: The bond market
+    idea: Bonds give income, stability and diversification in a portfolio
+    terms: [income]

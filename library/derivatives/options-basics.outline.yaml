@@ -1,0 +1,54 @@
+# Reference outline for options-basics.md: the key ideas a complete treatment needs.
+# Groups follow the options parts of FINRA's Series 7 and SIE content outlines, the
+# OCC's "Characteristics and Risks of Standardized Options", the CFA Program Level I
+# derivatives readings, and Hull, Options, Futures, and Other Derivatives.
+sources:
+  - title: OCC, Characteristics and Risks of Standardized Options (Options Disclosure Document)
+    url: https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document
+  - title: FINRA, Series 7 content outline (options) and Rule 2360
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360
+  - title: Hull, J. Options, Futures, and Other Derivatives, 11th ed. (Pearson, 2021)
+    url: https://www.pearson.com/
+  - title: CFA Institute, Pricing and Valuation of Options (CFA Program Level I, 2026)
+    url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings
+ideas:
+  - id: four-positions
+    group: Calls and puts
+    idea: There are four basic positions - long and short calls and puts - and the buyer has a right while the writer has an obligation
+    terms: [holder, writer, long call, short call, long put, short put]
+    diagram: comparison
+  - id: terms
+    group: The contract
+    idea: A listed equity option covers 100 shares, has a strike, an expiration and a premium quoted per share
+    terms: [contract size, strike price, expiration, premium]
+  - id: style
+    group: The contract
+    idea: American-style options can be exercised any time before expiration; European-style only at expiration; index options settle in cash
+    terms: [American-style, European-style, cash settlement]
+  - id: moneyness
+    group: Value
+    idea: An option is in, at or out of the money depending on the strike versus the share price
+    terms: [in the money, at the money, out of the money]
+  - id: intrinsic-time
+    group: Value
+    idea: Premium equals intrinsic value plus time value, and time value decays to zero at expiration
+    terms: [intrinsic value, time value, time decay]
+    diagram: graph
+  - id: drivers
+    group: Value
+    idea: Premiums rise with time to expiration and volatility, and move with the share price, strike, rates and dividends
+    terms: [volatility]
+  - id: exercise
+    group: Exercise and assignment
+    idea: Holders exercise; the OCC assigns exercise notices to firms, which assign to customers; most options are closed, not exercised
+    terms: [exercise, assignment, OCC, opening transaction, closing transaction]
+    diagram: process
+  - id: rules
+    group: Rules
+    idea: Customers must get the options disclosure document and be approved for options trading, and options are generally paid in full
+    terms: [Options Disclosure Document, options account approval]
+  - id: special
+    group: Rules
+    idea: LEAPS, index options and contract adjustments for splits are special cases
+    terms: [LEAPS]
+    level: intermediate

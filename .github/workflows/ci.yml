@@ -1,10 +1,12 @@
-# Checks every PR and every push to main.
-# Railway deploys main by itself (GitHub integration). Turn on "Wait for CI" in the Railway
-# service settings so a red build does not deploy. To deploy without CI, run: scripts/deploy.sh up
+# Checks every PR and every push to main with scripts/check.sh (typecheck, tests, user guide, OpenSpec archive).
+# The same script runs locally: `bun run check`, and `scripts/deploy.sh up` runs it before a deploy without CI.
+# Railway does not deploy on push; agents deploy main after a merge (docs/deploy-railway.md).
 name: CI
 
 on:
   pull_request:
+    # labeled/unlabeled: adding or removing the no-guide label runs the checks again.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -13,9 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the guide and OpenSpec checks compare with the base branch
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-      - run: bun test
+      - name: Checks (typecheck, tests, user guide, OpenSpec archive)
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD' }}
+          NO_GUIDE: ${{ contains(github.event.pull_request.labels.*.name, 'no-guide') && '--no-guide' || '' }}
+        run: scripts/check.sh --base "$BASE" $NO_GUIDE
       - name: Docker image builds
         run: docker build -t learning-fleet .

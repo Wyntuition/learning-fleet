@@ -1,0 +1,10 @@
+id: british-history.iron-age-and-roman
+title: "Iron Age and Roman Britain"
+one_liner: "Hillforts and tribes, the Roman conquest from 43 CE, life in the province, Hadrian's Wall, and the end of Roman rule around 410."
+tier: 1
+level: intermediate
+prerequisites:
+  - british-history.stone-and-bronze-age
+related:
+  - history.ancient-world
+discipline: british-history

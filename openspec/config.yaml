@@ -6,7 +6,9 @@ context: |
   Deployed to Railway from main (Dockerfile, railway.json). Only learners/ is on the persistent volume; library/ resets on each deploy.
   Used on phones as a PWA: every UI change must work at 390px wide with touch, and in the desktop layout.
   Users: the owner plus invited friends. Keep it simple; no external services unless a change says why.
-  Checks before merge: bun run typecheck && bun test. Guide: docs/openspec.md.
+  Checks before merge: scripts/check.sh. Guide: docs/openspec.md.
+  Use OpenSpec only for changes to how the app behaves. Content-only work (shelves, topics, primers, cards, fact checks) follows docs/add-content.md instead.
+  One change, one PR: archive the change in the same PR, just before merge. scripts/check.sh fails if a merged change is not archived.
 
 rules:
   proposal:
@@ -15,4 +17,6 @@ rules:
     - 'Say where data is stored (learners/ volume or library/ in git) and what happens to it on deploy.'
   tasks:
     - 'Include a task for phone layout (390px, touch) when the change touches the UI.'
+    - 'Include a task to update the user guide (docs/guide/, see docs/guide/README.md) when learners can see the change. Use summary.md as the first draft of the guide page.'
+    - 'The last task is "Archive this change" (openspec archive <name> -y), done in the same PR just before merge, not in a follow-up PR.'
     - 'After tasks.md, write testing.md (a short manual walk plus acceptance cases), then summary.md last (plain-language summary for the owner). See docs/openspec.md.'

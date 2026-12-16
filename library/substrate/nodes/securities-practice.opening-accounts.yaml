@@ -1,0 +1,9 @@
+id: securities-practice.opening-accounts
+title: "Opening Customer Accounts"
+one_liner: "Know your customer and customer identification, account types and registrations, discretionary authority, powers of attorney, and privacy."
+tier: 3
+level: intro
+prerequisites:
+  - securities-practice.securities-regulation
+discipline: securities-practice
+primer_path: library/securities-practice/opening-accounts.md

@@ -1,17 +1,23 @@
 ---
 type: concept-primer
-title: "Human Origins and Prehistory"
+title: Human Origins and Prehistory
 status: review
 node: history.human-origins
 written: 2026-12-13
-reviews: []
+reviews:
+  - date: 2026-12-14
+    by: agent:fact-checker
+    scope: facts
+    notes: "Fact check of the body, quiz answers, references and cards. Checked:
+      Dates, names, numbers, 7-million-years scale, 8 quiz answers, cards. 1
+      fixed, 0 left for a person; see reports/fact-check/human-origins.md."
 ---
 
 # Human Origins and Prehistory
 
 Writing is only about 5,000 years old, but people like us have lived for about 300,000 years, and our ancestors walked upright for millions of years before that. This primer tells that long story: how scientists read it from bones, stones and genes, how early human relatives stood up and made the first tools, how several human species shared the planet, and how our own species began in Africa, spread across the world and mixed with other humans on the way. It ends with the minds and ways of life of the people who lived through the last Ice Age.
 
-Sister primers: [Big History](big-history.md), [Genetics and Evolution](../science/genetics-and-evolution.md), [A Short History of Art](../humanities/history-of-art.md)
+Sister primers: [Big History](big-history.md), [Genetics and Evolution](../science/genetics-and-evolution.md), [A Short History of Art](../humanities/history-of-art.md), [Stonehenge and the Bronze Age](../british-history/stone-and-bronze-age.md)
 
 ---
 
@@ -139,7 +145,7 @@ People crossed the sea to reach Australia, which needed boats. They reached the 
 
 ### Mixing with other humans
 
-When Homo sapiens left Africa, they met Neanderthals and Denisovans and sometimes had children with them. Ancient DNA shows that they did **interbreed**: almost all people outside Africa today carry about 1 to 2 percent **Neanderthal DNA**, from mixing that took place mainly between about 50,500 and 43,500 years ago (Iasi, Sümer et al. 2024). Many people in Oceania and parts of Asia also carry Denisovan DNA, up to about 4 to 6 percent in Papua New Guinea.
+When Homo sapiens left Africa, they met Neanderthals and Denisovans and sometimes had children with them. Ancient DNA shows that they did **interbreed**: almost all people outside Africa today carry about 1 to 2 percent **Neanderthal DNA**, from mixing that took place mainly between about 50,500 and 43,500 years ago (Iasi et al. 2024). Many people in Oceania and parts of Asia also carry Denisovan DNA, up to about 4 to 6 percent in Papua New Guinea.
 
 Some of these inherited genes still matter. A Denisovan gene helps Tibetans live at high altitude, and some Neanderthal genes affect immune responses. Svante Pääbo won the 2022 Nobel Prize for reading the Neanderthal genome (Pääbo 2014).
 
@@ -275,7 +281,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz hist
 - **Wragg Sykes, R.** *Kindred: Neanderthal Life, Love, Death and Art.* Bloomsbury Sigma, 2020.
 - **Wrangham, R.** *Catching Fire: How Cooking Made Us Human.* Basic Books, 2009.
 - **Hublin, J.-J., et al.** "New Fossils from Jebel Irhoud, Morocco and the Pan-African Origin of Homo sapiens." *Nature* 546 (2017): 289–292. https://doi.org/10.1038/nature22336
-- **Iasi, L. N. M., Sümer, A. P., et al.** "Neanderthal Ancestry through Time: Insights from Genomes of Ancient and Present-Day Humans." *Science* 386 (2024). https://doi.org/10.1126/science.adq3010
+- **Iasi, L. N. M., Chintalapati, M., et al.** "Neanderthal Ancestry through Time: Insights from Genomes of Ancient and Present-Day Humans." *Science* 386 (2024). https://doi.org/10.1126/science.adq3010
 - **Fu, Q., et al.** Two studies of proteins and mitochondrial DNA from the Harbin cranium. *Science* and *Cell*, June 2025. Summary: https://www.nationalgeographic.com/history/article/controversial-dragon-man-skull-confirmed-to-be-a-denisovan
 - **Oktaviana, A. A., et al.** "Narrative Cave Art in Indonesia by 51,200 Years Ago." *Nature* 631 (2024): 814–818. https://doi.org/10.1038/s41586-024-07541-7
 - **OpenStax.** *World History, Volume 1: to 1500.* Rice University, 2023. https://openstax.org/books/world-history-volume-1/pages/3-section-summary

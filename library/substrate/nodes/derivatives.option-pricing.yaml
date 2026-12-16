@@ -1,0 +1,10 @@
+id: derivatives.option-pricing
+title: "Option Pricing and the Greeks"
+one_liner: "Put-call parity, the binomial model, Black-Scholes-Merton, implied volatility, and delta, gamma, theta and vega."
+tier: 3
+level: advanced
+prerequisites:
+  - derivatives.option-strategies
+  - thinking.probability-and-chance
+discipline: derivatives
+primer_path: library/derivatives/option-pricing.md

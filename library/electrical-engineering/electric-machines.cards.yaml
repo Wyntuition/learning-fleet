@@ -1,0 +1,75 @@
+# Flash cards for electric-machines.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: bil
+    bite: "The motor principle: force on a current"
+    front: "What force does a current-carrying wire feel at right angles to a magnetic field?"
+    back: "F = BIL (field in teslas × current in amperes × length in meters)."
+  - id: faraday
+    bite: "The generator principle: induction"
+    front: "What do Faraday's law and Lenz's law say?"
+    back: "A changing flux through a coil induces a voltage (Faraday); the induced current opposes the change that made it (Lenz)."
+  - id: both-ways
+    bite: "Energy goes both ways"
+    front: "How is mechanical power related to torque and speed?"
+    back: "P = T × ω, with ω in radians per second. 10 N·m at 1750 rpm is about 1830 W."
+  - id: regen
+    bite: "Energy goes both ways"
+    front: "How does an electric car recover energy when it brakes?"
+    back: "Its motor works as a generator and charges the battery."
+  - id: turns-ratio
+    bite: "How a transformer works"
+    front: "How do voltage and current change across a transformer?"
+    back: "V₂ ÷ V₁ = N₂ ÷ N₁; current changes the other way, I₂ ÷ I₁ = N₁ ÷ N₂."
+  - id: ac-only
+    bite: "How a transformer works"
+    front: "Why does a transformer work only with AC?"
+    back: "Only a changing current makes the changing flux that induces the secondary voltage."
+  - id: losses
+    bite: "Losses and efficiency"
+    front: "What are a transformer's two losses?"
+    back: "Core loss (hysteresis and eddy currents in the iron, about constant) and copper loss (I²R in the coils, grows with load)."
+  - id: back-emf
+    bite: "The DC motor"
+    front: "What is back EMF, and how does it set a DC motor's speed?"
+    back: "The voltage a turning motor makes against its supply, proportional to speed; the motor speeds up until it nearly equals the supply."
+  - id: commutator
+    bite: "The DC motor"
+    front: "What does a commutator do?"
+    back: "Reverses the current in the rotor coil every half turn so the torque always acts the same way."
+  - id: induction
+    bite: "The induction motor"
+    front: "How does an induction motor make torque?"
+    back: "A rotating field from three-phase currents induces currents in the rotor bars and drags the rotor, which slips 2 to 5% behind."
+  - id: breakdown
+    bite: "The induction motor"
+    front: "What happens if the load needs more than a motor's breakdown torque?"
+    back: "The motor stalls."
+  - id: synchronous
+    bite: "Synchronous machines"
+    front: "What is the speed of a synchronous machine?"
+    back: "Exactly 120 × f ÷ P rpm, with no slip."
+  - id: generator
+    bite: "Making AC at the right frequency"
+    front: "Why does a hydro generator have many poles and a steam generator only 2?"
+    back: "f = P × rpm ÷ 120. Steam turbines turn fast (3600 rpm with 2 poles); hydro turbines turn slowly, so they need many poles."
+  - id: bldc
+    bite: "Brushless permanent magnet motors"
+    front: "How does a brushless DC motor replace the commutator?"
+    back: "An electronic controller switches the stator coils in sequence using the rotor position."
+  - id: stepper
+    bite: "Stepper motors and servos"
+    front: "How does a stepper motor know its position, and what is its risk?"
+    back: "It moves a fixed step (often 1.8°) per pulse, so counting steps gives position; under too much load it can skip steps."
+  - id: how-we-know
+    bite: "VI. How We Know"
+    front: "Which 1895 project showed AC machines could power cities?"
+    back: "Westinghouse's AC system at Niagara Falls."
+  - id: misconceptions
+    bite: "VII. Common Misconceptions"
+    front: "Does a step-up transformer add power?"
+    back: "No. Voltage goes up and current goes down; power out is slightly less than power in."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Name one open question about electric machines."
+    back: "Motors with fewer rare earths, how fast low-loss materials spread, or practical superconducting machines."

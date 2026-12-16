@@ -1,0 +1,49 @@
+# Reference outline for investment-thesis.md: the key ideas a complete treatment needs.
+# Groups follow the CFA Institute Research Challenge guidelines and report format, the CFA
+# Program equity readings on industry and company analysis and equity valuation, Mauboussin
+# and Rappaport's Expectations Investing, and FINRA Rule 2241's research report disclosures.
+sources:
+  - title: CFA Institute Research Challenge, report guidelines and judging criteria
+    url: https://www.cfainstitute.org/societies/challenge
+  - title: Mauboussin, M. J., and A. Rappaport. Expectations Investing, revised ed. (Columbia Business School Publishing, 2021)
+    url: https://cup.columbia.edu/
+  - title: CFA Institute, CFA Program curriculum, Equity (Levels I and II)
+    url: https://www.cfainstitute.org/programs/cfa-program/candidate-resources
+  - title: FINRA Rule 2241, Research Analysts and Research Reports
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241
+ideas:
+  - id: what
+    group: What a thesis is
+    idea: An investment thesis says why a share is mispriced, what the market believes, what the analyst believes, and why the gap will close
+    terms: [investment thesis, variant perception]
+  - id: expectations
+    group: What a thesis is
+    idea: The price implies expectations; reverse-engineering them shows what must be true for the price to be right
+    terms: [market-implied expectations]
+  - id: catalysts
+    group: Parts of a thesis
+    idea: Catalysts are events that make the market see what the analyst sees, within a time frame
+    terms: [catalyst]
+  - id: valuation
+    group: Parts of a thesis
+    idea: A target price combines valuation methods; scenario-weighted value and the upside-to-downside skew matter more than a single number
+    terms: [target price, expected value, risk-reward skew]
+    diagram: graph
+  - id: risks
+    group: Parts of a thesis
+    idea: Risks, a pre-mortem and kill criteria say what would prove the thesis wrong
+    terms: [pre-mortem, kill criteria]
+  - id: process
+    group: From idea to decision
+    idea: Ideas come from screens and research, are tested and written up, and lead to a rating, sizing and monitoring
+    terms: [idea generation, rating]
+    diagram: process
+  - id: report
+    group: Writing it up
+    idea: A research report leads with the rating, target and thesis, then valuation, risks, financials and required disclosures
+    terms: [research report]
+    diagram: comparison
+  - id: biases
+    group: Writing it up
+    idea: Confirmation bias, anchoring and overconfidence threaten theses; disconfirming evidence and updating guard against them
+    terms: [confirmation bias]

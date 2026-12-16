@@ -1,0 +1,10 @@
+id: british-history.victorian-britain
+title: "Victorian Britain"
+one_liner: "1837 to 1901: the workshop of the world, the vote and reform, the Irish famine, the largest empire in history, and life in industrial cities."
+tier: 4
+level: intermediate
+prerequisites:
+  - british-history.georgian-empire-and-industry
+related:
+  - history.modern-world
+discipline: british-history

@@ -1,0 +1,12 @@
+id: equity-investing.portfolio-construction
+title: Building an Equity Portfolio
+one_liner: "Position sizing, diversification, benchmarks, factor exposure, rebalancing, and measuring performance and risk."
+tier: 4
+level: intermediate
+prerequisites:
+  - equity-investing.return-and-risk
+  - equity-investing.market-efficiency
+related:
+  - society.personal-finance
+discipline: equity-investing
+primer_path: library/equity-investing/portfolio-construction.md

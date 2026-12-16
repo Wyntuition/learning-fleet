@@ -1,0 +1,9 @@
+id: equity-investing.ratio-analysis
+title: Financial Ratios and Analysis
+one_liner: "Profitability, efficiency, liquidity and leverage ratios, the DuPont breakdown of return on equity, and comparing a company with its peers."
+tier: 2
+level: intermediate
+prerequisites:
+  - equity-investing.financial-statements
+discipline: equity-investing
+primer_path: library/equity-investing/ratio-analysis.md
