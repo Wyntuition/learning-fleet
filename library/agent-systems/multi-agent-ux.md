@@ -9,7 +9,7 @@ reviews:
     by: agent:fact-checker
     scope: facts
     notes: Checked papers, Claude Code docs, Anthropic research post, tools and
-      cards against sources. 2 fixed, 3 left for a person; see
+      cards against sources. 2 fixed, 2 left for a person; see
       reports/fact-check/multi-agent-ux.md.
 ---
 # Multi-Agent UX: Roles, Review and Patterns
@@ -376,7 +376,7 @@ Answer each question before opening its answer. Run `bun run learn -- quiz ai-en
 - **Yan (Cognition).** "Don't Build Multi-Agents." June 2025. [cognition.ai/blog/dont-build-multi-agents](https://cognition.ai/blog/dont-build-multi-agents). The case for shared context and against splitting coupled work.
 - **Wang et al.** "Self-Consistency Improves Chain of Thought Reasoning in Language Models." 2022. [arxiv.org/abs/2203.11171](https://arxiv.org/abs/2203.11171).
 - **Karpathy.** *LLM Council*. 2025. [github.com/karpathy/llm-council](https://github.com/karpathy/llm-council). First opinions, anonymised peer ranking, chairman synthesis.
-- **Vibe Kanban.** 2026. [vibekanban.com](https://www.vibekanban.com/). Task board for many coding agents, each in its own git worktree, with diff review. Bloop announced its shutdown on 10 April 2026; the app is now open source and community maintained ([announcement](https://vibekanban.com/blog/shutdown)).
+- **Vibe Kanban.** 2026. [vibekanban.com](https://www.vibekanban.com/). Runs many coding agents, each in its own workspace with its own git worktree and branch, with diff review. Bloop announced its shutdown on 10 April 2026; the app is now open source and community maintained ([announcement](https://vibekanban.com/blog/shutdown)).
 - **Conductor.** 2026. [conductor.build](https://www.conductor.build/). Runs parallel coding agents in separate workspaces on a Mac.
 
 ### The human side
