@@ -31,7 +31,11 @@ Each beat starts with a short summary of the week. Then it lists up to 7 items, 
 
 At the end, **Keep up on** names up to 3 things to follow in the coming weeks.
 
-Every link in a briefing came back in a search that week. The app removes items whose links it cannot check.
+## Where the news comes from
+
+The app does not use news feeds or paid news services. Claude, an AI model, searches the open web and reads the pages it finds. It prefers first-hand sources, such as release notes, official blogs, papers and security advisories. Each beat has a list of good places to start, but the search is not limited to them.
+
+Every link in a briefing came back in a search that week. The app removes items whose links it cannot check. An AI can still get a detail wrong, so open the source before you act on an item.
 
 ## On Today
 

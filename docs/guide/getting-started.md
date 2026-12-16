@@ -24,6 +24,7 @@ Reading alone feels like learning, but recall is what makes you keep it. That is
   - **Start review** mixes all due topics. When more than one topic is due, Today lists them: tap one to review only that topic.
   - **Start cards** opens the cards of your goal. Today also lists the shelves that have cards due: tap one to review only its cards, or **All cards**. See [Flash cards](flash-cards.md).
 - **Next topic**: tap **Start reading** (or **Continue reading**). When you have read every section, the button changes to **Self-check**. You can also **Guess first** (a short pretest before you read) or **Self-check now** if you already know the topic.
+- **New this week**: a new weekly briefing is ready. It shows how many items each industry beat has. Tap **Briefing** to read it. See [Weekly briefing](briefing.md).
 - **Build your foundations**: a reminder to keep building the 50 foundation topics next to your goal. It shows how many you have read and the next one. Tap **Read** (or **Continue**) to open it. It does not show when your goal is **Learn the foundations**.
 - **Already know some of this?**: tap **Test out** to skip topics you know. See [Self-checks and reviews](checks-and-reviews.md).
 - **Edited since you learned it**: a topic you learned has changed. Skim the sections it names, then self-check.
@@ -32,7 +33,7 @@ Reading alone feels like learning, but recall is what makes you keep it. That is
 
 If you have no goal yet, Today asks you to pick one first.
 
-Settings and overviews are not on Today. Find them under **More**: **Review schedule** (when reviews come back) and **Knowledge** (your map of all topics and profiles).
+Settings and overviews are not on Today. Find them under **More**: **Review schedule** (when reviews come back), **Knowledge** (your map of all topics and profiles) and **Briefing** (what changed this week in software and AI).
 
 ## Goals
 
