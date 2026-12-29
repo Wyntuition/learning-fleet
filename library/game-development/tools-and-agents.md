@@ -97,7 +97,7 @@ Godot keeps scenes and scripts as readable text files. This helps an agent, beca
 
 ### Libraries for the web
 
-**three.js** is a JavaScript library that draws 3D graphics in a web page. You give it a scene, a camera and a renderer, and it draws the picture (Eck). It is *not* a game engine. It has no complete physics, no level editor and no rules for game objects. You add a physics library, a sound library and your own game loop.
+**three.js** is a JavaScript library that draws 3D graphics in a web page. You give it a scene, a camera and a renderer, and it draws the picture (Eck). It is *not* a game engine. It can play sounds, also from a place in the scene. But it has no complete physics, no level editor and no rules for game objects. You add a physics library and your own game rules.
 
 So why use it?
 
@@ -290,7 +290,7 @@ Expect mixed reactions. In a survey of more than 2,600 game workers in late 2026
 | Misconception | What is true |
 |---|---|
 | "Blender can replace a game engine." | Blender makes assets. An engine or library must run the game. |
-| "three.js is a game engine." | It draws 3D in a browser. Physics, sound and game rules must be added. |
+| "three.js is a game engine." | It draws 3D in a browser. Physics and game rules must be added. |
 | "The most powerful engine is the best choice." | Power that you do not use is weight: longer builds, larger files, more to go wrong. |
 | "Agents can do it all, so I need no knowledge." | They need goals, limits and a judge. You cannot judge what you cannot name. |
 | "It runs, so it is finished." | In CEGame-Bench, agents earned most of the points for a working build, but only 16% of runs could be played to the end. |
@@ -319,7 +319,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz game
 2. [recall] What must you add to three.js to make a game?
    <details><summary>Answer</summary>
 
-   Physics, sound, and your own game loop and rules. three.js only draws the 3D scene.
+   A physics library and your own game rules. three.js draws the 3D scene and can play sounds, but it has no complete physics.
    </details>
 
 3. [apply] You want a small 3D game that people open from a link on their phone. Which tools does the table suggest, and why?

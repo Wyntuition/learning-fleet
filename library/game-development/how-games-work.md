@@ -245,7 +245,7 @@ A clear description is now a production tool, because an AI agent can turn it in
 
 > *Goal:* the player feels clever for noticing the painting.
 > *Verbs:* look, take, use.
-> *Rules:* the door needs a four-digit code. The code is the order of the four seasons in the hall painting. There is no limit on tries. After three wrong codes, the character says, "The painter would know."
+> *Rules:* the door needs a four-digit code. The hall painting shows four seasons from left to right: winter, spring, autumn, summer. Each season has a number of birds: 3, 1, 4, 2. The code is the birds from left to right, 3142. There is no limit on tries. After three wrong codes, the character says, "The painter would know."
 > *Seen and heard:* each digit clicks. A wrong code gives a dull thud, the right code a rising chime, and the door opens in under one second.
 > *Test:* a new player finds the code in 2 to 10 minutes without outside help. The game can be saved and loaded with the door open or shut.
 

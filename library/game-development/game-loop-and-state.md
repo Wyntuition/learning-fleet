@@ -228,7 +228,7 @@ Read input in the right place too. Suppose that a fast tap starts and ends betwe
 | The screen changes its light | 5 ms |
 | **Total** | **47 ms** |
 
-A higher frame rate shortens the first three stages at once. That is one reason why fast games ask for high frame rates.
+A higher frame rate shortens the first two stages. The queue gets shorter too only if the screen also refreshes faster, or if fewer finished frames wait in it. On a 60 Hz screen that waits for each refresh, more speed in the game helps less.
 
 You can also hide delay. Start some response in the very next frame, such as a crouch, a sound or a flash, even if the main action comes later. Long wind-up animation before the character moves feels like delay, although the machine is fast. The topic on game feel builds on this.
 

@@ -32,7 +32,7 @@ cards:
   - id: three
     bite: "Libraries for the web"
     front: "Why is three.js not a game engine?"
-    back: "It only draws 3D in a web page. It has no complete physics, level editor or rules for game objects."
+    back: "It draws 3D in a web page. It has no complete physics, level editor or rules for game objects."
   - id: genre-tool
     bite: "Tools for one kind of game"
     front: "What should you check before you choose a tool made for one genre?"
