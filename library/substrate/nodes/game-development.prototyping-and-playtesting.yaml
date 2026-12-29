@@ -1,0 +1,11 @@
+id: game-development.prototyping-and-playtesting
+title: "Prototyping and Playtesting"
+one_liner: "Find the fun early: paper and digital prototypes, testing one question at a time, watching players, and turning what you see into changes."
+tier: 1
+level: intro
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.tools-and-agents
+  - game-development.production-and-release
+discipline: game-development

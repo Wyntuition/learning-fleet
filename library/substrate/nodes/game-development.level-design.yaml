@@ -1,0 +1,11 @@
+id: game-development.level-design
+title: "Level Design and Pacing"
+one_liner: "Space as a teacher: guiding the eye, teaching a mechanic without text, pacing tension and rest, and building from a grey-box layout."
+tier: 2
+level: intermediate
+prerequisites:
+  - game-development.mechanics-and-balance
+related:
+  - game-development.puzzles-and-adventure-games
+  - game-development.art-direction
+discipline: game-development

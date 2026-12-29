@@ -1,0 +1,99 @@
+# Flash cards for tools-and-agents.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: kinds
+    bite: "Two kinds of tool"
+    front: "Is Blender an art tool or a game engine, and what follows from that?"
+    back: "An art tool. It makes assets, and an engine or library must run the game."
+  - id: pipeline-fix
+    bite: "From art to game"
+    front: "Where should you fix a fault in an imported model?"
+    back: "In the source file, then export again. Never in the imported copy."
+  - id: gltf
+    bite: "From art to game"
+    front: "Why does an open format such as glTF matter?"
+    back: "You can change engine later and keep the art."
+  - id: engine-trade
+    bite: "What an engine gives you"
+    front: "What is the trade between an engine and a small library?"
+    back: "An engine gives more on day one but asks you to work in its way. A library gives freedom and more to build."
+  - id: blender-2d
+    bite: "Art tools"
+    front: "How can Blender help a 2D game?"
+    back: "Model a room once, render it from a fixed camera, reduce the colours and repaint details. The perspective is right in every room."
+  - id: engine-pick
+    bite: "Game engines"
+    front: "Which engine is strongest at realistic light and large worlds, and what is its limit?"
+    back: "Unreal. It is heavy for small or 2D games."
+  - id: godot-text
+    bite: "Game engines"
+    front: "Why do Godot's text files help an agent?"
+    back: "It can read and change the project without the editor, and you can see each change in version control."
+  - id: three
+    bite: "Libraries for the web"
+    front: "Why is three.js not a game engine?"
+    back: "It only draws 3D in a web page. It has no complete physics, level editor or rules for game objects."
+  - id: genre-tool
+    bite: "Tools for one kind of game"
+    front: "What should you check before you choose a tool made for one genre?"
+    back: "List the two strangest features of your game and ask if the tool can do them."
+  - id: choose-first
+    bite: "Choose by the game"
+    front: "What is the first question when you choose a tool?"
+    back: "Where will people play: from a link, on a phone, on a PC or on a console?"
+  - id: slice
+    bite: "Test the choice with a slice"
+    front: "What is a vertical slice?"
+    back: "A few minutes of the game with every layer present: art, a puzzle, sound, saving and a real build."
+  - id: lockin
+    bite: "Cost and lock-in"
+    front: "How do you keep lock-in low?"
+    back: "Hold the story, dialogue, items and numbers in plain text files outside the engine's own formats."
+  - id: mcp
+    bite: "How an agent drives a tool"
+    front: "What does the Model Context Protocol let an agent do?"
+    back: "Ask a running program about its state and give it commands."
+  - id: mcp-risk
+    bite: "How an agent drives a tool"
+    front: "What risk comes with the live Blender connection?"
+    back: "It runs code that the model wrote, and nothing guards your data. Use version control and a copy."
+  - id: bench
+    bite: "What agents do well and badly"
+    front: "In CEGame-Bench, how many runs could be played to the ending?"
+    back: "Only 16%. Agents are strong at parts and weak at wholes."
+  - id: repair
+    bite: "What agents do well and badly"
+    front: "What routine raised agents' scores on hard games by 14 to 24 points?"
+    back: "Playtest, compare, repair and test again."
+  - id: your-job
+    bite: "What stays your job"
+    front: "Why do you need concepts if an agent does the engine work?"
+    back: "To decide and to say what is wrong. You cannot judge or ask for what you cannot name."
+  - id: feedback
+    bite: "The directing loop"
+    front: "What four things does strong feedback to an agent contain?"
+    back: "The situation, the expected result, a number, and what must not change."
+  - id: style
+    bite: "Generated assets"
+    front: "Why write a style guide before you generate art?"
+    back: "Good pictures in ten styles look worse than plain pictures in one style."
+  - id: copyright
+    bite: "Who owns what an agent makes"
+    front: "Does a prompt alone give you copyright in the US?"
+    back: "No. Protection can cover the human parts: your own work, arrangement and changes."
+  - id: steam
+    bite: "Disclosure"
+    front: "On Steam, what extra duty comes with live-generated AI content?"
+    back: "You must explain what stops it from making illegal content."
+  - id: bench-limit
+    bite: "VI. How We Know"
+    front: "What do the agent benchmarks measure badly?"
+    back: "Quality and fun. They measure completeness better."
+  - id: runs-not-done
+    bite: "VII. Common Misconceptions"
+    front: "\"It runs, so it is finished.\" What did the 2026 tests show?"
+    back: "Agents earned most of the points for a working build, but only 16% of runs could be played to the end."
+  - id: open-engines
+    bite: "VIII. Open Questions"
+    front: "Why might engines still matter when agents write everything?"
+    back: "They hold solved problems. The evidence so far gives no clear answer."

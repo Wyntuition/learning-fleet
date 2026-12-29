@@ -1,0 +1,11 @@
+id: game-development.real-time-graphics
+title: "Real-Time Graphics"
+one_liner: "How a frame is drawn: meshes, cameras, the GPU pipeline, shaders, light and materials, ray tracing and upscaling, and what each one costs."
+tier: 3
+level: intermediate
+prerequisites:
+  - game-development.game-loop-and-state
+related:
+  - game-development.art-direction
+  - game-development.models-and-animation
+discipline: game-development

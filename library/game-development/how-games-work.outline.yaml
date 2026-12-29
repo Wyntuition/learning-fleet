@@ -1,0 +1,25 @@
+# Reference outline for how-games-work.md: the key ideas a complete introduction needs.
+# Groups follow Fullerton, Game Design Workshop (5th ed.), Part I, and the MDA paper.
+# A person must still review this outline.
+sources:
+  - title: Fullerton, T. Game Design Workshop, 5th ed. (CRC Press, 2024), chapters 1-5
+    url: https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781032607009
+  - title: Hunicke, LeBlanc and Zubek, MDA - A Formal Approach to Game Design and Game Research (AAAI workshop, 2004)
+    url: https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/
+  - title: Salen, K., and Zimmerman, E. Rules of Play (MIT Press, 2003)
+ideas:
+  - {id: formal, group: Structure of games, idea: "Games have formal elements: players, goal, rules, resources, conflict, outcome", terms: [formal elements, goal, rules, resources, conflict, outcome]}
+  - {id: mda, group: Structure of games, idea: "Mechanics produce dynamics, which produce aesthetics", terms: [mechanics, dynamics, aesthetics, player, designer], diagram: cause-effect}
+  - {id: experience-goal, group: Structure of games, idea: Design starts from the experience the player should have, terms: [experience goal, mechanic]}
+  - {id: core-loop, group: Loops and choice, idea: The core loop is the repeated cycle of play, terms: [core loop, feedback], diagram: cycle}
+  - {id: nested-loops, group: Loops and choice, idea: Loops nest at several time scales, terms: [moment to moment, session], diagram: comparison}
+  - {id: choice, group: Loops and choice, idea: "Meaningful choices are discernible and integrated; dominant strategies remove choice", terms: [meaningful choice, discernible, integrated, dominant strategy]}
+  - {id: feedback, group: System dynamics, idea: Positive feedback amplifies a lead and negative feedback dampens it, terms: [positive feedback loop, negative feedback loop], diagram: cause-effect}
+  - {id: emergence, group: System dynamics, idea: Emergence against authored progression, terms: [emergence, progression], diagram: comparison}
+  - {id: chance, group: System dynamics, idea: "Chance, expected value and hidden information", terms: [input randomness, output randomness, expected value, information]}
+  - {id: challenge, group: Engagement, idea: "Challenge, learning and flow, with the limits of the evidence", terms: [flow, difficulty, learn]}
+  - {id: kinds-of-fun, group: Engagement, idea: Fun has several kinds that a design must rank, terms: [kinds of fun, challenge, discovery, narrative], diagram: comparison}
+  - {id: rewards, group: Engagement, idea: Goals and rewards direct the player, terms: [goal, reward]}
+  - {id: genre, group: Analysis, idea: Genres are bundles of mechanics and expectations, terms: [genre, verbs], diagram: comparison}
+  - {id: analysis, group: Analysis, idea: Analyse an existing game with a fixed set of questions, terms: [core loop, resource, risk, reward]}
+  - {id: brief, group: Analysis, idea: Describe a feature so that it can be built and tested, terms: [design brief, test, rules]}

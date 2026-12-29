@@ -1,0 +1,115 @@
+# Flash cards for game-loop-and-state.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: loop
+    bite: "Input, update, render"
+    front: "What are the three steps of the game loop?"
+    back: "Input, update, render."
+  - id: loop-apart
+    bite: "Input, update, render"
+    front: "Why must drawing code not change the world?"
+    back: "The change would then depend on the screen or on what is in view. It also stops tests without a screen."
+  - id: budget
+    bite: "The frame budget"
+    front: "How do you calculate the frame budget, and what is it for 60 fps?"
+    back: "1000 ms ÷ frame rate. For 60 fps it is 16.7 ms."
+  - id: ms
+    bite: "The frame budget"
+    front: "Why think in milliseconds and not in fps?"
+    back: "The same loss in fps can mean very different times: 60 to 50 costs 3.3 ms, but 30 to 20 costs 16.7 ms."
+  - id: spike
+    bite: "Smooth is more than fast"
+    front: "Which two frame time numbers should you ask for?"
+    back: "The usual frame time and the worst frame time."
+  - id: dt
+    bite: "Delta time"
+    front: "What fault does delta time repair?"
+    back: "Movement by a fixed amount each frame, which makes the game faster on a faster computer."
+  - id: fixed
+    bite: "The fixed time step"
+    front: "What belongs in the fixed step, and what in the normal frame?"
+    back: "Physics and rules that must be fair go in the fixed step. Camera smoothing and visual effects go in the normal frame."
+  - id: accumulator
+    bite: "The accumulator"
+    front: "What does the accumulator hold?"
+    back: "Real time that has passed but has not yet been used by a fixed step."
+  - id: interp
+    bite: "Interpolation"
+    front: "What does interpolation do, and what does it cost?"
+    back: "It draws an object between its last two updated positions. The picture is up to one step behind."
+  - id: spiral
+    bite: "The spiral of death"
+    front: "What two things protect against the spiral of death?"
+    back: "Headroom (cheap steps) and a cap on the steps for each frame."
+  - id: state
+    bite: "Game state"
+    front: "How do you test whether something is game state?"
+    back: "Delete it. If you can rebuild it from the rest, it is not state."
+  - id: one-owner
+    bite: "Game state"
+    front: "A door looks shut, but you can walk through it. What is the usual cause?"
+    back: "Two copies of one fact that disagree. Each fact needs one owner."
+  - id: fsm
+    bite: "State machines"
+    front: "Why is a state machine better than several true/false flags?"
+    back: "Flags allow combinations that make no sense. A state machine allows only one state at a time."
+  - id: composition
+    bite: "Objects and components"
+    front: "How does composition describe a chest that attacks?"
+    back: "As a new mix of old components, such as health, can be opened, and attacks."
+  - id: ecs
+    bite: "Entity component systems"
+    front: "Why is an ECS fast?"
+    back: "It stores the same kind of data side by side in memory, so the processor does not have to search for it."
+  - id: ecs-when
+    bite: "Entity component systems"
+    front: "When is an ECS worth it?"
+    back: "With thousands of similar moving things. A small adventure game does not need it."
+  - id: event
+    bite: "Events"
+    front: "When should you use a direct call instead of an event?"
+    back: "When one part needs an answer now, such as \"is this door locked?\""
+  - id: actions
+    bite: "Actions, not buttons"
+    front: "What do you gain when rules use actions instead of keys?"
+    back: "Gamepad and touch support, controls that players can change, and test scripts that can play."
+  - id: delay
+    bite: "From press to picture"
+    front: "How can you hide input delay?"
+    back: "Start some response in the very next frame, such as a crouch, a sound or a flash."
+  - id: data
+    bite: "Data apart from code"
+    front: "When does a value belong in data and not in code?"
+    back: "When a designer will want to change it more than twice."
+  - id: save
+    bite: "Saving"
+    front: "Why put a version number in a save file?"
+    back: "So that an updated game can convert old saves and does not break them."
+  - id: save-early
+    bite: "Saving"
+    front: "Why ask for saving in the first playable version?"
+    back: "Later, every feature must be searched for hidden state."
+  - id: seed
+    bite: "Determinism and seeds"
+    front: "What does a random seed do?"
+    back: "It chooses the list of calculated numbers. The same seed gives the same results."
+  - id: bound
+    bite: "Measure before you repair"
+    front: "The CPU needs 7 ms and the GPU 22 ms. Which one sets the frame rate?"
+    back: "The GPU, the slower one: about 45 fps."
+  - id: symptom
+    bite: "Symptoms and causes"
+    front: "Fast bullets pass through walls. What is the likely cause, and what do you ask for?"
+    back: "Steps are too large for the speed. Ask to check the whole path, not only the end points."
+  - id: evidence
+    bite: "VII. How We Know"
+    front: "What limits the 2026 studies on frame rate and spikes?"
+    back: "The groups were small (44 and 31 people), and each study used one type of game."
+  - id: lock
+    bite: "VIII. Common Misconceptions"
+    front: "Does a fixed time step lock the frame rate?"
+    back: "No. Only the world moves in fixed steps. Drawing can be faster or slower."
+  - id: gen-frames
+    bite: "IX. Open Questions"
+    front: "What do generated frames improve, and what do they not improve?"
+    back: "The picture is smoother, but the input delay does not fall."

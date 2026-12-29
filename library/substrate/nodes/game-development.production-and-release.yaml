@@ -1,0 +1,11 @@
+id: game-development.production-and-release
+title: "Scope, Production and Release"
+one_liner: "From idea to a finished game: scope, vertical slice, milestones, testing, performance targets, store pages, launch and updates."
+tier: 4
+level: intermediate
+prerequisites:
+  - game-development.prototyping-and-playtesting
+  - game-development.tools-and-agents
+related:
+  - game-development.business-and-ethics
+discipline: game-development

@@ -1,0 +1,13 @@
+id: game-development
+title: Game Development
+description: >-
+  How games are designed and made: rules and play, levels, puzzles and story,
+  the loop, physics and graphics under every engine, art, sound and release.
+  It teaches ideas that hold in any engine, for a person who directs AI agents
+  to do the engine work. It is not a course on one tool.
+library_dir: library/game-development
+tiers:
+  1: Design Foundations
+  2: Gameplay and Content
+  3: The Technology Underneath
+  4: "Art, Sound and Release"

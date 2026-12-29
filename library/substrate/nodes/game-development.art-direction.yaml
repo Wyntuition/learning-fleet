@@ -1,0 +1,11 @@
+id: game-development.art-direction
+title: "Art Direction and Visual Style"
+one_liner: "Choosing one look and keeping to it: shape, value, colour, readability, pixel art and limited palettes, stylized and realistic 3D."
+tier: 4
+level: intro
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.real-time-graphics
+  - game-development.level-design
+discipline: game-development

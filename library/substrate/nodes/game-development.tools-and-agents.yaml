@@ -1,0 +1,11 @@
+id: game-development.tools-and-agents
+title: "Game Tools and AI Agents"
+one_liner: "What Blender, three.js, Unity, Godot, Unreal and similar tools are, which one to use for what, what agents can do with them, and what stays your job."
+tier: 1
+level: intro
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.prototyping-and-playtesting
+discipline: game-development
+primer_path: library/game-development/tools-and-agents.md

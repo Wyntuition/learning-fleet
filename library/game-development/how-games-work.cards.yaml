@@ -1,0 +1,107 @@
+# Flash cards for how-games-work.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: suits
+    bite: "Rules, goals and obstacles"
+    front: "Why does golf forbid carrying the ball to the hole?"
+    back: "The rule makes the task harder on purpose. Overcoming that unnecessary obstacle is what makes it worth doing."
+  - id: formal
+    bite: "Rules, goals and obstacles"
+    front: "What are the six formal elements of a game?"
+    back: "Players, goal, rules and procedures, resources, conflict, and an uncertain outcome."
+  - id: mda-poker
+    bite: "Mechanics, dynamics, aesthetics"
+    front: "In poker, which part is the mechanic, which the dynamic and which the aesthetic: hidden cards and bets, tension, bluffing?"
+    back: "Hidden cards and bets are mechanics. Bluffing is a dynamic. Tension is an aesthetic."
+  - id: mda-ends
+    bite: "Mechanics, dynamics, aesthetics"
+    front: "Why is game design indirect?"
+    back: "The player feels the aesthetics, but the designer can only edit the mechanics."
+  - id: goal-test
+    bite: "Work backward from the feeling"
+    front: "What does an experience goal help you decide, beyond what to add?"
+    back: "What to leave out. A powerful gun breaks a game where the player should feel hunted."
+  - id: loop-change
+    bite: "The core loop"
+    front: "What must be true after each pass through a core loop?"
+    back: "Something must be different: a new resource, danger or knowledge. If not, the loop is a chore."
+  - id: loop-diagnose
+    bite: "Loops inside loops"
+    front: "\"I like it, but I never come back.\" Which loop is weak?"
+    back: "The session loop: it needs a good place to stop and a reason to return."
+  - id: loop-adventure
+    bite: "Loops inside loops"
+    front: "Which loops must carry an adventure game, and why?"
+    back: "The encounter loop (puzzles) and the long arc (story), because walking and clicking are not exciting in themselves."
+  - id: choice
+    bite: "Meaningful choices"
+    front: "What two things make a choice meaningful?"
+    back: "The result is discernible (the player can see it) and integrated (it matters later)."
+  - id: dominant
+    bite: "Meaningful choices"
+    front: "What is a dominant strategy?"
+    back: "An option that is best in every way, so there is no real choice."
+  - id: fb-pos
+    bite: "Feedback loops"
+    front: "What does a positive feedback loop do to a lead, and what is the risk?"
+    back: "It strengthens the lead. The end can be obvious long before it comes, as in Monopoly."
+  - id: fb-neg
+    bite: "Feedback loops"
+    front: "What does a negative feedback loop do, and what is the risk?"
+    back: "It weakens a lead and keeps the game close. Too much of it makes skill feel useless."
+  - id: emergence
+    bite: "Emergence"
+    front: "How do you get emergence: more rules, or something else?"
+    back: "Rules that touch each other, such as fire, wind and grass. More separate rules only add events."
+  - id: rand
+    bite: "Chance and information"
+    front: "What does input randomness ask of the player, and what does output randomness ask?"
+    back: "Input randomness: adapt. Output randomness: manage risk."
+  - id: ev
+    bite: "Chance and information"
+    front: "What is the expected value of an attack that does 8 damage and hits 75% of the time?"
+    back: "0.75 × 8 = 6."
+  - id: koster
+    bite: "Challenge and learning"
+    front: "According to Koster, why does a game become boring?"
+    back: "There is nothing left to learn. Fun is the pleasure of learning a pattern."
+  - id: flow-evidence
+    bite: "Challenge and learning"
+    front: "What did Cutting et al. (2023) find about easy, balanced and hard play?"
+    back: "Enjoyment did not differ clearly between the groups. It was one game and 311 people."
+  - id: kinds
+    bite: "Kinds of fun"
+    front: "What is the practical value of the list of eight kinds of fun?"
+    back: "It forces a choice. Pick two or three kinds, rank them, and let the rank settle conflicts."
+  - id: reward
+    bite: "Goals and rewards"
+    front: "Which rewards are the strongest?"
+    back: "Those that change what the player can do, because they feed the core loop."
+  - id: reward-test
+    bite: "Goals and rewards"
+    front: "What question tests whether a reward hides a weak loop?"
+    back: "Would the player still do this if the reward were removed?"
+  - id: verbs
+    bite: "What genre tells you"
+    front: "What does a list of a game's verbs reveal?"
+    back: "What the game is really about, because verbs are what the player does."
+  - id: tetris
+    bite: "Take a game apart"
+    front: "Where is the main choice in Tetris?"
+    back: "A safe flat surface now, or a deep gap that can clear four lines at once later: risk against reward."
+  - id: brief
+    bite: "A design brief that an agent can build"
+    front: "Why does a design brief need a test?"
+    back: "Without one, an agent will still build something, but nobody can judge it right or wrong."
+  - id: evidence-kinds
+    bite: "VI. How We Know"
+    front: "What can a playtest tell you, and what can it not tell you?"
+    back: "It tells you about your game and your players. It does not prove a general law."
+  - id: balanced
+    bite: "VII. Common Misconceptions"
+    front: "Does 'balanced' mean that all options are equal?"
+    back: "No. It means that each option is best in some situation."
+  - id: open-difficulty
+    bite: "VIII. Open Questions"
+    front: "What does Fan (2026) propose makes long frustration pleasant?"
+    back: "Fair challenge, a view of failure as growth, and a community that shares it. The causal links are untested."

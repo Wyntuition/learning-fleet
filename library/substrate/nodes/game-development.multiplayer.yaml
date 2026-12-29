@@ -1,0 +1,10 @@
+id: game-development.multiplayer
+title: "Multiplayer and Networked Games"
+one_liner: "Servers, latency, prediction and rollback, cheating, and the design of play between people."
+tier: 3
+level: advanced
+prerequisites:
+  - game-development.motion-and-physics
+related:
+  - game-development.interface-and-accessibility
+discipline: game-development

@@ -1,0 +1,12 @@
+id: game-development.game-feel
+title: "Game Feel: Controls, Camera and Feedback"
+one_liner: "Why one jump feels good and another does not: response, movement curves, forgiveness, camera, and feedback that informs instead of only decorating."
+tier: 2
+level: intermediate
+prerequisites:
+  - game-development.player-motivation
+  - game-development.game-loop-and-state
+related:
+  - game-development.motion-and-physics
+  - game-development.game-audio
+discipline: game-development

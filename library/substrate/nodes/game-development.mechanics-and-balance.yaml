@@ -1,0 +1,10 @@
+id: game-development.mechanics-and-balance
+title: "Mechanics, Systems and Balance"
+one_liner: "Economies, progression, difficulty curves, probability and spreadsheets: how to tune a system of rules so that choices stay interesting."
+tier: 2
+level: intermediate
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.player-motivation
+discipline: game-development

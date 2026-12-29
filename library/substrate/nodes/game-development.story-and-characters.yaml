@@ -1,0 +1,11 @@
+id: game-development.story-and-characters
+title: "Story, Characters and Dialogue"
+one_liner: "How stories work when the player acts: branching and its cost, environmental storytelling, quests, dialogue, and matching the story to the rules."
+tier: 2
+level: intermediate
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.puzzles-and-adventure-games
+  - game-development.art-direction
+discipline: game-development

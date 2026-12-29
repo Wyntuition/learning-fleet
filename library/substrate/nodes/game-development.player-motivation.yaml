@@ -1,0 +1,10 @@
+id: game-development.player-motivation
+title: "Why People Play"
+one_liner: "Motivation, challenge, learning, curiosity and attention: what research supports about why games hold people, and where the popular theories are weak."
+tier: 1
+level: intro
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.game-feel
+discipline: game-development

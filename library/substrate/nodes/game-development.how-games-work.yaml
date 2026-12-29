@@ -1,0 +1,10 @@
+id: game-development.how-games-work
+title: "How Games Work"
+one_liner: "Rules, choices, loops, feedback and chance: how a small set of rules becomes an experience, and how to take any game apart."
+tier: 1
+level: intro
+prerequisites: []
+related:
+  - game-development.player-motivation
+discipline: game-development
+primer_path: library/game-development/how-games-work.md
