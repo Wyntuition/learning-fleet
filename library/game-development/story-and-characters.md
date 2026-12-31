@@ -11,7 +11,7 @@ reviews: []
 
 A film tells you what the hero did. A game asks you to do it. That one difference changes everything about story: the player can look the wrong way, skip the speech, or steal the spoons while the king is dying. This primer explains how stories work when the audience acts. It covers the ways a game can tell a story, what branching really costs, how to write talk and quests, and where language models fit.
 
-Sister primers: [Puzzles and Adventure Games](puzzles-and-adventure-games.md)
+Sister primers: [Puzzles and Adventure Games](puzzles-and-adventure-games.md), [Interface, Onboarding and Accessibility](interface-and-accessibility.md)
 
 ---
 

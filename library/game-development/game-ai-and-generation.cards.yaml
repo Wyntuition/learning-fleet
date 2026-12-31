@@ -1,0 +1,95 @@
+# Flash cards for game-ai-and-generation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: goal
+    bite: "Not to win, but to be interesting"
+    front: "What is the goal of an enemy in a game, if not to win?"
+    back: "To be interesting: worth outwitting, readable, consistent and beatable."
+  - id: senses
+    bite: "Sense, think, act"
+    front: "Why should a guard have limited senses?"
+    back: "If he knows things that he could not see or hear, players feel cheated."
+  - id: remark
+    bite: "Sense, think, act"
+    front: "Why let a guard say aloud that he gives up?"
+    back: "An action that the player does not see or hear has not happened."
+  - id: fsm
+    bite: "States"
+    front: "When is a finite state machine a good choice, and when does it fail?"
+    back: "It is best for a few states. With many states, the ways between them grow into a net that nobody can follow."
+  - id: tree
+    bite: "Trees and scores"
+    front: "How does a behaviour tree choose?"
+    back: "It asks from the top in order. The first branch that works wins."
+  - id: utility
+    bite: "Trees and scores"
+    front: "How does a utility system choose, and what is its price?"
+    back: "It scores each action and takes the highest. It is harder to say why something happened."
+  - id: planning
+    bite: "Planning"
+    front: "What do you give a character in a planning system?"
+    back: "A goal and a list of actions with conditions and effects. It finds the order itself."
+  - id: fear
+    bite: "Planning"
+    front: "What made the soldiers in F.E.A.R. seem to work together?"
+    back: "Simple squad rules, single plans and spoken lines about what they did."
+  - id: navmesh
+    bite: "Maps for walking"
+    front: "What is a navigation mesh?"
+    back: "Flat walkable areas joined together, usually calculated from the level for a body of a certain size."
+  - id: astar
+    bite: "The shortest way"
+    front: "Which two numbers does A* add for each place?"
+    back: "The cost of the way so far, and a guess of the cost that remains."
+  - id: cost
+    bite: "The shortest way"
+    front: "How can costs on the map act as a design tool?"
+    back: "High costs for mud or known traps make characters prefer roads and seem to learn."
+  - id: flock
+    bite: "Moving like a group"
+    front: "Which three rules make a flock?"
+    back: "Separation, alignment and cohesion."
+  - id: oatmeal
+    bite: "Why generate at all?"
+    front: "What is the \"10,000 bowls of oatmeal\" problem?"
+    back: "Each result is unique in numbers, but nobody can tell them apart."
+  - id: seed
+    bite: "Seeds and noise"
+    front: "What does a seed do?"
+    back: "It is the start value of the random numbers. The same seed gives the same world."
+  - id: octaves
+    bite: "Seeds and noise"
+    front: "How do you get both hills and rocks from noise?"
+    back: "Add several layers, each with double the detail and half the strength."
+  - id: grammar
+    bite: "Rules, grammars and tiles"
+    front: "What can a rule-based grammar guarantee that chance cannot?"
+    back: "An order that must hold, such as the key always before the lock."
+  - id: gentest
+    bite: "Make, test, repair"
+    front: "Why must generated levels be tested by the program?"
+    back: "Some cannot be finished or are too long, empty or dangerous. Only levels that pass are shown."
+  - id: where
+    bite: "What large models change"
+    front: "Where is the safest place for a large model in game production?"
+    back: "Before release, where a person and tests stand between the model and the player."
+  - id: worldmodel
+    bite: "Worlds that are dreamed"
+    front: "What does a world model lack that a game needs?"
+    back: "A stored state and fixed rules: an open door that stays open, and coins that are counted exactly."
+  - id: simplest
+    bite: "Which method for which job?"
+    front: "What should you always ask for when an agent builds a character's AI?"
+    back: "A view into its head: the current state and what it senses, drawn on the screen."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What is a common gap in research on generated content?"
+    back: "Many generators are tested by formulas and few by players."
+  - id: mis-random
+    bite: "VII. Common Misconceptions"
+    front: "Does random content feel different to players?"
+    back: "Only if the difference changes what they do."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What is easy and what is hard to test in a generated level?"
+    back: "Whether it can be finished is easy to test. Whether it is a pleasure is hard."

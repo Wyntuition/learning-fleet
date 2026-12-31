@@ -1,0 +1,91 @@
+# Reference outline for game-ai-and-generation.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Shaker, Togelius and Nelson. Procedural Content Generation in Games (Springer, 2016)"
+    url: https://www.pcgbook.com/
+  - title: "Orkin, J. Three States and a Plan (GDC 2006)"
+    url: https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf
+  - title: "Roberts, P. (ed.) Game AI Uncovered Focus: Architectures (CRC Press, 2026)"
+ideas:
+  - id: goal
+    group: "What Game AI Is For"
+    idea: "Game AI serves the player's experience and not victory"
+    terms: ["Game AI", "Readable", "Consistent", "Beatable"]
+    level: intro
+  - id: loop
+    group: "What Game AI Is For"
+    idea: "Characters sense, remember, decide and act in a loop"
+    terms: ["Senses", "Memory", "Sense", "Decide"]
+    diagram: cycle
+    level: intro
+  - id: fsm
+    group: "Making Decisions"
+    idea: "State machines are simple but grow badly"
+    terms: ["finite state machine", "state"]
+    diagram: structure
+    level: intermediate
+  - id: choose
+    group: "Making Decisions"
+    idea: "Behaviour trees order choices and utility systems score them"
+    terms: ["behaviour tree", "Utility", "score"]
+    diagram: comparison
+    level: intermediate
+  - id: planning
+    group: "Making Decisions"
+    idea: "Planners chain actions with conditions and effects toward a goal"
+    terms: ["planning", "condition", "effect", "goal"]
+    level: intermediate
+  - id: maps
+    group: "Finding the Way"
+    idea: "Characters walk on simplified maps"
+    terms: ["Grid", "Navigation mesh", "Points and lines"]
+    level: intermediate
+  - id: astar
+    group: "Finding the Way"
+    idea: "A* searches with cost so far plus an estimate"
+    terms: ["A\\*", "cost", "guess"]
+    level: intermediate
+  - id: steering
+    group: "Finding the Way"
+    idea: "Simple steering rules create group movement"
+    terms: ["steering", "Separation", "Alignment", "Cohesion", "emergence"]
+    level: intermediate
+  - id: why
+    group: "Worlds Made by Rules"
+    idea: "Generation gives variety, scale and help, but difference must be perceived"
+    terms: ["Procedural content generation", "perceived difference", "Size"]
+    level: intro
+  - id: noise
+    group: "Worlds Made by Rules"
+    idea: "Seeds make randomness repeatable and noise makes it smooth"
+    terms: ["seed", "Noise", "octaves"]
+    level: intermediate
+  - id: methods
+    group: "Worlds Made by Rules"
+    idea: "Generators use cutting, grammars, constraints or search"
+    terms: ["Grammar", "Constraints", "wave function collapse", "Search"]
+    diagram: comparison
+    level: intermediate
+  - id: gentest
+    group: "Worlds Made by Rules"
+    idea: "Generated content must be checked before use"
+    terms: ["Generate and test", "Measure", "seed"]
+    diagram: process
+    level: intermediate
+  - id: learned
+    group: "Learned Models"
+    idea: "Learned models are safest during development, behind tests"
+    terms: ["Learned models", "before", "tests"]
+    diagram: comparison
+    level: intermediate
+  - id: worldmodels
+    group: "Learned Models"
+    idea: "World models predict pictures without explicit state"
+    terms: ["world model", "state", "rules"]
+    level: intermediate
+  - id: select
+    group: "Learned Models"
+    idea: "Choose the simplest method that gives the behaviour"
+    terms: ["state machine", "behaviour tree", "utility", "planning"]
+    diagram: comparison
+    level: intermediate

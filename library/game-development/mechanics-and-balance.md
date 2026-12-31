@@ -11,7 +11,7 @@ reviews: []
 
 You have a game that works. Now every player buys the same sword, level nine is impossible, and gold is worth nothing after an hour. These are problems of balance. Balance is not a mystery and it does not begin with code. It begins with a table of numbers, a few simple sums, and the question "What would a clever player do?" This primer teaches the sums and the questions.
 
-Sister primers: [How Games Work](how-games-work.md), [Why People Play](player-motivation.md)
+Sister primers: [How Games Work](how-games-work.md), [Why People Play](player-motivation.md), [Level Design and Pacing](level-design.md)
 
 ---
 

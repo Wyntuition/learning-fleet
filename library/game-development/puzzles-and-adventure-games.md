@@ -11,7 +11,7 @@ reviews: []
 
 An adventure game has no fast reactions to test. It must hold the player with places, people and problems to solve. When a puzzle is good, the player says "of course!" When it is bad, the player opens a walkthrough and trusts the game less from then on. This primer explains how puzzles work, how to join them into a structure, how to keep them fair, and how the form changed from typed commands to 3D. It fits any engine, because none of the hard parts are about code.
 
-Sister primers: [Prototyping and Playtesting](prototyping-and-playtesting.md), [Story, Characters and Dialogue](story-and-characters.md)
+Sister primers: [Prototyping and Playtesting](prototyping-and-playtesting.md), [Story, Characters and Dialogue](story-and-characters.md), [Level Design and Pacing](level-design.md)
 
 ---
 

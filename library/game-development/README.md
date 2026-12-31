@@ -34,20 +34,20 @@ Each topic is a **concept primer**: the big ideas, how we know them, what people
 |---|--------|-------|----------------|
 | 5 | [Mechanics, Systems and Balance](mechanics-and-balance.md) | intermediate | Economies, progression, difficulty curves, probability and spreadsheets: how to tune a system of rules so that choices stay interesting. |
 | 6 | [Game Feel: Controls, Camera and Feedback](game-feel.md) | intermediate | Why one jump feels good and another does not: response, movement curves, forgiveness, camera, and feedback that informs instead of only decorating. |
-| 7 | Level Design and Pacing | intermediate | Space as a teacher: guiding the eye, teaching a mechanic without text, pacing tension and rest, and building from a grey-box layout. |
+| 7 | [Level Design and Pacing](level-design.md) | intermediate | Space as a teacher: guiding the eye, teaching a mechanic without text, pacing tension and rest, and building from a grey-box layout. |
 | 8 | [Puzzles and Adventure Games](puzzles-and-adventure-games.md) | intermediate | Puzzle dependency charts, fair clues, inventory, verbs and dialogue puzzles, hints and dead ends, from the text parser to modern 3D adventures. |
 | 9 | [Story, Characters and Dialogue](story-and-characters.md) | intermediate | How stories work when the player acts: branching and its cost, environmental storytelling, quests, dialogue, and matching the story to the rules. |
-| 10 | Interface, Onboarding and Accessibility | intermediate | Menus, status displays, tutorials, controls on touch and gamepad, and options that let more people play. |
+| 10 | [Interface, Onboarding and Accessibility](interface-and-accessibility.md) | intermediate | Menus, status displays, tutorials, controls on touch and gamepad, and options that let more people play. |
 
 ### Tier 3 · The Technology Underneath
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
 | 11 | [Inside a Running Game: Loop, Time and State](game-loop-and-state.md) | intermediate | The ideas under every engine: the game loop, frame budgets, fixed time steps, state machines, objects and components, input delay, saving and determinism. |
-| 12 | Motion, Collision and Physics | intermediate | Vectors, transforms, velocity and forces, collision shapes, rigid bodies, and when to fake physics because the real thing plays badly. |
-| 13 | Real-Time Graphics | intermediate | How a frame is drawn: meshes, cameras, the GPU pipeline, shaders, light and materials, ray tracing and upscaling, and what each one costs. |
-| 14 | Game AI and Generated Worlds | intermediate | Pathfinding, behaviour trees and planning for characters, procedural generation for worlds, and where language models fit in a running game. |
-| 15 | Multiplayer and Networked Games | advanced | Servers, latency, prediction and rollback, cheating, and the design of play between people. |
+| 12 | [Motion, Collision and Physics](motion-and-physics.md) | intermediate | Vectors, transforms, velocity and forces, collision shapes, rigid bodies, and when to fake physics because the real thing plays badly. |
+| 13 | [Real-Time Graphics](real-time-graphics.md) | intermediate | How a frame is drawn: meshes, cameras, the GPU pipeline, shaders, light and materials, ray tracing and upscaling, and what each one costs. |
+| 14 | [Game AI and Generated Worlds](game-ai-and-generation.md) | intermediate | Pathfinding, behaviour trees and planning for characters, procedural generation for worlds, and where language models fit in a running game. |
+| 15 | [Multiplayer and Networked Games](multiplayer.md) | advanced | Servers, latency, prediction and rollback, cheating, and the design of play between people. |
 
 ### Tier 4 · Art, Sound and Release
 

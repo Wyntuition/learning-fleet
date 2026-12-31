@@ -11,7 +11,7 @@ reviews: []
 
 Two games have the same jump on paper. One feels like flying and the other like dragging a fridge. Players cannot often say why, but they feel it in the first ten seconds. The difference is in small things: how fast the game answers, the curve of the movement, the kindness of the edges, and what the screen and speakers do when something hits. This primer names those things so that you can ask for them, test them and repair them.
 
-Sister primers: [Inside a Running Game: Loop, Time and State](game-loop-and-state.md), [Why People Play](player-motivation.md)
+Sister primers: [Inside a Running Game: Loop, Time and State](game-loop-and-state.md), [Motion, Collision and Physics](motion-and-physics.md), [Why People Play](player-motivation.md), [Interface, Onboarding and Accessibility](interface-and-accessibility.md)
 
 ---
 

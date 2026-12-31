@@ -1,0 +1,107 @@
+# Flash cards for real-time-graphics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: mesh
+    bite: "What a scene is made of"
+    front: "Why are surfaces made of triangles?"
+    back: "Three points always lie in one flat plane."
+  - id: depth
+    bite: "The pipeline"
+    front: "What does the depth buffer do?"
+    back: "It stores the distance of the nearest thing for each pixel, so farther pieces are not drawn over it."
+  - id: shader
+    bite: "The pipeline"
+    front: "What do vertex shaders and pixel shaders do?"
+    back: "Vertex shaders place corners. Pixel shaders find colours."
+  - id: divide
+    bite: "From 3D to flat"
+    front: "A point has x = 2 and z = 4. Where does it land on a picture plane 1 unit away?"
+    back: "At 0.5, because perspective divides by the distance."
+  - id: diffspec
+    bite: "Why things look as they do"
+    front: "What is the difference between diffuse and specular light?"
+    back: "Diffuse light leaves in all directions and looks the same from every side. Specular light bounces like a ball, so its bright spot moves with you."
+  - id: cosine
+    bite: "Why things look as they do"
+    front: "How much light does a surface receive when light arrives at 60 degrees from straight on?"
+    back: "Half, because the factor is the cosine of the angle."
+  - id: pbr
+    bite: "Physically based materials"
+    front: "Why does a physically based material look right in different light?"
+    back: "It describes what the surface is, not how it should look in one scene."
+  - id: normalmap
+    bite: "Physically based materials"
+    front: "What does a normal map do, and where can you see the trick?"
+    back: "It makes light draw bumps that are not in the mesh. At the edge of the object you see that it is flat."
+  - id: shadowmap
+    bite: "Shadows and light that bounces"
+    front: "How does a shadow map work?"
+    back: "The scene is drawn from the lamp, keeping distances. A pixel is in shadow if the lamp saw something nearer."
+  - id: baking
+    bite: "Shadows and light that bounces"
+    front: "What is the weakness of baked light?"
+    back: "It cannot change during the game."
+  - id: raster-ray
+    bite: "Following rays"
+    front: "Which questions do rasterization and ray tracing ask?"
+    back: "Rasterization: which pixels does this triangle cover? Ray tracing: what does this pixel see?"
+  - id: noise
+    bite: "Following rays"
+    front: "Why do games with ray tracing need to clean the picture?"
+    back: "They can afford only a few rays for each pixel, and that leaves noise."
+  - id: aliasing
+    bite: "Stairs on edges"
+    front: "What is aliasing?"
+    back: "Stairs and sparkle that appear because each pixel is tested at too few points."
+  - id: mip
+    bite: "Stairs on edges"
+    front: "What are mipmaps, and how much more memory do they need?"
+    back: "Smaller copies of a texture for use at a distance. One third more."
+  - id: framegen
+    bite: "Small picture, big screen"
+    front: "Why does frame generation look smoother but not feel faster?"
+    back: "The game reads your input only for the frames that it really draws."
+  - id: post
+    bite: "After the drawing"
+    front: "Why do post-processing effects cost the same in a simple scene?"
+    back: "They work on every pixel of the finished picture."
+  - id: bottleneck
+    bite: "Who is slow?"
+    front: "A frame takes 9 ms on the CPU and 22 ms on the GPU. What happens if you make the CPU twice as fast?"
+    back: "Nothing. The GPU is the bottleneck."
+  - id: halfres
+    bite: "Who is slow?"
+    front: "What does it mean if a quarter of the pixels gives no more speed?"
+    back: "The limit is the CPU or the number of vertices, not the pixels."
+  - id: overdraw
+    bite: "Draw less"
+    front: "Why is smoke expensive to draw?"
+    back: "Transparent layers lie on top of each other, and each one costs again."
+  - id: instancing
+    bite: "Draw less"
+    front: "What does instancing do?"
+    back: "It draws many copies of a thing with one order to the GPU."
+  - id: texmem
+    bite: "Memory"
+    front: "How much memory does a 4096 × 4096 texture with 4 bytes per pixel need?"
+    back: "64 MiB, or about 85 with mipmaps."
+  - id: style
+    bite: "Technique follows style"
+    front: "Why does a stylised look often age better than a realistic one?"
+    back: "Realism is compared with newer realism. A style looks like itself."
+  - id: zfight
+    bite: "When the picture is wrong"
+    front: "What is z-fighting?"
+    back: "Two surfaces at almost the same depth flicker through each other."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What is the honest way to find out if a method is fast?"
+    back: "Measure the milliseconds of each step with a profiler."
+  - id: mis-ray
+    bite: "VII. Common Misconceptions"
+    front: "Does ray tracing make a scene beautiful?"
+    back: "It makes light correct. A dull scene stays dull."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What is difficult with scenes made of Gaussian splats?"
+    back: "Changing their light and moving them."

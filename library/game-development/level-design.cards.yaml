@@ -1,0 +1,79 @@
+# Flash cards for level-design.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: jobs
+    bite: "Four jobs at once"
+    front: "What are the four jobs of a level?"
+    back: "Teach, test, guide and tell something about the world."
+  - id: metrics
+    bite: "Start with measurements"
+    front: "Why must movement be fixed before many levels are built?"
+    back: "Every gap and wall depends on it. If the jump changes, all of them are wrong."
+  - id: loop
+    bite: "Shapes of levels"
+    front: "Why is a loop a cheap and good shape for a level?"
+    back: "It saves walking, and coming back by another way shows that the place is real."
+  - id: four
+    bite: "Four steps for one idea"
+    front: "What are the four steps for teaching one idea in a level?"
+    back: "Introduce it safely, develop it with a risk, twist it, and conclude with a last use."
+  - id: preview
+    bite: "Show before you ask"
+    front: "What is a preview in a level?"
+    back: "The player sees a thing from a safe place before it can hurt them."
+  - id: contrast
+    bite: "What attracts attention"
+    front: "What is the strongest tool for guiding the eye?"
+    back: "Contrast: something that is different from what is around it, such as light in the dark."
+  - id: light-study
+    bite: "What attracts attention"
+    front: "How often did players see targets under the strongest light in the 2025 experiment?"
+    back: "86 to 99% of the time."
+  - id: paint
+    bite: "Signs in the world, or paint on the ladder"
+    front: "What is the real problem behind yellow paint on ladders?"
+    back: "Readability: things that can be used look the same as things that cannot."
+  - id: lynch
+    bite: "Finding the way"
+    front: "Which five things do people remember of a city, according to Lynch?"
+    back: "Paths, edges, districts, nodes and landmarks."
+  - id: rest
+    bite: "Tension and rest"
+    front: "What are rests in a level for?"
+    back: "Players look, talk, prepare and understand what just happened. A rest also makes the next peak stronger."
+  - id: beat
+    bite: "Vary the kind, not only the amount"
+    front: "How do you use a beat chart to find problems?"
+    back: "Read each column downward. The same activity three times in a row, or no new thing twice, is a warning."
+  - id: arena
+    bite: "Danger, supplies and fair fights"
+    front: "Why should a player see a room before the fight begins?"
+    back: "Then they can plan with cover, height and escape routes, and the fight feels fair."
+  - id: grey
+    bite: "Plan on paper, build in grey"
+    front: "Why must a level be good in grey before the art is made?"
+    back: "Art does not repair a dull level, and changes after the art are expensive."
+  - id: eyes
+    bite: "Brief an agent for a level"
+    front: "Why ask an agent for pictures from the player's eyes?"
+    back: "A map from above always looks good. Only the player's view shows if the level can be read."
+  - id: heat
+    bite: "Read the test"
+    front: "What does a heat map show?"
+    back: "Where many players die, stop or look."
+  - id: kit
+    bite: "Reusing parts"
+    front: "Which parts of a modular kit do players notice first when they repeat?"
+    back: "The odd ones, such as a broken statue. Plain walls can repeat many times."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Why should you be careful with the experiment on light and shapes?"
+    back: "The task was to find objects quickly, which is not the same as playing for pleasure."
+  - id: mis-guide
+    bite: "VII. Common Misconceptions"
+    front: "Does guiding players take away their freedom?"
+    back: "No. People choose better when they can read a place."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why may the four teaching steps not fit every game?"
+    back: "They come from jumping games. In slow or open games the order is less under control."

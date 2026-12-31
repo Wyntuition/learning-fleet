@@ -1,0 +1,87 @@
+# Reference outline for level-design.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Totten, C. W. An Architectural Approach to Level Design, 3rd ed. (CRC Press, 2026)"
+  - title: "Fullerton, T. Game Design Workshop, 5th ed. (CRC Press, 2024)"
+ideas:
+  - id: jobs
+    group: "What a Level Does"
+    idea: "A level teaches, tests, guides and tells"
+    terms: ["level", "Teach", "Test", "Guide"]
+    level: intro
+  - id: metrics
+    group: "What a Level Does"
+    idea: "Spaces are built from the measured abilities of the character"
+    terms: ["metrics", "jump", "Gap"]
+    diagram: comparison
+    level: intro
+  - id: shapes
+    group: "What a Level Does"
+    idea: "Levels have standard shapes with different uses"
+    terms: ["Line", "Hub", "Loop", "Gated world"]
+    diagram: comparison
+    level: intermediate
+  - id: foursteps
+    group: "Teaching Through Space"
+    idea: "Introduce, develop, twist and conclude one idea"
+    terms: ["Introduce", "Develop", "Twist", "Conclude"]
+    diagram: process
+    level: intermediate
+  - id: preview
+    group: "Teaching Through Space"
+    idea: "Players learn from safe previews and self-explaining failures"
+    terms: ["preview", "failure", "safe"]
+    level: intermediate
+  - id: attention
+    group: "Guiding the Eye"
+    idea: "Contrast, lines, frames and landmarks guide attention"
+    terms: ["Contrast", "Leading lines", "Frames", "landmark"]
+    level: intermediate
+  - id: readability
+    group: "Guiding the Eye"
+    idea: "Usable objects must look different from decoration"
+    terms: ["readability", "yellow paint", "outline"]
+    level: intermediate
+  - id: wayfinding
+    group: "Guiding the Eye"
+    idea: "People build mental maps from paths, edges, districts, nodes and landmarks"
+    terms: ["Paths", "Edges", "Districts", "Nodes", "Landmarks"]
+    level: intermediate
+  - id: pacing
+    group: "Rhythm"
+    idea: "Intensity should rise in waves with rests"
+    terms: ["Pacing", "Intensity", "Rests"]
+    diagram: graph
+    level: intermediate
+  - id: beats
+    group: "Rhythm"
+    idea: "A beat chart plans activity, novelty and mood"
+    terms: ["beat chart", "Activity", "Mood"]
+    level: intermediate
+  - id: encounters
+    group: "Rhythm"
+    idea: "Space shapes an encounter"
+    terms: ["Cover", "Height", "Escape routes"]
+    level: intermediate
+  - id: process
+    group: "From Idea to Finished Level"
+    idea: "Levels go from sentence to grey box to art, with tests between"
+    terms: ["Grey box", "Playtest", "Beat chart"]
+    diagram: process
+    level: intermediate
+  - id: briefing
+    group: "From Idea to Finished Level"
+    idea: "An agent needs goals, metrics, beats and checks for a level"
+    terms: ["Metrics", "Landmark", "Checks", "player's eyes"]
+    level: intermediate
+  - id: reading
+    group: "From Idea to Finished Level"
+    idea: "Player movement reveals faults in a level"
+    terms: ["heat map", "contrast", "decoration"]
+    diagram: comparison
+    level: intermediate
+  - id: kits
+    group: "From Idea to Finished Level"
+    idea: "Modular kits speed building and risk repetition"
+    terms: ["modular kits", "grid", "repetition"]
+    level: intermediate

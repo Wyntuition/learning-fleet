@@ -1,0 +1,84 @@
+# Reference outline for motion-and-physics.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Gregory, J. Game Engine Architecture, 4th ed., vol. II (CRC Press, 2026), chapter 14"
+  - title: "Ericson, C. Real-Time Collision Detection (Morgan Kaufmann, 2005)"
+    url: https://realtimecollisiondetection.net/
+  - title: "Catto, E. Solver2D (2024)"
+    url: https://box2d.org/posts/2024/02/solver2d/
+ideas:
+  - id: kinematics
+    group: "Moving Things"
+    idea: "Force changes velocity, and velocity changes position"
+    terms: ["vector", "Position", "Velocity", "Acceleration", "force"]
+    level: intro
+  - id: integration
+    group: "Moving Things"
+    idea: "Numerical integration steps motion through time, and order affects stability"
+    terms: ["Integration", "semi-implicit Euler", "explicit Euler"]
+    diagram: comparison
+    level: intermediate
+  - id: resistance
+    group: "Moving Things"
+    idea: "Friction and drag remove speed, and step rate must not change them"
+    terms: ["Friction", "Drag", "terminal velocity"]
+    level: intermediate
+  - id: bodies
+    group: "Moving Things"
+    idea: "Static, dynamic and kinematic bodies behave differently"
+    terms: ["Static", "Dynamic", "Kinematic", "character controller"]
+    diagram: comparison
+    level: intermediate
+  - id: colliders
+    group: "Does It Touch?"
+    idea: "Simple shapes stand in for complex models"
+    terms: ["collider", "Sphere", "Capsule", "Convex shape"]
+    level: intro
+  - id: phases
+    group: "Does It Touch?"
+    idea: "Collision detection has a broad and a narrow phase"
+    terms: ["Broad phase", "Narrow phase", "pairs"]
+    diagram: process
+    level: intermediate
+  - id: queries
+    group: "Does It Touch?"
+    idea: "Queries ask the physics world questions"
+    terms: ["Ray cast", "Shape cast", "Trigger", "Overlap test"]
+    level: intermediate
+  - id: tunnelling
+    group: "Does It Touch?"
+    idea: "Fast objects can pass through thin ones between steps"
+    terms: ["tunnelling", "continuous collision detection", "step"]
+    level: intermediate
+  - id: impulse
+    group: "What Happens at Contact"
+    idea: "Contacts are solved with impulses shaped by restitution and friction"
+    terms: ["impulse", "Restitution", "Friction", "Momentum"]
+    level: intermediate
+  - id: solver
+    group: "What Happens at Contact"
+    idea: "An iterative solver handles contacts and joints approximately"
+    terms: ["solver", "joint", "Sleeping"]
+    level: intermediate
+  - id: determinism
+    group: "What Happens at Contact"
+    idea: "Repeatable physics needs fixed steps, seeds and order"
+    terms: ["Determinism", "fixed step", "seed"]
+    level: intermediate
+  - id: amount
+    group: "Physics as Design"
+    idea: "Choose the level of simulation that the design needs"
+    terms: ["Full simulation", "Own rules", "None"]
+    diagram: comparison
+    level: intermediate
+  - id: fake
+    group: "Physics as Design"
+    idea: "Game physics aims at believable and playable, not real"
+    terms: ["Believable", "playable", "Verlet"]
+    level: intermediate
+  - id: debugging
+    group: "Physics as Design"
+    idea: "Show the invisible shapes to find physics faults"
+    terms: ["colliders", "contact points", "tunnelling"]
+    diagram: comparison
+    level: intermediate

@@ -1,0 +1,79 @@
+# Flash cards for interface-and-accessibility.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: decide
+    bite: "Show what the next decision needs"
+    front: "With which question do you begin the design of a display?"
+    back: "What is the player deciding now, and what do they need to know for it?"
+  - id: diegetic
+    bite: "Inside the world or on the glass"
+    front: "What is a diegetic interface?"
+    back: "One that exists in the world of the game, so the character could see it too."
+  - id: blink
+    bite: "Read it in a blink"
+    front: "How does the three-second test work?"
+    back: "Show a picture of the screen for three seconds. Then ask how the player is doing and what is dangerous."
+  - id: flow
+    bite: "Menus and maps of screens"
+    front: "From which two places should options always be reachable?"
+    back: "From the title and from the pause screen."
+  - id: justintime
+    bite: "Teach by playing"
+    front: "What is just-in-time teaching?"
+    back: "One thing is taught when it is needed, and used at once."
+  - id: tutorial
+    bite: "Do tutorials help?"
+    front: "What did the experiment with 45,000 players find about tutorials?"
+    back: "They raised play time by up to 29% in the most complex game, and brought no clear gain in simpler ones."
+  - id: buttons
+    bite: "Words in a game"
+    front: "Why are \"Delete save 2\" and \"Keep it\" better than \"Yes\" and \"No\"?"
+    back: "They say what will happen, so the player does not need to read the question again."
+  - id: focus
+    bite: "Four ways to give input"
+    front: "What should a gamepad move in a menu?"
+    back: "A focus: a clear highlight that goes from item to item, and not a free cursor."
+  - id: phone
+    bite: "Phones"
+    front: "Why should nothing important be only a sound in a phone game?"
+    back: "Many people play in silence."
+  - id: barrier
+    bite: "Barriers, not people"
+    front: "Where is the barrier in accessibility: in the person or in the design?"
+    back: "In the design. Change the design, and the barrier disappears."
+  - id: cvd
+    bite: "Barriers, not people"
+    front: "About how many people see some colours differently?"
+    back: "About 8% of men and 0.5% of women."
+  - id: first
+    bite: "The first ten options"
+    front: "Why offer access settings before the first scene?"
+    back: "A player who cannot read small text cannot use a menu in small text to change it."
+  - id: contrast
+    bite: "Numbers you can check"
+    front: "What contrast do the Xbox guidelines ask for between text and background?"
+    back: "At least 4.5 to 1, or 3 to 1 for large text. High contrast mode: 7 to 1."
+  - id: challenge
+    bite: "Does it ruin the challenge?"
+    front: "How do you separate challenge from barrier?"
+    back: "Challenge is what you intend, such as finding a rhythm. A barrier is what you do not intend, such as pressing ten times per second."
+  - id: wire
+    bite: "From sketch to screen"
+    front: "Why use real words in a wireframe?"
+    back: "Placeholder text hides the fact that a sentence does not fit."
+  - id: task
+    bite: "Tasks for a test"
+    front: "Four of five testers look for a setting in the wrong menu. What do you do?"
+    back: "Move it to where they looked, or put it in both places."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What do accessibility guidelines not promise?"
+    back: "That a certain person can play. So test with people too."
+  - id: mis-late
+    bite: "VII. Common Misconceptions"
+    front: "Why is it expensive to add accessibility at the end?"
+    back: "Text size, buttons and subtitles touch every screen."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What is unclear about interfaces that adapt by themselves?"
+    back: "When help is welcome."
