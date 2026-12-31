@@ -17,7 +17,7 @@ reviews:
 
 A game designer never builds the fun directly. The designer writes rules, the player acts inside them, and the experience appears between the two. This primer gives you the vocabulary to see that process: rules and goals, choices, loops, feedback, chance, challenge and genre. With it you can take any game apart, say why it works, and describe your own game clearly enough for another person, or an AI agent, to build it. Nothing here depends on an engine or a programming language.
 
-Sister primers: [Game Tools and AI Agents](tools-and-agents.md), [Inside a Running Game: Loop, Time and State](game-loop-and-state.md)
+Sister primers: [Game Tools and AI Agents](tools-and-agents.md), [Inside a Running Game: Loop, Time and State](game-loop-and-state.md), [Why People Play](player-motivation.md), [Prototyping and Playtesting](prototyping-and-playtesting.md), [Mechanics, Systems and Balance](mechanics-and-balance.md)
 
 ---
 

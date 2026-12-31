@@ -1,0 +1,68 @@
+# Reference outline for puzzles-and-adventure-games.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Gilbert, R. Why Adventure Games Suck (1989) and Puzzle Dependency Charts (2014)"
+    url: https://grumpygamer.com/puzzle_dependency_charts
+  - title: "van Eunen, M., and Sikkema, K. A Practical Guide to Escape Room Design (CRC Press, 2026)"
+  - title: "Fullerton, T. Game Design Workshop, 5th ed. (CRC Press, 2024), chapters 3-5"
+ideas:
+  - id: puzzle
+    group: "What a Puzzle Is"
+    idea: "A puzzle is solved by insight and needs a goal, an obstacle and clues"
+    terms: ["puzzle", "goal", "obstacle", "clues", "insight"]
+  - id: lock-first
+    group: "What a Puzzle Is"
+    idea: "The problem should come before the solution"
+    terms: ["lock before key", "solution"]
+  - id: kinds
+    group: "What a Puzzle Is"
+    idea: "Adventure puzzles come in several kinds"
+    terms: ["Inventory", "Dialogue", "Environment", "Logic"]
+    diagram: comparison
+  - id: chart
+    group: "Building a Structure"
+    idea: "A dependency chart shows what each puzzle needs"
+    terms: ["puzzle dependency chart", "goal", "needs"]
+    diagram: structure
+  - id: breadth
+    group: "Building a Structure"
+    idea: "Structure opens to parallel puzzles and closes at bottlenecks"
+    terms: ["bottleneck", "act", "order"]
+  - id: inventory
+    group: "Building a Structure"
+    idea: "Inventory size multiplies the possible actions"
+    terms: ["inventory", "pairs", "object"]
+  - id: fairness
+    group: "Being Fair"
+    idea: "Games should not allow unwinnable states"
+    terms: ["dead end", "Sudden death", "state"]
+  - id: clues
+    group: "Being Fair"
+    idea: "Clues must be fair, repeated and consistent"
+    terms: ["clue", "consistent", "fair"]
+  - id: hints
+    group: "Being Fair"
+    idea: "Stuck players need graded hints"
+    terms: ["hint ladder", "stuck", "confusion"]
+  - id: interface
+    group: "How the Form Changed"
+    idea: "Interfaces trade expression against guesswork"
+    terms: ["text parser", "verb list", "click", "guess the verb"]
+    diagram: comparison
+  - id: spatial
+    group: "How the Form Changed"
+    idea: "3D adventures must handle view, distance and interaction marks"
+    terms: ["3D", "camera", "distance"]
+  - id: deduction
+    group: "How the Form Changed"
+    idea: "Games must check understanding without giving the answer"
+    terms: ["deduce", "combinations", "guess"]
+  - id: document
+    group: "Making and Testing"
+    idea: "Specify a puzzle with clues, wrong attempts and hints"
+    terms: ["puzzle sheet", "wrong tries", "clues"]
+  - id: puzzle-test
+    group: "Making and Testing"
+    idea: "Test goal, idea and action separately"
+    terms: ["goal", "idea", "action"]
+    diagram: comparison

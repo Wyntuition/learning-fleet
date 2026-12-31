@@ -1,0 +1,63 @@
+# Reference outline for story-and-characters.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Nicklin, H. Writing for Games: Theory and Practice, 2nd ed. (CRC Press, 2026)"
+  - title: "Jenkins, H. Game Design as Narrative Architecture (2004)"
+    url: https://web.mit.edu/~21fms/People/henry3/games&narrative.html
+  - title: "Fullerton, T. Game Design Workshop, 5th ed. (CRC Press, 2024), chapter 4 (dramatic elements)"
+ideas:
+  - id: layers
+    group: "Story When the Player Acts"
+    idea: "Backstory, plot and player story are different"
+    terms: ["backstory", "plot", "player story"]
+  - id: spatial-story
+    group: "Story When the Player Acts"
+    idea: "Space carries narrative in four ways"
+    terms: ["evoked", "enacted", "embedded", "emergent"]
+    diagram: comparison
+  - id: dissonance
+    group: "Story When the Player Acts"
+    idea: "Rules and story can contradict each other"
+    terms: ["ludonarrative dissonance", "reward", "theme"]
+  - id: branching
+    group: "Structure"
+    idea: "Full branching explodes, so branches rejoin and state is tracked"
+    terms: ["branch and bottleneck", "fold", "choice"]
+    diagram: structure
+  - id: shapes
+    group: "Structure"
+    idea: "Choice-based stories have standard shapes"
+    terms: ["Time cave", "Gauntlet", "Open map", "Loop and grow"]
+    diagram: comparison
+  - id: storylets
+    group: "Structure"
+    idea: "Storylets are conditional pieces chosen by state"
+    terms: ["storylet", "condition", "state"]
+  - id: character
+    group: "People and Words"
+    idea: "Characters are built from desire, fear and limits"
+    terms: ["want", "fear", "never"]
+  - id: dialogue
+    group: "People and Words"
+    idea: "Game dialogue is short, indirect and written to be skipped"
+    terms: ["dialogue", "short", "aloud"]
+  - id: options
+    group: "People and Words"
+    idea: "Dialogue options serve different purposes"
+    terms: ["direction", "information", "expression", "price"]
+  - id: quests
+    group: "People and Words"
+    idea: "A quest needs a reason, a turn and a decision"
+    terms: ["quest", "reason", "decide"]
+  - id: environment
+    group: "Telling Without Stopping"
+    idea: "Objects and layout tell what happened"
+    terms: ["environmental storytelling", "marks", "layout"]
+  - id: cutscenes
+    group: "Telling Without Stopping"
+    idea: "Cutscenes trade control for direction"
+    terms: ["cutscene", "control", "skip"]
+  - id: llm
+    group: "Telling Without Stopping"
+    idea: "Language models voice characters while game state holds the truth"
+    terms: ["language model", "game state", "clues"]

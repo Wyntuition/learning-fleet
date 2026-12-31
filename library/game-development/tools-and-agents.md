@@ -18,7 +18,7 @@ reviews:
 
 AI agents can now open Blender, Unity, Unreal or a browser project and do much of the work that once took months to learn. So you do not need to know where each button is. You do need to know what each kind of tool is for, which one fits your game, what an agent can be trusted with, and how to check the result. This primer covers those four things. It has no tutorials, and it is the only topic on this shelf that is about products. Prices, versions and test scores here were read in December 2026 and will change.
 
-Sister primers: [How Games Work](how-games-work.md), [Inside a Running Game: Loop, Time and State](game-loop-and-state.md)
+Sister primers: [How Games Work](how-games-work.md), [Inside a Running Game: Loop, Time and State](game-loop-and-state.md), [Prototyping and Playtesting](prototyping-and-playtesting.md)
 
 ---
 

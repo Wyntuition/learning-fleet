@@ -1,0 +1,83 @@
+# Flash cards for story-and-characters.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: three
+    bite: "Plot, story and what the player did"
+    front: "Which of the three kinds of story do players retell to friends?"
+    back: "The player story: what they themselves did."
+  - id: jenkins
+    bite: "Four ways a place tells a story"
+    front: "What are Jenkins' four ways that a space carries narrative?"
+    back: "Evoked, enacted, embedded and emergent."
+  - id: embedded
+    bite: "Four ways a place tells a story"
+    front: "Why is embedded story convincing?"
+    back: "The player works it out from clues, so they believe it."
+  - id: dissonance
+    bite: "When rules and story disagree"
+    front: "What is ludonarrative dissonance?"
+    back: "A conflict between what the story says and what the rules reward."
+  - id: tree
+    bite: "What branching costs"
+    front: "Two options at each of 10 choices give how many endings in a full tree?"
+    back: "2 to the power 10: 1,024. The player sees one."
+  - id: fold
+    bite: "What branching costs"
+    front: "How does branch and bottleneck keep choices real?"
+    back: "Paths meet again, but the game remembers and shows the difference."
+  - id: shapes
+    bite: "Other shapes"
+    front: "Which story shape fits a time loop, and how does it feel?"
+    back: "Loop and grow: the same day again, with new knowledge."
+  - id: storylet
+    bite: "Storylets"
+    front: "What is a storylet?"
+    back: "A small piece of story with a condition, offered only when the state of the game fits."
+  - id: storylet-weak
+    bite: "Storylets"
+    front: "What is the weakness of storylets, and how do games repair it?"
+    back: "They have no rising tension. Games add fixed main scenes between them."
+  - id: want
+    bite: "Characters who want something"
+    front: "Which three sentences define a character?"
+    back: "What they want, what they fear, and what they would never do."
+  - id: skip
+    bite: "Dialogue that players read"
+    front: "Where should you put a fact that the player must not miss?"
+    back: "Last in the line, or in the player's own option."
+  - id: expression
+    bite: "Choices in conversation"
+    front: "Why are expression choices cheap and strong?"
+    back: "The plot stays the same, but the player decides what it means."
+  - id: quest
+    bite: "Quests that are not errands"
+    front: "How do you test if a quest has a story?"
+    back: "Describe it without the reward. If nobody would do it, the story part is missing."
+  - id: envstory
+    bite: "Environmental storytelling"
+    front: "How do you build a scene of environmental storytelling?"
+    back: "Write the event in one sentence, list the marks it would leave, then remove marks until it can just be worked out."
+  - id: cutscene
+    bite: "Cutscenes and control"
+    front: "What is the price of a cutscene?"
+    back: "The player stops being the hero and becomes the audience."
+  - id: llm-truth
+    bite: "Language models as characters"
+    front: "When a language model plays a character, what must stay outside the model?"
+    back: "The truth: what is real, what the character knows, and the clues for puzzles."
+  - id: llm-study
+    bite: "Language models as characters"
+    front: "What did players do more of when they could type freely to characters?"
+    back: "They spent more time in conversation. But mistakes and waiting hurt immersion."
+  - id: know
+    bite: "V. How We Know"
+    front: "What can a list of story types do, and what can it not do?"
+    back: "It helps you think. It does not prove what works."
+  - id: mis-endings
+    bite: "VI. Common Misconceptions"
+    front: "What matters more than many endings?"
+    back: "Visible reactions to choices along the way."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What is not known about free conversation with characters?"
+    back: "Whether it holds attention over a long game and not only for a session."

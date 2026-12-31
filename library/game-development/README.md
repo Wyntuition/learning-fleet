@@ -25,18 +25,18 @@ Each topic is a **concept primer**: the big ideas, how we know them, what people
 |---|--------|-------|----------------|
 | 1 | [How Games Work](how-games-work.md) | intro | Rules, choices, loops, feedback and chance: how a small set of rules becomes an experience, and how to take any game apart. |
 | 2 | [Game Tools and AI Agents](tools-and-agents.md) | intro | What Blender, three.js, Unity, Godot, Unreal and similar tools are, which one to use for what, what agents can do with them, and what stays your job. |
-| 3 | Why People Play | intro | Motivation, challenge, learning, curiosity and attention: what research supports about why games hold people, and where the popular theories are weak. |
-| 4 | Prototyping and Playtesting | intro | Find the fun early: paper and digital prototypes, testing one question at a time, watching players, and turning what you see into changes. |
+| 3 | [Why People Play](player-motivation.md) | intro | Motivation, challenge, learning, curiosity and attention: what research supports about why games hold people, and where the popular theories are weak. |
+| 4 | [Prototyping and Playtesting](prototyping-and-playtesting.md) | intro | Find the fun early: paper and digital prototypes, testing one question at a time, watching players, and turning what you see into changes. |
 
 ### Tier 2 · Gameplay and Content
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 5 | Mechanics, Systems and Balance | intermediate | Economies, progression, difficulty curves, probability and spreadsheets: how to tune a system of rules so that choices stay interesting. |
-| 6 | Game Feel: Controls, Camera and Feedback | intermediate | Why one jump feels good and another does not: response, movement curves, forgiveness, camera, and feedback that informs instead of only decorating. |
+| 5 | [Mechanics, Systems and Balance](mechanics-and-balance.md) | intermediate | Economies, progression, difficulty curves, probability and spreadsheets: how to tune a system of rules so that choices stay interesting. |
+| 6 | [Game Feel: Controls, Camera and Feedback](game-feel.md) | intermediate | Why one jump feels good and another does not: response, movement curves, forgiveness, camera, and feedback that informs instead of only decorating. |
 | 7 | Level Design and Pacing | intermediate | Space as a teacher: guiding the eye, teaching a mechanic without text, pacing tension and rest, and building from a grey-box layout. |
-| 8 | Puzzles and Adventure Games | intermediate | Puzzle dependency charts, fair clues, inventory, verbs and dialogue puzzles, hints and dead ends, from the text parser to modern 3D adventures. |
-| 9 | Story, Characters and Dialogue | intermediate | How stories work when the player acts: branching and its cost, environmental storytelling, quests, dialogue, and matching the story to the rules. |
+| 8 | [Puzzles and Adventure Games](puzzles-and-adventure-games.md) | intermediate | Puzzle dependency charts, fair clues, inventory, verbs and dialogue puzzles, hints and dead ends, from the text parser to modern 3D adventures. |
+| 9 | [Story, Characters and Dialogue](story-and-characters.md) | intermediate | How stories work when the player acts: branching and its cost, environmental storytelling, quests, dialogue, and matching the story to the rules. |
 | 10 | Interface, Onboarding and Accessibility | intermediate | Menus, status displays, tutorials, controls on touch and gamepad, and options that let more people play. |
 
 ### Tier 3 · The Technology Underneath

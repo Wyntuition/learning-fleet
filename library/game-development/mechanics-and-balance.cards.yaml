@@ -1,0 +1,83 @@
+# Flash cards for mechanics-and-balance.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: meaning
+    bite: "Interesting choices, not equal things"
+    front: "Does balance mean that all options are equal?"
+    back: "No. It means that the numbers support the experience that you want."
+  - id: dominant
+    bite: "Dominant and useless options"
+    front: "What is a dominant strategy, and why is it a problem?"
+    back: "An option that is best in every situation. Players use it always, and the choice is dead."
+  - id: situation
+    bite: "Dominant and useless options"
+    front: "What is often a better repair than lowering the numbers of a dominant option?"
+    back: "Make a situation where it is bad."
+  - id: curve
+    bite: "Costs and curves"
+    front: "What is a cost curve for?"
+    back: "To compare unlike things in one unit and to see which are too strong or too weak for their price."
+  - id: counter
+    bite: "Rock, paper, scissors"
+    front: "What two things does a good counter system need?"
+    back: "An advantage that is not total, and a way to see what the enemy is choosing."
+  - id: parts
+    bite: "Sources, sinks, converters"
+    front: "What are the four parts of a game economy?"
+    back: "Sources make a resource, sinks remove it, converters change it, and stores hold it."
+  - id: inflation
+    bite: "Inflation, and how to see it coming"
+    front: "A player gains 80 gold more per hour than needed, and useful items cost 400 in total. When is gold worthless?"
+    back: "After 5 hours."
+  - id: posneg
+    bite: "Loops that push and loops that pull"
+    front: "What do positive and negative feedback loops do to a leader?"
+    back: "Positive loops make the leader stronger. Negative loops pull the players together."
+  - id: minutes
+    bite: "Curves of growth"
+    front: "How do you find the cost of a level?"
+    back: "Decide how many minutes it should take, and multiply by the income per minute."
+  - id: treadmill
+    bite: "Real power and shown power"
+    front: "What is a treadmill in progression?"
+    back: "The player and the enemies grow by the same amount, so nothing changes but the numbers."
+  - id: dda
+    bite: "Difficulty that breathes"
+    front: "What did a 2026 review find about research on automatic balancing?"
+    back: "Only 23 suitable studies. 20 were about difficulty, mostly with small groups and simple rules."
+  - id: variance
+    bite: "Averages and swings"
+    front: "Two weapons have the same expected value. What can still differ?"
+    back: "Variance: the spread around the average. High variance gives hope and anger, low variance rewards planning."
+  - id: bag
+    bite: "What players believe about chance"
+    front: "How does a bag remove long runs of bad luck?"
+    back: "It holds a fixed mix of results. You draw without putting back, so the bad results run out."
+  - id: input-output
+    bite: "What players believe about chance"
+    front: "Why does chance feel fairer before the decision than after it?"
+    back: "The player can plan with the result, and the decision still counts."
+  - id: simulate
+    bite: "The spreadsheet and the simulation"
+    front: "What can a simulation of ten thousand fights not tell you?"
+    back: "Whether something is dull, or how people really behave, such as saving a rare potion until the end."
+  - id: double
+    bite: "Change numbers boldly"
+    front: "You do not know the right value for a number. How big is your first change?"
+    back: "Double it or cut it in half. Then halve the distance."
+  - id: creep
+    bite: "Games that change after release"
+    front: "What is power creep?"
+    back: "All numbers grow because weak options are always raised, and old challenges become empty."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Which part of balance is exact, and which part is craft?"
+    back: "The mathematics is exact. Methods such as cost curves and doubling are craft, tested by use."
+  - id: mis-average
+    bite: "VII. Common Misconceptions"
+    front: "Do equal averages mean equal balance?"
+    back: "No. Variance and the situation can make them play very differently."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What part of balancing stays a human design decision even with agents?"
+    back: "Choosing the target. Agents can move numbers toward it."

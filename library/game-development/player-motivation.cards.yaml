@@ -1,0 +1,79 @@
+# Flash cards for player-motivation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: intrinsic
+    bite: "Inside and outside reasons"
+    front: "What is the difference between intrinsic and extrinsic motivation?"
+    back: "Intrinsic: the activity itself is satisfying. Extrinsic: you do it to get something else."
+  - id: remove-reward
+    bite: "Inside and outside reasons"
+    front: "How can you test if an activity in a game is intrinsically motivating?"
+    back: "Ask if the player would still do it tomorrow if the reward were removed today."
+  - id: needs
+    bite: "Three needs"
+    front: "What are the three needs in self-determination theory?"
+    back: "Autonomy (I choose this), competence (I can do this) and relatedness (I matter to someone here)."
+  - id: sdt-limit
+    bite: "How strong is that evidence?"
+    front: "What did a review of 259 papers find about self-determination theory in games research?"
+    back: "Most papers use it loosely. Few test whether it explains better than something else."
+  - id: flow
+    bite: "The flow channel"
+    front: "What happens when a challenge is far above or far below a player's skill?"
+    back: "Too hard gives anxiety. Too easy gives boredom."
+  - id: balance-study
+    bite: "Balance is not the whole answer"
+    front: "What did the experiment with 311 players find about balanced difficulty?"
+    back: "The version balanced to the player's skill was not enjoyed more than the others."
+  - id: failure
+    bite: "Balance is not the whole answer"
+    front: "When does failure invite another try?"
+    back: "When the player thinks, \"I know what to do better.\""
+  - id: koster
+    bite: "Fun as learning"
+    front: "According to Koster, when does a game stop being fun?"
+    back: "When you have mastered its pattern, or when you see no pattern at all."
+  - id: curiosity
+    bite: "Curiosity"
+    front: "How do you make a player curious about a place?"
+    back: "Show that something is there, do not show what it is, and make the answer worth the walk."
+  - id: scales
+    bite: "Types and their limits"
+    front: "What is the main difference between Bartle's types and the twelve motivations?"
+    back: "Bartle's types are boxes from discussion. The motivations are scales measured with questions to many people."
+  - id: portrait
+    bite: "Choose who it is for"
+    front: "Why write a portrait of one player?"
+    back: "It answers design questions, such as whether to use a timer or remind the player of the story."
+  - id: overjust
+    bite: "Rewards that help and rewards that hurt"
+    front: "When do rewards hurt motivation?"
+    back: "When they replace a reason that was already there, such as payment for something that people enjoyed."
+  - id: variable
+    bite: "Rewards by chance"
+    front: "What question helps you judge a system of random rewards?"
+    back: "Would I be happy to explain it to the player, with its real odds?"
+  - id: stopping
+    bite: "Good reasons to stop"
+    front: "How can a game make it easy to stop?"
+    back: "With natural stopping points, saving at any time, and a reminder on return."
+  - id: playtime
+    bite: "Good reasons to stop"
+    front: "What did the study of 38,935 players find about time played?"
+    back: "It had little or no effect on well-being, on average."
+  - id: check
+    bite: "Use the ideas in a design"
+    front: "In a motivation check, what does \"nothing new is learned in hour five\" tell you?"
+    back: "That the activity needs a new pattern, or should end earlier."
+  - id: know
+    bite: "V. How We Know"
+    front: "Why are experiments stronger than surveys for causes, and what is their weakness?"
+    back: "They change one thing and compare groups. But they often use small games and short sessions."
+  - id: mis-hours
+    bite: "VI. Common Misconceptions"
+    front: "Do many hours of play prove enjoyment?"
+    back: "No. Habit, pressure and lists can hold people who no longer enjoy it."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Why do we know little about long interest in games?"
+    back: "Most experiments last less than an hour."

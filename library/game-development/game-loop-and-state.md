@@ -17,7 +17,7 @@ reviews:
 
 Every video game, from *Pong* to an open world, is a program that repeats three steps many times each second: read the input, update the world, draw the picture. All engines hide this loop, but none of them removes it. When a game stutters, when a jump is higher on a fast computer, or when a saved game loads wrong, the cause is almost always in how the loop handles time and state. This primer teaches those ideas without any engine. With them you can tell an agent what is wrong and how the repair should work.
 
-Sister primers: [How Games Work](how-games-work.md), [Game Tools and AI Agents](tools-and-agents.md)
+Sister primers: [How Games Work](how-games-work.md), [Game Tools and AI Agents](tools-and-agents.md), [Game Feel: Controls, Camera and Feedback](game-feel.md)
 
 ---
 
