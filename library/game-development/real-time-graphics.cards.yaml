@@ -60,7 +60,7 @@ cards:
   - id: framegen
     bite: "Small picture, big screen"
     front: "Why does frame generation look smoother but not feel faster?"
-    back: "The game reads your input only for the frames that it really draws."
+    back: "An invented picture holds no new answer to your input, because the game world was not calculated again for it."
   - id: post
     bite: "After the drawing"
     front: "Why do post-processing effects cost the same in a simple scene?"

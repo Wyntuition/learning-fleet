@@ -9,7 +9,7 @@ reviews:
     by: agent:fact-checker
     scope: facts
     notes: Checked figures against sources read online and recomputed all sums; same
-      pass as writing. 0 fixed, 3 left for a person; see
+      pass as writing. 1 fixed, 3 left for a person; see
       reports/fact-check/mechanics-and-balance.md.
 ---
 
@@ -194,7 +194,7 @@ You have honest options:
 
 - **Bag:** put 3 hits and 1 miss into a bag, draw without putting back, refill when empty. The average stays the same and long bad runs disappear.
 - **Pity timer:** a sure success after a fixed number of failures.
-- **Input before chance:** first roll the cards, then let the player decide. It feels fairer than deciding first and rolling after.
+- **Input randomness** (chance before the decision): first roll the cards, then let the player decide. It feels fairer than deciding first and rolling after.
 - **Show the numbers** where they matter.
 
 Some games quietly raise the real chance above the number that they show. It is kind, but it is also a lie. If money is involved, do not do it.

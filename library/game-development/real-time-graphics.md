@@ -9,7 +9,7 @@ reviews:
     by: agent:fact-checker
     scope: facts
     notes: Checked figures against sources read online and recomputed all sums; same
-      pass as writing. 0 fixed, 3 left for a person; see
+      pass as writing. 1 fixed, 3 left for a person; see
       reports/fact-check/real-time-graphics.md.
 ---
 
@@ -139,7 +139,7 @@ For pixel art you want the opposite: hard edges, whole-number scaling and no smo
 
 A 4K screen has 3840 × 2160 ≈ 8.3 million pixels, four times as many as 1920 × 1080. Many games draw a smaller picture and enlarge it: **upscaling**. Modern versions use data from earlier frames and a trained network, such as NVIDIA's DLSS.
 
-**Frame generation** goes further: it *invents* pictures between two that were drawn. Movement looks smoother. But the game still reads your input only for the drawn ones, so it does not feel faster.
+**Frame generation** goes further: it *invents* pictures between two that were drawn. Movement looks smoother. But an invented picture holds no new answer to your input: the game world was not calculated again for it. So the number of pictures per second alone does not tell you how quickly a game reacts.
 
 In September 2026 NVIDIA released DLSS 5, which lets a network add light and material detail. Reports praised the realism and criticised changed faces and a loss of the artists' style (IEEE Spectrum 2026). This raises a question for *you*: who decides what your game looks like?
 
@@ -301,7 +301,7 @@ Answer each question before you open its answer. Run `bun run learn -- quiz game
 5. [misconception] "With frame generation we have 120 pictures per second, so the controls are as quick as at 120." What is wrong?
    <details><summary>Answer</summary>
 
-   Only the drawn frames read the input. The invented ones add smoothness, not response.
+   The invented pictures hold no new answer to the input. They add smoothness, not response.
    </details>
 
 6. [explain] Why is a shadow painted into a texture a fault?

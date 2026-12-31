@@ -96,4 +96,4 @@ cards:
   - id: open
     bite: "VII. Open Questions"
     front: "What does streaming a game from a data centre gain and lose?"
-    back: "It removes cheating on the client, but adds the full delay to each press."
+    back: "It hides code and state from the player, which stops many cheats but not programs that watch the picture. Each press gets the full delay."

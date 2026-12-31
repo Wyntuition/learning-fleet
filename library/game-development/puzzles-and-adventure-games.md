@@ -9,7 +9,7 @@ reviews:
     by: agent:fact-checker
     scope: facts
     notes: Checked figures against sources read online and recomputed all sums; same
-      pass as writing. 0 fixed, 3 left for a person; see
+      pass as writing. 1 fixed, 3 left for a person; see
       reports/fact-check/puzzles-and-adventure-games.md.
 ---
 
@@ -174,7 +174,7 @@ If you make the same story in several styles, keep the dependency chart and the 
 
 Two neighbours teach useful lessons. **Escape rooms** must work in one hour for people who cannot read a manual. They give clear feedback for each solved lock, run several puzzles side by side, and have a person who gives hints. New books now describe their design in detail (van Eunen and Sikkema 2026).
 
-**Detective games** face a special problem: how does the game know that the player understands? If the character says the solution aloud, the player did not deduce it. If it is a list of answers, the player can guess. Good solutions ask for several linked facts at once, such as who, how and where, and say only how many are right. Then guessing costs more than thinking.
+**Detective games** face a special problem: how does the game know that the player understands? If the character says the solution aloud, the player did not deduce it. If it is a list of answers, the player can guess. Good solutions ask for several linked facts at once, such as who, how and where, and confirm only when the whole set is right. Then guessing costs more than thinking.
 
 **Worked example.** With 6 suspects, 5 methods and 4 places, there are 6 × 5 × 4 = 120 combinations. If the game confirms each fact alone, a guesser needs at most 6 + 5 + 4 = 15 tries. If it confirms only the full set, a guesser may need 120.
 

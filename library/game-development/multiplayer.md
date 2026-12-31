@@ -9,7 +9,7 @@ reviews:
     by: agent:fact-checker
     scope: facts
     notes: Checked figures against sources read online and recomputed all sums; same
-      pass as writing. 1 fixed, 3 left for a person; see
+      pass as writing. 2 fixed, 3 left for a person; see
       reports/fact-check/multiplayer.md.
 ---
 
@@ -246,7 +246,7 @@ Also plan the end. What happens when you switch the servers off? Fair choices: l
 
 ## VII. Open Questions
 
-- **Streaming whole games** from a data centre removes cheating on the client, but it adds the full delay to each press.
+- **Streaming whole games** from a data centre keeps the code and the hidden state away from the player, so many cheats stop working. Programs that watch the picture and press buttons still do. And each press gets the full delay.
 - **Can models predict other players better?** "Repeats the last input" is hard to beat for a few frames. Learned guesses are being tested.
 - **How do you keep people kind at large scale?** Automatic moderation of voice and text is spreading, and its mistakes hurt people too.
 
