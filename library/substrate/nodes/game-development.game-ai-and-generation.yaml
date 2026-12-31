@@ -1,0 +1,12 @@
+id: game-development.game-ai-and-generation
+title: "Game AI and Generated Worlds"
+one_liner: "Pathfinding, behaviour trees and planning for characters, procedural generation for worlds, and where language models fit in a running game."
+tier: 3
+level: intermediate
+prerequisites:
+  - game-development.game-loop-and-state
+related:
+  - game-development.level-design
+  - game-development.mechanics-and-balance
+discipline: game-development
+primer_path: library/game-development/game-ai-and-generation.md

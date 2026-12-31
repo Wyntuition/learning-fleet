@@ -1,0 +1,85 @@
+# Reference outline for game-feel.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Swink, S. Game Feel (Morgan Kaufmann, 2008)"
+  - title: "Pichlmair, M., and Johansen, M. Designing Game Feel: A Survey (2021)"
+    url: https://arxiv.org/abs/2011.09201
+  - title: "Thorson, M. Celeste & Forgiveness"
+    url: https://maddymakesgames.com/articles/celeste_and_forgiveness/
+ideas:
+  - id: definition
+    group: "What Game Feel Is"
+    idea: "Game feel combines control, amplification and support"
+    terms: ["Physicality", "Amplification", "Support"]
+    level: intro
+  - id: chain
+    group: "What Game Feel Is"
+    idea: "An action is a loop from input to response to correction"
+    terms: ["input delay", "press", "Screen"]
+    diagram: cycle
+    level: intro
+  - id: anticipation
+    group: "What Game Feel Is"
+    idea: "Player actions respond at once and enemy actions are announced"
+    terms: ["Anticipation", "telegraph", "wind-up"]
+    level: intermediate
+  - id: run
+    group: "Movement"
+    idea: "Movement is defined by acceleration and stopping, not only speed"
+    terms: ["Top speed", "Time to top speed", "Time to stop"]
+    diagram: comparison
+    level: intermediate
+  - id: jump
+    group: "Movement"
+    idea: "Derive jump forces from the wanted height and time"
+    terms: ["gravity", "height", "start speed"]
+    level: intermediate
+  - id: arc
+    group: "Movement"
+    idea: "Good jumps use an uneven arc"
+    terms: ["fall", "Variable height", "Air control"]
+    diagram: graph
+    level: intermediate
+  - id: forgiveness
+    group: "Kindness"
+    idea: "Hidden forgiveness honours intention"
+    terms: ["Forgiveness", "Coyote time", "Jump buffering", "Corner correction"]
+    diagram: comparison
+    level: intermediate
+  - id: hitboxes
+    group: "Kindness"
+    idea: "Collision shapes are tuned in the player's favour"
+    terms: ["hurtbox", "hitbox", "picture"]
+    level: intermediate
+  - id: devices
+    group: "Kindness"
+    idea: "Each input device needs its own assistance"
+    terms: ["aim assist", "Touch screens", "dead zone"]
+    level: intermediate
+  - id: camera
+    group: "The Camera"
+    idea: "The camera follows with a dead area, look-ahead and smoothing"
+    terms: ["Dead area", "Look-ahead", "Smoothing"]
+    level: intermediate
+  - id: camera3d
+    group: "The Camera"
+    idea: "Each 3D view has its own strengths and problems"
+    terms: ["First person", "Third person", "Fixed", "From above"]
+    diagram: comparison
+    level: intermediate
+  - id: juice
+    group: "Feedback"
+    idea: "Layered feedback works when it is tied to success"
+    terms: ["Juice", "hit stop", "success"]
+    level: intermediate
+  - id: hierarchy
+    group: "Feedback"
+    idea: "Feedback strength should follow importance"
+    terms: ["importance", "channels", "strength"]
+    level: intermediate
+  - id: process
+    group: "Feedback"
+    idea: "Tune feel from response to feedback, with live values"
+    terms: ["Response", "Movement", "Feedback", "panel"]
+    diagram: process
+    level: intermediate

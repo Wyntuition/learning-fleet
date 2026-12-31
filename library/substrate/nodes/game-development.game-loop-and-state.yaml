@@ -1,0 +1,12 @@
+id: game-development.game-loop-and-state
+title: "Inside a Running Game: Loop, Time and State"
+one_liner: "The ideas under every engine: the game loop, frame budgets, fixed time steps, state machines, objects and components, input delay, saving and determinism."
+tier: 3
+level: intermediate
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.motion-and-physics
+  - game-development.tools-and-agents
+discipline: game-development
+primer_path: library/game-development/game-loop-and-state.md

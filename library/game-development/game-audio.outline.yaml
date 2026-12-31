@@ -1,0 +1,85 @@
+# Reference outline for game-audio.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Sinclair, J.-L., and Cardona. Principles of Game Audio and Sound Design, 2nd ed. (CRC Press, 2026)"
+  - title: "Collins, K. Game Sound (MIT Press, 2008)"
+ideas:
+  - id: jobs
+    group: "What Sound Does"
+    idea: "Sound informs, places, moves and confirms"
+    terms: ["Inform", "Place", "Feel", "Confirm"]
+    level: intro
+  - id: evidence
+    group: "What Sound Does"
+    idea: "Research shows modest effects that depend on taste"
+    terms: ["immersion", "score", "liked"]
+    level: intermediate
+  - id: diegetic
+    group: "What Sound Does"
+    idea: "Sound can belong to the world or only to the player"
+    terms: ["Diegetic", "Non-diegetic", "radio"]
+    diagram: comparison
+    level: intro
+  - id: signal
+    group: "Sound as a Signal"
+    idea: "Sound is described by frequency, level and sampling"
+    terms: ["Frequency", "decibels", "hertz", "Digital sound"]
+    level: intermediate
+  - id: layers
+    group: "Sound as a Signal"
+    idea: "Effects are built in layers with variation"
+    terms: ["layering", "Foley", "variations"]
+    level: intermediate
+  - id: space
+    group: "Sound as a Signal"
+    idea: "Direction, distance and obstacles shape spatial sound"
+    terms: ["HRTF", "Attenuation", "occlusion"]
+    level: intermediate
+  - id: mix
+    group: "Mixing"
+    idea: "A mix sets priority with buses, ducking and frequency space"
+    terms: ["mix", "buses", "Ducking", "masking"]
+    diagram: structure
+    level: intermediate
+  - id: loudness
+    group: "Mixing"
+    idea: "Loudness is measured in LUFS over normal play"
+    terms: ["LUFS", "peaks", "phone"]
+    level: intermediate
+  - id: silence
+    group: "Mixing"
+    idea: "Contrast and room tone make silence effective"
+    terms: ["Silence", "room tone", "Remove"]
+    level: intermediate
+  - id: adaptive
+    group: "Music that Follows"
+    idea: "Adaptive music uses vertical layers and horizontal sequences"
+    terms: ["Adaptive music", "Vertical layers", "Horizontal sequence", "stinger"]
+    diagram: comparison
+    level: intermediate
+  - id: themes
+    group: "Music that Follows"
+    idea: "Returning themes carry memory"
+    terms: ["leitmotif", "theme", "loop"]
+    level: intermediate
+  - id: retro
+    group: "Music that Follows"
+    idea: "Old hardware limits define retro sound"
+    terms: ["arpeggios", "FM synthesis", "one voice"]
+    diagram: comparison
+    level: intermediate
+  - id: list
+    group: "Making and Checking"
+    idea: "An event table connects the game with its sounds"
+    terms: ["events", "table", "placeholder", "variations"]
+    level: intermediate
+  - id: voices
+    group: "Making and Checking"
+    idea: "Voice needs quiet recording, consent and late commitment"
+    terms: ["Generated voices", "agree", "text"]
+    level: intermediate
+  - id: access
+    group: "Making and Checking"
+    idea: "Important sounds need visual or tactile doubles"
+    terms: ["Subtitles", "Captions", "Mono", "Vibration"]
+    level: intermediate

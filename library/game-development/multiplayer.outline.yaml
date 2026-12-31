@@ -1,0 +1,85 @@
+# Reference outline for multiplayer.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Glazer, J., and Madhav, S. Multiplayer Game Programming (Addison-Wesley, 2015)"
+  - title: "Claypool and Claypool (2006), Latency and Player Actions in Online Games"
+    url: https://ftp.cs.wpi.edu/pub/techreports/pdf/06-13.pdf
+  - title: "Infil, Netcode article on delay-based and rollback networking"
+    url: https://words.infil.net/w02-netcode-p4.html
+ideas:
+  - id: network
+    group: "The Problem"
+    idea: "Networks add latency, jitter and loss with a physical floor"
+    terms: ["Latency", "Jitter", "Packet loss", "ping", "Bandwidth"]
+    level: intermediate
+  - id: tolerance
+    group: "The Problem"
+    idea: "Tolerance of delay depends on precision and deadline"
+    terms: ["precision", "deadline", "ms"]
+    diagram: comparison
+    level: intermediate
+  - id: kinds
+    group: "The Problem"
+    idea: "Kinds of shared play differ strongly in difficulty"
+    terms: ["Same screen", "asynchronous", "Strangers"]
+    diagram: comparison
+    level: intermediate
+  - id: authority
+    group: "Who Is Right?"
+    idea: "One machine must have authority over the state"
+    terms: ["authority", "Dedicated server", "clients", "Peer to peer"]
+    diagram: structure
+    level: intermediate
+  - id: trust
+    group: "Who Is Right?"
+    idea: "The server must validate intentions and hide secrets"
+    terms: ["client", "server", "cheat"]
+    diagram: comparison
+    level: intermediate
+  - id: sync
+    group: "Who Is Right?"
+    idea: "Games synchronize either state or inputs"
+    terms: ["state", "inputs", "lockstep", "desync"]
+    level: advanced
+  - id: prediction
+    group: "Hiding the Delay"
+    idea: "Prediction and reconciliation hide delay for the own character"
+    terms: ["Client-side prediction", "Reconciliation", "rubber banding"]
+    level: advanced
+  - id: others
+    group: "Hiding the Delay"
+    idea: "Other players are drawn by interpolation in the past or extrapolation"
+    terms: ["Interpolation", "Extrapolation", "past"]
+    diagram: comparison
+    level: advanced
+  - id: lagcomp
+    group: "Hiding the Delay"
+    idea: "Lag compensation rewinds the server to what the shooter saw"
+    terms: ["Lag compensation", "past", "shot"]
+    level: advanced
+  - id: rollback
+    group: "Hiding the Delay"
+    idea: "Rollback guesses inputs and resimulates when wrong"
+    terms: ["Rollback", "delay-based", "guess"]
+    level: advanced
+  - id: choose
+    group: "Hiding the Delay"
+    idea: "The genre suggests the network method"
+    terms: ["rollback", "lockstep", "prediction", "lag compensation"]
+    diagram: comparison
+    level: advanced
+  - id: matchmaking
+    group: "People"
+    idea: "Matchmaking trades skill, waiting time and latency and needs enough players"
+    terms: ["Matchmaking", "rating", "empty room"]
+    level: intermediate
+  - id: community
+    group: "People"
+    idea: "Rules and tools shape how players treat each other"
+    terms: ["Reward help", "Mute", "report", "chat"]
+    level: intermediate
+  - id: operations
+    group: "People"
+    idea: "Online games are services with running costs and an end"
+    terms: ["service", "jitter", "loss", "servers"]
+    level: intermediate

@@ -1,0 +1,13 @@
+id: game-development.puzzles-and-adventure-games
+title: "Puzzles and Adventure Games"
+one_liner: "Puzzle dependency charts, fair clues, inventory, verbs and dialogue puzzles, hints and dead ends, from the text parser to modern 3D adventures."
+tier: 2
+level: intermediate
+prerequisites:
+  - game-development.how-games-work
+  - game-development.prototyping-and-playtesting
+related:
+  - game-development.story-and-characters
+  - game-development.level-design
+discipline: game-development
+primer_path: library/game-development/puzzles-and-adventure-games.md

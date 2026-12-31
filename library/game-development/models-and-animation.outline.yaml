@@ -1,0 +1,90 @@
+# Reference outline for models-and-animation.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Lake, M. Technical Animation in Video Games, 2nd ed. (CRC Press, 2026)"
+  - title: "Khronos Group. glTF 2.0 Specification"
+    url: https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
+  - title: "Thomas, F., and Johnston, O. The Illusion of Life (1981)"
+ideas:
+  - id: mesh
+    group: "What a Model Is Made Of"
+    idea: "Models are surfaces of vertices, edges and faces with a budget"
+    terms: ["Vertices", "faces", "quads", "poly count"]
+    diagram: structure
+    level: intro
+  - id: topology
+    group: "What a Model Is Made Of"
+    idea: "Topology decides if a model can bend well"
+    terms: ["Topology", "rings", "joint", "retopology"]
+    level: intermediate
+  - id: uv
+    group: "What a Model Is Made Of"
+    idea: "UV maps unfold surfaces for textures"
+    terms: ["UV map", "Seams", "Texel density"]
+    level: intermediate
+  - id: detail
+    group: "What a Model Is Made Of"
+    idea: "High detail is baked into simpler game models"
+    terms: ["high-poly", "low-poly", "baking", "levels of detail"]
+    level: intermediate
+  - id: rig
+    group: "Making It Move"
+    idea: "Rigs move skin through weighted bones"
+    terms: ["rig", "Skinning", "weights"]
+    level: intermediate
+  - id: kinematics
+    group: "Making It Move"
+    idea: "Forward and inverse kinematics pose chains in different ways"
+    terms: ["Forward kinematics", "Inverse kinematics", "contact"]
+    diagram: comparison
+    level: intermediate
+  - id: keys
+    group: "Making It Move"
+    idea: "Animation interpolates keyframes along curves"
+    terms: ["keyframes", "curve", "ease in and ease out"]
+    diagram: graph
+    level: intermediate
+  - id: principles
+    group: "Making It Move"
+    idea: "Classic animation principles apply with changes for control"
+    terms: ["Anticipation", "Squash and stretch", "Follow-through", "Arcs"]
+    diagram: comparison
+    level: intermediate
+  - id: clips
+    group: "Animation in a Running Game"
+    idea: "Games combine clips through states and blends"
+    terms: ["clips", "state machine", "blend", "Idle"]
+    level: intermediate
+  - id: sliding
+    group: "Animation in a Running Game"
+    idea: "Clip speed must match movement speed"
+    terms: ["foot sliding", "In place", "Root motion"]
+    diagram: comparison
+    level: intermediate
+  - id: capture
+    group: "Animation in a Running Game"
+    idea: "Motion capture and blend shapes record bodies and faces"
+    terms: ["Motion capture", "Blend shapes", "uncanny valley"]
+    level: intermediate
+  - id: sprites
+    group: "Two Dimensions"
+    idea: "Pixel sprites need clean lines, few colours and one pixel size"
+    terms: ["sprite", "sprite sheet", "pixel size", "scaling"]
+    level: intermediate
+  - id: hybrid
+    group: "Two Dimensions"
+    idea: "Hybrid methods join drawn and modelled art"
+    terms: ["Cut-out animation", "3D to sprites", "Painted background"]
+    level: intermediate
+  - id: pipeline
+    group: "Ordering and Checking"
+    idea: "A fixed pipeline with agreed conventions keeps assets usable"
+    terms: ["asset", "pipeline", "glTF", "names"]
+    diagram: process
+    level: intermediate
+  - id: check
+    group: "Ordering and Checking"
+    idea: "Every asset is checked against measurable limits"
+    terms: ["Triangles", "Normals", "Rights", "report"]
+    diagram: comparison
+    level: intermediate

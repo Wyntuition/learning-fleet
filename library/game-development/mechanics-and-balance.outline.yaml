@@ -1,0 +1,89 @@
+# Reference outline for mechanics-and-balance.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Schreiber, I., and Romero, B. Game Balance (CRC Press, 2021)"
+  - title: "Adams, E., and Dormans, J. Game Mechanics: Advanced Game Design (New Riders, 2012)"
+  - title: "Lopes, Fachada and Fonseca (2026), review of dynamic balancing"
+    url: https://arxiv.org/abs/2505.01351
+ideas:
+  - id: meaning
+    group: "What Balance Means"
+    idea: "Balance has several distinct meanings"
+    terms: ["Balance", "Options", "Difficulty", "Economy"]
+    level: intro
+  - id: dominance
+    group: "What Balance Means"
+    idea: "Options that are always or never best destroy choice"
+    terms: ["dominant strategy", "useless option", "situation"]
+    diagram: comparison
+    level: intro
+  - id: cost-curve
+    group: "What Balance Means"
+    idea: "A cost curve relates price to power"
+    terms: ["cost curve", "unit", "outliers"]
+    diagram: comparison
+    level: intermediate
+  - id: counters
+    group: "What Balance Means"
+    idea: "Intransitive relations keep several options alive"
+    terms: ["counter system", "intransitive", "advantage"]
+    diagram: cycle
+    level: intermediate
+  - id: economy
+    group: "Economies"
+    idea: "Resources flow through sources, sinks, converters and stores"
+    terms: ["source", "sink", "converter", "store"]
+    diagram: structure
+    level: intermediate
+  - id: inflation
+    group: "Economies"
+    idea: "Unbalanced flows cause inflation"
+    terms: ["inflation", "surplus", "sink"]
+    level: intermediate
+  - id: feedback
+    group: "Economies"
+    idea: "Feedback loops widen or close a lead"
+    terms: ["positive feedback loop", "negative feedback loop", "leader"]
+    level: intermediate
+  - id: progression
+    group: "Growth and Difficulty"
+    idea: "Growth curves shape the pace of progression"
+    terms: ["Progression", "Linear", "Exponential", "income"]
+    diagram: comparison
+    level: intermediate
+  - id: verbs
+    group: "Growth and Difficulty"
+    idea: "New abilities matter more than larger numbers"
+    terms: ["treadmill", "verb"]
+    level: intermediate
+  - id: difficulty
+    group: "Growth and Difficulty"
+    idea: "Difficulty has several sources and can be adjusted in several ways"
+    terms: ["Difficulty", "Settings", "dynamic difficulty adjustment"]
+    level: intermediate
+  - id: chance
+    group: "Chance"
+    idea: "Expected value and variance describe random outcomes"
+    terms: ["expected value", "variance", "average"]
+    level: intermediate
+  - id: perceived
+    group: "Chance"
+    idea: "Players misjudge randomness, and design can smooth it"
+    terms: ["Bag", "Pity timer", "chance"]
+    level: intermediate
+  - id: simulate
+    group: "Tuning in Practice"
+    idea: "Tables and simulations reveal large balance errors"
+    terms: ["table", "simulation", "win rates"]
+    level: intermediate
+  - id: tuning
+    group: "Tuning in Practice"
+    idea: "Tune with large steps and a record of changes"
+    terms: ["Double", "half", "change log"]
+    diagram: process
+    level: intermediate
+  - id: live
+    group: "Tuning in Practice"
+    idea: "Balancing live games risks power creep and lost trust"
+    terms: ["power creep", "skill levels", "data"]
+    level: intermediate

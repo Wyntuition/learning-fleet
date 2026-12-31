@@ -1,0 +1,11 @@
+id: game-development.game-audio
+title: "Game Audio and Music"
+one_liner: "Sound as feedback, space and mood: effects, layers, mixing, music that follows play, and voices."
+tier: 4
+level: intermediate
+prerequisites:
+  - game-development.how-games-work
+related:
+  - game-development.game-feel
+discipline: game-development
+primer_path: library/game-development/game-audio.md

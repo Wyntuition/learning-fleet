@@ -1,0 +1,29 @@
+# Reference outline for game-loop-and-state.md: the ideas under every engine.
+# Groups follow Gregory, Game Engine Architecture (4th ed.), on the game loop, time and
+# gameplay systems, and Nystrom, Game Programming Patterns. A person must review this outline.
+sources:
+  - title: Gregory, J. Game Engine Architecture, 4th ed. (CRC Press, 2026), game loop and gameplay foundation chapters
+  - title: Nystrom, R. Game Programming Patterns (2014), chapters Game Loop, State, Component and Event Queue
+    url: https://www.gameprogrammingpatterns.com/game-loop.html
+  - title: Fiedler, G. Fix Your Timestep! (2004)
+    url: https://gafferongames.com/post/fix_your_timestep/
+ideas:
+  - {id: loop, group: The loop, idea: "A game repeats input, update and render", terms: [game loop, input, update, render], diagram: cycle}
+  - {id: budget, group: The loop, idea: Each frame has a time budget, terms: [frame rate, frame budget, ms], diagram: comparison}
+  - {id: spikes, group: The loop, idea: Worst frames matter as well as the average, terms: [frame time spike, smooth]}
+  - {id: dt, group: Time, idea: Delta time makes steady motion independent of the frame rate, terms: [delta time, speed]}
+  - {id: fixed, group: Time, idea: Physics needs a fixed time step, terms: [fixed time step, gravity], level: intermediate}
+  - {id: accumulator, group: Time, idea: An accumulator joins frames to fixed steps, terms: [accumulator, step], diagram: process, level: intermediate}
+  - {id: interpolation, group: Time, idea: Interpolation removes jitter, terms: [interpolation, jitter], level: intermediate}
+  - {id: spiral, group: Time, idea: "The spiral of death and its cap", terms: [spiral of death, cap], level: intermediate}
+  - {id: state, group: State, idea: Game state is separate from its display and has one owner, terms: [game state, owner]}
+  - {id: fsm, group: State, idea: State machines, terms: [state machine], diagram: process}
+  - {id: components, group: State, idea: Composition of components replaces family trees, terms: [composition, component], diagram: comparison}
+  - {id: ecs, group: State, idea: "Entities, components and systems; memory layout and speed", terms: [entity component system, systems, memory], level: intermediate}
+  - {id: events, group: State, idea: Events decouple parts of the game, terms: [event, listen], level: intermediate}
+  - {id: actions, group: Input, idea: Input is mapped to actions, terms: [input actions]}
+  - {id: delay, group: Input, idea: Input delay adds up over stages, terms: [input delay, display], diagram: comparison, level: intermediate}
+  - {id: data, group: Data, idea: Content and numbers live in data, terms: [data-driven]}
+  - {id: saving, group: Data, idea: "Saving is writing state, with versions", terms: [save, version]}
+  - {id: determinism, group: Data, idea: Determinism and random seeds, terms: [deterministic, seed], level: intermediate}
+  - {id: profiling, group: Diagnosis, idea: "Measure, then find whether the CPU or the GPU is the limit", terms: [profiler, CPU, GPU], level: intermediate}

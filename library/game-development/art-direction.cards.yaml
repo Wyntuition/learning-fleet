@@ -1,0 +1,75 @@
+# Flash cards for art-direction.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: style
+    bite: "A style is a set of limits"
+    front: "What is a style, in one phrase?"
+    back: "A set of limits: mainly a list of things that you do not do."
+  - id: consistent
+    bite: "Consistent beats beautiful"
+    front: "Name three things that must agree for a style to look like one world."
+    back: "For example shape, detail, outline, light and scale."
+  - id: limits
+    bite: "Style and time"
+    front: "How do you copy an old look faithfully?"
+    back: "Study its limits, such as the number of colours and the shape of pixels, and not only the pictures."
+  - id: value
+    bite: "Value first"
+    front: "How do you test the values of a scene?"
+    back: "Make it grey and as small as a stamp. The hero, the way out and the danger must still be visible."
+  - id: accent
+    bite: "Colour"
+    front: "Why should you keep one accent colour for a meaning?"
+    back: "If red means danger, red flowers on the safe path would confuse the player."
+  - id: silhouette
+    bite: "Shape and silhouette"
+    front: "How do you test the silhouettes of characters?"
+    back: "Paint them all black. You should still know each one, which way it faces and what it holds."
+  - id: layers
+    bite: "Composition"
+    front: "How do you give a 2D scene depth cheaply?"
+    back: "With three layers: front, middle and back, such as a dark branch in front."
+  - id: light
+    bite: "Light and mood"
+    front: "Which three questions define the light in a scene?"
+    back: "Where does it come from, how hard is it, and which colour does it have?"
+  - id: mood
+    bite: "References and mood boards"
+    front: "What turns a mood board from a wish into a decision?"
+    back: "A note under each picture that says what you take from it and what you do not."
+  - id: guide
+    bite: "The style guide"
+    front: "Which part of a style guide teaches the most?"
+    back: "The wrong examples with reasons."
+  - id: corner
+    bite: "One finished corner"
+    front: "Why finish one beautiful corner before making all scenes?"
+    back: "It shows if the feeling is right, how long a scene takes, and if it reads and runs well."
+  - id: average
+    bite: "Being the one who chooses"
+    front: "Toward what do image models pull, and how do you pull away?"
+    back: "Toward the average. Decide first, ask with limits, and write down why you refuse pictures."
+  - id: praise
+    bite: "Being the one who chooses"
+    front: "Which is the better request: \"beautiful and epic\" or \"four colours, light from the left\"?"
+    back: "\"Four colours, light from the left.\" Limits work better than praise."
+  - id: turnaround
+    bite: "The same person twice"
+    front: "What is a turnaround sheet for?"
+    back: "It shows a character from all sides and with several faces, and is the fixed reference for all later pictures."
+  - id: critique
+    bite: "How to criticise a picture"
+    front: "In which order do you criticise a picture?"
+    back: "Purpose, reading at small size, shape and composition, colour and light, and detail last."
+  - id: know
+    bite: "V. How We Know"
+    front: "How sure are rules such as \"round means friendly\"?"
+    back: "They are habits that differ between people and cultures, not measured laws. Test your own."
+  - id: mis-colour
+    bite: "VI. Common Misconceptions"
+    front: "Which matters more in a scene, value or colour?"
+    back: "Value. A scene that fails in grey fails in colour."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What question about image models do law, artists and companies disagree on?"
+    back: "Whether a model can learn a style without taking it from someone."

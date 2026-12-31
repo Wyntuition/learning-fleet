@@ -1,0 +1,81 @@
+# Reference outline for art-direction.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Gurney, J. Color and Light (Andrews McMeel, 2010)"
+  - title: "Totten, C. W. An Architectural Approach to Level Design, 3rd ed. (CRC Press, 2026)"
+  - title: "Solarski, C. Drawing Basics and Video Game Art (Watson-Guptill, 2012)"
+ideas:
+  - id: style
+    group: "What Art Direction Decides"
+    idea: "A style is a set of limits that serves the experience"
+    terms: ["Art direction", "style", "Limits"]
+    level: intro
+  - id: consistency
+    group: "What Art Direction Decides"
+    idea: "Consistency matters more than the quality of single pictures"
+    terms: ["Shape", "Detail", "Outline", "Scale", "Consistent"]
+    level: intro
+  - id: limits
+    group: "What Art Direction Decides"
+    idea: "Old technical limits can become a deliberate style"
+    terms: ["Limits", "colours", "pixels", "1986"]
+    diagram: comparison
+    level: intro
+  - id: value
+    group: "Why an Image Works"
+    idea: "Light and dark carry the picture and guide the eye"
+    terms: ["Value", "light", "dark", "grey"]
+    level: intro
+  - id: colour
+    group: "Why an Image Works"
+    idea: "Few colours with fixed meanings form a palette"
+    terms: ["hue", "saturation", "palette", "accent"]
+    level: intro
+  - id: silhouette
+    group: "Why an Image Works"
+    idea: "Silhouette and basic shapes make figures readable"
+    terms: ["silhouette", "Round", "Square", "Pointed"]
+    diagram: comparison
+    level: intro
+  - id: composition
+    group: "Why an Image Works"
+    idea: "Composition guides the eye and leaves room to act"
+    terms: ["Composition", "main point", "Frames", "layers"]
+    level: intro
+  - id: light
+    group: "Why an Image Works"
+    idea: "Direction, hardness and colour of light set the mood"
+    terms: ["Light", "hard", "mood", "colour"]
+    level: intro
+  - id: mood
+    group: "Fixing the Style"
+    idea: "References become useful with notes on what to take"
+    terms: ["mood board", "take", "pictures"]
+    level: intro
+  - id: guide
+    group: "Fixing the Style"
+    idea: "A style guide lets others make things that fit"
+    terms: ["style guide", "Palette", "Sizes", "rules"]
+    level: intro
+  - id: corner
+    group: "Fixing the Style"
+    idea: "A finished sample tests feeling, cost and clarity"
+    terms: ["beautiful corner", "hours", "scenes"]
+    diagram: process
+    level: intro
+  - id: models
+    group: "Working with Image Tools"
+    idea: "Image tools drift to the average, so the director must set limits"
+    terms: ["image models", "average", "limits"]
+    level: intro
+  - id: steady
+    group: "Working with Image Tools"
+    idea: "Characters need fixed references to stay the same"
+    terms: ["turnaround sheet", "fixed marks", "3D model"]
+    level: intro
+  - id: critique
+    group: "Working with Image Tools"
+    idea: "Critique goes from purpose to detail"
+    terms: ["Purpose", "Read", "Detail"]
+    diagram: process
+    level: intro

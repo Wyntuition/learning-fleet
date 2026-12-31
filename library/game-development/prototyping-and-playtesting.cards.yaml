@@ -1,0 +1,71 @@
+# Flash cards for prototyping-and-playtesting.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: question
+    bite: "One prototype, one question"
+    front: "What should you write down before you build a prototype?"
+    back: "The one question that it must answer, and what result would make you stop."
+  - id: paper
+    bite: "Paper first"
+    front: "What can a paper prototype not test?"
+    back: "Anything that depends on time and touch, such as jumps, aiming, camera and music."
+  - id: greybox
+    bite: "Digital prototypes with plain shapes"
+    front: "How should you use the speed that agents give you in a prototype?"
+    back: "To compare more alternatives, not to add more features."
+  - id: throwaway
+    bite: "Throw it away"
+    front: "What do you keep from a prototype that you throw away?"
+    back: "The knowledge: the numbers that felt right, the rules that failed, and a recording."
+  - id: fresh
+    bite: "Who to test with"
+    front: "Why should you save some new players for later?"
+    back: "A person can be new to your game only once."
+  - id: five
+    bite: "How many people"
+    front: "Why test with five people three times, and not with fifteen once?"
+    back: "Five find most of the problems. After repairs, new people find the next ones."
+  - id: five-limit
+    bite: "How many people"
+    front: "What question can five testers not answer?"
+    back: "Which of two versions people prefer, or an average time. The rule is only about finding problems."
+  - id: silent
+    bite: "Say as little as possible"
+    front: "A tester asks, \"What do I do now?\" What do you answer?"
+    back: "\"What do you think you can do?\" Help only when you have learned all you can, and write it down."
+  - id: telemetry
+    bite: "Watch what they do"
+    front: "What does telemetry tell you, and what does watching tell you?"
+    back: "Telemetry tells you what happened to many people. Watching tells you why it happened to a few."
+  - id: ask
+    bite: "Ask after, not before"
+    front: "Why is \"Did you like it?\" a weak question?"
+    back: "People are kind, so they nearly always say yes. Ask what happened and what was frustrating."
+  - id: symptoms
+    bite: "Problems, not solutions"
+    front: "How should you treat a tester's suggested solution?"
+    back: "As one idea among several. The experience behind it is the fact that you keep."
+  - id: rank
+    bite: "Decide what to fix first"
+    front: "Which two things rank a problem from a playtest?"
+    back: "How many people hit it, and how much it hurt."
+  - id: iterate
+    bite: "The iteration loop"
+    front: "Which matters more in iteration: the number of turns or the size of each one?"
+    back: "The number of turns."
+  - id: machine
+    bite: "Machines that test"
+    front: "What should you use automatic play for?"
+    back: "To find crashes, unfinishable levels and strategies that always win, before people test."
+  - id: know
+    bite: "IV. How We Know"
+    front: "How strong is the evidence for testing early and often?"
+    back: "It comes from teaching and practice. It has not been compared with other methods in controlled studies."
+  - id: mis-wrong
+    bite: "V. Common Misconceptions"
+    front: "\"The tester played it wrong.\" What is the better view?"
+    back: "Whatever new players do is information about the game."
+  - id: open
+    bite: "VI. Open Questions"
+    front: "What is not yet shown about simulated players?"
+    back: "That their reactions match those of real players."

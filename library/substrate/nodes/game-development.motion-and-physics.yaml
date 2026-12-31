@@ -1,0 +1,12 @@
+id: game-development.motion-and-physics
+title: "Motion, Collision and Physics"
+one_liner: "Vectors, transforms, velocity and forces, collision shapes, rigid bodies, and when to fake physics because the real thing plays badly."
+tier: 3
+level: intermediate
+prerequisites:
+  - game-development.game-loop-and-state
+related:
+  - game-development.game-feel
+  - game-development.real-time-graphics
+discipline: game-development
+primer_path: library/game-development/motion-and-physics.md

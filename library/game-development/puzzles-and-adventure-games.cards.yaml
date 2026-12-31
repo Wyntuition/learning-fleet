@@ -1,0 +1,87 @@
+# Flash cards for puzzles-and-adventure-games.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: parts
+    bite: "Puzzles and obstacles"
+    front: "What are the four parts of a good puzzle?"
+    back: "A visible goal, an obstacle that makes sense, clues in the world, and an insight."
+  - id: lock
+    bite: "Show the lock before the key"
+    front: "Why should the player see the lock before the key?"
+    back: "Then the key is an answer, and finding it feels good. Otherwise it is only an object to collect."
+  - id: kinds
+    bite: "Kinds of puzzle"
+    front: "Why should you mix kinds of puzzle in one area?"
+    back: "Players who are stuck or tired of one kind can change to another, and they do not fall back on trying everything."
+  - id: chart
+    bite: "The dependency chart"
+    front: "In which direction do you build a puzzle dependency chart?"
+    back: "Backward: start with the goal and ask what the player needs for it."
+  - id: bottleneck
+    bite: "Wide and narrow"
+    front: "What does a bottleneck in a puzzle chart let you do?"
+    back: "Give an ending and a reward, clear old objects, and change the world, because you know what the player has done."
+  - id: wide
+    bite: "Wide and narrow"
+    front: "How do you know that a puzzle chart is too narrow?"
+    back: "A stuck player has nothing else to try."
+  - id: pairs
+    bite: "One object, several uses"
+    front: "How many pairs can a player try with 20 objects, and why does it matter?"
+    back: "190. A big inventory makes the game harder without making it better."
+  - id: deadend
+    bite: "Dead ends and death"
+    front: "What is a dead end, and what is the modern rule?"
+    back: "A state that can no longer be won but does not say so. Never allow it."
+  - id: death
+    bite: "Dead ends and death"
+    front: "How can you keep the taste of old sudden deaths without the cost?"
+    back: "Show the death, then put the player back one second earlier."
+  - id: fair
+    bite: "Fair clues"
+    front: "Which sentence tests if a puzzle is fair?"
+    back: "After seeing the solution, the player says, \"I could have known that.\""
+  - id: ladder
+    bite: "When players get stuck"
+    front: "What are the four steps of a hint ladder?"
+    back: "Direction, focus, method, answer. The player chooses when to climb."
+  - id: confusion
+    bite: "When players get stuck"
+    front: "What did the study with 40 players find about confusion?"
+    back: "It often appeared together with engagement, but more confusion went with a lower feeling of mastery."
+  - id: parser
+    bite: "From parser to pointing"
+    front: "What did each step from parser to one click remove?"
+    back: "It removed guessing, but it also removed expression."
+  - id: llm-parser
+    bite: "From parser to pointing"
+    front: "How can a language model help a parser without harm to the puzzles?"
+    back: "Let it translate free typing into your known actions, and nothing more."
+  - id: threed
+    bite: "Looking and moving in 3D"
+    front: "How does 3D change the design of clues?"
+    back: "The player controls the view, so an important clue may be behind them."
+  - id: deduce
+    bite: "Escape rooms and detective games"
+    front: "How can a detective game make guessing cost more than thinking?"
+    back: "Ask for several linked facts at once and confirm only the full set."
+  - id: sheet
+    bite: "Write the puzzle on one page"
+    front: "Which part of a puzzle sheet gives a game its character?"
+    back: "The likely wrong tries and their replies."
+  - id: third-row
+    bite: "Test the puzzle, not the player"
+    front: "A tester has the right idea but cannot carry it out. Why repair this first?"
+    back: "A player who had the insight and was refused will not trust the next puzzle."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What kind of evidence supports most rules about adventure puzzles?"
+    back: "Expert opinion from designers, tested by practice. Experiments are few."
+  - id: mis-hard
+    bite: "VII. Common Misconceptions"
+    front: "What makes a puzzle clever and not only hard?"
+    back: "The solution seems obvious afterwards."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What is not shown about generated puzzles?"
+    back: "That they can be satisfying, with a fair surprise. Programs can already build solvable chains."

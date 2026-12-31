@@ -1,0 +1,99 @@
+# Flash cards for multiplayer.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: floor
+    bite: "Late, uneven and lost"
+    front: "Why can latency between continents not be removed?"
+    back: "Light in fibre travels about 200,000 kilometres per second, so distance sets a floor."
+  - id: bandwidth
+    bite: "Late, uneven and lost"
+    front: "Why does more bandwidth not remove latency?"
+    back: "Bandwidth is the amount per second, not the travel time."
+  - id: claypool
+    bite: "How much delay is too much?"
+    front: "Which delay do players notice in a shooter, and which in a strategy game from above?"
+    back: "About 100 ms in a shooter and about 1,000 ms in a strategy game."
+  - id: async
+    bite: "Four kinds of playing together"
+    front: "What is asynchronous play?"
+    back: "Playing with others at different times, such as racing against a friend's recorded run."
+  - id: authority
+    bite: "Server and clients"
+    front: "What does authority mean in a networked game?"
+    back: "Which machine decides the true state when machines disagree."
+  - id: host
+    bite: "Server and clients"
+    front: "What are two weak points when a player is the host?"
+    back: "The host has no delay, which is unfair, and the game ends when the host leaves."
+  - id: trust
+    bite: "Never trust the client"
+    front: "What should a client send to the server?"
+    back: "What the player wants to do, not what happened."
+  - id: hidden
+    bite: "Never trust the client"
+    front: "Why should the server not send the positions of hidden enemies?"
+    back: "A cheat could show them. Send only what the player can see or hear."
+  - id: lockstep
+    bite: "State or inputs?"
+    front: "What is lockstep, and what does it demand?"
+    back: "All machines calculate the same game from the same inputs. The calculation must be exactly equal, and the game waits for the slowest player."
+  - id: prediction
+    bite: "Prediction"
+    front: "What does client-side prediction do?"
+    back: "Your machine moves your character at once and assumes that the server will agree."
+  - id: reconcile
+    bite: "Prediction"
+    front: "What does the client do when the server's answer arrives?"
+    back: "It takes the server's state as true and replays all later inputs on top."
+  - id: interp
+    bite: "Showing the others"
+    front: "What is the difference between interpolation and extrapolation?"
+    back: "Interpolation draws others between known past positions: smooth but late. Extrapolation continues their movement: not late, but wrong at turns."
+  - id: lagcomp
+    bite: "Turning back the clock"
+    front: "What does lag compensation do?"
+    back: "The server moves others back to where the shooter saw them, tests the shot, and returns to the present."
+  - id: price
+    bite: "Turning back the clock"
+    front: "Who pays the price of lag compensation?"
+    back: "The target, who can be hit although they are already behind the wall."
+  - id: rollback
+    bite: "Rollback"
+    front: "What does rollback do when its guess was wrong?"
+    back: "It goes back to the last sure state, calculates the frames again with the right input, and continues."
+  - id: rollback-need
+    bite: "Rollback"
+    front: "What does rollback demand from the game?"
+    back: "It must be saved, repeated and calculated exactly the same."
+  - id: windup
+    bite: "Which method when?"
+    front: "How can design hide delay?"
+    back: "With a short wind-up before the effect, or a sparkle at once while the real effect waits for the server."
+  - id: elo
+    bite: "Fair matches"
+    front: "A has a rating of 1,600 and B of 1,400. How often is A expected to win?"
+    back: "About 76% of the time."
+  - id: empty
+    bite: "Fair matches"
+    front: "What kills most small online games, and what helps?"
+    back: "The empty room. Computer opponents, play by code, fixed evenings and asynchronous modes help."
+  - id: pings
+    bite: "Players who cooperate, players who hurt"
+    front: "Why are marks and gestures better than free chat in many games?"
+    back: "They work across languages and are harder to misuse."
+  - id: badnet
+    bite: "The running costs"
+    front: "Why should you develop with an artificial bad network?"
+    back: "At zero delay everything seems to work, so faults stay hidden until real players find them."
+  - id: know
+    bite: "V. How We Know"
+    front: "What limits the evidence for the 100, 500 and 1,000 ms values?"
+    back: "They are averages from older games, and mostly from students."
+  - id: mis-true
+    bite: "VI. Common Misconceptions"
+    front: "Is the game on your screen the true state in most online action games?"
+    back: "No. You see yourself now and the others in the past."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What does streaming a game from a data centre gain and lose?"
+    back: "It hides code and state from the player, which stops many cheats but not programs that watch the picture. Each press gets the full delay."

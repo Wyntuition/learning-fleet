@@ -1,0 +1,54 @@
+# Reference outline for prototyping-and-playtesting.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Fullerton, T. Game Design Workshop, 5th ed. (CRC Press, 2024), chapters 7-11"
+    url: https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781032607009
+  - title: "Schell, J. The Art of Game Design, 3rd ed. (CRC Press, 2019), chapters on iteration and playtesting"
+ideas:
+  - id: question
+    group: "Prototypes Answer Questions"
+    idea: "A prototype answers one design question"
+    terms: ["prototype", "question"]
+  - id: paper
+    group: "Prototypes Answer Questions"
+    idea: "Paper prototypes test rules cheaply"
+    terms: ["paper prototype", "rules"]
+  - id: digital
+    group: "Prototypes Answer Questions"
+    idea: "Digital prototypes test feel with placeholder art"
+    terms: ["digital prototype", "grey box"]
+  - id: testers
+    group: "Running a Playtest"
+    idea: "Different testers answer different questions"
+    terms: ["friends", "new players", "audience"]
+    diagram: comparison
+  - id: sample
+    group: "Running a Playtest"
+    idea: "Small samples find problems but do not measure preferences"
+    terms: ["testers", "problems", "Nielsen"]
+  - id: moderation
+    group: "Running a Playtest"
+    idea: "The observer does not explain or help"
+    terms: ["think-aloud", "help"]
+  - id: observe
+    group: "Running a Playtest"
+    idea: "Observe behaviour and combine it with logged data"
+    terms: ["telemetry", "watching"]
+  - id: interpret
+    group: "Turning Results into Changes"
+    idea: "Separate the player's experience from the suggested solution"
+    terms: ["experience", "suggested", "fact"]
+  - id: prioritise
+    group: "Turning Results into Changes"
+    idea: "Rank problems by how often and how badly they hurt"
+    terms: ["Hurts a little", "Hurts a lot"]
+    diagram: comparison
+  - id: iteration
+    group: "Turning Results into Changes"
+    idea: "Design proceeds in repeated cycles of build, test and change"
+    terms: ["iteration", "question", "watch"]
+    diagram: cycle
+  - id: automated
+    group: "Turning Results into Changes"
+    idea: "Automated play finds faults but not feelings"
+    terms: ["agent", "crash", "bored"]

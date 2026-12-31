@@ -1,0 +1,13 @@
+id: game-development.models-and-animation
+title: "3D Models, Sprites and Animation"
+one_liner: "What makes an asset usable in a game: topology, UVs, textures, rigs, sprite sheets, animation principles and blending, and how to check what an agent made."
+tier: 4
+level: intermediate
+prerequisites:
+  - game-development.art-direction
+  - game-development.real-time-graphics
+related:
+  - game-development.tools-and-agents
+  - game-development.game-feel
+discipline: game-development
+primer_path: library/game-development/models-and-animation.md

@@ -1,0 +1,12 @@
+id: game-development.interface-and-accessibility
+title: "Interface, Onboarding and Accessibility"
+one_liner: "Menus, status displays, tutorials, controls on touch and gamepad, and options that let more people play."
+tier: 2
+level: intermediate
+prerequisites:
+  - game-development.player-motivation
+related:
+  - game-development.game-feel
+  - game-development.story-and-characters
+discipline: game-development
+primer_path: library/game-development/interface-and-accessibility.md

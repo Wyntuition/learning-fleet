@@ -1,0 +1,26 @@
+# Reference outline for tools-and-agents.md. The owner set the scope: say what the tools
+# are and what to use for what, not how to operate them. A person must review this outline.
+sources:
+  - title: Gregory, J. Game Engine Architecture, 4th ed. (CRC Press, 2026), the parts of an engine
+  - title: Fullerton, T. Game Design Workshop, 5th ed. (CRC Press, 2024), chapters 7, 8 and 13 (prototypes and stages)
+    url: https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781032607009
+  - title: CEGame-Bench (arXiv 2610.26098, 2026), agents on five engines
+    url: https://arxiv.org/abs/2610.26098
+ideas:
+  - {id: two-kinds, group: Structure, idea: Art tools make assets and engines run the game, terms: [art tool, game engine]}
+  - {id: pipeline, group: Structure, idea: "Assets go through export, import, placement and build", terms: [asset pipeline, export, import, glTF], diagram: process}
+  - {id: engine-parts, group: Structure, idea: The parts every engine supplies, terms: [renderer, physics, input, editor]}
+  - {id: art-tools, group: Landscape, idea: What the main art tools are for, terms: [Blender, Aseprite, Maya, Houdini], diagram: comparison}
+  - {id: engines, group: Landscape, idea: What the main engines are for, terms: [Godot, Unity, Unreal], diagram: comparison}
+  - {id: web, group: Landscape, idea: "three.js draws 3D in the browser and is not an engine", terms: [three.js, WebGPU, physics]}
+  - {id: genre-tools, group: Landscape, idea: Tools made for one genre, terms: [Ren'Py, RPG Maker, Adventure Game Studio], diagram: comparison}
+  - {id: choose, group: Choosing, idea: "Choose by platform, look, genre and cost", terms: [2D, 3D, phone, three.js], diagram: comparison}
+  - {id: slice, group: Choosing, idea: Test the riskiest part with a vertical slice, terms: [vertical slice, risk]}
+  - {id: cost, group: Choosing, idea: "Licences, royalties and lock-in", terms: [royalty, lock-in]}
+  - {id: drive, group: Agents, idea: "Agents drive tools by files, command line and live connections", terms: [Model Context Protocol, command line, version control]}
+  - {id: limits, group: Agents, idea: Agents build parts better than whole games, terms: [GameCraft-Bench, CEGame-Bench, playtest], diagram: comparison}
+  - {id: human, group: Agents, idea: What a person must still decide, terms: [experience goal, taste, scope]}
+  - {id: loop, group: Agents, idea: "Brief, build, check, play, correct", terms: [brief, agent, expected], diagram: cycle}
+  - {id: assets, group: Agents, idea: "Generated assets need checks for style, function and rights", terms: [style guide, polygons, placeholder]}
+  - {id: rights, group: Rights, idea: Copyright needs human authorship, terms: [copyright, prompt, human]}
+  - {id: disclosure, group: Rights, idea: "Stores ask for disclosure of AI content", terms: [disclosure, pre-generated, live-generated]}

@@ -1,0 +1,83 @@
+# Flash cards for game-feel.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: areas
+    bite: "Control in the hand"
+    front: "What are the three areas of game feel in Pichlmair and Johansen's survey?"
+    back: "Physicality, amplification and support."
+  - id: delay
+    bite: "The chain from finger to eye"
+    front: "What are the two sources of input delay?"
+    back: "The machine (reading, drawing, the screen) and the design, such as an animation before the action starts."
+  - id: telegraph
+    bite: "Answer now, animate after"
+    front: "Why do enemies get a long wind-up and the player a short one?"
+    back: "The enemy's wind-up is a warning that the player can answer. The player's own wind-up is only waiting."
+  - id: run
+    bite: "Speed is a curve"
+    front: "Which three numbers shape a run?"
+    back: "Top speed, time to top speed, and time to stop."
+  - id: jump
+    bite: "Design the jump, then find the forces"
+    front: "How do you find gravity for a jump of height h that reaches the top in time t?"
+    back: "g = 2h ÷ t². The start speed is 2h ÷ t."
+  - id: heavy
+    bite: "Design the jump, then find the forces"
+    front: "Why is gravity in games often stronger than on Earth?"
+    back: "Players like to be in control again soon. Real gravity makes a high jump feel like the moon."
+  - id: arc
+    bite: "Shaping the arc"
+    front: "How does a game give a small hop for a short press?"
+    back: "It cuts the upward speed when the player lets go of the button early."
+  - id: coyote
+    bite: "Help that nobody sees"
+    front: "What is coyote time?"
+    back: "A short moment after leaving an edge in which you can still jump."
+  - id: buffer
+    bite: "Help that nobody sees"
+    front: "What is jump buffering?"
+    back: "A jump press just before landing counts as soon as you land."
+  - id: boxes
+    bite: "Boxes that favour the player"
+    front: "Should the hero's hurtbox be larger or smaller than the picture?"
+    back: "Smaller. Then a near miss becomes a thrill and not an unfair hit."
+  - id: deadzone
+    bite: "Aim, touch and other hands"
+    front: "What is a dead zone on a stick?"
+    back: "A range of very small movements that the game ignores, because sticks are never quite still."
+  - id: lookahead
+    bite: "What a camera must do"
+    front: "A hero runs at 10 m/s and players need 0.7 s to react. How much view do they need in front?"
+    back: "At least 7 metres."
+  - id: fixedcam
+    bite: "3D cameras"
+    front: "In a game with fixed cameras, how do you stop a cut from turning the controls around?"
+    back: "Keep the old direction of the stick until the player lets go."
+  - id: juice
+    bite: "Juice, and how much of it"
+    front: "What did the experiment with 1,699 players find about juicy effects?"
+    back: "Stronger effects alone lowered motivation. Effects tied to success helped."
+  - id: hitstop
+    bite: "Juice, and how much of it"
+    front: "What is hit stop?"
+    back: "A short freeze of both figures at the moment of a hit."
+  - id: rank
+    bite: "Say it once, say it clearly"
+    front: "Why should feedback be ranked by importance?"
+    back: "If everything is loud, players miss the event that matters most."
+  - id: order
+    bite: "How to work on feel"
+    front: "In what order do you work on game feel?"
+    back: "Response, movement, forgiveness, camera, then feedback."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What can a designer's report not show?"
+    back: "What would have happened without the thing that it describes."
+  - id: mis-physics
+    bite: "VII. Common Misconceptions"
+    front: "Does real physics feel best in a jump?"
+    back: "Usually not. Players like stronger gravity, air control and a second chance at edges."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "Why do short experiments say little about effects?"
+    back: "An effect that delights in minute one may annoy in hour ten."

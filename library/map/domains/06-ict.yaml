@@ -76,3 +76,29 @@ disciplines:
       - { id: ai-engineering.multi-agent-ux, title: "Multi-agent UX (critics, reviewers, patterns)", level: intermediate, node: ai-engineering.multi-agent-ux }
       - { id: ai-engineering.serving-at-scale, title: Serving models at scale, level: advanced }
       - { id: ai-engineering.multi-agent-system-design, title: Multi-agent system design, level: advanced }
+  # Augmented: games mix software (0613), media and design (021), so they get one group of their own here.
+  - code: "061"
+    augmented: true
+    id: game-development
+    title: Game development
+    topics:
+      - { id: game-development.how-games-work, title: "How Games Work", level: intro, node: game-development.how-games-work }
+      - { id: game-development.tools-and-agents, title: "Game Tools and AI Agents", level: intro, node: game-development.tools-and-agents }
+      - { id: game-development.player-motivation, title: "Why People Play", level: intro, node: game-development.player-motivation }
+      - { id: game-development.prototyping-and-playtesting, title: "Prototyping and Playtesting", level: intro, node: game-development.prototyping-and-playtesting }
+      - { id: game-development.mechanics-and-balance, title: "Mechanics, Systems and Balance", level: intermediate, node: game-development.mechanics-and-balance }
+      - { id: game-development.game-feel, title: "Game Feel: Controls, Camera and Feedback", level: intermediate, node: game-development.game-feel }
+      - { id: game-development.level-design, title: "Level Design and Pacing", level: intermediate, node: game-development.level-design }
+      - { id: game-development.puzzles-and-adventure-games, title: "Puzzles and Adventure Games", level: intermediate, node: game-development.puzzles-and-adventure-games }
+      - { id: game-development.story-and-characters, title: "Story, Characters and Dialogue", level: intermediate, node: game-development.story-and-characters }
+      - { id: game-development.interface-and-accessibility, title: "Interface, Onboarding and Accessibility", level: intermediate, node: game-development.interface-and-accessibility }
+      - { id: game-development.game-loop-and-state, title: "Inside a Running Game: Loop, Time and State", level: intermediate, node: game-development.game-loop-and-state }
+      - { id: game-development.motion-and-physics, title: "Motion, Collision and Physics", level: intermediate, node: game-development.motion-and-physics }
+      - { id: game-development.real-time-graphics, title: "Real-Time Graphics", level: intermediate, node: game-development.real-time-graphics }
+      - { id: game-development.game-ai-and-generation, title: "Game AI and Generated Worlds", level: intermediate, node: game-development.game-ai-and-generation }
+      - { id: game-development.multiplayer, title: "Multiplayer and Networked Games", level: advanced, node: game-development.multiplayer }
+      - { id: game-development.art-direction, title: "Art Direction and Visual Style", level: intro, node: game-development.art-direction }
+      - { id: game-development.models-and-animation, title: "3D Models, Sprites and Animation", level: intermediate, node: game-development.models-and-animation }
+      - { id: game-development.game-audio, title: "Game Audio and Music", level: intermediate, node: game-development.game-audio }
+      - { id: game-development.production-and-release, title: "Scope, Production and Release", level: intermediate, node: game-development.production-and-release }
+      - { id: game-development.business-and-ethics, title: "Business, Law and Ethics of Games", level: intermediate, node: game-development.business-and-ethics }

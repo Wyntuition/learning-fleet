@@ -1,0 +1,88 @@
+# Reference outline for interface-and-accessibility.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Xbox Accessibility Guidelines (Microsoft)"
+    url: https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102
+  - title: "Hodent, C. The Gamer's Brain (CRC Press, 2017)"
+  - title: "Andersen et al. (2012), The Impact of Tutorials on Games of Varying Complexity"
+    url: https://grail.cs.washington.edu/projects/game-abtesting/chi2012/
+ideas:
+  - id: decisions
+    group: "Showing What Matters"
+    idea: "A display should serve the decisions of the moment"
+    terms: ["interface", "HUD", "decision"]
+    level: intro
+  - id: placement
+    group: "Showing What Matters"
+    idea: "Information can be placed in the world, on the screen, on objects or in the senses"
+    terms: ["In the world", "On the glass", "diegetic"]
+    diagram: comparison
+    level: intermediate
+  - id: hierarchy
+    group: "Showing What Matters"
+    idea: "Visual hierarchy and constancy allow quick reading"
+    terms: ["Hierarchy", "Constancy", "Grouping"]
+    level: intermediate
+  - id: flow
+    group: "Showing What Matters"
+    idea: "A map of screens reveals long ways and dead ends"
+    terms: ["screen flow", "Back", "Options"]
+    diagram: structure
+    level: intermediate
+  - id: onboarding
+    group: "The First Minutes"
+    idea: "Teach one thing at the moment it is needed"
+    terms: ["Onboarding", "just-in-time", "one thing"]
+    level: intermediate
+  - id: tutorials
+    group: "The First Minutes"
+    idea: "Tutorials help mainly in complex games"
+    terms: ["tutorials", "complex", "skip"]
+    level: intermediate
+  - id: words
+    group: "The First Minutes"
+    idea: "Interface text is short, consistent and ready for translation"
+    terms: ["Verb first", "One name", "translation"]
+    level: intermediate
+  - id: devices
+    group: "Hands and Devices"
+    idea: "Each input device needs its own interface"
+    terms: ["Mouse and keyboard", "Gamepad", "Touch", "focus"]
+    diagram: comparison
+    level: intermediate
+  - id: phones
+    group: "Hands and Devices"
+    idea: "Phone play needs large targets, thumb reach and instant saving"
+    terms: ["Size", "Reach", "Interruptions", "thumb"]
+    level: intermediate
+  - id: barriers
+    group: "Accessibility"
+    idea: "Accessibility removes design barriers in seeing, hearing, moving and thinking"
+    terms: ["Accessibility", "Seeing", "Hearing", "Moving", "Thinking"]
+    level: intro
+  - id: options
+    group: "Accessibility"
+    idea: "A short list of early options removes many barriers"
+    terms: ["button", "Subtitles", "contrast", "text"]
+    level: intermediate
+  - id: guidelines
+    group: "Accessibility"
+    idea: "Guidelines give measurable targets such as contrast ratios"
+    terms: ["Xbox Accessibility Guidelines", "contrast", "4.5 to 1"]
+    level: intermediate
+  - id: challenge
+    group: "Accessibility"
+    idea: "Intended challenge differs from unintended barriers"
+    terms: ["Challenge", "Barrier", "intend"]
+    level: intermediate
+  - id: wireframe
+    group: "Building and Testing It"
+    idea: "Interfaces go from decisions to wireframes to tests to finish"
+    terms: ["wireframe", "Screen flow", "contrast"]
+    diagram: process
+    level: intermediate
+  - id: tasks
+    group: "Building and Testing It"
+    idea: "Test interfaces with tasks and count success, time and wrong turns"
+    terms: ["Tasks", "wrong turns", "expected"]
+    level: intermediate

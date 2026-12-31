@@ -1,0 +1,11 @@
+id: game-development.business-and-ethics
+title: "Business, Law and Ethics of Games"
+one_liner: "How games earn money, who owns what, age ratings and loot box rules, AI disclosure, players' data, and design that respects people."
+tier: 4
+level: intermediate
+prerequisites:
+  - game-development.production-and-release
+related:
+  - game-development.player-motivation
+discipline: game-development
+primer_path: library/game-development/business-and-ethics.md

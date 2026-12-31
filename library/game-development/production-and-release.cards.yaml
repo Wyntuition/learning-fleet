@@ -1,0 +1,95 @@
+# Flash cards for production-and-release.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: scope
+    bite: "Scope is the plan"
+    front: "What is scope?"
+    back: "Everything that the game must contain. It is the number that you really control."
+  - id: slice
+    bite: "The smallest complete game"
+    front: "What is the difference between a vertical slice and a minimum viable game?"
+    back: "A slice is one small piece in full quality. A minimum viable game is the smallest complete version, with start, middle and end."
+  - id: must
+    bite: "The smallest complete game"
+    front: "Why should \"must\" items not fill the whole plan?"
+    back: "There would be nothing to give away when trouble comes."
+  - id: first
+    bite: "Three games, or one three times"
+    front: "You plan three versions of one story. Which do you finish first, and why?"
+    back: "The cheapest one, all the way to release. It tests the story while changes are cheap and teaches you the release."
+  - id: alphabeta
+    bite: "Phases"
+    front: "What is the difference between alpha and beta?"
+    back: "At alpha everything is in and can be played to the end. At beta nothing new comes in, only repairs."
+  - id: vc
+    bite: "Always playable"
+    front: "What does version control give you?"
+    back: "It keeps every state of every file, so you can go back."
+  - id: factor
+    bite: "Estimates and the truth"
+    front: "You estimated 20 days and needed 34. What do you do with the remaining 50 days on paper?"
+    back: "Multiply by 1.7, which gives 85 days."
+  - id: creep
+    bite: "Estimates and the truth"
+    front: "You finish 10 tasks per week and 6 new ones arrive. How long do 100 tasks take?"
+    back: "25 weeks."
+  - id: risk
+    bite: "What goes wrong"
+    front: "What belongs to each entry in a risk list?"
+    back: "How likely, how bad, the first sign, and what you will do this week."
+  - id: silent
+    bite: "What goes wrong"
+    front: "Why are reports about finished games a biased source?"
+    back: "They are written by people whose game came out. The others are silent."
+  - id: crunch
+    bite: "Long nights"
+    front: "What is crunch most often the sign of?"
+    back: "A scope decision that nobody made. If the date is fixed, cut."
+  - id: report
+    bite: "Finding faults"
+    front: "What makes a good fault report?"
+    back: "Another person can see the fault within a minute: steps, expected result, what happens, how often, version."
+  - id: done
+    bite: "Cut, polish, stop"
+    front: "When should you write the rule for \"done\"?"
+    back: "Before the last phase, when you are not tired yet."
+  - id: crowd
+    bite: "Nobody waits for you"
+    front: "About how many games came out on Steam in 2025, and how many of them had few reviews?"
+    back: "About 21,000. Almost half had fewer than 10 reviews in December."
+  - id: trailer
+    bite: "The store page"
+    front: "What should the first seconds of a trailer show?"
+    back: "Play, and not your logo."
+  - id: early
+    bite: "The store page"
+    front: "Why put up a store page many months before release?"
+    back: "People can add the game to a wishlist and get a message on the day."
+  - id: nextfest
+    bite: "A demo and a festival"
+    front: "How often can one game take part in Steam's Next Fest, and what does it need?"
+    back: "Once, with a playable demo."
+  - id: friday
+    bite: "Release day"
+    front: "Why should you not release on a Friday?"
+    back: "Nobody is there at the weekend to repair faults."
+  - id: postmortem
+    bite: "After the release"
+    front: "What belongs in a postmortem?"
+    back: "What went well and what did not, with numbers, written within a month."
+  - id: shift
+    bite: "What becomes faster, and what does not"
+    front: "Where does the bottleneck move when agents do the building?"
+    back: "From making to deciding and checking."
+  - id: know
+    bite: "VI. How We Know"
+    front: "What is the best repair for estimates that are always too small?"
+    back: "Your own numbers: compare guesses with facts and use the factor."
+  - id: mis-ninety
+    bite: "VII. Common Misconceptions"
+    front: "Why is \"ninety percent done\" misleading?"
+    back: "The last part, with faults, menus, saving and release, is often as large as the first."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What do the 2026 release counts suggest about agents, and what do they not show?"
+    back: "They suggest more games. They say nothing about quality."

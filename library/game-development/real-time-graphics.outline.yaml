@@ -1,0 +1,89 @@
+# Reference outline for real-time-graphics.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Akenine-Möller et al. Real-Time Rendering, 4th ed. (CRC Press, 2018)"
+    url: https://www.realtimerendering.com/
+  - title: "Gregory, J. Game Engine Architecture, 4th ed., vol. II (CRC Press, 2026), chapters 11-12"
+  - title: "de Vries, J. Learn OpenGL"
+    url: https://learnopengl.com/
+ideas:
+  - id: scene
+    group: "From Scene to Screen"
+    idea: "A scene consists of meshes, materials, textures, lights and a camera"
+    terms: ["mesh", "Materials", "Textures", "camera", "view frustum"]
+    level: intro
+  - id: pipeline
+    group: "From Scene to Screen"
+    idea: "Rasterization turns triangles into shaded pixels in fixed steps"
+    terms: ["rasterization", "shaders", "depth buffer", "graphics processor"]
+    diagram: process
+    level: intermediate
+  - id: projection
+    group: "From Scene to Screen"
+    idea: "Perspective divides by distance after changes of viewpoint"
+    terms: ["perspective", "matrix", "orthographic"]
+    level: intermediate
+  - id: light
+    group: "Light and Surface"
+    idea: "Surfaces return diffuse and specular light depending on angle"
+    terms: ["Diffuse", "Specular", "angle"]
+    level: intermediate
+  - id: pbr
+    group: "Light and Surface"
+    idea: "Physically based materials describe surfaces independent of lighting"
+    terms: ["Physically based rendering", "Base colour", "Roughness", "Metalness", "normal map"]
+    diagram: comparison
+    level: intermediate
+  - id: shadows
+    group: "Light and Surface"
+    idea: "Shadows and indirect light need extra methods such as shadow maps and baking"
+    terms: ["Direct light", "Indirect light", "shadow map", "baking"]
+    level: intermediate
+  - id: rays
+    group: "Light and Surface"
+    idea: "Ray and path tracing follow light at high cost and need denoising"
+    terms: ["Ray tracing", "Path tracing", "noise"]
+    level: intermediate
+  - id: aliasing
+    group: "Clean Pictures"
+    idea: "Too few samples cause aliasing, and several methods reduce it"
+    terms: ["aliasing", "ghosts", "mipmaps"]
+    level: intermediate
+  - id: upscaling
+    group: "Clean Pictures"
+    idea: "Upscaling and frame generation trade computation for guessed pixels"
+    terms: ["upscaling", "Frame generation", "input"]
+    level: intermediate
+  - id: post
+    group: "Clean Pictures"
+    idea: "Post-processing changes the whole finished picture"
+    terms: ["Post-processing", "Tone mapping", "Bloom", "Motion blur"]
+    diagram: comparison
+    level: intermediate
+  - id: bottleneck
+    group: "Fast Enough"
+    idea: "The slower of CPU and GPU sets the frame rate"
+    terms: ["bottleneck", "CPU", "GPU"]
+    level: intermediate
+  - id: less
+    group: "Fast Enough"
+    idea: "Culling, detail levels and instancing reduce work"
+    terms: ["Culling", "Level of detail", "instancing", "overdraw"]
+    level: intermediate
+  - id: memory
+    group: "Fast Enough"
+    idea: "Textures dominate graphics memory"
+    terms: ["Compress", "mipmaps", "Stream", "MiB"]
+    level: intermediate
+  - id: style
+    group: "Choosing a Look"
+    idea: "The visual style decides which techniques are needed"
+    terms: ["style", "pixel", "PBR", "Realistic"]
+    diagram: comparison
+    level: intermediate
+  - id: diagnose
+    group: "Choosing a Look"
+    idea: "Naming a visual fault leads to its cause"
+    terms: ["z-fighting", "roughness", "colour space"]
+    diagram: comparison
+    level: intermediate

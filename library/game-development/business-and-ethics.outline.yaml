@@ -1,0 +1,77 @@
+# Reference outline for business-and-ethics.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Boyd, Pyne and Kane. Video Game Law, 2nd ed. (CRC Press, 2026)"
+  - title: "US Copyright Office. Copyright and Artificial Intelligence, Part 2 (2025)"
+    url: https://www.copyright.gov/ai/
+  - title: "Reed Smith on PEGI's 2026 interactive risk categories"
+    url: https://www.reedsmith.com/articles/pegi-launches-interactive-risk-categories-overhauls-age-ratings-for-loot-boxes-in-game-spending-and-communication-features/
+ideas:
+  - id: models
+    group: "Earning Money"
+    idea: "Business models reward different designs"
+    terms: ["Premium", "Free-to-play", "Subscription", "Advertising"]
+    diagram: comparison
+    level: intro
+  - id: money
+    group: "Earning Money"
+    idea: "Fees, refunds and taxes reduce the price to what you receive"
+    terms: ["Sales", "shop", "Break-even", "publisher"]
+    level: intermediate
+  - id: publisher
+    group: "Earning Money"
+    idea: "Publishing contracts turn on rights, recoup, split and exit"
+    terms: ["publisher", "Rights", "Recoup", "Split"]
+    level: intermediate
+  - id: ip
+    group: "What You Own"
+    idea: "Different rights protect expression, names and inventions"
+    terms: ["Copyright", "Trademark", "Patents", "licence"]
+    diagram: comparison
+    level: intermediate
+  - id: rules
+    group: "What You Own"
+    idea: "Rules are free while their expression is protected"
+    terms: ["rules", "expression", "Tetris"]
+    level: intermediate
+  - id: ai
+    group: "What You Own"
+    idea: "Machine-made material has weak protection and disclosure duties"
+    terms: ["Copyright Office", "human", "declare"]
+    level: intermediate
+  - id: ratings
+    group: "What You Owe to Players"
+    idea: "Age ratings now cover interactive risks"
+    terms: ["age rating", "PEGI", "ESRB"]
+    diagram: comparison
+    level: intermediate
+  - id: privacy
+    group: "What You Owe to Players"
+    idea: "Children's data need parental consent, and collecting less is safest"
+    terms: ["COPPA", "GDPR", "consent", "collect"]
+    level: intermediate
+  - id: dark
+    group: "What You Owe to Players"
+    idea: "Dark patterns manipulate buyers and can break the law"
+    terms: ["dark patterns", "Hidden price", "Federal Trade Commission"]
+    level: intermediate
+  - id: loot
+    group: "What You Owe to Players"
+    idea: "Loot box spending correlates with gambling problems and regulation is growing"
+    terms: ["loot box", "gambling", "odds", "proposal"]
+    level: intermediate
+  - id: ethics
+    group: "Doing It Well"
+    idea: "Persuasion respects reasons, and manipulation bypasses them"
+    terms: ["persuasion", "manipulation", "Way out"]
+    level: intermediate
+  - id: people
+    group: "Doing It Well"
+    idea: "Respect applies to those portrayed, workers and players"
+    terms: ["credits", "warning", "culture"]
+    level: intermediate
+  - id: steps
+    group: "Doing It Well"
+    idea: "A checklist covers name, contracts, licences, privacy and rating"
+    terms: ["Contracts", "Privacy text", "Age rating", "Refunds"]
+    level: intermediate

@@ -1,0 +1,65 @@
+# Reference outline for player-motivation.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Ryan, Rigby and Przybylski (2006), The Motivational Pull of Video Games"
+    url: https://doi.org/10.1007/s11031-006-9051-8
+  - title: "Tyack and Mekler (2024), a critique from 259 papers"
+    url: https://arxiv.org/abs/2405.12639
+  - title: "Koster, R. A Theory of Fun for Game Design, 2nd ed. (O'Reilly, 2013)"
+ideas:
+  - id: kinds
+    group: "What Research Supports"
+    idea: "Motivation can come from the activity or from an outside reward"
+    terms: ["Intrinsic motivation", "Extrinsic motivation", "reward"]
+  - id: sdt
+    group: "What Research Supports"
+    idea: "Autonomy, competence and relatedness support motivation"
+    terms: ["Autonomy", "Competence", "Relatedness"]
+    diagram: comparison
+  - id: sdt-critique
+    group: "What Research Supports"
+    idea: "The theory is widely cited but seldom tested"
+    terms: ["self-determination theory", "test", "questionnaire"]
+  - id: flow
+    group: "Challenge and Learning"
+    idea: "Flow needs a match between challenge and skill"
+    terms: ["Flow", "challenge", "skill", "boredom"]
+    diagram: graph
+  - id: difficulty
+    group: "Challenge and Learning"
+    idea: "Matching difficulty to skill does not guarantee enjoyment"
+    terms: ["difficulty", "balanced", "failure"]
+  - id: learning
+    group: "Challenge and Learning"
+    idea: "Fun can be seen as learning patterns"
+    terms: ["learning", "pattern", "Koster"]
+  - id: curiosity
+    group: "Challenge and Learning"
+    idea: "Curiosity comes from a visible gap in knowledge"
+    terms: ["Curiosity", "gap", "answer"]
+  - id: types
+    group: "Different Players"
+    idea: "Players differ along measured motivations, not in fixed types"
+    terms: ["achievers", "explorers", "motivations", "scales"]
+    diagram: comparison
+  - id: audience
+    group: "Different Players"
+    idea: "Choose an audience and test decisions against it"
+    terms: ["portrait", "guess", "design questions"]
+  - id: rewards
+    group: "Rewards and Attention"
+    idea: "Expected tangible rewards can weaken intrinsic motivation, and informative feedback can strengthen it"
+    terms: ["tangible rewards", "Praise", "intrinsic motivation"]
+    diagram: comparison
+  - id: variable
+    group: "Rewards and Attention"
+    idea: "Unpredictable rewards hold behaviour strongly and carry ethical risk"
+    terms: ["variable reward", "odds", "random"]
+  - id: stopping
+    group: "Rewards and Attention"
+    idea: "Respectful games offer stopping points"
+    terms: ["stopping points", "well-being", "Save"]
+  - id: apply
+    group: "Rewards and Attention"
+    idea: "Theories become questions that check one activity"
+    terms: ["motivation check", "learned", "need"]

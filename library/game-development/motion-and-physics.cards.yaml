@@ -1,0 +1,95 @@
+# Flash cards for motion-and-physics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: va
+    bite: "Position, velocity, acceleration"
+    front: "What is the difference between velocity and acceleration?"
+    back: "Velocity is how position changes each second. Acceleration is how velocity changes each second."
+  - id: newton
+    bite: "Position, velocity, acceleration"
+    front: "A force of 10 newtons acts on 2 kg. What is the acceleration?"
+    back: "5 metres per second squared."
+  - id: semi
+    bite: "Small steps in time"
+    front: "In semi-implicit Euler, what is updated first?"
+    back: "The speed. Then the new speed is used for the position."
+  - id: explode
+    bite: "Small steps in time"
+    front: "Why can springs explode with explicit Euler?"
+    back: "It adds a little energy in each step."
+  - id: damping
+    bite: "Friction and drag"
+    front: "Why is \"multiply speed by 0.9 in each step\" risky?"
+    back: "The result depends on the number of steps per second. The same code gives other physics at another rate."
+  - id: kinds
+    bite: "Bodies that move and bodies that are moved"
+    front: "Why is the hero often not a dynamic body?"
+    back: "A dynamic hero slides, tips over and is pushed. Good control needs exact movement."
+  - id: capsule
+    bite: "Simple shapes around complex things"
+    front: "Why is a capsule a good shape for a person?"
+    back: "It is simple, and its round ends do not catch on steps."
+  - id: circle
+    bite: "Simple shapes around complex things"
+    front: "When do two circles touch?"
+    back: "When the distance between their centres is at most the sum of their radii."
+  - id: phases
+    bite: "First roughly, then exactly"
+    front: "What do the broad phase and the narrow phase do?"
+    back: "The broad phase quickly finds pairs that could touch. The narrow phase tests those pairs exactly."
+  - id: pairs
+    bite: "First roughly, then exactly"
+    front: "How many pairs are there among 1,000 objects?"
+    back: "499,500."
+  - id: ray
+    bite: "Questions to the world"
+    front: "What does a ray cast tell you?"
+    back: "What a line from a point in a direction hits first."
+  - id: trigger
+    bite: "Questions to the world"
+    front: "What does a trigger do?"
+    back: "It reports who enters and leaves an area, but blocks nothing."
+  - id: tunnel
+    bite: "The bullet through the wall"
+    front: "What is tunnelling, and when does it happen?"
+    back: "A fast object passes through a thin one between two steps. It happens when speed times step is larger than the thickness."
+  - id: restitution
+    bite: "Bounce and slide"
+    front: "A ball with a restitution of 0.8 falls from 2 metres. How high does it bounce?"
+    back: "0.8 squared times 2, which is 1.28 metres."
+  - id: substeps
+    bite: "Stacks, joints and the solver"
+    front: "What gives a more stable stack: more small steps, or more repeats in one step?"
+    back: "More small steps."
+  - id: mass
+    bite: "Stacks, joints and the solver"
+    front: "Why is a very heavy block on a very light box a problem?"
+    back: "The solver corrects step by step, and very different masses are hard to solve."
+  - id: determinism
+    bite: "Physics that repeats exactly"
+    front: "What does determinism mean in a game?"
+    back: "The same start and the same inputs always give the same result."
+  - id: howmuch
+    bite: "How much physics does the game need?"
+    front: "When is a full physics simulation a bad choice?"
+    back: "When the result must be exact, such as a puzzle with one solution."
+  - id: fake
+    bite: "Fake it well"
+    front: "What are the goals of game physics, if not realism?"
+    back: "It should be believable and playable."
+  - id: debug
+    bite: "Finding the fault"
+    front: "What is the first action when physics looks wrong?"
+    back: "Draw the colliders, contact points and velocities on the screen."
+  - id: know
+    bite: "V. How We Know"
+    front: "How can you check the claim about explicit and semi-implicit Euler yourself?"
+    back: "Repeat the spring table by hand: one grows without end, the other swings."
+  - id: mis-fall
+    bite: "VI. Common Misconceptions"
+    front: "Do heavy things fall faster?"
+    back: "Not without air. Air drag makes the difference."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "What is the risk of networks that imitate physics?"
+    back: "They can fail in new situations, and it is hard to say when."
