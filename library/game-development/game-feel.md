@@ -4,14 +4,20 @@ title: "Game Feel: Controls, Camera and Feedback"
 status: review
 node: game-development.game-feel
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 1 fixed, 3 left for a person; see
+      reports/fact-check/game-feel.md.
 ---
 
 # Game Feel: Controls, Camera and Feedback
 
 Two games have the same jump on paper. One feels like flying and the other like dragging a fridge. Players cannot often say why, but they feel it in the first ten seconds. The difference is in small things: how fast the game answers, the curve of the movement, the kindness of the edges, and what the screen and speakers do when something hits. This primer names those things so that you can ask for them, test them and repair them.
 
-Sister primers: [Inside a Running Game: Loop, Time and State](game-loop-and-state.md), [Motion, Collision and Physics](motion-and-physics.md), [Why People Play](player-motivation.md), [Interface, Onboarding and Accessibility](interface-and-accessibility.md)
+Sister primers: [Inside a Running Game: Loop, Time and State](game-loop-and-state.md), [Motion, Collision and Physics](motion-and-physics.md), [Why People Play](player-motivation.md), [Interface, Onboarding and Accessibility](interface-and-accessibility.md), [Game Audio and Music](game-audio.md), [3D Models, Sprites and Animation](models-and-animation.md)
 
 ---
 
@@ -103,6 +109,9 @@ config:
   xyChart:
     width: 340
     height: 240
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#c2410c"
 ---
 xychart-beta
   title "Height of a jump (metres)"

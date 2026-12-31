@@ -4,14 +4,20 @@ title: Why People Play
 status: review
 node: game-development.player-motivation
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 1 fixed, 3 left for a person; see
+      reports/fact-check/player-motivation.md.
 ---
 
 # Why People Play
 
 Nobody has to play your game. School and work can force people to continue, but a game must be worth the next minute. This primer asks why people start, why they stay, and why they stop. It gives you the theories that designers quote most often, and it says plainly which of them are well tested and which are not.
 
-Sister primers: [How Games Work](how-games-work.md), [Mechanics, Systems and Balance](mechanics-and-balance.md), [Game Feel: Controls, Camera and Feedback](game-feel.md)
+Sister primers: [How Games Work](how-games-work.md), [Mechanics, Systems and Balance](mechanics-and-balance.md), [Business, Law and Ethics of Games](business-and-ethics.md), [Game Feel: Controls, Camera and Feedback](game-feel.md)
 
 ---
 

@@ -1,0 +1,79 @@
+# Flash cards for business-and-ethics.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: model
+    bite: "Ways to be paid"
+    front: "Why is the business model part of the design?"
+    back: "It decides what you are rewarded for: a happy ending or an impatient customer."
+  - id: cut
+    bite: "From price to pocket"
+    front: "What part of each sale does Steam keep from a small game?"
+    back: "30%."
+  - id: breakeven
+    bite: "From price to pocket"
+    front: "A game cost $20,000 and brings $6.30 per copy. How many copies to break even?"
+    back: "About 3,175."
+  - id: recoup
+    bite: "Publishers and other people's money"
+    front: "What does \"recoup\" mean in a publishing contract?"
+    back: "The publisher first takes back its costs before you are paid."
+  - id: trademark
+    bite: "Copyright, trademark, patent"
+    front: "What do copyright and trademark protect?"
+    back: "Copyright protects expression such as code, pictures and music. Trademark protects names and signs."
+  - id: friend
+    bite: "Copyright, trademark, patent"
+    front: "A friend paints your main character. Do you own the picture?"
+    back: "Not automatically. You need a written transfer."
+  - id: tetris
+    bite: "Can you copy a game?"
+    front: "In Tetris v. Xio, what was free and what was protected?"
+    back: "The rules were free. The look of the pieces, the field and other expression were protected."
+  - id: aiown
+    bite: "Work made with AI"
+    front: "What did the US Copyright Office say in 2025 about works made only by a machine?"
+    back: "They are not protected. Human selection, arrangement and changes can be."
+  - id: pegi
+    bite: "Age ratings"
+    front: "What is the lowest PEGI rating for paid random items since June 2026?"
+    back: "16."
+  - id: coppa
+    bite: "Children and data"
+    front: "Whom does COPPA protect, and what does it ask for?"
+    back: "Children under 13 in the US. A parent must consent before personal data are collected."
+  - id: collect
+    bite: "Children and data"
+    front: "What is the best protection for player data?"
+    back: "Not to collect it."
+  - id: dark
+    bite: "Honest shops"
+    front: "What is a dark pattern?"
+    back: "A design that makes people do what they did not want, such as a \"Buy\" button where \"Continue\" was."
+  - id: loot
+    bite: "Loot boxes"
+    front: "What does research show about loot boxes and gambling problems, and what not?"
+    back: "Spending and problems go together. Most studies cannot show which came first."
+  - id: line
+    bite: "Persuade or manipulate?"
+    front: "Which question separates persuasion from manipulation best?"
+    back: "Would it still work if the player knew exactly how it works?"
+  - id: credits
+    bite: "People in the story and behind it"
+    front: "Name two duties to the people who work on a game."
+    back: "For example to name everyone in the credits, pay on time and agree on hours."
+  - id: list
+    bite: "Your first legal steps"
+    front: "Why separate your private money from the game with a business form?"
+    back: "So that debts or claims against the game do not automatically reach your private money."
+  - id: know
+    bite: "V. How We Know"
+    front: "How far does a court decision such as Tetris v. Xio reach?"
+    back: "It holds for its court. Others can cite it, but another country may decide differently."
+  - id: mis-own
+    bite: "VI. Common Misconceptions"
+    front: "\"I ordered the music, so I own it.\" What is wrong?"
+    back: "You need a written transfer."
+  - id: open
+    bite: "VII. Open Questions"
+    front: "Which kind of study is still rare for loot boxes?"
+    back: "Studies that follow people for years."

@@ -4,14 +4,20 @@ title: Story, Characters and Dialogue
 status: review
 node: game-development.story-and-characters
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 0 fixed, 3 left for a person; see
+      reports/fact-check/story-and-characters.md.
 ---
 
 # Story, Characters and Dialogue
 
 A film tells you what the hero did. A game asks you to do it. That one difference changes everything about story: the player can look the wrong way, skip the speech, or steal the spoons while the king is dying. This primer explains how stories work when the audience acts. It covers the ways a game can tell a story, what branching really costs, how to write talk and quests, and where language models fit.
 
-Sister primers: [Puzzles and Adventure Games](puzzles-and-adventure-games.md), [Interface, Onboarding and Accessibility](interface-and-accessibility.md)
+Sister primers: [Puzzles and Adventure Games](puzzles-and-adventure-games.md), [Art Direction and Visual Style](art-direction.md), [Interface, Onboarding and Accessibility](interface-and-accessibility.md), [Game Audio and Music](game-audio.md)
 
 ---
 

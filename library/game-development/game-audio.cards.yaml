@@ -1,0 +1,103 @@
+# Flash cards for game-audio.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: jobs
+    bite: "Four jobs"
+    front: "What are the four jobs of sound in a game?"
+    back: "Inform, place, feel and confirm."
+  - id: tetris
+    bite: "What research says, carefully"
+    front: "What did music do in the Tetris experiment?"
+    back: "It did not change the score. Liked music raised enjoyment, and disliked music lowered immersion."
+  - id: diegetic
+    bite: "Inside and outside the world"
+    front: "What is diegetic sound?"
+    back: "Sound that exists in the world of the game, so the hero hears it too."
+  - id: db
+    bite: "Frequency, level, time"
+    front: "What does +6 dB mean for the amplitude, and what does about +10 dB mean for the ear?"
+    back: "+6 dB is twice the amplitude. About +10 dB seems twice as loud."
+  - id: rate
+    bite: "Frequency, level, time"
+    front: "Why is a rate of 48,000 numbers per second enough?"
+    back: "A tone needs more than two numbers for each swing, and people hear only up to about 20,000 Hz."
+  - id: layers
+    bite: "One sound, many layers"
+    front: "Which four layers can a heavy door have?"
+    back: "Start (lock), body (wood), weight (low thump) and tail (echo of the room)."
+  - id: repeat
+    bite: "One sound, many layers"
+    front: "How do you stop footsteps from sounding like a machine?"
+    back: "Use several variations, change pitch and level a little, and do not repeat the last one."
+  - id: distance
+    bite: "Where a sound is"
+    front: "A bell has −10 dB at 5 metres in free air. What is its level at 40 metres?"
+    back: "−28 dB, because each doubling takes 6 dB away."
+  - id: occlusion
+    bite: "Where a sound is"
+    front: "What happens to a sound behind a wall?"
+    back: "It becomes softer and duller. This is called occlusion."
+  - id: ducking
+    bite: "Who may speak now?"
+    front: "What is ducking?"
+    back: "Music is lowered while someone speaks and comes back slowly."
+  - id: masking
+    bite: "Who may speak now?"
+    front: "What is masking, and how do you help speech?"
+    back: "Sounds in the same range hide each other. Take some middle frequencies out of the music."
+  - id: lufs
+    bite: "How loud?"
+    front: "What is a common loudness target for games at home, and for mobile?"
+    back: "About −24 LUFS at home and −18 for mobile."
+  - id: phone
+    bite: "How loud?"
+    front: "Why can a deep rumble fail as a warning on a phone?"
+    back: "A phone speaker plays almost nothing under 200 Hz. Add a higher layer."
+  - id: silence
+    bite: "Silence"
+    front: "What is the difference between silence and nothing in a game?"
+    back: "Real rooms have a room tone. Complete digital nothing feels like a fault."
+  - id: vertical
+    bite: "Loops, layers, branches"
+    front: "What is the difference between vertical layers and horizontal sequence?"
+    back: "Vertical layers fade tracks of the same piece in and out. Horizontal sequence changes the order of short pieces."
+  - id: stinger
+    bite: "Loops, layers, branches"
+    front: "What is a stinger for?"
+    back: "A short musical hit that covers a sudden change, while the music underneath waits for the beat."
+  - id: leitmotif
+    bite: "Themes that remember"
+    front: "What is a leitmotif?"
+    back: "A short tune that belongs to a person, a place or an idea, and returns in different forms."
+  - id: arpeggio
+    bite: "Old machines, old sound"
+    front: "How did composers play chords on a machine with one voice?"
+    back: "As very fast arpeggios: the notes one after another."
+  - id: events
+    bite: "The sound list"
+    front: "Why connect sounds to events and not directly to code for buttons?"
+    back: "Every sound can then be replaced without touching the game."
+  - id: voice
+    bite: "Voices"
+    front: "What must you check before you use a generated voice in a finished game?"
+    back: "Whether the person agreed, whether the shop asks you to declare it, and whether it acts or only reads."
+  - id: captions
+    bite: "For those who do not hear it"
+    front: "What is the difference between subtitles and captions?"
+    back: "Subtitles show speech. Captions also describe sounds that matter, such as \"floor creaks above\"."
+  - id: mono
+    bite: "For those who do not hear it"
+    front: "Who needs a mono switch?"
+    back: "People who hear with one ear."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Which claim do experiments support better: \"liked music raises enjoyment\" or \"music improves performance\"?"
+    back: "Liked music raises enjoyment."
+  - id: mis-loud
+    bite: "VII. Common Misconceptions"
+    front: "What makes a sound strong besides level?"
+    back: "Contrast. After silence, a small click is large."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What is unclear about music that a model composes during play?"
+    back: "Whether it holds a theme over hours, and who owns it."

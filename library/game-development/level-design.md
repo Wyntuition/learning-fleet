@@ -4,14 +4,20 @@ title: Level Design and Pacing
 status: review
 node: game-development.level-design
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 0 fixed, 3 left for a person; see
+      reports/fact-check/level-design.md.
 ---
 
 # Level Design and Pacing
 
 A level is a place that teaches. It shows the player what is possible, asks a question, waits for the answer, and then asks a harder one. A good level does this without a word of text. This primer explains how to use space, light and rhythm to guide people, how to plan a level before anyone makes art, and how to see from a test what is wrong with it.
 
-Sister primers: [Puzzles and Adventure Games](puzzles-and-adventure-games.md), [Mechanics, Systems and Balance](mechanics-and-balance.md), [Game AI and Generated Worlds](game-ai-and-generation.md)
+Sister primers: [Puzzles and Adventure Games](puzzles-and-adventure-games.md), [Art Direction and Visual Style](art-direction.md), [Mechanics, Systems and Balance](mechanics-and-balance.md), [Game AI and Generated Worlds](game-ai-and-generation.md)
 
 ---
 
@@ -166,6 +172,9 @@ config:
   xyChart:
     width: 340
     height: 240
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#c2410c"
 ---
 xychart-beta
   title "Intensity through one level"

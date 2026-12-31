@@ -1,6 +1,6 @@
 id: learn-game-development
 title: Learn to design and direct a game
-description: "The Game Development shelf: design, play, puzzles and story, the technology under every engine, art, sound and release. 15 of 20 primers are written."
+description: "The Game Development shelf: design, play, puzzles and story, the technology under every engine, art, sound and release. 20 of 20 primers are written."
 target_node_ids:
   - game-development.level-design
   - game-development.puzzles-and-adventure-games

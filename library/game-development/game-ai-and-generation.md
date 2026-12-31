@@ -4,7 +4,13 @@ title: Game AI and Generated Worlds
 status: review
 node: game-development.game-ai-and-generation
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 1 fixed, 3 left for a person; see
+      reports/fact-check/game-ai-and-generation.md.
 ---
 
 # Game AI and Generated Worlds

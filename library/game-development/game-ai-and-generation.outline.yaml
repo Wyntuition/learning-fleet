@@ -43,7 +43,7 @@ ideas:
   - id: astar
     group: "Finding the Way"
     idea: "A* searches with cost so far plus an estimate"
-    terms: ["A\\*", "cost", "guess"]
+    terms: ["Dijkstra", "cost", "guess"]
     level: intermediate
   - id: steering
     group: "Finding the Way"

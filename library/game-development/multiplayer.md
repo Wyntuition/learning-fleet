@@ -4,7 +4,13 @@ title: Multiplayer and Networked Games
 status: review
 node: game-development.multiplayer
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 1 fixed, 3 left for a person; see
+      reports/fact-check/multiplayer.md.
 ---
 
 # Multiplayer and Networked Games
@@ -133,8 +139,10 @@ sequenceDiagram
 
 You can predict yourself, because you know your inputs. You do not know those of others. Their positions come perhaps 20 times per second, and your screen draws 60.
 
-- **Interpolation:** draw others a little *in the past*, between two positions that you really know. Smooth and correct, but late, often by about 100 ms.
-- **Extrapolation:** continue their last movement into the future. Not late, but wrong at every turn: they jump back.
+| Method | How it draws others | Price |
+|---|---|---|
+| **Interpolation** | a little *in the past*, between two positions that you really know | smooth and correct, but late, often by about 100 ms |
+| **Extrapolation** | continues their last movement into the future | not late, but wrong at every turn: they jump back |
 
 Most action games interpolate people and extrapolate things that move predictably, such as ships.
 

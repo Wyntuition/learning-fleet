@@ -13,7 +13,7 @@ AI agents can now do much of the work inside Blender, three.js, Unity, Godot and
 
 The [Game Development Reading Plan](reading-plan.md) lists the books, papers and talks behind each topic.
 
-Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open. Topics without a link are planned and not written yet.
+Each topic is a **concept primer**: the big ideas, how we know them, what people commonly get wrong, and what is still open.
 
 ---
 
@@ -53,11 +53,11 @@ Each topic is a **concept primer**: the big ideas, how we know them, what people
 
 | # | Primer | Level | What it covers |
 |---|--------|-------|----------------|
-| 16 | Art Direction and Visual Style | intro | Choosing one look and keeping to it: shape, value, colour, readability, pixel art and limited palettes, stylized and realistic 3D. |
-| 17 | 3D Models, Sprites and Animation | intermediate | What makes an asset usable in a game: topology, UVs, textures, rigs, sprite sheets, animation principles and blending, and how to check what an agent made. |
-| 18 | Game Audio and Music | intermediate | Sound as feedback, space and mood: effects, layers, mixing, music that follows play, and voices. |
-| 19 | Scope, Production and Release | intermediate | From idea to a finished game: scope, vertical slice, milestones, testing, performance targets, store pages, launch and updates. |
-| 20 | Business, Law and Ethics of Games | intermediate | How games earn money, who owns what, age ratings and loot box rules, AI disclosure, players' data, and design that respects people. |
+| 16 | [Art Direction and Visual Style](art-direction.md) | intro | Choosing one look and keeping to it: shape, value, colour, readability, pixel art and limited palettes, stylized and realistic 3D. |
+| 17 | [3D Models, Sprites and Animation](models-and-animation.md) | intermediate | What makes an asset usable in a game: topology, UVs, textures, rigs, sprite sheets, animation principles and blending, and how to check what an agent made. |
+| 18 | [Game Audio and Music](game-audio.md) | intermediate | Sound as feedback, space and mood: effects, layers, mixing, music that follows play, and voices. |
+| 19 | [Scope, Production and Release](production-and-release.md) | intermediate | From idea to a finished game: scope, vertical slice, milestones, testing, performance targets, store pages, launch and updates. |
+| 20 | [Business, Law and Ethics of Games](business-and-ethics.md) | intermediate | How games earn money, who owns what, age ratings and loot box rules, AI disclosure, players' data, and design that respects people. |
 
 ---
 

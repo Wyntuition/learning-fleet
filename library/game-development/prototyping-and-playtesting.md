@@ -4,14 +4,20 @@ title: Prototyping and Playtesting
 status: review
 node: game-development.prototyping-and-playtesting
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 0 fixed, 3 left for a person; see
+      reports/fact-check/prototyping-and-playtesting.md.
 ---
 
 # Prototyping and Playtesting
 
 You cannot know if a game is good by thinking about it. You have to play it, and then watch someone else play it. A prototype is the cheapest thing that lets you do that, and a playtest is how you learn from it. AI agents have made prototypes very fast to build, so the scarce skills are now to ask the right question, watch without helping, and decide what to change. This primer teaches those skills.
 
-Sister primers: [How Games Work](how-games-work.md), [Game Tools and AI Agents](tools-and-agents.md), [Puzzles and Adventure Games](puzzles-and-adventure-games.md)
+Sister primers: [How Games Work](how-games-work.md), [Game Tools and AI Agents](tools-and-agents.md), [Puzzles and Adventure Games](puzzles-and-adventure-games.md), [Scope, Production and Release](production-and-release.md)
 
 ---
 

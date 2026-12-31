@@ -4,7 +4,13 @@ title: Mechanics, Systems and Balance
 status: review
 node: game-development.mechanics-and-balance
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 0 fixed, 3 left for a person; see
+      reports/fact-check/mechanics-and-balance.md.
 ---
 
 # Mechanics, Systems and Balance

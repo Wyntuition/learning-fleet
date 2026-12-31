@@ -4,7 +4,13 @@ title: Puzzles and Adventure Games
 status: review
 node: game-development.puzzles-and-adventure-games
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 0 fixed, 3 left for a person; see
+      reports/fact-check/puzzles-and-adventure-games.md.
 ---
 
 # Puzzles and Adventure Games

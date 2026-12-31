@@ -4,14 +4,20 @@ title: Interface, Onboarding and Accessibility
 status: review
 node: game-development.interface-and-accessibility
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 0 fixed, 3 left for a person; see
+      reports/fact-check/interface-and-accessibility.md.
 ---
 
 # Interface, Onboarding and Accessibility
 
 The interface is the part of the game that the player touches first and notices last. It shows what the game knows, takes what the player wants, and teaches the rest. When it works, nobody mentions it. When it fails, people leave before the game has begun, and some cannot play at all. This primer covers menus and displays, teaching the first minutes, controls on different devices, and design that lets more people in.
 
-Sister primers: [Game Feel: Controls, Camera and Feedback](game-feel.md), [Story, Characters and Dialogue](story-and-characters.md), [Multiplayer and Networked Games](multiplayer.md)
+Sister primers: [Game Feel: Controls, Camera and Feedback](game-feel.md), [Story, Characters and Dialogue](story-and-characters.md), [Scope, Production and Release](production-and-release.md), [Multiplayer and Networked Games](multiplayer.md)
 
 ---
 

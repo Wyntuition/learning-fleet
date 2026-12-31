@@ -4,14 +4,20 @@ title: Real-Time Graphics
 status: review
 node: game-development.real-time-graphics
 written: 2026-12-31
-reviews: []
+reviews:
+  - date: 2026-12-31
+    by: agent:fact-checker
+    scope: facts
+    notes: Checked figures against sources read online and recomputed all sums; same
+      pass as writing. 0 fixed, 3 left for a person; see
+      reports/fact-check/real-time-graphics.md.
 ---
 
 # Real-Time Graphics
 
 A game draws a new picture every 16 milliseconds or faster. In that time it must find what is visible, turn millions of triangles into dots, and give each dot a colour that looks like light. This primer follows one frame from the scene to the screen. You will learn what each step does, what it costs, and which words to use when a picture is too slow or looks wrong. The steps are the same in every engine.
 
-Sister primers: [Inside a Running Game: Loop, Time and State](game-loop-and-state.md)
+Sister primers: [Inside a Running Game: Loop, Time and State](game-loop-and-state.md), [Art Direction and Visual Style](art-direction.md), [3D Models, Sprites and Animation](models-and-animation.md)
 
 ---
 

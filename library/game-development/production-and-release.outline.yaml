@@ -1,0 +1,92 @@
+# Reference outline for production-and-release.md: the key ideas a complete treatment needs at its level.
+# A person must still review this outline.
+sources:
+  - title: "Fullerton, T. Game Design Workshop, 5th ed. (CRC Press, 2024), chapters 12-15"
+  - title: "Politowski et al. (2020), Game Industry Problems"
+    url: https://arxiv.org/abs/2009.02440
+  - title: "Valve. Steamworks Documentation: Release Process"
+    url: https://partner.steamgames.com/doc/store/releasing
+ideas:
+  - id: scope
+    group: "Choosing a Size"
+    idea: "Scope counted in parts is the main lever of a plan"
+    terms: ["Scope", "days", "Scenes"]
+    level: intro
+  - id: slice
+    group: "Choosing a Size"
+    idea: "A slice proves quality and cost, and a minimum version is complete"
+    terms: ["vertical slice", "minimum viable game", "Must"]
+    level: intermediate
+  - id: series
+    group: "Choosing a Size"
+    idea: "Related games share story but repeat much of the work"
+    terms: ["shared", "version", "cheapest"]
+    level: intermediate
+  - id: phases
+    group: "Working"
+    idea: "Phases end with decisions"
+    terms: ["Alpha", "Beta", "Production", "Prototype"]
+    diagram: process
+    level: intermediate
+  - id: playable
+    group: "Working"
+    idea: "Small steps, version control and daily builds keep the game playable"
+    terms: ["Version control", "Automatic builds", "daily"]
+    level: intermediate
+  - id: estimates
+    group: "Working"
+    idea: "Compare estimates with facts and watch new work"
+    terms: ["estimate", "factor", "burn-down", "feature creep"]
+    level: intermediate
+  - id: risks
+    group: "Working"
+    idea: "Known problem patterns feed a risk list"
+    terms: ["risk list", "Design", "first sign"]
+    level: intermediate
+  - id: crunch
+    group: "Working"
+    idea: "Overtime is a failure of scope"
+    terms: ["Crunch", "cut", "overtime"]
+    level: intermediate
+  - id: qa
+    group: "Quality"
+    idea: "Reproducible reports and severity levels guide repairs"
+    terms: ["Quality assurance", "Steps", "crash"]
+    diagram: comparison
+    level: intermediate
+  - id: done
+    group: "Quality"
+    idea: "Define done before the end"
+    terms: ["Cut", "Polish", "done"]
+    level: intermediate
+  - id: market
+    group: "Bringing It to People"
+    idea: "Many games compete, so finding the audience is part of the work"
+    terms: ["Marketing", "reviews", "sentence"]
+    level: intermediate
+  - id: store
+    group: "Bringing It to People"
+    idea: "A store page must show play and collect wishlists early"
+    terms: ["store page", "trailer", "wishlist"]
+    level: intermediate
+  - id: demo
+    group: "Bringing It to People"
+    idea: "A demo and a festival bring players and data"
+    terms: ["demo", "Next Fest", "numbers"]
+    level: intermediate
+  - id: release
+    group: "Bringing It to People"
+    idea: "Release follows store rules and a calendar"
+    terms: ["coming soon", "Release day", "calendar", "repairs"]
+    level: intermediate
+  - id: after
+    group: "Bringing It to People"
+    idea: "Care and an honest postmortem close the project"
+    terms: ["reviews", "postmortem", "repairs"]
+    level: intermediate
+  - id: agents
+    group: "With Agents"
+    idea: "Agents move the bottleneck to decisions and checks"
+    terms: ["bottleneck", "deciding", "checking"]
+    diagram: comparison
+    level: intermediate

@@ -1,0 +1,103 @@
+# Flash cards for models-and-animation.md, one or two per bite.
+# Every answer comes from the text of its bite.
+cards:
+  - id: outline
+    bite: "Points, edges, faces"
+    front: "Where should you spend triangles?"
+    back: "On the outline, where players see corners. A flat wall needs only two."
+  - id: topology
+    bite: "Topology"
+    front: "Why can two models that look the same behave differently?"
+    back: "Their topology differs. Without rings of faces at the joints, one folds badly when it bends."
+  - id: retopo
+    bite: "Topology"
+    front: "What is retopology?"
+    back: "Building a clean net of faces over a dense or random one."
+  - id: uv
+    bite: "Unfolding the skin"
+    front: "What is a UV map?"
+    back: "The unfolded flat plan of a model's surface, so that a picture can be laid on it."
+  - id: texel
+    bite: "Unfolding the skin"
+    front: "A wall has 512 pixels per metre. How large should the texture of a 1-metre door beside it be?"
+    back: "About 512 pixels, so that both look equally sharp."
+  - id: bake
+    bite: "From much detail to little"
+    front: "What is baked from a high-poly model to a low-poly one?"
+    back: "The small forms of the surface, stored in pictures such as a normal map."
+  - id: weights
+    bite: "Bones and weights"
+    front: "A point has weights of 0.5 for two bones. One puts it at (10, 0), the other at (8, 2). Where is it?"
+    back: "At (9, 1), the average."
+  - id: rigtest
+    bite: "Bones and weights"
+    front: "Which four poses test a new rig?"
+    back: "Arms up, deep squat, head turned and fist closed."
+  - id: fkik
+    bite: "Forward and backward"
+    front: "When do you use inverse kinematics?"
+    back: "When the end must touch something, such as a foot on a stair or a hand on a door handle."
+  - id: ease
+    bite: "Keys and curves"
+    front: "What does \"ease in and ease out\" mean?"
+    back: "The movement starts slowly, speeds up, and slows down before it stops."
+  - id: follow
+    bite: "Principles that make it alive"
+    front: "What is follow-through, and why is it valuable?"
+    back: "Hair and coat arrive later than the body. It gives weight for little work."
+  - id: blend
+    bite: "Clips, states and blends"
+    front: "What does a blend do between two clips?"
+    back: "It fades from one to the next in a fraction of a second, so that nothing jumps."
+  - id: idle
+    bite: "Clips, states and blends"
+    front: "Why do idle animations matter in an adventure game?"
+    back: "The hero stands still most of the time, so players see them more than any other."
+  - id: slide
+    bite: "Feet that slide"
+    front: "A walk clip covers 1.4 metres per second, and the hero moves at 2.1. How fast must the clip play?"
+    back: "1.5 times faster."
+  - id: root
+    bite: "Feet that slide"
+    front: "What is root motion?"
+    back: "The animation clip itself moves the body, not the code."
+  - id: blendshape
+    bite: "Recorded people, and faces"
+    front: "What are blend shapes?"
+    back: "Stored whole forms of a face, such as a smile, that the game mixes."
+  - id: mirror
+    bite: "Sprites and pixels"
+    front: "What can go wrong when you mirror a sprite to save work?"
+    back: "One-sided things change sides, such as a sword in the right hand."
+  - id: pixelsize
+    bite: "Sprites and pixels"
+    front: "Why should you never scale one pixel figure by 1.5?"
+    back: "The game would have two pixel sizes, and the style breaks."
+  - id: threeto2
+    bite: "Between 2D and 3D"
+    front: "What is the advantage of making sprites from a 3D figure?"
+    back: "It is always the same person, from every direction and in every light."
+  - id: pipeline
+    bite: "A pipeline that you can repeat"
+    front: "Which step in the asset pipeline do people often skip?"
+    back: "Trying a grey rough model in the game before the detailed work."
+  - id: gltf
+    bite: "A pipeline that you can repeat"
+    front: "What is glTF?"
+    back: "An open standard format that carries mesh, materials, bones and clips between tools."
+  - id: checklist
+    bite: "The check list"
+    front: "What should you ask an agent to deliver with each model?"
+    back: "A report with numbers and pictures from four sides, with and without wire lines."
+  - id: know
+    bite: "VI. How We Know"
+    front: "Why does a high research score not mean that a generated model is ready for a game?"
+    back: "Common scores ignore topology."
+  - id: mis-picture
+    bite: "VII. Common Misconceptions"
+    front: "How do you find out if a model that looks good is really good?"
+    back: "Turn it, light it and bend it."
+  - id: open
+    bite: "VIII. Open Questions"
+    front: "What is the weakness of networks that choose poses by themselves?"
+    back: "They are harder to control."
